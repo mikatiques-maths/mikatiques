@@ -1,0 +1,235 @@
+# =====================================================================
+# Réglages du back-office Pages CMS (https://app.pagescms.org)
+# Ce fichier décrit les formulaires que tu remplis pour ajouter
+# des chapitres, des énigmes et des pages, sans toucher au code.
+# =====================================================================
+
+media:
+  input: public/images
+  output: /images
+
+settings:
+  content:
+    merge: true   # garde les champs non décrits ici au lieu de les effacer
+
+content:
+  # ------------------------------------------------------------------
+  - name: chapitres
+    label: Chapitres
+    type: collection
+    path: src/content/chapitres
+    filename: '{niveau}-{primary}.md'
+    view:
+      fields: [titre, niveau, numero, publie]
+      primary: titre
+      sort: [niveau, numero, titre]
+      search: [titre]
+      default: { sort: niveau, order: asc }
+    fields:
+      - name: titre
+        label: Titre du chapitre
+        type: string
+        required: true
+      - name: niveau
+        label: Niveau
+        type: select
+        required: true
+        options:
+          values:
+            - { value: 6e, label: Sixième }
+            - { value: 5e, label: Cinquième }
+            - { value: 4e, label: Quatrième }
+            - { value: 3e, label: Troisième }
+            - { value: 2de, label: Seconde }
+            - { value: 1re, label: Première }
+            - { value: tle, label: Terminale }
+      - name: theme
+        label: Thème
+        type: select
+        required: true
+        options:
+          values:
+            - { value: nombres-et-calculs, label: Nombres et calculs }
+            - { value: algebre, label: Algèbre et calcul littéral }
+            - { value: fonctions, label: Fonctions }
+            - { value: geometrie, label: Géométrie }
+            - { value: grandeurs-et-mesures, label: Grandeurs et mesures }
+            - { value: probabilites-et-statistiques, label: Probabilités et statistiques }
+            - { value: algorithmique, label: Algorithmique }
+      - name: numero
+        label: Numéro du chapitre (pour l'ordre)
+        type: number
+        required: true
+        options: { min: 1 }
+      - name: difficulte
+        label: Difficulté (1 à 3)
+        type: number
+        default: 1
+        options: { min: 1, max: 3 }
+      - name: publie
+        label: Publié (visible sur le site)
+        description: Laisse décoché tant que le chapitre n'est pas prêt ; il apparaît alors avec la mention « bientôt ».
+        type: boolean
+        default: false
+      - name: mise_a_jour
+        label: Date de mise à jour
+        description: Sert à afficher le chapitre dans les « Nouveautés » de l'accueil.
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: resume
+        label: Résumé (une phrase)
+        type: string
+      - name: pdf
+        label: PDF à télécharger (facultatif)
+        description: Uniquement un document dont tu as les droits (pas de scan de manuel).
+        type: file
+      - name: body
+        label: Cours
+        description: "Encadrés : :::definition[Titre] … ::: — :::retenir — :::methode — :::exemple — :::astuce — :::erreur — :::reponse. Formules entre $ … $. Voir le GUIDE."
+        type: code
+        options: { format: markdown }
+      - name: exercices
+        label: Exercices
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {titre}' }
+        fields:
+          - name: titre
+            label: Titre de l'exercice
+            type: string
+          - name: difficulte
+            label: Difficulté (1 à 3)
+            type: number
+            default: 1
+            options: { min: 1, max: 3 }
+          - name: type
+            label: Type de correction
+            type: select
+            default: libre
+            options:
+              values:
+                - { value: libre, label: Correction à lire }
+                - { value: qcm, label: QCM corrigé automatiquement }
+                - { value: nombre, label: Réponse numérique corrigée automatiquement }
+                - { value: vrai-faux, label: Vrai ou faux }
+          - name: enonce
+            label: Énoncé
+            type: code
+            options: { format: markdown }
+          - name: figure
+            label: Figure (facultatif)
+            type: image
+          - name: choix
+            label: Propositions du QCM
+            type: string
+            list: true
+          - name: reponse
+            label: Bonne réponse
+            description: "Un nombre (ex. 85 ou 3,5 ou 1/2), le texte exact d'une proposition du QCM, ou « vrai » / « faux »."
+            type: string
+          - name: tolerance
+            label: Tolérance (facultatif)
+            description: Écart accepté pour une réponse arrondie, par exemple 0,1.
+            type: number
+          - name: unite
+            label: Unité affichée après la case (facultatif)
+            type: string
+          - name: indice
+            label: Indice
+            type: code
+            options: { format: markdown }
+          - name: correction
+            label: Correction
+            type: code
+            options: { format: markdown }
+      - name: generateurs
+        label: Exercices générés au hasard
+        description: Voir la liste des modèles dans le GUIDE.
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: nature-angle, label: "Nature d'un angle (6e)" }
+            - { value: angles-adjacents, label: Angles adjacents (6e) }
+            - { value: angle-supplementaire, label: Angle supplémentaire (6e) }
+            - { value: somme-triangle, label: "Troisième angle d'un triangle (6e)" }
+            - { value: division-euclidienne, label: Division euclidienne (6e) }
+            - { value: addition-relatifs, label: Addition de relatifs (4e) }
+            - { value: puissance-de-10, label: Puissances de 10 (4e) }
+      - name: fiche
+        label: Fiche de révision
+        type: code
+        options: { format: markdown }
+
+  # ------------------------------------------------------------------
+  - name: enigmes
+    label: Énigmes de la semaine
+    type: collection
+    path: src/content/enigmes
+    filename: '{date}-{primary}.md'
+    view:
+      fields: [titre, date, niveau]
+      primary: titre
+      default: { sort: date, order: desc }
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: date
+        label: Lundi de publication
+        description: L'énigme s'affiche automatiquement à partir de ce lundi, jusqu'à la suivante.
+        type: date
+        required: true
+        options: { format: yyyy-MM-dd }
+      - name: niveau
+        label: Niveau conseillé
+        type: select
+        default: tous
+        options: { values: [collège, lycée, tous] }
+      - name: format
+        label: Type de réponse
+        type: select
+        default: nombre
+        options:
+          values:
+            - { value: nombre, label: Un nombre }
+            - { value: texte, label: Un mot }
+      - name: reponses
+        label: Bonne(s) réponse(s)
+        description: Les écritures équivalentes (0,5 = 1/2, majuscules, accents) sont acceptées automatiquement.
+        type: string
+        list: true
+        required: true
+      - name: body
+        label: Énoncé
+        type: code
+        options: { format: markdown }
+      - name: indices
+        label: Indices (dans l'ordre)
+        type: code
+        options: { format: markdown }
+        list: true
+      - name: solution
+        label: Solution (publiée après la semaine)
+        type: code
+        options: { format: markdown }
+
+  # ------------------------------------------------------------------
+  - name: pages
+    label: Pages (mentions légales, licence, contact)
+    type: collection
+    path: src/content/pages
+    filename: '{primary}.md'
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: description
+        label: Description (pour les moteurs de recherche)
+        type: string
+      - name: body
+        label: Contenu
+        type: code
+        options: { format: markdown }

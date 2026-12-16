@@ -1,0 +1,35 @@
+---
+// Outil pour l'enseignant : écrire une formule sans connaître LaTeX.
+import Base from '../layouts/Base.astro';
+---
+<Base titre="Éditeur de formules" recherche={false}>
+  <h1>Éditeur de formules</h1>
+  <div class="etroit">
+    <p>Écris ta formule dans la case comme sur une calculatrice : tape <b>/</b> pour une fraction, <b>^</b> pour une puissance, <b>sqrt</b> pour une racine. Le code à copier dans le back-office apparaît en dessous.</p>
+    <math-field id="mf" style="width:100%;font-size:1.6rem;padding:.6rem;border:2px solid var(--ink);border-radius:12px;background:var(--box);color:var(--text)">\frac{3}{4}+2^{5}</math-field>
+    <p style="margin-top:1.2rem"><b>Code à copier</b> (garde bien les deux signes $ autour) :</p>
+    <div class="print-row">
+      <input class="champ" id="latex" readonly style="flex:1;font-family:monospace" aria-label="Code de la formule" />
+      <button class="btn" type="button" id="copier">Copier</button>
+    </div>
+    <p class="feedback" id="fb" aria-live="polite"></p>
+    <p class="muted">Astuce : pour un angle avec un chapeau, tape le code <code>$\widehat{'{'}BAC{'}'}$</code> directement dans le back-office. L'antisèche complète est dans le fichier ANTISECHE-FORMULES.md.</p>
+  </div>
+</Base>
+
+<script>
+  import { MathfieldElement } from 'mathlive';
+  // Polices et sons de l'éditeur, servis par le site lui-même
+  MathfieldElement.fontsDirectory = import.meta.env.BASE_URL.replace(/\/$/, '') + '/mathlive/fonts';
+  MathfieldElement.soundsDirectory = null;
+  const mf = document.getElementById('mf') as MathfieldElement;
+  const sortie = document.getElementById('latex') as HTMLInputElement;
+  const maj = () => { sortie.value = '$' + mf.value + '$'; };
+  mf.addEventListener('input', maj);
+  customElements.whenDefined('math-field').then(maj);
+  document.getElementById('copier')!.addEventListener('click', async () => {
+    const fb = document.getElementById('fb')!;
+    try { await navigator.clipboard.writeText(sortie.value); fb.className = 'feedback ok'; fb.textContent = 'Copié ! Colle-le dans le back-office.'; }
+    catch { sortie.select(); fb.className = 'feedback'; fb.textContent = 'Appuie sur Ctrl + C pour copier.'; }
+  });
+</script>

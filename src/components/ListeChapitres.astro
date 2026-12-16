@@ -1,0 +1,30 @@
+---
+// Liste des chapitres d'un niveau ou d'un thème.
+// Les chapitres non publiés apparaissent grisés avec la mention « bientôt ».
+import { urlChapitre, type Chapitre } from '../lib/chapitres';
+import { niveau } from '../data/niveaux';
+
+interface Props { liste: Chapitre[]; avecNiveau?: boolean }
+const { liste, avecNiveau = false } = Astro.props;
+---
+{liste.length === 0 ? (
+  <p class="muted">Les chapitres arrivent bientôt.</p>
+) : (
+  <ul class="chap-list">
+    {liste.map((c) => (
+      <li>
+        {c.data.publie ? (
+          <a href={urlChapitre(c)}>
+            <b>{avecNiveau && `${niveau(c.data.niveau).court} · `}{c.data.titre}</b>
+            <span class="etat" data-etat={c.id}></span>
+          </a>
+        ) : (
+          <span class="a-venir">
+            <span>{avecNiveau && `${niveau(c.data.niveau).court} · `}{c.data.titre}</span>
+            <span class="etat">bientôt</span>
+          </span>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

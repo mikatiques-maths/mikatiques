@@ -1,0 +1,103 @@
+---
+// L'énigme de la semaine. Le navigateur choisit lui-même l'énigme selon la date
+// du jour : elle change chaque lundi, même si le site n'est pas reconstruit.
+import { toutesLesEnigmes } from '../lib/enigmes';
+import { u } from '../lib/url';
+
+interface Props { complet?: boolean }
+const { complet = false } = Astro.props;
+// On n'envoie jamais les réponses : seulement leurs empreintes.
+const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) => e);
+---
+<section class={`enigme ${complet ? 'bloc bloc-retenir' : 'postit'}`} aria-labelledby="enigme-titre" data-enigme>
+  <span class="qui" data-date>L'énigme de la semaine</span>
+  <h2 id="enigme-titre" data-titre>L'énigme de la semaine</h2>
+  <div data-enonce><p>Chargement de l'énigme…</p></div>
+  <form class="reponse-ligne" data-form novalidate>
+    <label class="sr-only" for="enigme-rep">Ta réponse</label>
+    <input class="champ" id="enigme-rep" autocomplete="off" placeholder="Ta réponse" />
+    <button class="btn">Vérifier</button>
+  </form>
+  <p class="feedback" aria-live="polite" data-fb></p>
+  <div data-indices></div>
+  {!complet && <p style="margin:.6rem 0 0"><a href={u('/enigme/')}>Voir les énigmes passées et leurs solutions</a></p>}
+  <script type="application/json" data-liste set:html={JSON.stringify(donnees)} />
+</section>
+
+<script>
+  import { canonique } from '../lib/reponses';
+  import { lire, marquerEnigme } from '../scripts/progression';
+
+  type E = { id: string; titre: string; date: string; niveau: string; format: string; enonce: string; indices: string[]; empreintes: string[] };
+
+  async function sha256(texte: string) {
+    const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
+    return [...new Uint8Array(octets)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  const dateFr = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+
+  document.querySelectorAll<HTMLElement>('[data-enigme]').forEach((bloc) => {
+    const liste: E[] = JSON.parse(bloc.querySelector('[data-liste]')!.textContent || '[]');
+    const auj = new Date().toLocaleDateString('sv-SE'); // AAAA-MM-JJ, date locale
+    const e = liste.filter((x) => x.date <= auj).pop();
+    const form = bloc.querySelector<HTMLFormElement>('[data-form]')!;
+    const fb = bloc.querySelector<HTMLElement>('[data-fb]')!;
+    if (!e) {
+      bloc.querySelector('[data-enonce]')!.innerHTML = '<p>La prochaine énigme arrive lundi. Reviens vite !</p>';
+      form.hidden = true;
+      return;
+    }
+    bloc.querySelector('[data-date]')!.textContent = `Semaine du ${dateFr(e.date)}`;
+    bloc.querySelector('[data-titre]')!.textContent = e.titre;
+    bloc.querySelector('[data-enonce]')!.innerHTML = e.enonce;
+    const champ = form.querySelector('input')!;
+    if (e.format === 'nombre') champ.inputMode = 'decimal';
+
+    // Indices à débloquer un par un
+    const zoneIndices = bloc.querySelector<HTMLElement>('[data-indices]')!;
+    let montres = 0;
+    const btnIndice = document.createElement('button');
+    btnIndice.type = 'button';
+    btnIndice.className = 'btn ghost petit';
+    const majIndice = () => {
+      btnIndice.textContent = montres === 0 ? 'Voir un indice' : 'Voir un autre indice';
+      btnIndice.hidden = montres >= e.indices.length;
+    };
+    btnIndice.addEventListener('click', () => {
+      const d = document.createElement('div');
+      d.className = 'depliable';
+      d.innerHTML = `<p style="margin:.6rem 0 .2rem"><b>Indice ${montres + 1}</b></p>${e.indices[montres]}`;
+      zoneIndices.insertBefore(d, btnIndice);
+      montres++;
+      majIndice();
+    });
+    zoneIndices.append(btnIndice);
+    majIndice();
+
+    const bravo = () => {
+      fb.className = 'feedback ok';
+      fb.textContent = 'Bravo, tu as trouvé ! La solution détaillée sera publiée lundi prochain avec les énigmes passées.';
+    };
+    if (lire().enigmes[e.id]) {
+      bravo();
+      fb.textContent = 'Tu as déjà résolu cette énigme. Rendez-vous lundi pour la suivante !';
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      if (!champ.value.trim()) {
+        fb.className = 'feedback bad';
+        fb.textContent = 'Écris ta réponse dans la case.';
+        return;
+      }
+      const h = await sha256(`mikatiques:${e.id}:${canonique(champ.value)}`);
+      if (e.empreintes.includes(h)) {
+        bravo();
+        marquerEnigme(e.id);
+      } else {
+        fb.className = 'feedback bad';
+        fb.textContent = montres < e.indices.length ? "Ce n'est pas ça. Réessaie, ou regarde un indice !" : "Ce n'est pas ça. Relis bien l'énoncé et réessaie !";
+      }
+    });
+  });
+</script>

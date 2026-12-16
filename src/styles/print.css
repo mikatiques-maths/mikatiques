@@ -1,0 +1,32 @@
+/* =====================================================================
+   Impression : feuille A4 propre, sans menus ni décor, toujours en clair.
+   - « Imprimer la fiche » n'imprime que la fiche de révision.
+   - « Imprimer les exercices » imprime les exercices, avec ou sans corrigé.
+   ===================================================================== */
+@media print {
+  @page { size: A4; margin: 15mm 14mm; }
+  :root, [data-theme='dark'] {
+    --paper: #fff; --box: #fff; --text: #000; --ink: #1B2A6B; --muted: #444; --line-strong: #bbb;
+    --fluo: #FFF35C; --margin: #C62828; --postit: #FFF8C4; --postit-rose: #FFE3EA;
+  }
+  body { background: #fff !important; color: #000; font-size: 11.5pt; text-shadow: none !important; }
+  .site-head, .site-foot, .side-toc, .voisins, .no-print, .skip, .reponse-ligne, .qcm, .feedback,
+  .media-clic, .animation, .crumbs { display: none !important; }
+  .page { padding: 0 !important; max-width: none; }
+  .page::before { display: none; }
+  .chapitre { display: block; }
+  .postit { transform: none !important; box-shadow: none; border: 1px solid #ccc; }
+  .postit::before { display: none; }
+  a { color: inherit; text-decoration: none; }
+  h2, h3 { break-after: avoid; }
+  .bloc, .exo, .postit, figure, img, table { break-inside: avoid; }
+  .prose img { max-height: 70mm; }
+
+  /* Seulement la fiche */
+  body.imprime-fiche .chapitre > article > :not(#fiche) { display: none !important; }
+  body.imprime-fiche #fiche h2 .no-print { display: none; }
+
+  /* Seulement les exercices */
+  body.imprime-exos .chapitre > article > :not(#exercices) { display: none !important; }
+  body.imprime-exos.sans-corrige .exo details { display: none !important; }
+}

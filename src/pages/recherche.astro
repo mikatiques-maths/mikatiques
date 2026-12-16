@@ -1,0 +1,31 @@
+---
+// Page de recherche. L'index de recherche (Pagefind) est fabriqué
+// automatiquement à la fin de « npm run build ».
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+---
+<Base titre="Rechercher" recherche={false}>
+  <h1>Rechercher</h1>
+  <div id="recherche" class="etroit"></div>
+  <p id="indispo" class="muted" hidden>La recherche fonctionne une fois le site fabriqué (npm run build), pas pendant la prévisualisation rapide.</p>
+  <link rel="stylesheet" href={u('/pagefind/pagefind-ui.css')} />
+  <script is:inline define:vars={{ base: u('/') }}>
+    const s = document.createElement('script');
+    s.src = base + 'pagefind/pagefind-ui.js';
+    s.onload = () => {
+      const ui = new PagefindUI({
+        element: '#recherche', showSubResults: true, showImages: false, resetStyles: false,
+        translations: { placeholder: 'Une notion, un mot du cours…', zero_results: 'Aucun résultat pour [SEARCH_TERM].', many_results: '[COUNT] résultats pour [SEARCH_TERM]', one_result: '1 résultat pour [SEARCH_TERM]', load_more: 'Plus de résultats', clear_search: 'Effacer' },
+      });
+      const q = new URLSearchParams(location.search).get('q');
+      if (q) ui.triggerSearch(q);
+    };
+    s.onerror = () => { document.getElementById('indispo').hidden = false; };
+    document.head.append(s);
+  </script>
+  <style is:global>
+    #recherche { --pagefind-ui-scale: 1; --pagefind-ui-primary: var(--ink); --pagefind-ui-text: var(--text); --pagefind-ui-background: var(--box);
+      --pagefind-ui-border: var(--line-strong); --pagefind-ui-tag: var(--paper); --pagefind-ui-font: var(--font-text); }
+    #recherche mark { background: var(--fluo); color: inherit; }
+  </style>
+</Base>

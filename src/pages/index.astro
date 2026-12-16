@@ -1,0 +1,117 @@
+---
+// Page d'accueil
+import Base from '../layouts/Base.astro';
+import EnigmeSemaine from '../components/EnigmeSemaine.astro';
+import ListeChapitres from '../components/ListeChapitres.astro';
+import Logo from '../components/Logo.astro';
+import { NIVEAUX, THEMES } from '../data/niveaux';
+import { chapitres, parNiveau, parTheme, urlChapitre } from '../lib/chapitres';
+import { u } from '../lib/url';
+
+const tous = await chapitres();
+const nouveautes = tous
+  .filter((c) => c.data.publie && c.data.mise_a_jour)
+  .sort((a, b) => b.data.mise_a_jour!.getTime() - a.data.mise_a_jour!.getTime())
+  .slice(0, 5);
+// Premier onglet ouvert : le premier niveau qui a du contenu
+const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).length > 0));
+---
+<Base titre="MikaTiques">
+  <div class="hero">
+    <div>
+      <h1>Ouvre ton cahier de maths.</h1>
+      <p class="lead">Des cours clairs, des méthodes pas à pas, des exercices corrigés et des jeux, de la 6e à la Terminale. Gratuit, sans inscription.</p>
+      <form class="big-search" action={u('/recherche/')} role="search">
+        <label class="sr-only" for="q-accueil">Rechercher une notion</label>
+        <input class="champ" id="q-accueil" name="q" type="search" placeholder="Ex. : angles, fractions, puissances" />
+        <button class="btn">Rechercher</button>
+      </form>
+    </div>
+    <EnigmeSemaine />
+  </div>
+
+  <section class="binder" id="niveaux" aria-labelledby="niv-titre">
+    <h2 id="niv-titre">Choisis ton niveau</h2>
+    <div class="tabs" role="tablist" aria-label="Niveaux">
+      {NIVEAUX.map((n, i) => {
+        const nb = parNiveau(tous, n.id).length;
+        return (
+          <button class={`tab ${nb ? '' : 'bientot'}`} role="tab" id={`tab-${n.id}`} aria-controls={`panneau-${n.id}`}
+            aria-selected={i === premier ? 'true' : 'false'} tabindex={i === premier ? 0 : -1} style={`--c:${n.couleur}`} data-couleur={n.couleur}>
+            {n.court}<small>{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</small>
+          </button>
+        );
+      })}
+    </div>
+    {NIVEAUX.map((n, i) => (
+      <div class="sheet" role="tabpanel" id={`panneau-${n.id}`} aria-labelledby={`tab-${n.id}`} hidden={i !== premier} style={`--sel:${n.couleur}`}>
+        {parNiveau(tous, n.id).length ? (
+          <ListeChapitres liste={parNiveau(tous, n.id)} />
+        ) : (
+          <>
+            <p class="hand" style="font-size:1.4rem;margin:.2rem 0">Les chapitres de {n.court} arrivent bientôt.</p>
+            <p style="margin-bottom:0">En attendant, révise les niveaux précédents ou <a href={u('/jeux/calcul-mental/')}>joue au calcul mental</a>.</p>
+          </>
+        )}
+      </div>
+    ))}
+  </section>
+
+  <div class="two-cols">
+    <section aria-labelledby="th-titre">
+      <h2 id="th-titre">Par thème</h2>
+      <ul class="toc">
+        {THEMES.map((t) => {
+          const nb = parTheme(tous, t.id).length;
+          return <li><a href={u(`/themes/${t.id}/`)}>{t.nom}</a><span class="nb">{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</span></li>;
+        })}
+      </ul>
+    </section>
+    <section aria-labelledby="new-titre">
+      <h2 id="new-titre">Nouveautés</h2>
+      {nouveautes.length ? (
+        <ul class="news">
+          {nouveautes.map((c) => (
+            <li>
+              <time datetime={c.data.mise_a_jour!.toISOString().slice(0, 10)}>
+                {c.data.mise_a_jour!.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
+              </time>
+              <span><a href={urlChapitre(c)}>{c.data.titre}</a> ({c.data.niveau}){c.data.resume && ` : ${c.data.resume}`}</span>
+            </li>
+          ))}
+        </ul>
+      ) : <p class="muted">Les premiers chapitres arrivent très vite.</p>}
+    </section>
+  </div>
+
+  <section class="carte-jeu" aria-labelledby="jeu-titre">
+    <Logo taille={110} />
+    <div>
+      <h2 id="jeu-titre">Calcul mental chrono</h2>
+      <p>Une minute, un maximum de calculs. Choisis ton niveau et bats ton record : il reste enregistré sur ton appareil.</p>
+      <a class="btn" href={u('/jeux/calcul-mental/')}>Jouer</a>
+      <a href={u('/jeux/')} style="margin-left:1rem">Voir tous les jeux</a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/etats';
+  // Onglets des niveaux (intercalaires), utilisables au clavier avec les flèches
+  const onglets = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
+  function choisir(i: number, focus = false) {
+    onglets.forEach((o, j) => {
+      o.setAttribute('aria-selected', String(i === j));
+      o.tabIndex = i === j ? 0 : -1;
+      document.getElementById(o.getAttribute('aria-controls')!)!.hidden = i !== j;
+    });
+    if (focus) onglets[i].focus();
+  }
+  onglets.forEach((o, i) => {
+    o.addEventListener('click', () => choisir(i));
+    o.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') choisir((i + 1) % onglets.length, true);
+      if (e.key === 'ArrowLeft') choisir((i - 1 + onglets.length) % onglets.length, true);
+    });
+  });
+</script>

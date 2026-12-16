@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 190" width="620" height="190" role="img" aria-label="Trois angles de formes différentes">
+<title>Trois angles de formes différentes</title>
+<line x1="60.0" y1="150.0" x2="168.3" y2="130.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="60.0" y1="150.0" x2="97.6" y2="46.6" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M60.0 150.0 L93.5 144.1 A34 34 0 0 0 71.6 118.1 Z" fill="#8E6CCF" fill-opacity="0.35" stroke="none"/>
+<path d="M93.5 144.1 A34 34 0 0 0 71.6 118.1" fill="none" stroke="#6F4FB0" stroke-width="2.2"/>
+<line x1="250.0" y1="160.0" x2="353.9" y2="100.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="250.0" y1="160.0" x2="154.7" y2="105.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M250.0 160.0 L279.4 143.0 A34 34 0 0 0 220.6 143.0 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M279.4 143.0 A34 34 0 0 0 220.6 143.0" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<line x1="450.0" y1="160.0" x2="590.0" y2="160.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="450.0" y1="160.0" x2="560.3" y2="73.8" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M450.0 160.0 L484.0 160.0 A34 34 0 0 0 476.8 139.1 Z" fill="#3BB273" fill-opacity="0.35" stroke="none"/>
+<path d="M484.0 160.0 A34 34 0 0 0 476.8 139.1" fill="none" stroke="#2E8B57" stroke-width="2.2"/>
+<text x="434.9" y="165.2" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<line x1="563.4" y1="155.8" x2="555.0" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="555.0" y1="155.8" x2="563.4" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="559.2" y="144.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
+<line x1="536.8" y1="86.8" x2="535.3" y2="98.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="530.1" y1="92.0" x2="542.0" y2="93.5" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="545.9" y="105.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="508.6" y="139.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2E8B57" text-anchor="middle" dominant-baseline="middle">angle</text>
+</svg>

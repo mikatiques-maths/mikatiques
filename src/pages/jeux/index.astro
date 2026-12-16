@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { JEUX } from '../../data/jeux';
+import { u } from '../../lib/url';
+---
+<Base titre="Jeux mathématiques">
+  <h1>Jeux mathématiques</h1>
+  <p class="muted etroit">Pour s'entraîner en s'amusant. Tes meilleurs scores restent enregistrés sur ton appareil.</p>
+  <div class="grille-cartes">
+    {JEUX.map((j) => (
+      <article class="carte" style={j.disponible ? '' : 'opacity:.7'}>
+        <h3>{j.disponible ? <a href={u(`/jeux/${j.id}/`)}>{j.titre}</a> : j.titre}</h3>
+        <p>{j.texte}</p>
+        <p class="muted" style="margin-bottom:0">{j.niveaux}{j.imprimable && ', version imprimable'}{!j.disponible && ' · bientôt'}</p>
+      </article>
+    ))}
+  </div>
+</Base>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import { THEMES } from '../../data/niveaux';
+import { chapitres, parTheme } from '../../lib/chapitres';
+import { u } from '../../lib/url';
+const tous = await chapitres();
+---
+<Base titre="Tous les thèmes">
+  <h1>Par thème</h1>
+  <p class="muted">Retrouve une notion à travers tous les niveaux, de la 6e à la Terminale.</p>
+  <ul class="toc etroit">
+    {THEMES.map((t) => {
+      const nb = parTheme(tous, t.id).length;
+      return <li><a href={u(`/themes/${t.id}/`)}>{t.nom}</a><span class="nb">{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</span></li>;
+    })}
+  </ul>
+</Base>

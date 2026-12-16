@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200" role="img" aria-label="Deux droites sécantes : deux paires d angles opposés par le sommet">
+<title>Deux droites sécantes : deux paires d angles opposés par le sommet</title>
+<line x1="39.9" y1="179.8" x2="340.1" y2="20.2" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="39.9" y1="20.2" x2="340.1" y2="179.8" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M190.0 100.0 L221.8 116.9 A36 36 0 0 0 221.8 83.1 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M221.8 116.9 A36 36 0 0 0 221.8 83.1" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<path d="M190.0 100.0 L158.2 83.1 A36 36 0 0 0 158.2 116.9 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M158.2 83.1 A36 36 0 0 0 158.2 116.9" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<path d="M190.0 100.0 L213.0 87.8 A26 26 0 0 0 167.0 87.8 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M213.0 87.8 A26 26 0 0 0 167.0 87.8" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M190.0 100.0 L167.0 112.2 A26 26 0 0 0 213.0 112.2 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M167.0 112.2 A26 26 0 0 0 213.0 112.2" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="44.3" y="10.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">(d)</text>
+<text x="44.3" y="189.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">(d')</text>
+</svg>

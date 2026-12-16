@@ -1,0 +1,135 @@
+---
+// Gabarit commun à toutes les pages : en-tête, pied de page, réglages.
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import '../styles/print.css';
+import Logo from '../components/Logo.astro';
+import { u } from '../lib/url';
+
+interface Props { titre: string; description?: string; recherche?: boolean }
+const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true } = Astro.props;
+const titreComplet = titre === 'MikaTiques' ? 'MikaTiques : les maths du cahier à l\'écran' : `${titre} | MikaTiques`;
+const chemin = Astro.url.pathname;
+const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefined);
+---
+<!doctype html>
+<html lang="fr" data-theme="light" data-dys="off">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titreComplet}</title>
+  <meta name="description" content={description} />
+  <link rel="icon" type="image/svg+xml" href={u('/favicon.svg')} />
+  <meta name="theme-color" content="#1B2A6B" />
+  <!-- Réglages appliqués avant l'affichage (évite un flash de couleur) -->
+  <script is:inline>
+    (function () {
+      var d = document.documentElement, t = null, y = null;
+      try { t = localStorage.getItem('mk-theme'); y = localStorage.getItem('mk-dys'); } catch (e) {}
+      d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      d.dataset.dys = y === 'on' ? 'on' : 'off';
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-head">
+    <a class="brand" href={u('/')} aria-label="MikaTiques, accueil">
+      <Logo taille={46} />
+      <span>MikaTiques</span>
+    </a>
+    <nav class="site-nav" aria-label="Menu principal">
+      <a href={u('/niveaux/')} aria-current={actif('/niveaux/')}>Niveaux</a>
+      <a href={u('/themes/')} aria-current={actif('/themes/')}>Thèmes</a>
+      <a href={u('/enigme/')} aria-current={actif('/enigme/')}>Énigme</a>
+      <a href={u('/jeux/')} aria-current={actif('/jeux/')}>Jeux</a>
+    </nav>
+    <div class="head-tools">
+      {recherche && (
+        <form action={u('/recherche/')} role="search">
+          <label class="sr-only" for="q-entete">Rechercher sur le site</label>
+          <input class="search" id="q-entete" name="q" type="search" placeholder="Rechercher…" />
+        </form>
+      )}
+      <button class="tool" id="btn-theme" type="button" aria-pressed="false" title="Passer en mode tableau noir">
+        <span aria-hidden="true">🌙</span><span class="sr-only">Mode tableau noir</span>
+      </button>
+      <button class="tool" id="btn-dys" type="button" aria-pressed="false" title="Lecture facilitée (police adaptée aux élèves dys)">
+        Aa<span class="sr-only"> : lecture facilitée</span>
+      </button>
+      <a class="tool" href={u('/progression/')}>Ma progression</a>
+    </div>
+  </header>
+
+  <main class="page" id="contenu">
+    <slot />
+  </main>
+
+  <footer class="site-foot">
+    <div>MikaTiques, par M.K. Contenus sous licence <a href={u('/licence/')}>Creative Commons BY-NC-SA 4.0</a>. Aucun cookie, aucune statistique.</div>
+    <nav aria-label="Liens utiles">
+      <a href={u('/mentions-legales/')}>Mentions légales</a>
+      <a href={u('/licence/')}>Licence</a>
+      <a href={u('/contact/')}>Contact</a>
+      <a href={u('/formules/')}>Éditeur de formules</a>
+    </nav>
+  </footer>
+
+  <script>
+    // Boutons « tableau noir » et « lecture facilitée » (choix mémorisés)
+    const racine = document.documentElement;
+    const memo = (cle: string, val: string) => { try { localStorage.setItem(cle, val); } catch { /* rien */ } };
+    const btnTheme = document.getElementById('btn-theme')!;
+    const btnDys = document.getElementById('btn-dys')!;
+    function majBoutons() {
+      const sombre = racine.dataset.theme === 'dark';
+      btnTheme.setAttribute('aria-pressed', String(sombre));
+      btnTheme.querySelector('[aria-hidden]')!.textContent = sombre ? '☀️' : '🌙';
+      btnTheme.title = sombre ? 'Passer en mode cahier' : 'Passer en mode tableau noir';
+      btnDys.setAttribute('aria-pressed', String(racine.dataset.dys === 'on'));
+    }
+    btnTheme.addEventListener('click', () => {
+      racine.dataset.theme = racine.dataset.theme === 'dark' ? 'light' : 'dark';
+      memo('mk-theme', racine.dataset.theme);
+      majBoutons();
+    });
+    btnDys.addEventListener('click', () => {
+      racine.dataset.dys = racine.dataset.dys === 'on' ? 'off' : 'on';
+      memo('mk-dys', racine.dataset.dys);
+      majBoutons();
+    });
+    majBoutons();
+
+    // Figures GeoGebra et vidéos : chargées seulement au clic (page plus rapide, pas de cookies avant le clic)
+    document.querySelectorAll<HTMLElement>('.media-clic').forEach((bloc) => {
+      const { media, id, titre } = bloc.dataset;
+      const fond = document.createElement('div');
+      fond.className = 'media-fond';
+      const p = document.createElement('p');
+      p.textContent = titre || '';
+      p.style.margin = '0';
+      p.style.fontWeight = '700';
+      const bouton = document.createElement('button');
+      bouton.type = 'button';
+      bouton.className = 'btn ghost';
+      bouton.textContent = media === 'video' ? 'Lancer la vidéo' : 'Charger la figure GeoGebra';
+      const note = document.createElement('small');
+      note.className = 'muted';
+      note.textContent = media === 'video' ? 'La vidéo vient de YouTube (mode sans cookies).' : 'La figure vient du site GeoGebra.';
+      fond.append(p, bouton, note);
+      bloc.append(fond);
+      bouton.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.title = titre || '';
+        f.loading = 'lazy';
+        f.allowFullscreen = true;
+        f.src = media === 'video'
+          ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+          : `https://www.geogebra.org/material/iframe/id/${id}/sfsb/true/smb/false/stb/false/stbh/false/ai/false/asb/false/sri/true/rc/false/ld/false/sdz/true/ctl/false`;
+        if (media === 'video') f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        bloc.replaceChildren(f);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230" role="img" aria-label="Triangle ARO, S est sur le segment [AO]">
+<title>Triangle ARO, S est sur le segment [AO]</title>
+<line x1="30.0" y1="190.0" x2="240.0" y2="30.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="240.0" y1="30.0" x2="350.0" y2="190.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="30.0" y1="190.0" x2="350.0" y2="190.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="240.0" y1="30.0" x2="250.0" y2="190.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M213.0 50.6 A34 34 0 0 0 242.1 63.9" fill="none" stroke="#1B2A6B" stroke-width="1.8"/>
+<text x="16.0" y="190.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<text x="240.0" y="14.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">R</text>
+<text x="364.0" y="190.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="250.0" y="210.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">S</text>
+</svg>

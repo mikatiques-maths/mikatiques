@@ -1,0 +1,103 @@
+---
+// Tableau de bord « Ma progression » : tout est lu dans le navigateur de l'élève.
+import Base from '../layouts/Base.astro';
+import { chapitres, urlChapitre } from '../lib/chapitres';
+import { NIVEAUX } from '../data/niveaux';
+const publies = (await chapitres()).filter((c) => c.data.publie);
+const liste = publies.map((c) => ({ id: c.id, titre: c.data.titre, niveau: c.data.niveau, url: urlChapitre(c), nbExos: c.data.exercices.length }));
+const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id)).map((n) => ({ id: n.id, nom: n.nom }));
+---
+<Base titre="Ma progression" recherche={false}>
+  <h1>Ma progression</h1>
+  <p class="bloc bloc-def etroit">Ta progression est enregistrée <b>uniquement sur cet appareil</b>, dans ce navigateur. Rien n'est envoyé sur Internet. Pour la retrouver sur un autre appareil, utilise le code de sauvegarde en bas de la page.</p>
+
+  <h2>En bref</h2>
+  <div class="grille-cartes" id="resume"></div>
+
+  <h2>Mes tampons</h2>
+  <div class="badges" id="badges"></div>
+
+  <h2>Mes chapitres</h2>
+  <div id="niveaux"></div>
+
+  <h2>Mes favoris</h2>
+  <ul id="favoris"></ul>
+
+  <h2>Sauvegarde</h2>
+  <div class="etroit">
+    <p>Copie ce code et garde-le (dans un message, sur une feuille…). Colle-le sur un autre appareil pour y retrouver ta progression.</p>
+    <div class="print-row">
+      <button class="btn ghost" type="button" id="exporter">Afficher mon code de sauvegarde</button>
+      <button class="btn ghost" type="button" id="copier" hidden>Copier le code</button>
+    </div>
+    <textarea class="champ" id="code" rows="3" style="width:100%" aria-label="Code de sauvegarde" placeholder="Colle ici un code de sauvegarde"></textarea>
+    <div class="print-row">
+      <button class="btn ghost" type="button" id="importer">Importer ce code</button>
+      <button class="btn ghost" type="button" id="effacer" style="border-color:var(--bad);color:var(--bad)">Tout effacer</button>
+    </div>
+    <p class="feedback" id="fb" aria-live="polite"></p>
+  </div>
+  <script type="application/json" id="donnees" set:html={JSON.stringify({ liste, niveaux })} />
+</Base>
+
+<script>
+  import { lire, exporter, importer, toutEffacer, BADGES } from '../scripts/progression';
+
+  const { liste, niveaux } = JSON.parse(document.getElementById('donnees')!.textContent!);
+  const $ = (id: string) => document.getElementById(id)!;
+  const echap = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  function afficher() {
+    const p = lire();
+    const nb = (o: object) => Object.keys(o).length;
+    const cartes: [string, number][] = [
+      ['chapitres ouverts', nb(p.vus)], ['chapitres travaillés', nb(p.travailles)],
+      ['exercices réussis', nb(p.reussis)], ['énigmes résolues', nb(p.enigmes)],
+    ];
+    $('resume').innerHTML = cartes
+      .map(([t, n]) => `<div class="carte"><p class="hand" style="font-size:2.4rem;margin:0;color:var(--ink)">${n}</p><p style="margin:0">${t}</p></div>`)
+      .join('');
+
+    $('badges').innerHTML = BADGES.map((b) => {
+      const ok = b.test(p);
+      return `<div class="badge ${ok ? '' : 'verrouille'}"><div class="tampon">${b.nom}</div>${b.texte}${ok ? '' : '<span class="sr-only"> (pas encore obtenu)</span>'}</div>`;
+    }).join('');
+
+    $('niveaux').innerHTML = niveaux.length
+      ? niveaux.map((n: any) => {
+          const chaps = liste.filter((c: any) => c.niveau === n.id);
+          const faits = chaps.filter((c: any) => p.travailles[c.id]).length;
+          const pct = Math.round((100 * faits) / chaps.length);
+          return `<section class="etroit" style="margin-bottom:1.4rem"><h3>${n.nom} : ${faits} / ${chaps.length} chapitre${chaps.length > 1 ? 's' : ''} travaillé${faits > 1 ? 's' : ''}</h3>
+            <div class="barre" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${n.nom}"><span style="width:${pct}%"></span></div>
+            <ul>${chaps.map((c: any) => {
+              const exos = Object.keys(p.reussis).filter((k) => k.startsWith(c.id + '-exo-')).length;
+              const etat = p.travailles[c.id] ? '✔ travaillé' : p.vus[c.id] ? 'ouvert' : 'pas encore ouvert';
+              return `<li><a href="${c.url}">${echap(c.titre)}</a> : ${etat}${c.nbExos ? `, ${exos} / ${c.nbExos} exercices réussis` : ''}</li>`;
+            }).join('')}</ul></section>`;
+        }).join('')
+      : '<p class="muted">Aucun chapitre pour le moment.</p>';
+
+    const favs = liste.filter((c: any) => p.favoris.includes(c.id));
+    $('favoris').innerHTML = favs.length
+      ? favs.map((c: any) => `<li><a href="${c.url}">${echap(c.titre)}</a></li>`).join('')
+      : '<li class="muted">Pas encore de favori. Clique sur « ☆ Ajouter aux favoris » dans un chapitre.</li>';
+  }
+  afficher();
+  window.addEventListener('progression', afficher);
+
+  const fb = $('fb');
+  const dire = (ok: boolean, t: string) => { fb.className = 'feedback ' + (ok ? 'ok' : 'bad'); fb.textContent = t; };
+  const code = $('code') as HTMLTextAreaElement;
+  $('exporter').addEventListener('click', () => { code.value = exporter(); code.select(); $('copier').hidden = false; dire(true, 'Voici ton code. Garde-le précieusement.'); });
+  $('copier').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.value); dire(true, 'Code copié !'); } catch { code.select(); dire(true, 'Sélectionne le code et copie-le (Ctrl + C).'); }
+  });
+  $('importer').addEventListener('click', () => {
+    if (!code.value.trim()) return dire(false, "Colle d'abord un code dans la case.");
+    importer(code.value) ? dire(true, 'Progression importée !') : dire(false, "Ce code n'est pas valide. Vérifie que tu l'as copié en entier.");
+  });
+  $('effacer').addEventListener('click', () => {
+    if (confirm('Effacer toute ta progression sur cet appareil ? Cette action est définitive.')) { toutEffacer(); dire(true, 'Progression effacée.'); }
+  });
+</script>

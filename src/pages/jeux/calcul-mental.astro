@@ -1,0 +1,134 @@
+---
+// Jeu de calcul mental : 60 secondes pour faire un maximum de calculs justes.
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+---
+<Base titre="Calcul mental chrono">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol><li><a href={u('/')}>Accueil</a></li><li><a href={u('/jeux/')}>Jeux</a></li><li aria-current="page">Calcul mental chrono</li></ol>
+  </nav>
+  <h1>Calcul mental chrono</h1>
+  <p class="muted etroit">Tu as une minute. Tape le résultat puis appuie sur Entrée. Une bonne réponse rapporte 1 point ; une erreur ne fait pas perdre de point, mais fait perdre du temps !</p>
+
+  <div class="jeu" id="jeu">
+    <div id="ecran-depart">
+      <p class="hand" style="font-size:1.4rem;margin:.2rem 0">Choisis ton niveau</p>
+      <div class="niveaux-jeu" role="radiogroup" aria-label="Niveau">
+        <button class="btn ghost" type="button" data-niveau="1" aria-pressed="true">Niveau 1<br><small>additions, soustractions</small></button>
+        <button class="btn ghost" type="button" data-niveau="2" aria-pressed="false">Niveau 2<br><small>tables de multiplication</small></button>
+        <button class="btn ghost" type="button" data-niveau="3" aria-pressed="false">Niveau 3<br><small>tout mélangé, décimaux</small></button>
+      </div>
+      <p id="record" class="muted"></p>
+      <button class="btn" type="button" id="go" style="font-size:1.2rem">C'est parti !</button>
+    </div>
+
+    <div id="ecran-jeu" hidden>
+      <div class="compteurs"><span id="temps">60 s</span><span id="score">0 point</span></div>
+      <p class="calcul" id="calcul" aria-live="polite"></p>
+      <form id="form" novalidate>
+        <label class="sr-only" for="rep">Ton résultat</label>
+        <input class="champ" id="rep" inputmode="decimal" autocomplete="off" />
+      </form>
+      <p class="feedback" id="fb" aria-live="polite"></p>
+    </div>
+
+    <div id="ecran-fin" hidden>
+      <p class="hand" style="font-size:2rem;margin:.2rem 0" id="bilan"></p>
+      <p id="bilan-record"></p>
+      <button class="btn" type="button" id="rejouer">Rejouer</button>
+      <button class="btn ghost" type="button" id="changer">Changer de niveau</button>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { lire, enregistrerRecord } from '../../scripts/progression';
+  import { valeur } from '../../lib/reponses';
+
+  const hasard = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+  const fr = (n: number) => String(n).replace('.', ',');
+
+  // Chaque niveau fabrique un calcul : [texte, résultat]
+  const NIVEAUX: Record<string, () => [string, number]> = {
+    '1': () => {
+      if (Math.random() < 0.5) { const a = hasard(2, 60), b = hasard(2, 40); return [`${a} + ${b}`, a + b]; }
+      const a = hasard(10, 99), b = hasard(2, a - 1); return [`${a} − ${b}`, a - b];
+    },
+    '2': () => {
+      const a = hasard(2, 10), b = hasard(2, 10);
+      if (Math.random() < 0.25) return [`${a * b} ÷ ${a}`, b];
+      return [`${a} × ${b}`, a * b];
+    },
+    '3': () => {
+      const t = hasard(1, 6);
+      if (t === 1) { const a = hasard(11, 25), b = hasard(3, 9); return [`${a} × ${b}`, a * b]; }
+      if (t === 2) { const a = hasard(1, 99) / 10, b = hasard(1, 99) / 10; return [`${fr(a)} + ${fr(b)}`, Math.round((a + b) * 10) / 10]; }
+      if (t === 3) { const a = hasard(2, 99) / 10, p = [10, 100][hasard(0, 1)]; return [`${fr(a)} × ${p}`, Math.round(a * p)]; }
+      if (t === 4) { const a = hasard(2, 9), b = hasard(2, 9), c = hasard(2, 20); return [`${c} + ${a} × ${b}`, c + a * b]; }
+      if (t === 5) { const a = hasard(-15, 15), b = hasard(-15, 15); return [`(${a}) + (${b})`, a + b]; }
+      const a = hasard(2, 12); return [`${a}²`, a * a];
+    },
+  };
+
+  const $ = (id: string) => document.getElementById(id)!;
+  let niveau = '1', score = 0, fin = 0, attendu = 0, minuterie = 0;
+  const cle = () => `calcul-mental-${niveau}`;
+
+  function afficherRecord() {
+    const r = lire().records[cle()];
+    $('record').textContent = r ? `Ton record au niveau ${niveau} : ${r} point${r > 1 ? 's' : ''}.` : `Pas encore de record au niveau ${niveau}.`;
+  }
+  document.querySelectorAll<HTMLElement>('[data-niveau]').forEach((b) =>
+    b.addEventListener('click', () => {
+      niveau = b.dataset.niveau!;
+      document.querySelectorAll('[data-niveau]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      afficherRecord();
+    }),
+  );
+  afficherRecord();
+
+  function question() {
+    const [texte, res] = NIVEAUX[niveau]();
+    attendu = res;
+    $('calcul').textContent = texte + ' = ?';
+    ($('rep') as HTMLInputElement).value = '';
+  }
+  function majScore() { $('score').textContent = `${score} point${score > 1 ? 's' : ''}`; }
+
+  function demarrer() {
+    score = 0; majScore();
+    $('fb').textContent = '';
+    $('ecran-depart').hidden = true; $('ecran-fin').hidden = true; $('ecran-jeu').hidden = false;
+    fin = Date.now() + 60_000;
+    question();
+    ($('rep') as HTMLInputElement).focus();
+    clearInterval(minuterie);
+    minuterie = window.setInterval(() => {
+      const reste = Math.max(0, Math.ceil((fin - Date.now()) / 1000));
+      $('temps').textContent = `${reste} s`;
+      if (reste <= 0) terminer();
+    }, 200);
+  }
+  function terminer() {
+    clearInterval(minuterie);
+    $('ecran-jeu').hidden = true; $('ecran-fin').hidden = false;
+    $('bilan').textContent = `${score} point${score > 1 ? 's' : ''} !`;
+    const nouveau = enregistrerRecord(cle(), score);
+    $('bilan-record').textContent = nouveau && score > 0 ? '🎉 Nouveau record !' : `Ton record : ${lire().records[cle()] ?? 0}.`;
+    ($('rejouer') as HTMLButtonElement).focus();
+  }
+
+  $('form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const champ = $('rep') as HTMLInputElement;
+    if (!champ.value.trim()) return;
+    const juste = Math.abs(valeur(champ.value) - attendu) < 1e-9;
+    const fb = $('fb');
+    if (juste) { score++; majScore(); fb.className = 'feedback ok'; fb.textContent = 'Juste !'; }
+    else { fb.className = 'feedback bad'; fb.textContent = `Non : ${$('calcul').textContent!.replace('?', fr(attendu))}`; }
+    question();
+  });
+  $('go').addEventListener('click', demarrer);
+  $('rejouer').addEventListener('click', demarrer);
+  $('changer').addEventListener('click', () => { $('ecran-fin').hidden = true; $('ecran-depart').hidden = false; afficherRecord(); });
+</script>

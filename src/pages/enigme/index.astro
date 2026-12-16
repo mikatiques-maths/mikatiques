@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import EnigmeSemaine from '../../components/EnigmeSemaine.astro';
+import { toutesLesEnigmes, dateFr } from '../../lib/enigmes';
+const passees = (await toutesLesEnigmes()).filter((e) => e.terminee).reverse();
+---
+<Base titre="L'énigme de la semaine">
+  <h1>L'énigme de la semaine</h1>
+  <p class="muted etroit">Une nouvelle énigme chaque lundi. Essaie autant de fois que tu veux : les indices sont là si tu bloques.</p>
+  <div class="etroit"><EnigmeSemaine complet /></div>
+
+  <h2 id="archives">Les énigmes passées</h2>
+  {passees.length === 0 ? (
+    <p class="muted">Les premières solutions seront publiées ici à la fin de la semaine.</p>
+  ) : (
+    <div class="etroit" data-pagefind-body>
+      {passees.map((e) => (
+        <article class="exo">
+          <header><h3>{e.titre}</h3><span class="muted">Semaine du {dateFr(e.date)}</span></header>
+          <div set:html={e.enonce} />
+          <details><summary>Voir la solution</summary><div set:html={e.solution} /></details>
+        </article>
+      ))}
+    </div>
+  )}
+</Base>

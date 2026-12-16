@@ -1,0 +1,148 @@
+---
+// Page d'un chapitre : cours, exercices, entraînement à volonté, fiche de révision.
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import Exercice from '../../../components/Exercice.astro';
+import ExerciceAleatoire from '../../../components/ExerciceAleatoire.astro';
+import { chapitres, parNiveau, slugChapitre, urlChapitre, type Chapitre } from '../../../lib/chapitres';
+import { niveau as infoNiveau, theme as infoTheme } from '../../../data/niveaux';
+import { GENERATEURS } from '../../../scripts/generateurs';
+import { md } from '../../../lib/markdown';
+import { u } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const tous = await chapitres();
+  return tous
+    .filter((c) => c.data.publie)
+    .map((c) => ({ params: { niveau: c.data.niveau, chapitre: slugChapitre(c) }, props: { c, tous } }));
+}
+
+const { c, tous } = Astro.props as { c: Chapitre; tous: Chapitre[] };
+const d = c.data;
+const { Content, headings } = await render(c);
+const niv = infoNiveau(d.niveau);
+const th = infoTheme(d.theme);
+const voisins = parNiveau(tous, d.niveau).filter((x) => x.data.publie);
+const i = voisins.findIndex((x) => x.id === c.id);
+const precedent = voisins[i - 1];
+const suivant = voisins[i + 1];
+const sommaire = headings.filter((h) => h.depth === 2);
+const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
+---
+<Base titre={`${d.titre} (${niv.court})`} description={d.resume || undefined}>
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href={u('/')}>Accueil</a></li>
+      <li><a href={u(`/niveaux/${d.niveau}/`)}>{niv.nom}</a></li>
+      <li aria-current="page">{d.titre}</li>
+    </ol>
+  </nav>
+  <div data-pagefind-body data-pagefind-meta={`niveau:${niv.court}`}>
+  <h1>{d.titre}</h1>
+  <div class="chips">
+    <a class="chip" href={u(`/niveaux/${d.niveau}/`)}>{niv.court}</a>
+    <a class="chip" href={u(`/themes/${d.theme}/`)}>{th.nom}</a>
+    <span class="chip">Difficulté <span class="stars" aria-hidden="true">{'★'.repeat(d.difficulte) + '☆'.repeat(3 - d.difficulte)}</span><span class="sr-only">{d.difficulte} sur 3</span></span>
+  </div>
+  {d.resume && <p class="muted" style="max-width:46rem">{d.resume}</p>}
+
+  <div class="chapitre" data-chapitre={c.id}>
+    <article>
+      <section id="cours" class="prose">
+        <h2 class="sr-only">Cours</h2>
+        <Content />
+      </section>
+
+      {(d.exercices.length > 0 || generateurs.length > 0) && (
+        <section id="exercices">
+          <h2>Exercices</h2>
+          <div class="print-row no-print">
+            <button class="btn ghost petit" type="button" data-imprimer="exos">Imprimer les exercices</button>
+            <label><input type="checkbox" id="avec-corrige" checked /> avec les corrigés</label>
+          </div>
+          {d.exercices.map((exo, n) => <Exercice exo={exo} id={`${c.id}-exo-${n + 1}`} numero={n + 1} />)}
+
+          {generateurs.length > 0 && (
+            <div class="no-print">
+              <h3 id="entrainement">S'entraîner à volonté</h3>
+              <p class="muted">De nouvelles valeurs à chaque clic sur « Un autre ! ».</p>
+              {generateurs.map((g) => <ExerciceAleatoire modele={g} titre={GENERATEURS[g].titre} />)}
+            </div>
+          )}
+        </section>
+      )}
+
+      {d.fiche && (
+        <section id="fiche">
+          <h2>Fiche de révision</h2>
+          <div class="print-row no-print">
+            <button class="btn petit" type="button" data-imprimer="fiche">Imprimer la fiche</button>
+            <span class="muted">Une page A4, sans décor.</span>
+          </div>
+          <div class="fiche prose" set:html={md(d.fiche)} />
+        </section>
+      )}
+
+      {d.pdf && (
+        <p class="no-print"><a class="btn ghost" href={d.pdf.startsWith('/') ? u(d.pdf) : d.pdf} download>Télécharger le cours en PDF</a></p>
+      )}
+
+      <nav class="voisins no-print" aria-label="Chapitres voisins">
+        {precedent ? <a href={urlChapitre(precedent)}>← {precedent.data.titre}</a> : <span></span>}
+        {suivant ? <a href={urlChapitre(suivant)}>{suivant.data.titre} →</a> : <span></span>}
+      </nav>
+    </article>
+
+    <aside class="side-toc no-print" aria-label="Dans ce chapitre" data-pagefind-ignore>
+      <ol>
+        {sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\)\s*/, '')}</a></li>)}
+        {(d.exercices.length > 0 || generateurs.length > 0) && <li><a href="#exercices">Exercices</a></li>}
+        {d.fiche && <li><a href="#fiche">Fiche de révision</a></li>}
+      </ol>
+      <div class="actions">
+        <button class="btn ghost petit" type="button" id="btn-travaille" aria-pressed="false">Marquer comme travaillé</button>
+        <button class="btn ghost petit" type="button" id="btn-favori" aria-pressed="false">☆ Ajouter aux favoris</button>
+      </div>
+    </aside>
+  </div>
+  </div>
+</Base>
+
+<script>
+  import '../../../scripts/exercices';
+  import { lire, marquerVu, basculerTravaille, basculerFavori } from '../../../scripts/progression';
+
+  const id = document.querySelector<HTMLElement>('[data-chapitre]')!.dataset.chapitre!;
+  marquerVu(id);
+
+  const btnT = document.getElementById('btn-travaille')!;
+  const btnF = document.getElementById('btn-favori')!;
+  function maj() {
+    const p = lire();
+    const t = !!p.travailles[id], f = p.favoris.includes(id);
+    btnT.setAttribute('aria-pressed', String(t));
+    btnT.textContent = t ? '✔ Chapitre travaillé' : 'Marquer comme travaillé';
+    btnF.setAttribute('aria-pressed', String(f));
+    btnF.textContent = f ? '★ Dans mes favoris' : '☆ Ajouter aux favoris';
+  }
+  btnT.addEventListener('click', () => { basculerTravaille(id); maj(); });
+  btnF.addEventListener('click', () => { basculerFavori(id); maj(); });
+  maj();
+
+  // Impression : la fiche seule, ou les exercices (avec ou sans corrigé)
+  document.querySelectorAll<HTMLElement>('[data-imprimer]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const quoi = b.dataset.imprimer;
+      const avec = (document.getElementById('avec-corrige') as HTMLInputElement | null)?.checked ?? true;
+      document.body.classList.add(quoi === 'fiche' ? 'imprime-fiche' : 'imprime-exos');
+      if (quoi === 'exos' && !avec) document.body.classList.add('sans-corrige');
+      const ouverts: HTMLDetailsElement[] = [];
+      if (quoi === 'exos' && avec) {
+        document.querySelectorAll<HTMLDetailsElement>('#exercices details:not([open])').forEach((d) => { d.open = true; ouverts.push(d); });
+      }
+      window.print();
+      document.body.classList.remove('imprime-fiche', 'imprime-exos', 'sans-corrige');
+      ouverts.forEach((d) => (d.open = false));
+    }),
+  );
+</script>

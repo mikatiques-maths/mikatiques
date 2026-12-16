@@ -1,0 +1,51 @@
+---
+// Un exercice : énoncé, zone de réponse (si corrigé automatiquement), indice, correction.
+import { md, mdLigne } from '../lib/markdown';
+import { u } from '../lib/url';
+
+interface Props { exo: any; id: string; numero: number }
+const { exo, id, numero } = Astro.props;
+const titre = `Exercice ${numero}${exo.titre ? ' : ' + exo.titre : ''}`;
+const etoiles = '★'.repeat(exo.difficulte) + '☆'.repeat(3 - exo.difficulte);
+const auto = exo.type !== 'libre';
+const choix: string[] = exo.type === 'vrai-faux' ? ['vrai', 'faux'] : exo.choix ?? [];
+const reponse = exo.reponse === undefined || exo.reponse === null ? '' : String(exo.reponse);
+const figure = exo.figure ? (exo.figure.startsWith('/') ? u(exo.figure) : exo.figure) : null;
+---
+<article class="exo" id={id} data-exo={id} data-type={exo.type} data-reponse={auto ? reponse : undefined}
+  data-tolerance={exo.tolerance ?? undefined} data-unite={exo.unite ?? undefined}>
+  <header>
+    <h3>{titre}</h3>
+    <span class="stars" title={`Difficulté ${exo.difficulte} sur 3`}>{etoiles}<span class="sr-only">Difficulté {exo.difficulte} sur 3</span></span>
+  </header>
+  <div class="enonce" set:html={md(exo.enonce)} />
+  {figure && <img src={figure} alt="Figure de l'exercice" loading="lazy" style="max-height:340px" />}
+
+  {auto && (
+    <form class="verif" novalidate>
+      {choix.length > 0 ? (
+        <fieldset class="qcm">
+          <legend class="sr-only">Choisis ta réponse</legend>
+          {choix.map((c) => (
+            <label><input type="radio" name={`${id}-choix`} value={c} /> <span set:html={mdLigne(c)} /></label>
+          ))}
+        </fieldset>
+      ) : (
+        <div class="reponse-ligne">
+          <label class="sr-only" for={`${id}-champ`}>Ta réponse</label>
+          <input class="champ" id={`${id}-champ`} inputmode="decimal" autocomplete="off" placeholder="Ta réponse" />
+          {exo.unite && <span>{exo.unite}</span>}
+        </div>
+      )}
+      <div class="reponse-ligne"><button class="btn">Vérifier</button></div>
+      <p class="feedback" aria-live="polite"></p>
+    </form>
+  )}
+
+  {exo.indice && (
+    <details><summary>Indice</summary><div set:html={md(exo.indice)} /></details>
+  )}
+  {exo.correction && (
+    <details class="correction"><summary>Correction</summary><div set:html={md(exo.correction)} /></details>
+  )}
+</article>

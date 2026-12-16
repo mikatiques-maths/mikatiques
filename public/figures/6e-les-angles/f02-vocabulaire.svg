@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 230" width="520" height="230" role="img" aria-label="L'angle BAC : son sommet A et ses côtés [AB) et [AC)">
+<title>L'angle BAC : son sommet A et ses côtés [AB) et [AC)</title>
+<line x1="90.0" y1="140.0" x2="442.3" y2="-2.4" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="90.0" y1="140.0" x2="461.7" y2="219.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M90.0 140.0 L207.4 164.9 A120 120 0 0 0 201.3 95.0 Z" fill="#F6C945" fill-opacity="0.45" stroke="none"/>
+<path d="M207.4 164.9 A120 120 0 0 0 201.3 95.0" fill="none" stroke="#C99A14" stroke-width="2.2"/>
+<line x1="370.5" y1="22.1" x2="365.8" y2="33.1" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="362.6" y1="25.3" x2="373.7" y2="30.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="388.5" y1="199.1" x2="378.4" y2="205.6" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="380.2" y1="197.3" x2="386.7" y2="207.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="368.2" y="9.6" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="383.4" y="220.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
+<text x="74.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#E5484D" text-anchor="middle" dominant-baseline="middle" font-weight="700">A</text>
+<text x="60.0" y="60.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#E5484D" text-anchor="start" dominant-baseline="middle">le sommet</text>
+<line x1="80.0" y1="72.0" x2="88.0" y2="128.0" stroke="#E5484D" stroke-width="1.5" stroke-linecap="round"/>
+<text x="266.2" y="46.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">le côté [AB)</text>
+<text x="275.8" y="203.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">le côté [AC)</text>
+</svg>

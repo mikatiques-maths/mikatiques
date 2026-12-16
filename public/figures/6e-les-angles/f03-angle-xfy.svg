@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 210" width="360" height="210" role="img" aria-label="Angle de sommet F, avec A sur [Fx) et B sur [Fy)">
+<title>Angle de sommet F, avec A sur [Fx) et B sur [Fy)</title>
+<line x1="40.0" y1="180.0" x2="196.1" y2="39.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="40.0" y1="180.0" x2="335.4" y2="127.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M99.1 169.6 A60 60 0 0 0 84.6 139.9" fill="none" stroke="#1B2A6B" stroke-width="1.8"/>
+<line x1="136.9" y1="87.0" x2="136.3" y2="99.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="130.6" y1="92.7" x2="142.6" y2="93.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="260.1" y1="136.9" x2="253.2" y2="146.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="251.7" y1="138.4" x2="261.6" y2="145.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="122.6" y="85.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<text x="256.7" y="161.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="28.0" y="188.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">F</text>
+<text x="206.1" y="39.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text>
+<text x="329.4" y="111.9" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">y</text>
+</svg>

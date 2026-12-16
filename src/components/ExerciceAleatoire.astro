@@ -1,0 +1,19 @@
+---
+// Un exercice généré au hasard ; le contenu est créé dans le navigateur
+// par le modèle choisi (voir src/scripts/generateurs.ts).
+interface Props { modele: string; titre: string }
+const { modele, titre } = Astro.props;
+---
+<article class="exo aleatoire exo-aleatoire" data-modele={modele}>
+  <header><h3>{titre}</h3><span class="muted">À volonté</span></header>
+  <div class="enonce" aria-live="polite"><p>Chargement…</p></div>
+  <form class="verif" novalidate>
+    <div class="zone-reponse"></div>
+    <div class="reponse-ligne">
+      <button class="btn">Vérifier</button>
+      <button class="btn ghost autre" type="button">Un autre !</button>
+    </div>
+    <p class="feedback" aria-live="polite"></p>
+  </form>
+  <details class="correction"><summary>Correction</summary><div></div></details>
+</article>

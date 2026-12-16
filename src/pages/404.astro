@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { u } from '../lib/url';
+---
+<Base titre="Page introuvable">
+  <div style="text-align:center;padding:2rem 0">
+    <Logo taille={140} />
+    <h1>Cette page n'existe pas.</h1>
+    <p>Elle a peut-être changé d'adresse. Reviens à l'accueil ou cherche une notion.</p>
+    <p><a class="btn" href={u('/')}>Retour à l'accueil</a> <a class="btn ghost" href={u('/recherche/')}>Rechercher</a></p>
+  </div>
+</Base>
