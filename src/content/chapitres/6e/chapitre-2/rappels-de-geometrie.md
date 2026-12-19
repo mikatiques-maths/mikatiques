@@ -7,7 +7,283 @@ difficulte: 1
 publie: true
 mise_a_jour: 2026-12-19
 resume: Points, droites, demi-droites et segments, puis cercles, disques et médiatrice d'un segment.
-exercices: []
+exercices:
+  - titre: Qui a raison ?
+    difficulte: 1
+    type: qcm
+    enonce: |
+      Enzo et Manon mesurent la longueur du segment [EG].
+      - Enzo place le point E sur la graduation **0** de sa règle et lit EG = 3 cm.
+      - Manon place le point E **au bord** de sa règle, un peu avant la graduation 0, et lit EG = 3,4 cm.
+
+      Qui a raison ?
+    choix:
+      - Enzo
+      - Manon
+      - Les deux
+    reponse: Enzo
+    indice: Où doit-on placer la première extrémité du segment pour mesurer ?
+    correction: |
+      **Enzo** a raison : pour mesurer, on place une extrémité du segment sur la graduation **0**, pas au bord de la règle.
+  - titre: Des points alignés
+    difficulte: 1
+    type: libre
+    enonce: |
+      En utilisant une règle, donne tous les groupes de trois points qui semblent alignés.
+    figure: /figures/6e-rappels-de-geometrie/x02-points.svg
+    indice: Pose ta règle sur deux points et regarde si un troisième est sur le bord.
+    correction: |
+      Les points **A, D et E** sont alignés, ainsi que **A, B et C**, et **D, G et C**.
+  - titre: Nommer une droite
+    difficulte: 1
+    type: libre
+    enonce: |
+      Sur une droite, place trois points distincts H, D et F.
+      Nomme cette droite de trois manières différentes.
+    correction: |
+      Par exemple : (HD), (DF) et (HF). On peut aussi écrire (DH), (FD) ou (FH).
+  - titre: Une construction
+    difficulte: 1
+    type: libre
+    enonce: |
+      Réalise la construction suivante sur ton cahier.
+      1. Trace une droite (PG).
+      2. Place un point R tel que $R \notin (PG)$.
+      3. Trace la demi-droite [PR) en rouge.
+      4. Trace la demi-droite [RG) en vert.
+    indice: Une demi-droite [PR) commence en P, passe par R et continue sans fin.
+    correction: |
+      R est en dehors de la droite (PG). La demi-droite rouge part de P et passe par R ; la verte part de R et passe par G. Les deux demi-droites se prolongent au-delà de R et de G.
+  - titre: Traduire des notations
+    difficulte: 1
+    type: libre
+    enonce: |
+      Traduis par une phrase chacune des notations suivantes.
+      1. [NA)
+      2. $B \in [AT)$
+      3. $N \notin (AC)$
+    correction: |
+      1. La demi-droite d'origine N qui passe par A.
+      2. Le point B appartient à la demi-droite d'origine A qui passe par T.
+      3. Le point N n'appartient pas à la droite (AC).
+  - titre: Appartient ou n'appartient pas ?
+    difficulte: 2
+    type: libre
+    enonce: |
+      À l'aide de la figure, recopie et complète avec $\in$ ou $\notin$.
+
+      | | | |
+      |---|---|---|
+      | S … (NR) | E … (UR) | U … (d) |
+      | U … (RB) | N … (KE) | B … (US) |
+      | S … [NR] | N … [RS] | B … [US] |
+      | K … [EN] | R … [KU] | U … [BS] |
+      | U … (BS) | R … (SN) | E … (KN) |
+      | S … (NR) | B … (BS) | K … (UN) |
+    figure: /figures/6e-rappels-de-geometrie/x06-droites.svg
+    indice: Avec des parenthèses, c'est toute la droite. Avec des crochets, seulement le segment entre les deux points.
+    correction: |
+      | | | |
+      |---|---|---|
+      | $S \in (NR)$ | $E \notin (UR)$ | $U \in (d)$ |
+      | $U \notin (RB)$ | $N \notin (KE)$ | $B \in (US)$ |
+      | $S \notin [NR]$ | $N \in [RS]$ | $B \notin [US]$ |
+      | $K \notin [EN]$ | $R \notin [KU]$ | $U \in [BS]$ |
+      | $U \in (BS)$ | $R \in (SN)$ | $E \notin (KN)$ |
+      | $S \in (NR)$ | $B \in (BS)$ | $K \notin (UN)$ |
+  - titre: Écrire un programme de construction
+    difficulte: 2
+    type: libre
+    enonce: Écris un programme de construction pour la figure ci-dessous.
+    figure: /figures/6e-rappels-de-geometrie/x07-figure.svg
+    indice: Commence par l'élément le plus « grand » de la figure, la droite.
+    correction: |
+      Par exemple :
+      1. Trace une droite (EF).
+      2. Place un point G qui n'appartient pas à la droite (EF).
+      3. Trace le segment [GF].
+      4. Place un point H sur le segment [GF], puis trace le segment [EH].
+  - titre: Respecter des conditions
+    difficulte: 3
+    type: libre
+    enonce: |
+      Propose une figure qui respecte toutes ces conditions :
+
+      $C \in [BA)$, $D \in (AB)$, $E \notin (AB)$, $D \notin [BA)$ et $C \in [AB]$.
+    indice: La demi-droite [BA) part de B et passe par A. Où placer D pour qu'il soit sur la droite, mais pas sur cette demi-droite ?
+    correction: |
+      1. Trace une droite et place deux points A et B dessus.
+      2. Place C **entre A et B** : il est alors sur [AB] et sur [BA).
+      3. Place D sur la droite, **de l'autre côté de B** (après B, en partant de A) : il est sur (AB) mais pas sur [BA).
+      4. Place E en dehors de la droite.
+  - titre: Écrire une consigne
+    difficulte: 2
+    type: libre
+    enonce: |
+      1. Les points A, B, C et D sont déjà placés (figure 1). Écris une consigne pour réaliser la figure 2.
+      2. Complète avec $\in$ ou $\notin$ : A … [BE] ; C … [DE] ; D … [CD] ; B … (AE).
+    figure: /figures/6e-rappels-de-geometrie/x09-consigne.svg
+    correction: |
+      1. Trace la droite (AB). Trace la droite (CD) : elle coupe (AB) en un point que l'on nomme E. Trace le segment [DB].
+      2. $A \notin [BE]$ ; $C \notin [DE]$ ; $D \in [CD]$ ; $B \in (AE)$.
+  - titre: Deux programmes de construction
+    difficulte: 1
+    type: libre
+    enonce: |
+      Sur deux figures différentes, réalise les programmes suivants.
+
+      **Figure 1 :** place trois points A, B et C non alignés. Trace la droite passant par A et B. Trace le segment d'extrémités A et C. Trace la demi-droite d'origine C passant par B.
+
+      **Figure 2 :** place trois points I, J et K non alignés. Trace [IK). Trace [JK]. Trace (IJ).
+    correction: |
+      Vérifie tes notations : la droite (AB) et la droite (IJ) dépassent des deux côtés ; le segment [AC] et le segment [JK] s'arrêtent aux points ; les demi-droites [CB) et [IK) commencent en C et en I et se prolongent après B et après K.
+  - titre: Le milieu
+    difficulte: 1
+    type: nombre
+    unite: cm
+    enonce: Deux points H et T sont distants de 7 cm. J est le milieu du segment [TH]. Quelle est la longueur JT ?
+    reponse: "3,5"
+    correction: |
+      Le milieu partage le segment en deux longueurs égales : $JT = 7 \div 2 =$ **3,5 cm**.
+  - titre: Placer des milieux
+    difficulte: 1
+    type: libre
+    enonce: |
+      Sur ton cahier, trace trois segments : [AB] de 6 cm, [CD] de 4,4 cm et [EF] de 7,2 cm.
+      Place le milieu de chacun de ces segments.
+    indice: Mesure le segment, divise sa longueur par 2, puis reporte cette moitié depuis une extrémité.
+    correction: |
+      Le milieu de [AB] est à **3 cm** de A, celui de [CD] à **2,2 cm** de C, celui de [EF] à **3,6 cm** de E.
+      N'oublie pas de coder les deux moitiés avec le même symbole.
+  - titre: Placer des points sur une droite
+    difficulte: 3
+    type: libre
+    enonce: |
+      Recopie la droite et les points A et T, puis place :
+      - un point M tel que $M \in [TA)$ et $M \notin [AT]$ ;
+      - un point H tel que $H \in [AT)$ et $H \notin [AT]$ ;
+      - un point S tel que $H \in [TS]$.
+    figure: /figures/6e-rappels-de-geometrie/x13-droite-at.svg
+    indice: La demi-droite [TA) part de T et passe par A. Le segment [AT] s'arrête en A et en T.
+    correction: |
+      - M est sur la droite, **à gauche de A** (après A en partant de T).
+      - H est sur la droite, **à droite de T** (après T en partant de A).
+      - S est sur la droite, **à droite de H** : ainsi H est entre T et S.
+  - titre: Le vocabulaire du cercle
+    difficulte: 1
+    type: libre
+    enonce: |
+      Complète les phrases avec les mots : cercle, corde, rayon, centre, diamètre, milieu.
+      1. Le … de … E passe par les points A, B, C, D et F.
+      2. [EF] est un … de ce cercle.
+      3. [AC] est une … de ce cercle.
+      4. E est le … du … [AD].
+    figure: /figures/6e-rappels-de-geometrie/x14-cercle.svg
+    correction: |
+      1. Le **cercle** de **centre** E passe par les points A, B, C, D et F.
+      2. [EF] est un **rayon** de ce cercle.
+      3. [AC] est une **corde** de ce cercle.
+      4. E est le **milieu** du **diamètre** [AD].
+  - titre: Vrai ou faux ?
+    difficulte: 2
+    type: libre
+    enonce: |
+      Les points M, N et O sont les centres des cercles (C1), (C2) et (C3). Vrai ou faux ?
+      1. [AC] est un diamètre du cercle (C2).
+      2. A et C sont les points d'intersection des cercles (C1) et (C2).
+      3. [CD] est une corde de deux cercles.
+      4. Le point A appartient aux trois cercles.
+      5. [MC] est un rayon du cercle (C1).
+      6. Le cercle (C2) passe par les points A, B et C.
+    figure: /figures/6e-rappels-de-geometrie/x15-trois-cercles.svg
+    correction: |
+      1. **Vrai** : [AC] passe par le centre N.
+      2. **Vrai**.
+      3. **Vrai** : C et D sont sur (C1) et sur (C3).
+      4. **Faux** : A n'est pas sur (C3).
+      5. **Vrai** : M est le centre de (C1) et C est sur (C1).
+      6. **Vrai**.
+  - titre: Tracer des cercles
+    difficulte: 2
+    type: libre
+    enonce: |
+      Sur ton cahier, place trois points A, L et Y, et trace un segment [KB] de 3 cm et un segment [NT] de 6 cm. Puis trace :
+      - en bleu, le cercle de centre A et de rayon 2 cm ;
+      - en rouge, le cercle de centre K et de rayon [KB] ;
+      - en jaune, le cercle de centre L et de diamètre 4 cm ;
+      - en noir, le cercle de diamètre [NT] ;
+      - en vert, le cercle de centre Y et de rayon KB.
+    indice: Pour un cercle de diamètre [NT], le centre est le milieu de [NT].
+    correction: |
+      - Bleu : écartement du compas 2 cm, pointe en A.
+      - Rouge : pointe en K, crayon en B (le cercle passe par B), rayon 3 cm.
+      - Jaune : diamètre 4 cm donc **rayon 2 cm**, pointe en L.
+      - Noir : le centre est le **milieu** de [NT], le rayon vaut **3 cm**.
+      - Vert : on prend l'écartement KB = 3 cm, pointe en Y.
+  - titre: Tracer des médiatrices
+    difficulte: 2
+    type: libre
+    enonce: |
+      Sur ton cahier, trace un segment [BK] de 4 cm, un segment [NT] de 7 cm et un segment [CD] de 5,4 cm.
+      Trace la médiatrice de chacun de ces segments.
+    indice: Place le milieu du segment, puis trace la perpendiculaire au segment qui passe par ce milieu (avec l'équerre).
+    correction: |
+      - Médiatrice de [BK] : elle passe par le point situé à 2 cm de B, perpendiculairement à [BK].
+      - Médiatrice de [NT] : par le point situé à 3,5 cm de N.
+      - Médiatrice de [CD] : par le point situé à 2,7 cm de C.
+
+      Autre méthode, au compas : trace deux arcs de même rayon centrés aux extrémités ; ils se coupent en deux points, la droite qui les relie est la médiatrice.
+  - titre: Le cerf-volant
+    difficulte: 2
+    type: libre
+    enonce: |
+      Louisa tient son cerf-volant avec une ficelle tendue à la verticale, 25 m au-dessus d'elle. Soudain, le cerf-volant tombe en tournoyant. Louisa se demande où il pourrait toucher le sol.
+
+      Décris précisément la zone où le cerf-volant peut atterrir.
+    indice: 'La ficelle mesure 25 m : le cerf-volant ne peut pas s''éloigner de Louisa de plus de 25 m.'
+    correction: |
+      Le cerf-volant reste à 25 m au plus de Louisa. Il peut atterrir dans le **disque de centre Louisa et de rayon 25 m**.
+  - titre: Le plan d'attaque
+    difficulte: 3
+    type: libre
+    enonce: |
+      Élodie, coach d'une équipe de basket, place la pivot P au centre de la zone de lancer franc, délimitée par un cercle de rayon 1,8 m. La ligne des 3 points est un arc de cercle de centre C (le panier) et de rayon 6,75 m.
+      1. Que peut-on dire de la distance entre : a) la meneuse M et la pivot P ? b) l'ailière A et la pivot ? c) la défenseuse D₂ et la pivot ?
+      2. La défenseuse D₁ et l'ailière A sont diamétralement opposées. À quelle distance sont-elles l'une de l'autre ?
+      3. Laquelle des trois défenseuses est la plus éloignée de l'ailière ? Justifie.
+      4. Que peut-on dire des distances entre chaque joueuse et le panier C ?
+      5. Si l'arbitre se place à 1,8 m de la pivot, que peut-on dire de sa position ?
+    figure: /figures/6e-rappels-de-geometrie/x19-basket.svg
+    correction: |
+      1. a) M est à l'extérieur du cercle : MP est **plus grande que 1,8 m**. b) A est sur le cercle : **AP = 1,8 m**. c) D₂ est sur le cercle : **D₂P = 1,8 m**.
+      2. [AD₁] est un diamètre : $AD_1 = 2 \times 1{,}8 =$ **3,6 m**.
+      3. **D₁** : le diamètre est la plus longue corde du cercle.
+      4. La meneuse M est sur la ligne des 3 points : elle est **à 6,75 m** du panier. Les autres joueuses sont à l'intérieur de l'arc : elles sont **à moins de 6,75 m** du panier.
+      5. L'arbitre est **sur le cercle** de centre P et de rayon 1,8 m.
+  - titre: Le bac à compost
+    difficulte: 3
+    type: libre
+    enonce: |
+      Anton (maison A) et Béatrice (maison B) habitent dans le même quartier. Leurs deux maisons sont à égale distance, à vol d'oiseau, d'un bac à compost situé sur le boulevard de la plage.
+
+      Reproduis le plan et retrouve l'emplacement du composteur.
+    figure: /figures/6e-rappels-de-geometrie/x20-plan.svg
+    indice: Les points à égale distance de A et de B forment une droite particulière.
+    correction: |
+      Le composteur est à égale distance de A et de B : il est sur la **médiatrice du segment [AB]**.
+      Il est aussi sur le boulevard : c'est le **point d'intersection** de la médiatrice de [AB] et du boulevard.
+  - titre: Le pont entre deux villages
+    difficulte: 3
+    type: libre
+    enonce: |
+      Deux villages V₁ et V₂, situés de part et d'autre d'une rivière, veulent construire un pont à la même distance des deux villages.
+      1. Reproduis le schéma et détermine les emplacements possibles pour ce pont.
+      2. Quel emplacement serait le plus judicieux ? Justifie.
+    figure: /figures/6e-rappels-de-geometrie/x21-riviere.svg
+    indice: 'Le pont est à égale distance de V₁ et V₂ : il est sur la médiatrice de [V₁V₂].'
+    correction: |
+      1. Les emplacements possibles sont les points où la **médiatrice de [V₁V₂]** coupe la rivière (il peut y en avoir plusieurs, car la rivière fait des virages).
+      2. Le plus judicieux est le point le plus proche des deux villages, c'est-à-dire le plus proche du segment [V₁V₂] : les habitants auront moins de chemin à faire.
 generateurs: []
 fiche: ""
 ---

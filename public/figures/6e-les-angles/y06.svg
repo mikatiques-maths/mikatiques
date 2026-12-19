@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 180" width="820" height="180" role="img" aria-label="Six angles à mesurer, numérotés de 1 à 6">
+<title>Six angles à mesurer, numérotés de 1 à 6</title>
+<line x1="20.0" y1="120.0" x2="113.6" y2="103.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="20.0" y1="120.0" x2="87.2" y2="52.8" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M20.0 120.0 L39.7 116.5 A20 20 0 0 0 34.1 105.9 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M39.7 116.5 A20 20 0 0 0 34.1 105.9" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="26.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="26.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">1</text>
+<line x1="160.0" y1="130.0" x2="232.8" y2="68.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="160.0" y1="130.0" x2="119.9" y2="43.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M160.0 130.0 L175.3 117.1 A20 20 0 0 0 151.5 111.9 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M175.3 117.1 A20 20 0 0 0 151.5 111.9" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="166.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="166.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">2</text>
+<line x1="250.0" y1="130.0" x2="341.8" y2="105.4" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="250.0" y1="130.0" x2="217.5" y2="40.7" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M250.0 130.0 L269.3 124.8 A20 20 0 0 0 243.2 111.2 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M269.3 124.8 A20 20 0 0 0 243.2 111.2" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="256.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="256.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">3</text>
+<line x1="420.0" y1="130.0" x2="515.0" y2="130.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="420.0" y1="130.0" x2="372.5" y2="47.7" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M420.0 130.0 L440.0 130.0 A20 20 0 0 0 410.0 112.7 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M440.0 130.0 A20 20 0 0 0 410.0 112.7" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="426.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="426.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">4</text>
+<line x1="640.0" y1="140.0" x2="733.6" y2="123.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="640.0" y1="140.0" x2="546.4" y2="123.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M640.0 140.0 L659.7 136.5 A20 20 0 0 0 620.3 136.5 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M659.7 136.5 A20 20 0 0 0 620.3 136.5" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="646.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="646.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">5</text>
+<line x1="780.0" y1="140.0" x2="804.6" y2="48.2" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="780.0" y1="140.0" x2="780.0" y2="45.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M780.0 140.0 L785.2 120.7 A20 20 0 0 0 780.0 120.0 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M785.2 120.7 A20 20 0 0 0 780.0 120.0" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<circle cx="786.0" cy="165.0" r="12" fill="none" stroke="#1B2A6B" stroke-width="1.6"/>
+<text x="786.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">6</text>
+</svg>

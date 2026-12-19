@@ -7,7 +7,341 @@ difficulte: 1
 publie: true
 mise_a_jour: 2026-12-19
 resume: Lire, écrire et décomposer les grands nombres, puis poser additions, soustractions et multiplications.
-exercices: []
+exercices:
+  - titre: Compléter les décompositions
+    difficulte: 1
+    type: libre
+    enonce: |
+      Complète les décompositions suivantes.
+      1. $(4 \times 100\,000) + (5 \times 1\,000) + (5 \times 100) + (4 \times 10) = \ldots$
+      2. $(3 \times 10\,000) + (9 \times 100\,000) + 5 = \ldots$
+      3. $(5 \times 100\,000) + (4 \times 10\,000) + (6 \times 1\,000) + (4 \times 10) + 2 = \ldots$
+      4. $(4 \times \ldots) + (6 \times \ldots) + (7 \times \ldots) + (2 \times \ldots) = 200\,647$
+      5. $6 + (2 \times 10\,000) + (3 \times 1\,000) + (7 \times 100\,000) = \ldots$
+      6. $(5 \times \ldots) + (2 \times \ldots) + (\ldots \times 1\,000) + (7 \times \ldots) = 503\,207$
+    indice: 'Place les nombres dans le tableau des classes. Attention aux rangs vides : on y écrit un 0.'
+    correction: |
+      1. $405\,540$
+      2. $930\,005$
+      3. $546\,042$
+      4. $(4 \times 10) + (6 \times 100) + (7 \times 1) + (2 \times 100\,000) = 200\,647$
+      5. $723\,006$
+      6. $(5 \times 100\,000) + (2 \times 100) + (3 \times 1\,000) + (7 \times 1) = 503\,207$
+  - titre: Chiffre ou nombre ?
+    difficulte: 1
+    type: libre
+    enonce: |
+      **Dans le nombre 2 035 :**
+      1. Quel est le chiffre des dizaines ?
+      2. Quel est le nombre de dizaines ?
+      3. Quel est le chiffre des centaines ?
+
+      **Dans le nombre 4 006 850 :**
+
+      4. 4 est le chiffre des …
+      5. 5 est le chiffre des …
+      6. 6 est le chiffre des …
+    indice: Le « nombre de dizaines » s'obtient en cachant le chiffre des unités.
+    correction: |
+      1. **3**
+      2. **203**
+      3. **0**
+      4. 4 est le chiffre des **unités de millions**.
+      5. 5 est le chiffre des **dizaines**.
+      6. 6 est le chiffre des **unités de mille** (milliers).
+  - titre: Les visiteurs des musées
+    difficulte: 1
+    type: libre
+    enonce: |
+      Écris le nombre de visiteurs en chiffres ou en lettres.
+
+      | Musée | En lettres | En chiffres |
+      |---|---|---|
+      | Musée du Louvre | sept-millions-trente-huit-mille-quatre-cent-quatre | … |
+      | Musée de la Résistance | … | 14 092 |
+      | Musée d'Orsay | deux-millions-neuf-cent-quatre-vingt-dix-sept-mille-six-cent-vingt-cinq | … |
+      | Tour Eiffel | … | 6 040 530 |
+      | Musée du quai Branly | neuf-cent-dix-mille-huit-cent-quarante-cinq | … |
+      | Musée du Débarquement | … | 209 080 |
+      | Musée d'Art moderne de Paris | trois-millions-quatre-cent-vingt-huit-mille-six-cents | … |
+      | Musée du poète ferrailleur | … | 20 034 |
+    indice: Pour écrire en chiffres, remplis le tableau classe par classe (millions, mille, unités).
+    correction: |
+      - Louvre : **7 038 404**
+      - Résistance : **quatorze-mille-quatre-vingt-douze**
+      - Orsay : **2 997 625**
+      - Tour Eiffel : **six-millions-quarante-mille-cinq-cent-trente**
+      - Quai Branly : **910 845**
+      - Débarquement : **deux-cent-neuf-mille-quatre-vingts**
+      - Art moderne : **3 428 600**
+      - Poète ferrailleur : **vingt-mille-trente-quatre**
+  - titre: Les bons mots
+    difficulte: 1
+    type: libre
+    enonce: |
+      Complète avec les mots : unités ; dizaines ; centaines ; milliers ; millions ; milliards.
+      1. 18 507 est égal à 18 … , 5 … , 7 …
+      2. 2 317 084 est égal à 2 … , 317 … , 84 …
+      3. 17 841 620 est égal à 17 … , 841 … , 6 … , 2 …
+    correction: |
+      1. 18 **milliers**, 5 **centaines**, 7 **unités**.
+      2. 2 **millions**, 317 **milliers**, 84 **unités**.
+      3. 17 **millions**, 841 **milliers**, 6 **centaines**, 2 **dizaines**.
+  - titre: Dans 6 083 472
+    difficulte: 1
+    type: libre
+    enonce: |
+      Dans le nombre 6 083 472, donne :
+      1. le chiffre des unités ;
+      2. le chiffre des dizaines de mille ;
+      3. le chiffre des unités de millions ;
+      4. le nombre de centaines ;
+      5. le nombre de centaines de mille ;
+      6. le nombre de milliers.
+    correction: |
+      1. **2**
+      2. **8**
+      3. **6**
+      4. **60 834**
+      5. **60**
+      6. **6 083**
+  - titre: Le chèque gagnant
+    difficulte: 3
+    type: nombre
+    unite: €
+    enonce: |
+      Anne et Valentin ont gagné au loto. Sur leur chèque, on ne lit que la fin du montant : **… 3 641 €**.
+      Retrouve le montant, sachant que :
+      - le chiffre des dizaines de mille est la moitié de celui des centaines ;
+      - le chiffre des centaines de mille est le double de celui des dizaines ;
+      - le nombre de millions est le triple du chiffre des centaines.
+    reponse: 18833641
+    indice: Commence par repérer le chiffre des centaines (6) et celui des dizaines (4) dans 3 641.
+    correction: |
+      Dans … 3 641, le chiffre des centaines est 6 et celui des dizaines est 4.
+      - Dizaines de mille : la moitié de 6, soit **3**.
+      - Centaines de mille : le double de 4, soit **8**.
+      - Nombre de millions : le triple de 6, soit **18**.
+
+      Le montant est **18 833 641 €**.
+  - titre: Les fléchettes d'Elina
+    difficulte: 2
+    type: nombre
+    enonce: |
+      Elina a lancé dix fléchettes sur une cible dont les zones valent, du bord vers le centre : centaines d'unités, dizaines de mille, unités de millions, dizaines de milliards.
+      - Cinq fléchettes ont atteint la zone des unités de millions.
+      - Une fléchette a atteint la zone des dizaines de milliards.
+      - Une autre fléchette a atteint la zone des centaines d'unités.
+      - Les fléchettes restantes ont atteint la zone des dizaines de mille.
+
+      Calcule le score d'Elina.
+    reponse: 10005030100
+    indice: Combien reste-t-il de fléchettes pour la zone des dizaines de mille ? 10 − 5 − 1 − 1.
+    correction: |
+      Il reste $10 - 5 - 1 - 1 = 3$ fléchettes pour les dizaines de mille.
+
+      $10\,000\,000\,000 + 5 \times 1\,000\,000 + 3 \times 10\,000 + 100 = 10\,005\,030\,100$
+
+      Le score d'Elina est **10 005 030 100** points.
+  - titre: Poser des additions et des soustractions
+    difficulte: 1
+    type: libre
+    enonce: |
+      Pose et effectue sur ton cahier :
+
+      a) $486 + 378$ $\quad$ b) $10\,345 + 6\,765$ $\quad$ c) $4\,345 - 1\,905$ $\quad$ d) $887 - 221$ $\quad$ e) $2\,322 + 8\,788$ $\quad$ f) $538 - 389$
+    indice: Aligne bien les unités sous les unités, et n'oublie pas les retenues.
+    correction: |
+      a) $864$ $\quad$ b) $17\,110$ $\quad$ c) $2\,440$ $\quad$ d) $666$ $\quad$ e) $11\,110$ $\quad$ f) $149$
+  - titre: Les chiffres effacés
+    difficulte: 3
+    type: libre
+    enonce: |
+      Retrouve les chiffres effacés (notés ■).
+
+      a) $\begin{array}{r} 4\,7\,5\,■\,4 \\ +\ ■\,2\,■\,9\,7 \\ \hline 5\,■\,9\,6\,■ \end{array}$ $\qquad$ b) $\begin{array}{r} 6\,5\,1\,7 \\ -\ 3\,■\,■\,8 \\ \hline ■\,1\,0\,■ \end{array}$ $\qquad$ c) $\begin{array}{r} 25\,183 \\ +\ 4\,762 \\ +\ \ \ \ \ 76 \\ \hline \ldots \end{array}$
+    indice: Commence toujours par la colonne des unités, et pense aux retenues.
+    correction: |
+      a) $47\,564 + 12\,397 = 59\,961$
+
+      b) $6\,517 - 3\,408 = 3\,109$
+
+      c) $25\,183 + 4\,762 + 76 = 30\,021$
+  - titre: Les pyramides
+    difficulte: 2
+    type: libre
+    enonce: |
+      Dans chaque brique, le nombre à inscrire est la **somme** des nombres des deux briques situées juste en dessous. Recopie et complète chaque pyramide.
+    figure: /figures/6e-les-nombres-entiers/x10-pyramides.svg
+    indice: Quand tu connais la brique du haut et une brique du bas, fais une soustraction.
+    correction: |
+      **a.** Ligne du bas : 15 ; **26** ; 37 (car $41 - 15 = 26$). Ligne du milieu : 41 ; **63** ($26 + 37$). Sommet : **104** ($41 + 63$).
+
+      **b.** Troisième ligne : **297** ($701 - 404$) ; 404.
+      Deuxième ligne : **89** ; **208** ; **196** ($137 + 59 = 196$, puis $404 - 196 = 208$, puis $297 - 208 = 89$).
+      Ligne du bas : **18** ; **71** ; 137 ; 59 ($208 - 137 = 71$, puis $89 - 71 = 18$).
+  - titre: Les pièces de collection
+    difficulte: 2
+    type: libre
+    enonce: |
+      Ivana possède 2 843 pièces de monnaie de collection. Son frère Gabriel en possède 541 de plus.
+      Ivana donne 163 pièces de sa collection à son frère. Gabriel en a maintenant 3 998, avec celles que son père vient de lui donner.
+      1. Combien de pièces Gabriel a-t-il reçues de son père ?
+      2. Combien de pièces Ivana et Gabriel possèdent-ils désormais à eux deux ?
+    indice: Calcule d'abord combien de pièces Gabriel avait au départ.
+    correction: |
+      1. Gabriel avait $2\,843 + 541 = 3\,384$ pièces. Avec celles d'Ivana : $3\,384 + 163 = 3\,547$. Son père lui en a donné $3\,998 - 3\,547 =$ **451**.
+      2. Ivana a maintenant $2\,843 - 163 = 2\,680$ pièces. À eux deux : $2\,680 + 3\,998 =$ **6 678** pièces.
+  - titre: Les deux chiens
+    difficulte: 1
+    type: nombre
+    unite: mm
+    enonce: Leïka, le chien de Patrick, mesure 610 mm de haut. Lili, la chienne de Carole, mesure 134 mm de moins. Combien mesure Lili ?
+    reponse: 476
+    correction: |
+      $610 - 134 = 476$. Lili mesure **476 mm**.
+  - titre: Poser des multiplications
+    difficulte: 2
+    type: libre
+    enonce: |
+      Pose et effectue sur ton cahier :
+
+      a) $45 \times 28$ $\quad$ b) $356 \times 45$ $\quad$ c) $239 \times 405$ $\quad$ d) $4\,347 \times 32$ $\quad$ e) $1\,905 \times 1\,907$ $\quad$ f) $1\,278 \times 238$
+    indice: Multiplie d'abord par le chiffre des unités, puis par celui des dizaines (en décalant d'un rang), et additionne.
+    correction: |
+      a) $1\,260$ $\quad$ b) $16\,020$ $\quad$ c) $96\,795$ $\quad$ d) $139\,104$ $\quad$ e) $3\,632\,835$ $\quad$ f) $304\,164$
+  - titre: Le périmètre de la figure
+    difficulte: 2
+    type: nombre
+    unite: cm
+    enonce: Calcule le périmètre de cette figure.
+    figure: /figures/6e-les-nombres-entiers/x14-perimetre.svg
+    reponse: 20
+    indice: Les côtés qui portent le même codage ont la même longueur. Le pointillé n'est pas sur le bord.
+    correction: |
+      Le codage montre que la partie de gauche est un carré de côté 4 cm.
+      On fait le tour : $4 + 4 + 5 + 3 + 4 = 20$. Le périmètre est **20 cm**.
+  - titre: Le côté manquant
+    difficulte: 2
+    type: nombre
+    unite: cm
+    enonce: Le périmètre de cette figure mesure 24 cm. Quelle est la longueur du côté manquant ?
+    figure: /figures/6e-les-nombres-entiers/x15-polygone.svg
+    reponse: "10,2"
+    indice: Le codage indique que EF = FG = 3 cm.
+    correction: |
+      Les côtés connus : $2{,}7 + 3 + 3 + 5{,}1 = 13{,}8$ cm.
+      Le côté manquant mesure $24 - 13{,}8 =$ **10,2 cm**.
+  - titre: Programmes de calcul
+    difficulte: 2
+    type: libre
+    enonce: |
+      Quel est le résultat de chacun de ces programmes de calcul, en prenant **60** comme nombre de départ ?
+
+      | Programme 1 | Programme 2 | Programme 3 | Programme 4 |
+      |---|---|---|---|
+      | Choisir un nombre | Choisir un nombre | Choisir un nombre | Choisir un nombre |
+      | Multiplier par 5 | Ajouter 4 | Soustraire 7 | Calculer son triple |
+      | Ajouter 4 | Multiplier par 5 | Doubler le résultat | Soustraire 7 |
+    correction: |
+      - Programme 1 : $60 \times 5 + 4 = 304$
+      - Programme 2 : $(60 + 4) \times 5 = 320$
+      - Programme 3 : $(60 - 7) \times 2 = 106$
+      - Programme 4 : $60 \times 3 - 7 = 173$
+  - titre: Le salaire annuel
+    difficulte: 3
+    type: libre
+    enonce: |
+      Un salarié gagne un salaire mensuel fixe de 1 652 € net. À chaque trimestre, il peut recevoir une prime de 255 €. En décembre, il reçoit en plus un bonus de 370 €.
+      1. Quel est son salaire annuel maximal ?
+      2. À quel salaire mensuel moyen cela correspond-il ?
+    indice: Une année compte 12 mois et 4 trimestres.
+    correction: |
+      1. $12 \times 1\,652 + 4 \times 255 + 370 = 19\,824 + 1\,020 + 370 =$ **21 214 €**.
+      2. $21\,214 \div 12 \approx$ **1 767,83 €** par mois.
+  - titre: La route de Montpellier
+    difficulte: 1
+    type: nombre
+    unite: km
+    enonce: |
+      Sur la route de Montpellier, un panneau à Dijon indique « Montpellier 490 km ». Plus loin, à Lyon, un panneau indique « Montpellier 263 km ».
+      Quelle est la distance entre Dijon et Lyon ?
+    reponse: 227
+    correction: |
+      $490 - 263 = 227$. Dijon et Lyon sont à **227 km** l'une de l'autre.
+  - titre: Double, triple, quadruple
+    difficulte: 1
+    type: libre
+    enonce: |
+      Calcule :
+      1. le double de 15 et son triple ;
+      2. le produit de 4 par 33, puis par 25 ;
+      3. la différence entre le quadruple de 33 et le triple de 28.
+    correction: |
+      1. Double : $2 \times 15 = 30$. Triple : $3 \times 15 = 45$.
+      2. $4 \times 33 = 132$, puis $132 \times 25 = 3\,300$.
+      3. $4 \times 33 - 3 \times 28 = 132 - 84 = 48$.
+  - titre: Le chèque-cadeau
+    difficulte: 1
+    type: nombre
+    unite: €
+    enonce: On a offert un chèque-cadeau à M. Durant. Il s'empresse d'acheter un pantalon à 3 100 €. Il peut encore faire 1 200 € d'achats. Quel est le montant du chèque-cadeau ?
+    reponse: 4300
+    correction: |
+      $3\,100 + 1\,200 = 4\,300$. Le chèque-cadeau valait **4 300 €**.
+  - titre: L'âge du chien
+    difficulte: 2
+    type: libre
+    enonce: |
+      Mon chien a 8 ans. Mon père a 55 ans, et 30 ans de plus que moi.
+      1. Quel est mon âge ?
+      2. Quel était mon âge à la naissance de mon chien ?
+    correction: |
+      1. $55 - 30 = 25$ : j'ai **25 ans**.
+      2. $25 - 8 = 17$ : j'avais **17 ans**.
+  - titre: Allan et Kyria
+    difficulte: 2
+    type: nombre
+    unite: €
+    enonce: Allan et Kyria ont reçu chacun la même somme d'argent. Allan, qui avait 5 500 €, possède désormais 7 400 €. Kyria avait 1 200 €. Combien possède-t-elle maintenant ?
+    reponse: 3100
+    indice: Calcule d'abord la somme reçue par Allan.
+    correction: |
+      Allan a reçu $7\,400 - 5\,500 = 1\,900$ €. Kyria a donc $1\,200 + 1\,900 =$ **3 100 €**.
+  - titre: Au supermarché
+    difficulte: 2
+    type: libre
+    enonce: |
+      Au supermarché, Léo a acheté trois CD à 12,90 € chacun et un DVD à 9,80 €.
+      1. Combien a-t-il payé ?
+      2. Il a payé avec un billet de 50 €. Combien lui a-t-on rendu ?
+    correction: |
+      1. $3 \times 12{,}90 + 9{,}80 = 38{,}70 + 9{,}80 =$ **48,50 €**.
+      2. $50 - 48{,}50 =$ **1,50 €**.
+  - titre: Le concert au Zénith
+    difficulte: 2
+    type: libre
+    enonce: |
+      Le Zénith de Paris peut contenir 6 000 personnes. Lors d'un concert, on a vendu 5 438 billets à 25 € l'un.
+      1. Combien y avait-il de places libres ?
+      2. Quelle somme d'argent a rapporté ce concert ?
+    correction: |
+      1. $6\,000 - 5\,438 =$ **562** places libres.
+      2. $5\,438 \times 25 =$ **135 950 €**.
+  - titre: Le compte est bon
+    difficulte: 3
+    type: libre
+    enonce: |
+      Avec les opérations +, − et ×, atteins le nombre cible en utilisant les nombres donnés. Tu n'es pas obligé de tous les utiliser, mais chacun une seule fois.
+      1. Cible **360** avec : 4 – 8 – 6 – 3 – 1 – 6
+      2. Cible **362** avec : 10 – 4 – 50 – 7 – 5 – 3
+      3. Cible **498** avec : 5 – 8 – 3 – 50 – 4 – 10
+    indice: Cherche d'abord un produit proche de la cible.
+    correction: |
+      Plusieurs solutions sont possibles, par exemple :
+      1. $6 \times 6 = 36$ ; $8 + 3 - 1 = 10$ ; $36 \times 10 = 360$.
+      2. $50 \times 7 = 350$ ; $350 + 10 = 360$ ; $360 + 5 - 3 = 362$.
+      3. $50 \times 10 = 500$ ; $500 - 5 + 3 = 498$.
 generateurs: []
 fiche: ""
 ---

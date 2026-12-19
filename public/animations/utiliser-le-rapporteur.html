@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utiliser le rapporteur</title>
+<meta name="niveau" content="6e (6e3, 6e8) — chapitre 5 Angles">
+<meta name="objectif" content="Placer correctement un rapporteur, choisir la bonne graduation, mesurer puis construire un angle.">
+<style>
+:root{ --beige:#EAC3A9;--saumon:#E5A894;--terracotta:#CC7668;--ocre:#BF8959;--ardoise:#495666;--nuit:#0E1221;--marine:#1C2A43;--profond:#3B5772;--bleugris:#6F85A7;--ivoire:#ECE7CD;--terracotta_texte:#8A5450;--ocre_texte:#785943;--bleugris_texte:#52627F;--fond_definition:#FAEEEA;--fond_propriete:#ECEFF4;--fond_astuce:#F9EDE5;--fond_attention:#FCF5F2;--fond_retenir:#F7F5EB;--fond_automatisme:#F9F8F0;--fond_observation:#FBF4F0;--trait_clair:#CBD3E0;--fond_page_ecran:#FBFAF4; --rayon:16px; --ombre:0 6px 22px rgba(14,18,33,.10), 0 1px 3px rgba(14,18,33,.08); }
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--marine)}
+body{font-family:"Comic Sans MS","Comic Neue","Chalkboard SE",cursive;color:var(--nuit)}
+#cadre{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0;background:var(--fond_page_ecran);border-radius:6px;overflow:hidden}
+/* --- bandeau --- */
+header{position:absolute;left:0;right:0;top:0;height:64px;display:flex;align-items:center;gap:14px;padding:0 30px;border-bottom:2px solid var(--marine)}
+header::after{content:"";position:absolute;left:30px;bottom:-4px;width:70px;height:6px;border-radius:3px;background:var(--terracotta)}
+header h1{margin:0;font-size:26px;color:var(--nuit)}
+header .chap{color:var(--profond);font-size:19px}
+header .pastille{margin-left:auto;background:var(--marine);color:var(--ivoire);border-radius:999px;padding:4px 16px;font-weight:bold;font-size:18px}
+/* --- diapositives --- */
+.diapo{position:absolute;left:0;right:0;top:66px;bottom:74px;padding:22px 34px;opacity:0;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease;pointer-events:none}
+.diapo.active{opacity:1;transform:none;pointer-events:auto}
+.diapo.avant{transform:translateX(-40px)}
+.titre-diapo{display:flex;align-items:center;gap:12px;font-size:30px;font-weight:bold;margin:0 0 14px;color:var(--nuit)}
+.titre-diapo .ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff}
+.titre-diapo .ico svg{width:26px;height:26px}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:26px;height:calc(100% - 60px)}
+.carte{background:#fff;border-radius:var(--rayon);box-shadow:var(--ombre);padding:18px 22px;position:relative}
+/* encadrés : mêmes codes que les fiches imprimées */
+.enc{border-radius:14px;padding:14px 20px 14px 22px;border-left:7px solid var(--bande);background:var(--fond);font-size:23px;line-height:1.45}
+.enc .tete{display:flex;align-items:center;gap:9px;color:var(--titre);font-weight:bold;font-size:17px;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:6px}
+.enc .tete svg{width:24px;height:24px}
+.def{--bande:var(--terracotta);--fond:var(--fond_definition);--titre:var(--terracotta_texte)}
+.prop{--bande:var(--bleugris);--fond:var(--fond_propriete);--titre:var(--bleugris_texte)}
+.astuce{--bande:var(--ocre);--fond:var(--fond_astuce);--titre:var(--ocre_texte)}
+.attention{--fond:var(--fond_attention);--titre:var(--terracotta_texte);border:2.5px dashed var(--terracotta)}
+.retenir{--fond:var(--fond_retenir);border:2.5px solid var(--marine);padding:0 20px 14px}
+.retenir .tete{background:var(--marine);color:var(--ivoire);margin:0 -20px 10px;padding:8px 20px;border-radius:11px 11px 0 0}
+.apparait{opacity:0;transform:translateY(12px);transition:opacity .5s ease,transform .5s ease}
+.apparait.vu{opacity:1;transform:none}
+b{color:var(--nuit)}
+.chapeau{position:relative;display:inline-block;font-style:italic}
+.chapeau svg{position:absolute;left:8%;width:84%;top:-.32em;height:.42em;overflow:visible}
+svg text{font-family:"Comic Sans MS","Comic Neue",cursive}
+/* --- accueil --- */
+#d0 .centre{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+#d0 h2{font-size:64px;margin:0;color:var(--nuit)}
+#d0 .sous{font-size:26px;color:var(--profond);margin:6px 0 34px}
+.code{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 22px}
+.code div{display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;box-shadow:var(--ombre);padding:10px 16px;font-size:19px}
+.code svg{width:30px;height:30px;flex:none}
+/* --- commandes --- */
+nav{position:absolute;left:0;right:0;bottom:0;height:74px;display:flex;align-items:center;gap:12px;padding:0 30px;border-top:1.5px solid var(--trait_clair);background:#fff}
+button{font-family:inherit;font-size:19px;border-radius:12px;border:2px solid var(--marine);background:#fff;color:var(--marine);padding:7px 16px;cursor:pointer;transition:background .2s,transform .1s}
+button:hover{background:var(--fond_retenir)} button:active{transform:scale(.97)}
+button.plein{background:var(--marine);color:var(--ivoire)} button.plein:hover{background:var(--profond)}
+button:focus-visible{outline:3px solid var(--terracotta);outline-offset:2px}
+button:disabled{opacity:.35;cursor:default}
+.points{display:flex;gap:8px;margin:0 auto}
+.points span{width:12px;height:12px;border-radius:50%;background:var(--trait_clair);transition:background .3s,transform .3s}
+.points span.on{background:var(--terracotta);transform:scale(1.3)}
+#consigne{position:absolute;left:34px;right:34px;bottom:84px;font-size:20px;color:var(--profond);text-align:center;pointer-events:none}
+/* --- manipulation --- */
+.mesure{font-size:56px;font-weight:bold;color:var(--nuit)}
+.nature{display:inline-block;margin-top:6px;padding:6px 18px;border-radius:999px;font-size:26px;font-weight:bold;background:var(--fond_definition);color:var(--terracotta_texte);border:2px solid var(--terracotta);transition:all .3s}
+.nature.droit{background:var(--fond_propriete);color:var(--profond);border-color:var(--profond)}
+input[type=range]{width:100%;accent-color:var(--terracotta);height:30px}
+label.case{font-size:20px;display:flex;align-items:center;gap:10px;cursor:pointer}
+label.case input{width:22px;height:22px;accent-color:var(--marine)}
+#pointM{cursor:grab} #pointM:active{cursor:grabbing}
+/* --- quiz --- */
+.choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.choix button{font-size:24px;padding:12px}
+.choix button:disabled{opacity:.45} .choix button.bon:disabled,.choix button.faux:disabled{opacity:1}
+.choix button.bon{background:var(--profond);border-color:var(--profond);color:#fff}
+.choix button.faux{background:var(--fond_definition);border-color:var(--terracotta);color:var(--terracotta_texte);text-decoration:line-through}
+#retour{min-height:64px;font-size:22px}
+.score{font-size:20px;color:var(--profond)}
+/* --- à retenir --- */
+.natures{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:14px}
+.natures .carte{text-align:center;padding:12px}
+.natures b{font-size:24px;display:block}
+.natures span{font-size:19px;color:var(--profond)}
+/* --- fiche professeur --- */
+dialog{max-width:760px;border:0;border-radius:16px;box-shadow:var(--ombre);font-size:17px;line-height:1.45;padding:22px 28px}
+dialog h3{margin-top:0;color:var(--marine)}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+/* --- propre à cette animation --- */
+.grille{height:calc(100% - 94px)} .large{grid-template-columns:1.62fr 1fr}
+.scene{padding:6px} .scene svg{width:100%;height:100%;display:block}
+.rap{transition:transform 1.1s ease,opacity .5s ease}
+.liste{display:flex;flex-direction:column;gap:6px}
+.geste{display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:4px 14px;font-size:18px;line-height:1.28;border:2px solid transparent;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s}
+.geste.vu{opacity:1;transform:none;border-color:var(--trait_clair)} .geste.actif{border-color:var(--terracotta);background:var(--fond_definition)}
+.geste>span{flex:none;width:30px;height:30px;border-radius:50%;background:var(--profond);color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center}
+.onglets{margin-left:auto;display:flex;gap:8px} .onglets button{font-size:17px;padding:4px 13px}
+.pulse{animation:pulse 1s ease-in-out infinite alternate} @keyframes pulse{from{opacity:.35}to{opacity:1}}
+.erreurs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:calc(100% - 94px)}
+.erreurs .carte{padding:12px 14px;display:flex;flex-direction:column;gap:8px} .erreurs .num{font-weight:bold;font-size:20px;color:var(--terracotta_texte)} .erreurs svg{width:100%}
+.expl{font-size:19px;padding:10px 14px;line-height:1.35}
+.panneau{display:flex;flex-direction:column;gap:13px} .petit{font-size:18px;padding:9px 16px}
+.rang{display:flex;align-items:center;gap:10px;font-size:22px;margin:0} .rang input{width:96px;font:inherit;font-size:26px;padding:5px 8px;border:2px solid var(--marine);border-radius:10px;text-align:center}
+#retour{min-height:88px;font-size:20px;line-height:1.35} .ok{color:var(--profond)} .non{color:var(--terracotta_texte)} #nouveau{align-self:flex-start}
+#s4{touch-action:none} #poignee{cursor:grab}
+#gestes{margin:8px 0 0;padding-left:40px;font-size:26px;line-height:1.4} #gestes li{margin:12px 0}
+dialog{max-height:90vh;overflow:auto}
+@media print{nav,.onglets,#consigne{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="i-coeur" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.2C6.2 16.3 3.2 12.9 3.2 9.2A4.6 4.6 0 0 1 12 7.1a4.6 4.6 0 0 1 8.8 2.1c0 3.7-3 7.1-8.8 11z"/><path class="reflet" d="M6.3 9.1a2.4 2.4 0 0 1 2.1-2"/></symbol><symbol id="i-losange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11l4 5.2L12 20.3 2.5 9.2z"/><path d="M2.5 9.2h19"/><path d="M9.2 4 7.6 9.2 12 20.3l4.4-11.1L14.8 4"/></symbol><symbol id="i-cle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7.3" cy="12" r="3.9"/><path d="M11.2 12H21"/><path d="M17.3 12v3.2"/><path d="M20.2 12v2.4"/><path class="reflet" d="M5.6 11a1.9 1.9 0 0 1 1.3-1.2"/></symbol><symbol id="i-feuille" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8.6L19 7.4V21H6z"/><path d="M14.4 3v4.6H19"/><path d="M9 11.5h7M9 14.6h7M9 17.7h4.5"/></symbol><symbol id="i-engrenage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.40 2.84 L13.60 2.84 L13.68 5.00 L15.76 5.86 L17.35 4.39 L19.61 6.65 L18.14 8.24 L19.00 10.32 L21.16 10.40 L21.16 13.60 L19.00 13.68 L18.14 15.76 L19.61 17.35 L17.35 19.61 L15.76 18.14 L13.68 19.00 L13.60 21.16 L10.40 21.16 L10.32 19.00 L8.24 18.14 L6.65 19.61 L4.39 17.35 L5.86 15.76 L5.00 13.68 L2.84 13.60 L2.84 10.40 L5.00 10.32 L5.86 8.24 L4.39 6.65 L6.65 4.39 L8.24 5.86 L10.32 5.00 Z"/><circle cx="12" cy="12" r="3.1"/></symbol><symbol id="i-ampoule" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2a6.1 6.1 0 0 0-3.6 11c.6.5.9 1.1.9 1.8v.8h5.4V16c0-.7.3-1.3.9-1.8A6.1 6.1 0 0 0 12 3.2z"/><path d="M9.6 19.6h4.8M10.6 22h2.8"/><path class="reflet" d="M8.6 8.4a3.6 3.6 0 0 1 2.1-2.4"/></symbol><symbol id="i-attention" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 21.6 20H2.4z"/><path d="M12 9.4v5.2"/><circle cx="12" cy="17.4" r=".55" fill="currentColor"/></symbol><symbol id="i-etoile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12.00,3.40 14.29,9.44 20.75,9.76 15.71,13.81 17.41,20.04 12.00,16.50 6.59,20.04 8.29,13.81 3.25,9.76 9.71,9.44"/></symbol><symbol id="i-crayon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.1-4.6L15.6 4.9a2.1 2.1 0 0 1 3 3L8.1 18.4z"/><path d="M13.9 6.6l3 3"/><path d="M5.1 15.4l3 3"/></symbol><symbol id="i-loupe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.3" cy="10.3" r="6.3"/><path d="M15 15l5.6 5.6"/><path class="reflet" d="M7.4 9.2a3.2 3.2 0 0 1 1.8-1.9"/></symbol><symbol id="i-cerveau" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.6C11 3.9 8.4 3.6 7.1 5.1 5.5 5 4.3 6.3 4.5 7.9 3.2 8.6 2.8 10.4 3.7 11.6c-1 1.3-.6 3.3.9 4 0 1.8 1.6 3.1 3.4 2.7 1 1.4 3.1 1.5 4 0"/><path d="M12 5.6c1-1.7 3.6-2 4.9-.5 1.6-.1 2.8 1.2 2.6 2.8 1.3.7 1.7 2.5.8 3.7 1 1.3.6 3.3-.9 4 0 1.8-1.6 3.1-3.4 2.7-1 1.4-3.1 1.5-4 0"/><path d="M12 5.6v12.7"/><path d="M7 9.3c1.3 0 2.4.8 2.6 2M17 9.3c-1.3 0-2.4.8-2.6 2M7.6 14.6c.9-.6 2.1-.6 2.9.2M16.4 14.6c-.9-.6-2.1-.6-2.9.2"/></symbol><symbol id="i-equerre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5V20h16.5z"/><path d="M7.6 16.4v-4.2l4.2 4.2z"/><path d="M4 7h2M4 10.5h2M4 14h1.4"/></symbol><symbol id="i-cible" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="4.4"/><circle cx="11" cy="13" r="1" fill="currentColor"/><path d="M11 13 20 4"/><path d="M17 3.6l-.2 3.6 3.6-.2"/></symbol>
+  <marker id="fl-p" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--profond)"/></marker>
+  <marker id="fl-t" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="var(--terracotta_texte)"/></marker>
+</defs></svg>
+
+<div id="cadre">
+<header><h1>Utiliser le rapporteur</h1><span class="chap">· Chapitre 5 : les angles</span><span class="pastille">6e</span></header>
+
+<section class="diapo" id="d0">
+  <div class="titre-diapo"><span class="ico" style="background:var(--ardoise)"><svg><use href="#i-loupe"/></svg></span>Je découvre mon rapporteur</div>
+  <div class="grille large"><div class="carte scene"><svg id="s0" viewBox="0 0 780 470" role="img" aria-label="Un rapporteur avec son centre, sa ligne du zéro et ses deux graduations."></svg></div>
+  <div class="liste" id="l0"></div></div>
+</section>
+
+<section class="diapo" id="d1">
+  <div class="titre-diapo"><span class="ico" style="background:var(--profond)"><svg><use href="#i-cle"/></svg></span>Je mesure un angle <span class="onglets" id="ex1"></span></div>
+  <div class="grille large"><div class="carte scene"><svg id="s1" viewBox="0 0 780 470" role="img" aria-label="Un angle AOB et un rapporteur que l'on place étape par étape pour le mesurer."></svg></div>
+  <div class="liste" id="l1"></div></div>
+</section>
+
+<section class="diapo" id="d2">
+  <div class="titre-diapo"><span class="ico" style="background:var(--profond)"><svg><use href="#i-equerre"/></svg></span>Je construis un angle <span class="onglets" id="ex2"></span></div>
+  <div class="grille large"><div class="carte scene"><svg id="s2" viewBox="0 0 780 470" role="img" aria-label="Construction d'un angle de mesure donnée avec le rapporteur, étape par étape."></svg></div>
+  <div class="liste" id="l2"></div></div>
+</section>
+
+<section class="diapo" id="d3">
+  <div class="titre-diapo"><span class="ico" style="background:var(--terracotta)"><svg><use href="#i-attention"/></svg></span>Trois erreurs : trouve ce qui ne va pas</div>
+  <div class="erreurs" id="erreurs"></div>
+</section>
+
+<section class="diapo" id="d4">
+  <div class="titre-diapo"><span class="ico" style="background:var(--marine)"><svg><use href="#i-crayon"/></svg></span>À toi de mesurer !</div>
+  <div class="grille large"><div class="carte scene"><svg id="s4" viewBox="0 0 780 470" role="img" aria-label="Un angle à mesurer en déplaçant et en tournant le rapporteur."></svg></div>
+    <div class="panneau">
+      <div class="score" id="score"></div>
+      <div class="enc astuce petit">Glisse le rapporteur pour le <b>déplacer</b>. Tire le <b>rond rouge</b> pour le <b>tourner</b>.</div>
+      <div class="rang"><button id="tg" aria-label="Tourner vers la gauche">↺ 1°</button><button id="td" aria-label="Tourner vers la droite">↻ 1°</button><button id="aide">Place-le pour moi</button></div>
+      <form class="rang" id="rep"><label for="val">Je lis :</label><input id="val" type="number" min="0" max="180" step="1" autocomplete="off"><span>°</span><button class="plein">Valider</button></form>
+      <div id="retour" aria-live="polite"></div>
+      <button id="nouveau">Nouvel angle ▶</button>
+    </div></div>
+</section>
+
+<section class="diapo" id="d5">
+  <div class="titre-diapo"><span class="ico" style="background:var(--marine)"><svg><use href="#i-etoile"/></svg></span>À retenir</div>
+  <div class="enc retenir"><div class="tete"><svg><use href="#i-etoile"/></svg>Mesurer un angle en 5 gestes</div>
+    <ol id="gestes">
+      <li class="apparait"><b>Je regarde</b> l'angle : aigu ou obtus ?</li>
+      <li class="apparait">Je place le <b>centre</b> du rapporteur sur le <b>sommet</b>.</li>
+      <li class="apparait">J'aligne la <b>ligne du zéro</b> sur un <b>côté</b>.</li>
+      <li class="apparait">Je pars du <b>0 posé sur ce côté</b> et je suis la <b>même graduation</b> jusqu'à l'autre côté.</li>
+      <li class="apparait"><b>Je vérifie :</b> un angle aigu mesure moins de 90°, un angle obtus plus de 90°.</li>
+    </ol></div>
+</section>
+
+<div id="consigne">Observe bien : où est le centre du rapporteur ?</div>
+<nav>
+  <button id="prec">◀ Précédent</button><button id="reinit" title="Réinitialiser (R)">↺ Réinitialiser</button>
+  <div class="points" id="points"></div>
+  <button id="infos" title="Fiche professeur" aria-label="Fiche professeur">ⓘ</button><button id="plein" title="Plein écran (F)" aria-label="Plein écran">⛶</button>
+  <button id="suiv" class="plein">Suivant ▶</button>
+</nav>
+</div>
+
+<dialog id="fiche-prof">
+  <h3>Fiche professeur : utiliser le rapporteur (brouillon)</h3>
+  <p><b>Objectif :</b> placer correctement un rapporteur, choisir la bonne graduation, mesurer puis construire un angle.</p>
+  <p><b>Programme :</b> cycle 3, BO n°16 du 17 avril 2025, classe de 6e, p. 23 du PDF : « Mesurer un angle », « Construire un angle de mesure donnée » [OBLIGATION]. Le rapporteur n'est pas utilisé au CM2 : il est introduit au collège (p. 18).</p>
+  <p><b>Prérequis :</b> sommet et côtés d'un angle, notation à trois lettres, angle aigu, droit, obtus.</p>
+  <p><b>Déroulé proposé (15 à 20 min) :</b> « Je découvre » (3 min), chaque élève montre le centre et la ligne du zéro sur son propre rapporteur. « Je mesure » (6 min) : exemple 1 commenté, puis faire annoncer chaque geste par la classe avant de cliquer. « Je construis » (3 min). « Trois erreurs » (3 min) : débat avant d'afficher l'explication. « À toi » : un élève au tableau, les autres sur ardoise.</p>
+  <p><b>Les quatre exemples :</b> 1. 50°, côté horizontal. 2. 120°, angle penché. 3. 40°, ouvert vers la gauche, on utilise l'autre graduation. 4. 73°, côtés trop courts à prolonger et lecture au degré près.</p>
+  <p><b>Vigilance :</b> la position des deux graduations change d'un rapporteur à l'autre. Il ne faut donc pas retenir « la graduation intérieure », mais « celle qui part de 0 sur mon côté ». Sur beaucoup de rapporteurs, le bord en plastique n'est pas la ligne du zéro. Dans « À toi », une réponse à 2° près est acceptée.</p>
+  <p><b>Touches :</b> ← → ou espace, R réinitialiser, F plein écran.</p>
+  <button onclick="this.closest('dialog').close()" class="plein">Fermer</button>
+</dialog>
+
+<script>
+"use strict";
+window.__ERREURS = [];
+addEventListener("error", e => window.__ERREURS.push(String(e.message)));
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const NS = "http://www.w3.org/2000/svg", rad = d => d * Math.PI / 180;
+function el(nom, att, parent, txt){ const e = document.createElementNS(NS, nom); for (const k in att) e.setAttribute(k, att[k]); if (txt !== undefined) e.textContent = txt; if (parent) parent.appendChild(e); return e; }
+function ajuster(){ const s = Math.min(innerWidth / 1280, innerHeight / 720); $("#cadre").style.transform = `translate(${-640 * s}px,${-360 * s}px) scale(${s})`; }
+addEventListener("resize", ajuster); ajuster();
+
+/* ---------- géométrie (angles en degrés, sens direct, axe des y vers le haut) ---------- */
+const O = {x: 390, y: 335}, R = 230, L = 300, BANDE = 26;
+const pol = (C, r, d) => ({x: C.x + r * Math.cos(rad(d)), y: C.y - r * Math.sin(rad(d))});
+const norm = d => ((d + 180) % 360 + 360) % 360 - 180;              // dans [-180 ; 180[
+const nature = a => a < 90 ? "aigu" : a === 90 ? "droit" : "obtus";
+/* lecture sur un rapporteur tourné de rho, dans la direction dir ; int : 0 à droite, ext : 0 à gauche */
+const lecture = (rho, dir, grad) => grad === "int" ? dir - rho : 180 - (dir - rho);
+const poseJuste = ex => ex.grad === "int" ? ex.d1 : ex.d1 + ex.a - 180;
+function secteur(C, r, d1, d2){ const A = pol(C, r, d1), B = pol(C, r, d2); return `M${C.x} ${C.y} L${A.x} ${A.y} A${r} ${r} 0 0 0 ${B.x} ${B.y} Z`; }
+function arcOuvert(C, r, de, a){ const A = pol(C, r, de), B = pol(C, r, a); return `M${A.x} ${A.y} A${r} ${r} 0 0 ${a > de ? 0 : 1} ${B.x} ${B.y}`; }
+
+/* ---------- dessin du rapporteur (centre = origine du groupe) ---------- */
+function creerRapporteur(svg){
+  const g = el("g", {class: "rap"}, svg), Z = {x: 0, y: 0};
+  el("path", {d: `M${-R} ${BANDE} L${-R} 0 A${R} ${R} 0 0 1 ${R} 0 L${R} ${BANDE} Z`, fill: "rgba(236,231,205,.35)", stroke: "var(--bleugris)", "stroke-width": 2.5}, g);
+  for (let d = 0; d <= 180; d++){
+    const l = d % 10 === 0 ? 17 : d % 5 === 0 ? 12 : 7, A = pol(Z, R, d), B = pol(Z, R - l, d);
+    el("line", {x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: "var(--ardoise)", "stroke-width": d % 10 ? 1 : 2}, g);
+    if (d % 10 === 0){
+      const E = pol(Z, R - 31, d), I = pol(Z, R - 57, d);
+      const t1 = el("text", {x: E.x, y: E.y, class: "ext", "font-size": 16, "text-anchor": "middle", "dominant-baseline": "central", fill: "var(--profond)", transform: `rotate(${90 - d} ${E.x} ${E.y})`}, g, 180 - d);
+      const t2 = el("text", {x: I.x, y: I.y, class: "int", "font-size": 13, "text-anchor": "middle", "dominant-baseline": "central", fill: "var(--terracotta_texte)", transform: `rotate(${90 - d} ${I.x} ${I.y})`}, g, d);
+      t1.setAttribute("font-weight", "bold"); t2.setAttribute("font-weight", "bold");
+    }
+  }
+  el("line", {x1: -R, y1: 0, x2: R, y2: 0, stroke: "var(--ardoise)", "stroke-width": 2}, g);
+  el("line", {x1: 0, y1: -14, x2: 0, y2: 14, stroke: "var(--ardoise)", "stroke-width": 2}, g);
+  el("circle", {r: 5, fill: "none", stroke: "var(--ardoise)", "stroke-width": 2}, g);
+  return g;
+}
+function poser(g, x, y, rho, vis = 1){ g.style.transform = `translate(${x}px,${y}px) rotate(${-rho}deg)`; g.style.opacity = vis; }
+
+function dessinAngle(c, ex, long = L, arc = true){
+  if (arc) el("path", {d: secteur(O, 48, ex.d1, ex.d1 + ex.a), fill: "var(--fond_definition)", stroke: "var(--terracotta)", "stroke-width": 4}, c);
+  [[ex.d1, "A"], [ex.d1 + ex.a, "B"]].forEach(([d, n]) => cote(c, d, long, n));
+  el("circle", {cx: O.x, cy: O.y, r: 5, fill: "var(--marine)"}, c);
+  const S = pol(O, 30, ex.d1 + ex.a / 2 + 180); el("text", {x: S.x, y: S.y + 9, "font-size": 26, "font-weight": "bold", "text-anchor": "middle", fill: "var(--nuit)"}, c, "O");
+}
+function cote(c, d, long, nom){
+  const P = pol(O, long, d), T = pol(O, long - 12, d), N = {x: T.x + 22 * Math.sin(rad(d)) * (nom === "A" ? 1 : -1), y: T.y + 22 * Math.cos(rad(d)) * (nom === "A" ? 1 : -1)};
+  el("line", {x1: O.x, y1: O.y, x2: P.x, y2: P.y, stroke: "var(--marine)", "stroke-width": 4.5, "stroke-linecap": "round"}, c);
+  el("text", {x: N.x, y: N.y + 8, "font-size": 26, "text-anchor": "middle", fill: "var(--nuit)"}, c, nom);
+}
+function fleche(c, grad, de, a, anime = true){
+  const r = grad === "int" ? R - 82 : R + 15, p = el("path", {d: arcOuvert(O, r, de, a), fill: "none", stroke: grad === "int" ? "var(--terracotta_texte)" : "var(--profond)", "stroke-width": 6, "stroke-linecap": "round"}, c);
+  const fin = () => p.setAttribute("marker-end", grad === "int" ? "url(#fl-t)" : "url(#fl-p)");
+  if (!anime) return fin();
+  const n = p.getTotalLength(); p.style.strokeDasharray = n; p.style.strokeDashoffset = n;
+  p.getBoundingClientRect(); p.style.transition = "stroke-dashoffset 1.4s ease"; p.style.strokeDashoffset = 0; setTimeout(() => { p.style.strokeDasharray = ""; fin(); }, 1450);
+}
+function rond(c, P, r = 15){ el("circle", {cx: P.x, cy: P.y, r, class: "pulse", fill: "none", stroke: "var(--terracotta)", "stroke-width": 5}, c); }
+function listeEtapes(id, textes, k){
+  $(id).innerHTML = textes.map((t, i) => `<div class="geste ${i < k ? "vu" : ""} ${i === k - 1 ? "actif" : ""}"><span>${i + 1}</span><div>${t}</div></div>`).join("");
+}
+function couches(sel){ const s = $(sel), bas = el("g", {}, s), rap = creerRapporteur(s), haut = el("g", {"pointer-events": "none"}, s); return {bas, rap, haut, vider(){ bas.innerHTML = ""; haut.innerHTML = ""; }}; }
+
+/* ---------- 1. découvrir ---------- */
+const S0 = couches("#s0"); poser(S0.rap, O.x, O.y, 0);
+const T0 = ["Le <b>centre</b> : c'est lui qui va sur le sommet de l'angle.",
+  "La <b>ligne du zéro</b> : elle relie les deux 0. Ce n'est pas le bord en plastique !",
+  "Une graduation part du <b>0 de gauche</b> et va jusqu'à 180.",
+  "L'autre graduation part du <b>0 de droite</b> et va jusqu'à 180.",
+  "Entre deux petits traits, il y a <b>1 degré</b> (1°)."];
+function rendu0(k){
+  S0.vider(); listeEtapes("#l0", T0, k);
+  if (k === 1) rond(S0.haut, O, 20);
+  if (k === 2) el("line", {x1: O.x - R, y1: O.y, x2: O.x + R, y2: O.y, stroke: "var(--terracotta)", "stroke-width": 7, class: "pulse"}, S0.haut);
+  if (k === 3) fleche(S0.haut, "ext", 180, 2);
+  if (k === 4) fleche(S0.haut, "int", 0, 178);
+  if (k === 5) { const A = pol(O, R + 8, 60), B = pol(O, R + 8, 70); el("path", {d: `M${A.x} ${A.y} A${R + 8} ${R + 8} 0 0 0 ${B.x} ${B.y}`, fill: "none", stroke: "var(--terracotta)", "stroke-width": 7}, S0.haut);
+    const T = pol(O, R + 34, 62); el("text", {x: T.x, y: T.y, "font-size": 24, "font-weight": "bold", fill: "var(--terracotta_texte)"}, S0.haut, "10 petits traits = 10°"); }
+}
+
+/* ---------- 2. mesurer ---------- */
+const EX = [{d1: 0, a: 50, grad: "int"}, {d1: 15, a: 120, grad: "int"}, {d1: 130, a: 40, grad: "ext"}, {d1: -10, a: 73, grad: "int", court: 130}];
+let e1 = 0;
+const S1 = couches("#s1");
+const gestes1 = ex => ["regarder", ...(ex.court ? ["prolonger"] : []), "centre", "zero", "suivre", "lire", "verifier"];
+function texte1(g, ex){
+  const n = nature(ex.a), dep = ex.grad === "int" ? ["[OA)", "[OB)"] : ["[OB)", "[OA)"];
+  return {regarder: `<b>Je regarde :</b> il est plus ${ex.a < 90 ? "petit" : "grand"} qu'un angle droit, donc il est <b>${n}</b>.`,
+    prolonger: "<b>Je prolonge</b> les côtés à la règle : ils sont trop courts.",
+    centre: "Je place le <b>centre</b> sur le <b>sommet O</b>.",
+    zero: `Je tourne pour aligner la <b>ligne du zéro</b> sur le côté <b>${dep[0]}</b>.`,
+    suivre: `Je pars du <b>0 posé sur ${dep[0]}</b> et je suis cette graduation.`,
+    lire: `Le côté ${dep[1]} passe par <b>${ex.a}</b> : l'angle mesure <b>${ex.a}°</b>.`,
+    verifier: `<b>Je vérifie :</b> ${ex.a}° est ${ex.a < 90 ? "inférieur" : "supérieur"} à 90° et l'angle est ${n}. C'est cohérent !`}[g];
+}
+function rendu1(k){
+  const ex = EX[e1], gs = gestes1(ex), fait = g => gs.includes(g) && k > gs.indexOf(g), actif = g => k - 1 === gs.indexOf(g);
+  S1.vider(); listeEtapes("#l1", gs.map(g => texte1(g, ex)), k);
+  dessinAngle(S1.bas, ex, ex.court && !fait("prolonger") ? ex.court : L);
+  if (ex.court && fait("prolonger")) [ex.d1, ex.d1 + ex.a].forEach(d => { const A = pol(O, ex.court, d), B = pol(O, L, d); el("line", {x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: "var(--terracotta)", "stroke-width": 4.5}, S1.bas); });
+  if (actif("regarder")) { const P = pol(O, 190, ex.d1 + 90); el("line", {x1: O.x, y1: O.y, x2: P.x, y2: P.y, stroke: "var(--ocre)", "stroke-width": 4, "stroke-dasharray": "10 8"}, S1.haut);
+    const u = pol(O, 26, ex.d1), v = pol(O, 26, ex.d1 + 90); el("path", {d: `M${u.x} ${u.y} L${u.x + v.x - O.x} ${u.y + v.y - O.y} L${v.x} ${v.y}`, fill: "none", stroke: "var(--ocre)", "stroke-width": 4}, S1.haut);
+    const t = pol(O, 212, ex.d1 + 90); el("text", {x: t.x, y: t.y, "font-size": 21, "font-weight": "bold", "text-anchor": "middle", fill: "var(--ocre_texte)"}, S1.haut, "angle droit"); }
+  const rho = poseJuste(ex);
+  if (fait("zero")) poser(S1.rap, O.x, O.y, rho); else if (fait("centre")) poser(S1.rap, O.x, O.y, rho - 25); else poser(S1.rap, 640, 560, rho - 25, 0);
+  if (actif("centre")) rond(S1.haut, O, 18);
+  const z = ex.grad === "int" ? ex.d1 : ex.d1 + ex.a, autre = ex.grad === "int" ? ex.d1 + ex.a : ex.d1;
+  if (actif("zero")) { const A = pol(O, R, z); el("line", {x1: O.x, y1: O.y, x2: A.x, y2: A.y, stroke: "var(--terracotta)", "stroke-width": 7, class: "pulse"}, S1.haut); }
+  if (fait("suivre")) { rond(S1.haut, pol(O, ex.grad === "int" ? R - 57 : R - 31, z), 15); fleche(S1.haut, ex.grad, z, autre, actif("suivre")); }
+  if (fait("lire")) { el("circle", {cx: pol(O, R, autre).x, cy: pol(O, R, autre).y, r: 8, fill: "var(--terracotta)"}, S1.haut);
+    const T = pol(O, 96, ex.d1 + ex.a / 2); el("text", {x: T.x, y: T.y + 11, "font-size": 34, "font-weight": "bold", "text-anchor": "middle", fill: "var(--nuit)", stroke: "#fff", "stroke-width": 6, "paint-order": "stroke", class: "mesure1"}, S1.haut, ex.a + "°"); }
+}
+
+/* ---------- 3. construire ---------- */
+const CO = [65, 130]; let e2 = 0;
+const S2 = couches("#s2");
+function rendu2(k){
+  const a = CO[e2]; S2.vider();
+  listeEtapes("#l2", ["Je trace une <b>demi-droite [OA)</b>.", "Je place le <b>centre</b> sur le point <b>O</b>.", "J'aligne la <b>ligne du zéro</b> sur <b>[OA)</b>.",
+    `Je pars du <b>0 posé sur [OA)</b>, je vais jusqu'à <b>${a}</b> et je fais un <b>petit repère</b>.`, "J'enlève le rapporteur.", `Je trace la demi-droite <b>[OB)</b> qui passe par le repère.`,
+    `<b>Je vérifie :</b> ${a}° est ${a < 90 ? "inférieur" : "supérieur"} à 90°, mon angle est bien ${nature(a)}.`], k);
+  if (k >= 1) { cote(S2.bas, 0, L, "A"); el("circle", {cx: O.x, cy: O.y, r: 5, fill: "var(--marine)"}, S2.bas); el("text", {x: O.x - 14, y: O.y + 34, "font-size": 26, "font-weight": "bold", "text-anchor": "middle", fill: "var(--nuit)"}, S2.bas, "O"); }
+  poser(S2.rap, k < 2 ? 640 : O.x, k < 2 ? 560 : O.y, k < 3 ? -20 : 0, k >= 2 && k < 5 ? 1 : 0);
+  if (k === 2) rond(S2.haut, O, 18);
+  if (k === 3) el("line", {x1: O.x, y1: O.y, x2: O.x + R, y2: O.y, stroke: "var(--terracotta)", "stroke-width": 7, class: "pulse"}, S2.haut);
+  if (k === 4) { rond(S2.haut, pol(O, R - 57, 0), 15); fleche(S2.haut, "int", 0, a); }
+  if (k >= 4) { const A = pol(O, R - 3, a), B = pol(O, R + 14, a); el("line", {x1: A.x, y1: A.y, x2: B.x, y2: B.y, stroke: "var(--terracotta)", "stroke-width": 7}, S2.haut); }
+  if (k >= 6) { cote(S2.bas, a, L, "B"); el("path", {d: secteur(O, 48, 0, a), fill: "var(--fond_definition)", stroke: "var(--terracotta)", "stroke-width": 4}, S2.bas);
+    const T = pol(O, 92, a / 2); el("text", {x: T.x, y: T.y + 10, "font-size": 32, "font-weight": "bold", "text-anchor": "middle", fill: "var(--nuit)"}, S2.bas, a + "°"); }
+}
+
+/* ---------- 4. erreurs ---------- */
+const ER = [{t: "Le <b>bord en plastique</b> est posé sur le côté. Il faut y mettre la <b>ligne du zéro</b>, et le <b>centre</b> sur le sommet.", dy: -BANDE, rho: 0},
+  {t: "Le centre est bien placé, mais la <b>ligne du zéro</b> n'est pas sur un <b>côté</b> : il faut <b>tourner</b> le rapporteur.", dy: 0, rho: 18},
+  {t: "L'élève a lu <b>130°</b> sur la mauvaise graduation. L'angle est <b>aigu</b> : c'est <b>50°</b>.", dy: 0, rho: 0, lu: "130° ?"}];
+$("#erreurs").innerHTML = ER.map((_, i) => `<div class="carte"><div class="num">Erreur ${i + 1}</div><svg id="er${i}" viewBox="60 40 660 400" role="img" aria-label="Rapporteur mal utilisé, erreur ${i + 1}"></svg><div class="enc attention expl apparait"></div></div>`).join("");
+const SE = ER.map((e, i) => { const c = couches("#er" + i); dessinAngle(c.bas, {d1: 0, a: 50}); c.rap.style.transition = "none"; poser(c.rap, O.x, O.y + e.dy, e.rho);
+  if (e.lu) { const T = pol(O, R + 48, 72); el("text", {x: T.x, y: T.y + 4, "font-size": 38, "font-weight": "bold", "text-anchor": "middle", fill: "var(--terracotta_texte)"}, c.haut, e.lu); } return c; });
+function rendu3(k){ $$("#erreurs .expl").forEach((x, i) => { x.innerHTML = ER[i].t; x.classList.toggle("vu", i < k); }); }
+
+/* ---------- 5. à toi ---------- */
+const S4 = couches("#s4"), poignee = el("circle", {cx: 0, cy: -R - 2, r: 17, fill: "var(--terracotta)", stroke: "#fff", "stroke-width": 4, id: "poignee"}, S4.rap);
+S4.rap.style.transition = "none"; S4.rap.style.cursor = "grab";
+let cur, pos, score = 0, total = 0, repondu = false;
+const tirer = () => { let a; do { a = 20 + Math.floor(Math.random() * 141); } while (Math.abs(a - 90) < 6); return {a, d1: -15 + Math.floor(Math.random() * (211 - a))}; };
+const centreOK = () => Math.hypot(pos.x - O.x, pos.y - O.y) < 1;
+const zeroOK = () => [cur.d1, cur.d1 + cur.a - 180].some(z => Math.abs(norm(pos.rho - z)) < .5);
+function aimanter(){ if (Math.hypot(pos.x - O.x, pos.y - O.y) < 16) { pos.x = O.x; pos.y = O.y; for (const z of [cur.d1, cur.d1 + cur.a - 180]) if (Math.abs(norm(pos.rho - z)) < 3) pos.rho = z; } }
+function dessin4(){ poser(S4.rap, pos.x, pos.y, pos.rho); S4.haut.innerHTML = "";
+  if (centreOK()) el("circle", {cx: O.x, cy: O.y, r: 12, fill: "none", stroke: "var(--profond)", "stroke-width": 4}, S4.haut);
+  if (repondu) { const T = pol(O, 92, cur.d1 + cur.a / 2); el("text", {x: T.x, y: T.y + 10, "font-size": 32, "font-weight": "bold", "text-anchor": "middle", fill: "var(--nuit)", stroke: "#fff", "stroke-width": 6, "paint-order": "stroke"}, S4.haut, cur.a + "°"); } }
+function nouvel(){ cur = tirer(); pos = {x: 250, y: 420, rho: 0}; repondu = false; S4.vider(); dessinAngle(S4.bas, cur); $("#val").value = ""; $("#retour").innerHTML = ""; $("#score").textContent = `Angles réussis : ${score} / ${total}`; dessin4(); }
+function diagnostic(rep, a, c, z){
+  if (Math.abs(rep - a) <= 2) return "juste";
+  if (Math.abs(rep - (180 - a)) <= 2) return "graduation";
+  if (!c) return "centre"; if (!z) return "zero"; return "lecture";
+}
+const MSG = {juste: a => `<b class="ok">✓ Bravo !</b> L'angle mesure ${a}°.`, graduation: a => `<b class="non">Attention à la graduation.</b> L'angle est ${nature(a)} : pars du 0 posé sur le côté.`,
+  centre: () => `<b class="non">Pas encore.</b> Place d'abord le centre sur le sommet O.`, zero: () => `<b class="non">Pas encore.</b> Aligne la ligne du zéro sur un côté.`,
+  lecture: () => `<b class="non">Presque !</b> Le rapporteur est bien placé. Relis : 1 petit trait = 1°.`};
+$("#rep").addEventListener("submit", ev => { ev.preventDefault(); const v = $("#val").value; if (v === "" || repondu) return;
+  const d = diagnostic(+v, cur.a, centreOK(), zeroOK()); if (d === "juste") { score++; total++; repondu = true; $("#score").textContent = `Angles réussis : ${score} / ${total}`; dessin4(); }
+  $("#retour").innerHTML = MSG[d](cur.a); });
+$("#nouveau").onclick = () => { if (!repondu) total++; nouvel(); };
+$("#aide").onclick = () => { pos = {x: O.x, y: O.y, rho: cur.d1}; if (cur.d1 > 60) pos.rho = cur.d1 + cur.a - 180; dessin4(); };
+$("#tg").onclick = () => { pos.rho += 1; dessin4(); }; $("#td").onclick = () => { pos.rho -= 1; dessin4(); };
+(() => { const svg = $("#s4"); let mode = null, dec;
+  const P = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
+  S4.rap.addEventListener("pointerdown", e => { const p = P(e); mode = e.target === poignee ? "tourne" : "bouge"; dec = {x: p.x - pos.x, y: p.y - pos.y}; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+  svg.addEventListener("pointermove", e => { if (!mode) return; const p = P(e);
+    if (mode === "bouge") { pos.x = Math.max(40, Math.min(740, p.x - dec.x)); pos.y = Math.max(60, Math.min(450, p.y - dec.y)); }
+    else pos.rho = norm(Math.round(Math.atan2(pos.y - p.y, p.x - pos.x) * 180 / Math.PI) - 90);
+    aimanter(); dessin4(); });
+  ["pointerup", "pointercancel"].forEach(t => svg.addEventListener(t, () => mode = null));
+})();
+function rendu4(){ dessin4(); }
+function rendu5(k){ $$("#gestes li").forEach((x, i) => x.classList.toggle("vu", i < k)); }
+
+/* ---------- navigation ---------- */
+const diapos = $$(".diapo"), RENDU = [rendu0, rendu1, rendu2, rendu3, rendu4, rendu5];
+const ETAPES = [() => 5, () => gestes1(EX[e1]).length, () => 7, () => 3, () => 0, () => 5];
+const CONSIGNES = ["Montre chaque élément sur ton propre rapporteur.", "Avant chaque clic : quel est le geste suivant ?", "Fais la même construction sur ton cahier.", "Cherche l'erreur avant d'afficher l'explication.", "Mesure l'angle, puis écris ta réponse.", "Répète les 5 gestes sans regarder."];
+let n = 0, etape = 0;
+diapos.forEach(() => $("#points").appendChild(document.createElement("span")));
+function onglets(id, noms, i, f){ $(id).innerHTML = ""; noms.forEach((t, j) => { const b = document.createElement("button"); b.textContent = t; b.className = j === i ? "plein" : ""; b.onclick = () => { f(j); etape = 0; afficher(); }; $(id).appendChild(b); }); }
+function afficher(){
+  diapos.forEach((d, i) => { d.classList.toggle("active", i === n); d.classList.toggle("avant", i < n); d.inert = i !== n; });
+  [...$("#points").children].forEach((s, i) => s.classList.toggle("on", i === n));
+  onglets("#ex1", EX.map((_, i) => "Exemple " + (i + 1)), e1, j => e1 = j); onglets("#ex2", CO.map(a => a + "°"), e2, j => e2 = j);
+  $("#consigne").textContent = CONSIGNES[n]; $("#prec").disabled = n === 0 && etape === 0; $("#suiv").disabled = n === 5 && etape >= 5; RENDU[n](etape);
+}
+function suivant(){ if (etape < ETAPES[n]()) etape++; else if (n < 5) { n++; etape = 0; } afficher(); }
+function precedent(){ if (etape > 0) etape--; else if (n > 0) { n--; etape = ETAPES[n](); } afficher(); }
+function reinitialiser(){ n = etape = e1 = e2 = score = total = 0; nouvel(); afficher(); }
+$("#suiv").onclick = suivant; $("#prec").onclick = precedent; $("#reinit").onclick = reinitialiser;
+$("#infos").onclick = () => $("#fiche-prof").showModal();
+$("#plein").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+addEventListener("keydown", e => { if ($("#fiche-prof").open || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight" || (e.key === " " && e.target.tagName !== "BUTTON")) { e.preventDefault(); suivant(); } else if (e.key === "ArrowLeft") precedent();
+  else if (e.key.toLowerCase() === "r") reinitialiser(); else if (e.key.toLowerCase() === "f") $("#plein").click(); });
+
+/* ---------- autotests ---------- */
+window.AUTOTEST = function(){
+  const res = [], test = (nom, f) => { let ok = false; try { ok = !!f(); } catch (e) {} res.push({nom, ok}); };
+  const dedans = P => P.x >= 5 && P.x <= 775 && P.y >= 5 && P.y <= 465;
+  test("exemples : 0 sur un côté et mesure exacte sur l'autre", () => EX.every(ex => { const r = poseJuste(ex), z = ex.grad === "int" ? ex.d1 : ex.d1 + ex.a, o = ex.grad === "int" ? ex.d1 + ex.a : ex.d1; return lecture(r, z, ex.grad) === 0 && lecture(r, o, ex.grad) === ex.a; }));
+  test("les deux graduations ont pour somme 180", () => { for (let d = 0; d <= 180; d++) if (lecture(0, d, "int") + lecture(0, d, "ext") !== 180) return false; return true; });
+  test("étiquettes dessinées au bon endroit", () => [...S1.rap.querySelectorAll("text.int")].every(t => Math.abs(Math.atan2(-t.getAttribute("y"), +t.getAttribute("x")) * 180 / Math.PI - +t.textContent) < .01) && [...S1.rap.querySelectorAll("text.ext")].every(t => Math.abs(180 - Math.atan2(-t.getAttribute("y"), +t.getAttribute("x")) * 180 / Math.PI - +t.textContent) < .01));
+  test("exemples dans le cadre", () => EX.every(ex => dedans(pol(O, L, ex.d1)) && dedans(pol(O, L, ex.d1 + ex.a))));
+  test("500 angles tirés : entre 20 et 160, pas ambigus, dans le cadre", () => { for (let i = 0; i < 500; i++) { const t = tirer(); if (t.a < 20 || t.a > 160 || Math.abs(t.a - 90) < 6 || !dedans(pol(O, L, t.d1)) || !dedans(pol(O, L, t.d1 + t.a))) return false; } return true; });
+  test("diagnostic des réponses", () => diagnostic(50, 50, 1, 1) === "juste" && diagnostic(130, 50, 1, 1) === "graduation" && diagnostic(70, 50, 0, 0) === "centre" && diagnostic(70, 50, 1, 0) === "zero" && diagnostic(55, 50, 1, 1) === "lecture");
+  test("mesure cachée avant l'étape « lire »", () => { const s = [n, etape, e1]; let ok = true; EX.forEach((ex, i) => { e1 = i; const k = gestes1(ex).indexOf("lire"); rendu1(k); ok = ok && !$("#s1 .mesure1"); rendu1(k + 1); ok = ok && $("#s1 .mesure1").textContent === ex.a + "°"; }); [n, etape, e1] = s; afficher(); return ok; });
+  return {reussis: res.filter(r => r.ok).length, total: res.length, echecs: res.filter(r => !r.ok).map(r => r.nom)};
+};
+nouvel(); afficher();
+</script>
+</body>
+</html>

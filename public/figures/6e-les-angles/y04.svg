@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Quatre angles a, b, c et d, avec des côtés de longueurs différentes">
+<title>Quatre angles a, b, c et d, avec des côtés de longueurs différentes</title>
+<line x1="20.0" y1="120.0" x2="170.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="20.0" y1="120.0" x2="155.9" y2="56.6" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M20.0 120.0 L38.0 120.0 A18 18 0 0 0 36.3 112.4 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M38.0 120.0 A18 18 0 0 0 36.3 112.4" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="20.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">a</text>
+<line x1="210.0" y1="120.0" x2="255.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="210.0" y1="120.0" x2="229.0" y2="79.2" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M210.0 120.0 L228.0 120.0 A18 18 0 0 0 217.6 103.7 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M228.0 120.0 A18 18 0 0 0 217.6 103.7" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="210.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">b</text>
+<line x1="330.0" y1="120.0" x2="386.4" y2="99.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="330.0" y1="120.0" x2="273.6" y2="99.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M330.0 120.0 L346.9 113.8 A18 18 0 0 0 313.1 113.8 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M346.9 113.8 A18 18 0 0 0 313.1 113.8" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="330.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">c</text>
+<line x1="460.0" y1="120.0" x2="528.9" y2="107.8" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="460.0" y1="120.0" x2="509.5" y2="70.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M460.0 120.0 L477.7 116.9 A18 18 0 0 0 472.7 107.3 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M477.7 116.9 A18 18 0 0 0 472.7 107.3" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="460.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">d</text>
+</svg>

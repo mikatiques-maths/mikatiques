@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouvrir un angle</title>
+<meta name="niveau" content="6e (programme cycle 3, BO du 17 avril 2025) — introduction du chapitre « Les angles »">
+<meta name="objectif" content="Construire une image juste de l'angle : deux demi-droites de même origine et la portion de plan qu'elles délimitent ; l'angle est une ouverture qui ne dépend ni de la longueur des côtés ni de la taille de l'arc.">
+<style>
+/* === KIT ANIMATION v1 : CSS === */
+:root{
+  --fond:#ffffff; --panneau:#f3f5f9; --texte:#1c2333; --secondaire:#566074; --bord:#d3d9e3; --grille:#e6eaf0;
+  --bleu:#2563c9; --rouge:#cf3b3b; --vert:#228a4e; --orange:#d9790f; --violet:#7a45c4; --gris:#8a93a3;
+  --bleu-clair:#dce8fb; --rouge-clair:#fbe1e1; --vert-clair:#dcf2e5; --orange-clair:#fdebd3; --violet-clair:#ebe1f8;
+  --echelle:1; --rayon:10px;
+}
+*{box-sizing:border-box}
+html{font-size:calc(var(--echelle) * clamp(15px, 0.55vw + 10px, 22px))}
+body{margin:0;background:var(--fond);color:var(--texte);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.35;min-height:100vh;display:flex;flex-direction:column}
+.entete{display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:2px solid var(--bord);flex-wrap:wrap}
+.entete h1{font-size:1.45rem;margin:0;flex:1 1 auto}
+.entete .sous-titre{margin:0;color:var(--secondaire);font-size:.95rem;flex-basis:100%;order:3}
+.outils-entete{display:flex;gap:.4rem;flex-wrap:wrap}
+.zone{flex:1 1 auto;display:flex;gap:1rem;padding:1rem;min-height:0}
+.scene{flex:1 1 auto;min-width:0;display:flex;align-items:center;justify-content:center;background:var(--fond);border:1px solid var(--bord);border-radius:var(--rayon);padding:.4rem}
+.scene svg{width:100%;height:auto;max-height:calc(100vh - 13rem);display:block;user-select:none;-webkit-user-select:none}
+.commandes{flex:0 0 19rem;display:flex;flex-direction:column;gap:.8rem;background:var(--panneau);border-radius:var(--rayon);padding:.9rem;overflow:auto}
+.commandes h2{font-size:1.05rem;margin:.2rem 0 0;color:var(--secondaire);text-transform:uppercase;letter-spacing:.04em}
+.consigne{padding:.7rem 1rem;border-top:2px solid var(--bord);font-size:1.15rem;background:var(--panneau)}
+.consigne:empty{display:none}
+.btn{font:inherit;font-size:1rem;padding:.45rem .8rem;border-radius:8px;border:2px solid var(--bord);background:#fff;color:var(--texte);cursor:pointer;min-height:2.4rem}
+.btn:hover{border-color:var(--bleu)}
+.btn:focus-visible,.deplacable:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.btn.principal{background:var(--bleu);border-color:var(--bleu);color:#fff;font-weight:600}
+.btn.actif{background:var(--bleu-clair);border-color:var(--bleu)}
+.btn:disabled{opacity:.4;cursor:default}
+.barre,.etapes{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+.etape-info{flex-basis:100%;font-weight:600;font-size:1rem}
+.curseur{display:flex;flex-direction:column;gap:.2rem}
+.curseur label{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:1.05rem}
+.curseur output{font-weight:700;font-variant-numeric:tabular-nums;font-size:1.2rem}
+.curseur input[type=range]{width:100%;height:2rem;accent-color:var(--bleu);cursor:pointer}
+.case{display:flex;gap:.5rem;align-items:center;font-size:1.05rem;cursor:pointer}
+.case input{width:1.3rem;height:1.3rem;accent-color:var(--bleu)}
+.encart{background:#fff;border:1px solid var(--bord);border-radius:8px;padding:.6rem .7rem;font-size:1.05rem}
+.grand{font-size:1.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.note{font-size:.85rem;color:var(--secondaire)}
+.bleu{color:var(--bleu)}.rouge{color:var(--rouge)}.vert{color:var(--vert)}.orange{color:var(--orange)}.violet{color:var(--violet)}
+dialog.fiche{max-width:min(48rem,92vw);border:none;border-radius:var(--rayon);padding:1.2rem 1.4rem;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:1rem}
+dialog.fiche::backdrop{background:rgba(20,25,40,.45)}
+dialog.fiche h2{margin-top:0}
+dialog.fiche h3{margin:.9rem 0 .3rem;font-size:1.05rem}
+/* SVG */
+svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.axe{stroke:var(--texte);stroke-width:2}
+.grille{stroke:var(--grille);stroke-width:1}
+.graduation{stroke:var(--texte);stroke-width:2}
+.etiquette{fill:var(--secondaire);font-size:20px}
+.deplacable{cursor:grab}
+.deplacable.saisi{cursor:grabbing}
+.cache{display:none !important}
+#panneau-autotest{position:fixed;right:1rem;bottom:1rem;max-width:30rem;max-height:60vh;overflow:auto;background:#fff;border:2px solid var(--texte);border-radius:8px;padding:.6rem .8rem;font-size:.85rem;z-index:50}
+@media (max-width:900px){.zone{flex-direction:column}.commandes{flex-basis:auto}.scene svg{max-height:none}}
+@media print{.outils-entete,.commandes .barre,.commandes .etapes,.commandes .curseur input,.btn,#panneau-autotest{display:none !important}.zone{display:block}.commandes{background:none;padding:0}body{min-height:0}}
+/* === FIN KIT CSS === */
+
+/* --- Styles propres à cette animation --- */
+.valeur-angle{font-size:1.8rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums}
+.nature{font-size:1.4rem;font-weight:700;text-align:center;color:var(--violet)}
+.arcs{display:flex;gap:.4rem}.arcs .btn{flex:1}
+/* la portion de plan est illimitée : on la laisse remplir tout le cadre de la scène */
+.scene{overflow:hidden;position:relative}
+#scene{overflow:visible}
+</style>
+</head>
+<body>
+<header class="entete">
+  <h1>Qu'est-ce qu'un angle ?</h1>
+  <div class="outils-entete" id="outils-entete"></div>
+  <p class="sous-titre">Une demi-droite reste fixe, l'autre tourne autour de leur origine commune.</p>
+</header>
+<main class="zone">
+  <section class="scene"><svg id="scene" viewBox="0 0 1000 640" role="img" aria-label="Deux demi-droites de même origine O ; la demi-droite [Oy) tourne et la portion de plan entre les deux est coloriée"></svg></section>
+  <aside class="commandes" id="commandes"></aside>
+</main>
+<footer class="consigne" id="consigne"></footer>
+
+<dialog class="fiche" id="fiche-prof">
+  <h2>Fiche professeur — Introduire la notion d'angle</h2>
+  <h3>Objectif</h3>
+  <p>Avant de distribuer la leçon : donner une <strong>image juste</strong> de l'angle (deux demi-droites de même origine + la portion de plan qu'elles délimitent) et casser deux conceptions fausses très fréquentes : « un angle est plus grand si ses côtés sont plus longs » et « … si l'arc dessiné est plus grand ».</p>
+  <h3>Niveau et programme</h3>
+  <p>6e — programme du cycle 3 (BO n°16 du 17 avril 2025), partie « Angles » : « Connaître et utiliser les angles ainsi que le lexique et les notations qui s'y rapportent » [OBLIGATION]. Acquis du CM : comparer des angles (angles saillants), le degré introduit en CM2 à partir de l'angle droit. Prérequis 6e : demi-droite [Ox) (chapitre 2).</p>
+  <h3>Déroulé proposé (10 min, avant la leçon)</h3>
+  <ol>
+    <li><strong>Manipulation</strong> (si possible) : deux bandes de carton et une attache parisienne par élève ; « ouvrez un peu, plus, encore plus… jusqu'où ? »</li>
+    <li><strong>Étape 1</strong> : deux demi-droites de même origine. Faire nommer : origine commune → sommet ; demi-droites → côtés.</li>
+    <li><strong>Étape 2</strong> : la portion de plan coloriée = l'angle. Faire remarquer qu'elle continue au-delà de la figure (elle n'est pas « limitée » par la longueur des traits).</li>
+    <li><strong>Étape 3</strong> : Lecture (ou déplacer le point rouge au bout de [Oy)) : l'angle s'ouvre. Faire dire avec leurs mots : fermé, un peu ouvert, « comme le coin d'une feuille », « tout plat », un tour complet. Afficher ensuite la nature si on veut annoncer le vocabulaire.</li>
+    <li><strong>Étape 4</strong> : curseur « longueur des côtés » et boutons « petit arc / grand arc » : l'angle ne change pas. Faire formuler : « un angle, c'est une ouverture ».</li>
+    <li>Distribuer la leçon : la définition résume ce qu'on vient de voir.</li>
+  </ol>
+  <h3>Points de vigilance mathématique</h3>
+  <ul>
+    <li>La portion de plan est <strong>illimitée</strong> : elle est coloriée jusqu'au bord de l'écran, quelle que soit la longueur des côtés.</li>
+    <li>Au-delà de 180°, la portion coloriée est un angle <strong>rentrant</strong> (non exigible en 6e) : les deux mêmes demi-droites délimitent aussi un angle saillant (l'autre portion). L'animation affiche alors « plus grand qu'un angle plat », sans autre nom. Si vous préférez rester sur les angles saillants, arrêtez la rotation à 180°.</li>
+    <li>La mesure en degrés est masquée par défaut (case à cocher) : l'objectif est l'image de l'angle, pas encore la mesure. Les valeurs affichées sont des entiers exacts (pas d'arrondi).</li>
+    <li>Le codage d'angle droit n'apparaît qu'à 90° exactement.</li>
+  </ul>
+  <form method="dialog"><button class="btn principal">Fermer</button></form>
+</dialog>
+
+<script>
+/* === KIT ANIMATION v1 : JS === */
+window.__ERREURS = [];
+window.addEventListener('error', e => window.__ERREURS.push(String(e.message || e)));
+window.addEventListener('unhandledrejection', e => window.__ERREURS.push(String(e.reason)));
+const Anim = (() => {
+  'use strict';
+  const NS = 'http://www.w3.org/2000/svg';
+  const COULEURS = { bleu: '#2563c9', rouge: '#cf3b3b', vert: '#228a4e', orange: '#d9790f', violet: '#7a45c4', noir: '#1c2333', gris: '#8a93a3' };
+
+  function attr(e, attrs) {
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'texte') e.textContent = v;
+      else if (v === null || v === undefined || v === false) e.removeAttribute(k);
+      else e.setAttribute(k, v);
+    }
+    return e;
+  }
+  function svg(tag, attrs = {}, parent = null) {
+    const e = document.createElementNS(NS, tag);
+    attr(e, attrs);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function html(tag, attrs = {}, parent = null) {
+    const e = document.createElement(tag);
+    for (const k in attrs) {
+      const v = attrs[k];
+      if (k === 'texte') e.textContent = v;
+      else if (k === 'html') e.innerHTML = v;
+      else if (k.startsWith('on') && typeof v === 'function') e.addEventListener(k.slice(2), v);
+      else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v);
+    }
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+
+  /* Nombres à la française : virgule décimale, espace des milliers, vrai signe moins. */
+  function fr(x, decimales = 2) {
+    if (!Number.isFinite(x)) return '—';
+    let n = Number(x.toFixed(decimales));
+    if (Object.is(n, -0)) n = 0;
+    const s = n.toLocaleString('fr-FR', { maximumFractionDigits: decimales });
+    return s.replace(/^[-−]/, '−');
+  }
+  /* Relatif entre parenthèses s'il est négatif : (−3) */
+  function frRel(x, decimales = 2) { const s = fr(x, decimales); return x < 0 && s !== '0' ? '(' + s + ')' : s; }
+  function proche(a, b, eps = 1e-9) { return Math.abs(a - b) <= eps; }
+  function borner(v, a, b) { return Math.min(b, Math.max(a, v)); }
+
+  /* Flèches (marqueurs SVG) dans chaque couleur : url(#fleche-bleu)… */
+  function defs(racine) {
+    const d = svg('defs', {}, racine);
+    for (const nom in COULEURS) {
+      const m = svg('marker', { id: 'fleche-' + nom, viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, d);
+      svg('path', { d: 'M0,0 L10,5 L0,10 z', fill: COULEURS[nom] }, m);
+    }
+    return d;
+  }
+
+  function bouton(parent, texte, action, o = {}) {
+    const b = html('button', { type: 'button', class: 'btn ' + (o.classe || ''), title: o.titre || null, 'aria-label': o.titre || null }, parent);
+    b.innerHTML = texte;
+    b.addEventListener('click', action);
+    return b;
+  }
+  function curseur(parent, o) {
+    const bloc = html('div', { class: 'curseur' }, parent);
+    const id = o.id || ('c' + Math.random().toString(36).slice(2, 8));
+    const lab = html('label', { for: id }, bloc);
+    html('span', { html: o.label }, lab);
+    const sortie = html('output', { for: id }, lab);
+    const input = html('input', { type: 'range', id, min: o.min, max: o.max, step: o.pas ?? 1, value: o.valeur }, bloc);
+    const format = o.format || (v => fr(v, 2));
+    const maj = () => { sortie.textContent = format(Number(input.value)); };
+    input.addEventListener('input', () => { maj(); if (o.onChange) o.onChange(Number(input.value)); });
+    maj();
+    const api = {
+      get valeur() { return Number(input.value); },
+      fixer(v, declencher = true) { input.value = v; maj(); if (declencher && o.onChange) o.onChange(Number(input.value)); },
+      reinitialiser(declencher = true) { api.fixer(o.valeur, declencher); },
+      input,
+    };
+    return api;
+  }
+  function caseACocher(parent, label, coche, onChange) {
+    const l = html('label', { class: 'case' }, parent);
+    const c = html('input', { type: 'checkbox' }, l);
+    c.checked = !!coche;
+    html('span', { html: label }, l);
+    c.addEventListener('change', () => onChange(c.checked));
+    return { get valeur() { return c.checked; }, fixer(v, declencher = true) { c.checked = v; if (declencher) onChange(v); }, input: c };
+  }
+
+  /* Lecteur d'animation : image(t) est appelé avec t entre 0 et 1. */
+  function lecteur(o) {
+    let t = 0, enCours = false, dernier = null, raf = null;
+    const ecouteurs = [];
+    const notifier = () => ecouteurs.forEach(f => f(enCours));
+    function boucle(ts) {
+      if (!enCours) return;
+      if (dernier !== null) t = Math.min(1, t + (ts - dernier) / o.duree);
+      dernier = ts;
+      o.image(t);
+      if (t >= 1) { enCours = false; dernier = null; notifier(); if (o.fin) o.fin(); return; }
+      raf = requestAnimationFrame(boucle);
+    }
+    const api = {
+      lire() { if (t >= 1) t = 0; enCours = true; dernier = null; notifier(); raf = requestAnimationFrame(boucle); },
+      pause() { enCours = false; dernier = null; cancelAnimationFrame(raf); notifier(); },
+      basculer() { enCours ? api.pause() : api.lire(); },
+      reinitialiser() { api.pause(); t = 0; o.image(0); },
+      aller(v) { t = borner(v, 0, 1); o.image(t); },
+      get t() { return t; },
+      get enCours() { return enCours; },
+      surChangement(f) { ecouteurs.push(f); },
+    };
+    return api;
+  }
+  function boutonLecture(parent, lec) {
+    const b = bouton(parent, '▶ Lecture', () => lec.basculer(), { classe: 'principal', titre: 'Lecture / pause (barre d\'espace)' });
+    lec.surChangement(en => { b.innerHTML = en ? '⏸ Pause' : '▶ Lecture'; });
+    return b;
+  }
+  function boutonReinitialiser(parent, action) {
+    return bouton(parent, '⟲ Réinitialiser', action, { titre: 'Revenir à l\'état de départ (touche R)' });
+  }
+
+  /* Étapes successives : afficher(i) reçoit l'indice de l'étape (0, 1, 2…). */
+  function etapes(parent, libelles, afficher) {
+    let i = 0;
+    const zone = html('div', { class: 'etapes' }, parent);
+    const info = html('span', { class: 'etape-info' }, zone);
+    const prec = bouton(zone, '◀ Précédente', () => aller(i - 1), { titre: 'Étape précédente' });
+    const suiv = bouton(zone, 'Suivante ▶', () => aller(i + 1), { classe: 'principal', titre: 'Étape suivante (flèche droite)' });
+    function aller(k) {
+      i = borner(k, 0, libelles.length - 1);
+      info.textContent = 'Étape ' + (i + 1) + '/' + libelles.length + ' : ' + libelles[i];
+      prec.disabled = i === 0; suiv.disabled = i === libelles.length - 1;
+      afficher(i);
+    }
+    aller(0);
+    return { aller, suivante: () => aller(i + 1), precedente: () => aller(i - 1), get indice() { return i; }, reinitialiser() { aller(0); } };
+  }
+
+  /* Repère orthogonal. Zone {x,y,l,h} en pixels SVG, fenêtre {xmin,xmax,ymin,ymax}. */
+  function repere(parent, o) {
+    const g = svg('g', { class: 'repere' }, parent);
+    const X = v => o.x + (v - o.xmin) / (o.xmax - o.xmin) * o.l;
+    const Y = v => o.y + o.h - (v - o.ymin) / (o.ymax - o.ymin) * o.h;
+    const invX = px => o.xmin + (px - o.x) / o.l * (o.xmax - o.xmin);
+    const invY = py => o.ymin + (o.y + o.h - py) / o.h * (o.ymax - o.ymin);
+    const pasX = o.pasX || 1, pasY = o.pasY || 1;
+    const valeurs = (a, b, p) => { const r = []; for (let k = Math.ceil(a / p - 1e-9); k * p <= b + 1e-9; k++) r.push(Number((k * p).toFixed(10))); return r; };
+    if (o.grille !== false) {
+      valeurs(o.xmin, o.xmax, pasX).forEach(v => svg('line', { x1: X(v), y1: o.y, x2: X(v), y2: o.y + o.h, class: 'grille' }, g));
+      valeurs(o.ymin, o.ymax, pasY).forEach(v => svg('line', { x1: o.x, y1: Y(v), x2: o.x + o.l, y2: Y(v), class: 'grille' }, g));
+    }
+    const y0 = (o.ymin <= 0 && o.ymax >= 0) ? Y(0) : o.y + o.h;
+    const x0 = (o.xmin <= 0 && o.xmax >= 0) ? X(0) : o.x;
+    svg('line', { x1: o.x, y1: y0, x2: o.x + o.l + 14, y2: y0, class: 'axe', 'marker-end': 'url(#fleche-noir)' }, g);
+    svg('line', { x1: x0, y1: o.y + o.h, x2: x0, y2: o.y - 14, class: 'axe', 'marker-end': 'url(#fleche-noir)' }, g);
+    const etX = o.etiquettesX || pasX, etY = o.etiquettesY || pasY;
+    valeurs(o.xmin, o.xmax, etX).forEach(v => { if (Math.abs(v) < 1e-9) return; svg('line', { x1: X(v), y1: y0 - 6, x2: X(v), y2: y0 + 6, class: 'graduation' }, g); svg('text', { x: X(v), y: y0 + 26, 'text-anchor': 'middle', class: 'etiquette', texte: fr(v) }, g); });
+    valeurs(o.ymin, o.ymax, etY).forEach(v => { if (Math.abs(v) < 1e-9) return; svg('line', { x1: x0 - 6, y1: Y(v), x2: x0 + 6, y2: Y(v), class: 'graduation' }, g); svg('text', { x: x0 - 10, y: Y(v) + 7, 'text-anchor': 'end', class: 'etiquette', texte: fr(v) }, g); });
+    svg('text', { x: x0 - 10, y: y0 + 26, 'text-anchor': 'end', class: 'etiquette', texte: '0' }, g);
+    return { g, X, Y, invX, invY, fenetre: o };
+  }
+
+  /* Droite graduée horizontale. */
+  function droiteGraduee(parent, o) {
+    const g = svg('g', { class: 'droite-graduee' }, parent);
+    const X = v => o.x + (v - o.min) / (o.max - o.min) * o.l;
+    svg('line', { x1: o.x - 20, y1: o.y, x2: o.x + o.l + 30, y2: o.y, class: 'axe', 'marker-end': 'url(#fleche-noir)' }, g);
+    const et = o.etiquettes || o.pas;
+    for (let k = Math.ceil(o.min / o.pas - 1e-9); k * o.pas <= o.max + 1e-9; k++) {
+      const v = Number((k * o.pas).toFixed(10));
+      const majeure = Math.abs(v / et - Math.round(v / et)) < 1e-9;
+      svg('line', { x1: X(v), y1: o.y - (majeure ? 10 : 6), x2: X(v), y2: o.y + (majeure ? 10 : 6), class: 'graduation' }, g);
+      if (majeure) svg('text', { x: X(v), y: o.y + 36, 'text-anchor': 'middle', class: 'etiquette', texte: fr(v) }, g);
+    }
+    return { g, X, invX: px => o.min + (px - o.x) / o.l * (o.max - o.min) };
+  }
+
+  /* Rend un élément SVG déplaçable à la souris, au doigt et au clavier (flèches). */
+  function pointSVG(racine, e) {
+    const p = racine.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    return p.matrixTransform(racine.getScreenCTM().inverse());
+  }
+  function deplacable(racine, element, o) {
+    element.classList.add('deplacable');
+    element.style.touchAction = 'none';
+    element.setAttribute('tabindex', '0');
+    let actif = false, decal = { x: 0, y: 0 };
+    element.addEventListener('pointerdown', e => {
+      actif = true; element.setPointerCapture(e.pointerId);
+      const p = pointSVG(racine, e), q = o.position();
+      decal = { x: q.x - p.x, y: q.y - p.y };
+      element.classList.add('saisi'); e.preventDefault();
+    });
+    element.addEventListener('pointermove', e => { if (!actif) return; const p = pointSVG(racine, e); o.deplacer({ x: p.x + decal.x, y: p.y + decal.y }); });
+    const fin = () => { actif = false; element.classList.remove('saisi'); };
+    element.addEventListener('pointerup', fin);
+    element.addEventListener('pointercancel', fin);
+    element.addEventListener('keydown', e => {
+      const d = e.shiftKey ? 2 : 10, q = o.position();
+      const m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[e.key];
+      if (m) { o.deplacer({ x: q.x + m[0], y: q.y + m[1] }); e.preventDefault(); e.stopPropagation(); }
+    });
+  }
+
+  /* Hasard reproductible (graine) pour les simulations et les tests. */
+  function alea(graine = Date.now()) {
+    let a = graine >>> 0;
+    return function () { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  }
+
+  /* Barre d'outils de l'en-tête : taille du texte, plein écran, impression, fiche professeur. */
+  function outilsEntete() {
+    const zone = document.getElementById('outils-entete');
+    if (!zone) return;
+    let echelle = 1;
+    const fixer = v => { echelle = borner(v, 0.7, 1.8); document.documentElement.style.setProperty('--echelle', echelle); };
+    bouton(zone, 'A−', () => fixer(echelle - 0.1), { titre: 'Réduire le texte' });
+    bouton(zone, 'A+', () => fixer(echelle + 0.1), { titre: 'Agrandir le texte' });
+    bouton(zone, '⛶ Plein écran', () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); }, { titre: 'Plein écran (touche F)' });
+    bouton(zone, '🖨 Imprimer / PDF', () => window.print(), { titre: 'Version statique : imprimer ou enregistrer en PDF' });
+    const fiche = document.getElementById('fiche-prof');
+    if (fiche) bouton(zone, 'ⓘ Fiche professeur', () => fiche.showModal(), { titre: 'Objectif, déroulé et points de vigilance' });
+  }
+
+  /* Raccourcis clavier : espace, R, F, flèches. */
+  function raccourcis(actions) {
+    document.addEventListener('keydown', e => {
+      if (e.target.matches('input, textarea, select') && e.key !== ' ') return;
+      if (document.querySelector('dialog[open]')) return;
+      const f = { ' ': actions.espace, r: actions.r, R: actions.r, ArrowRight: actions.droite, ArrowLeft: actions.gauche }[e.key];
+      if (e.key === 'f' || e.key === 'F') { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {}); return; }
+      if (f) { f(); e.preventDefault(); }
+    });
+  }
+
+  /* Autotests mathématiques : Anim.test('nom', () => condition) ; window.AUTOTEST() les exécute. */
+  const tests = [];
+  function test(nom, fn) { tests.push({ nom, fn }); }
+  function lancerTests() {
+    return tests.map(({ nom, fn }) => {
+      try {
+        const r = fn();
+        const ok = r === true || (r && r.ok === true);
+        return { nom, ok, detail: (r && r.detail) || '' };
+      } catch (err) { return { nom, ok: false, detail: 'Erreur : ' + err.message }; }
+    });
+  }
+  window.AUTOTEST = lancerTests;
+  window.addEventListener('load', () => {
+    outilsEntete();
+    if (/[?&]autotest\b/.test(location.search)) {
+      const res = lancerTests(), p = html('div', { id: 'panneau-autotest' }, document.body);
+      const ok = res.filter(r => r.ok).length;
+      html('strong', { texte: 'Autotest : ' + ok + '/' + res.length + ' réussis' + (window.__ERREURS.length ? ' — ' + window.__ERREURS.length + ' erreur(s) JS' : '') }, p);
+      const ul = html('ul', {}, p);
+      res.forEach(r => html('li', { texte: (r.ok ? '✅ ' : '❌ ') + r.nom + (r.detail ? ' — ' + r.detail : '') }, ul));
+    }
+  });
+
+  return { svg, attr, html, fr, frRel, proche, borner, defs, bouton, curseur, caseACocher, lecteur, boutonLecture, boutonReinitialiser, etapes, repere, droiteGraduee, deplacable, pointSVG, alea, raccourcis, test, COULEURS };
+})();
+/* === FIN KIT JS === */
+</script>
+
+<script>
+/* --- Animation : ouvrir un angle (introduction de la notion d'angle, 6e) --- */
+(() => {
+  const A = Anim, C = A.COULEURS;
+  const scene = document.getElementById('scene');
+  A.defs(scene);
+  const O = { x: 500, y: 330 };
+  const GRAND = 2000; // rayon de la portion de plan coloriée : elle dépasse l'écran (portion illimitée)
+  const DEPART = { theta: 50, longueur: 260, arc: 60 };
+  const etat = { theta: DEPART.theta, longueur: DEPART.longueur, arc: DEPART.arc, etape: 0 };
+
+  // Géométrie (angle en degrés, sens direct ; l'axe des y de l'écran est vers le bas)
+  const point = (deg, r) => ({ x: O.x + r * Math.cos(deg * Math.PI / 180), y: O.y - r * Math.sin(deg * Math.PI / 180) });
+  function portion(theta, r) {
+    if (theta <= 0) return '';
+    if (theta >= 360) return `M${O.x - r},${O.y} A${r},${r} 0 1 0 ${O.x + r},${O.y} A${r},${r} 0 1 0 ${O.x - r},${O.y} Z`;
+    const a = point(0, r), b = point(theta, r);
+    return `M${O.x},${O.y} L${a.x},${a.y} A${r},${r} 0 ${theta > 180 ? 1 : 0} 0 ${b.x},${b.y} Z`;
+  }
+  function nature(t) {
+    if (t === 0) return 'angle nul';
+    if (t < 90) return 'angle aigu';
+    if (t === 90) return 'angle droit';
+    if (t < 180) return 'angle obtus';
+    if (t === 180) return 'angle plat';
+    if (t < 360) return 'plus grand qu\'un angle plat';
+    return 'angle plein';
+  }
+
+  // Objets graphiques
+  const remplissage = A.svg('path', { fill: '#dce8fb', stroke: 'none' }, scene);
+  const marque = A.svg('path', { fill: '#f7c873', stroke: C.orange, 'stroke-width': 3 }, scene);
+  const codeDroit = A.svg('polyline', { fill: 'none', stroke: C.orange, 'stroke-width': 3 }, scene);
+  const coteX = A.svg('line', { stroke: C.noir, 'stroke-width': 5, 'stroke-linecap': 'round' }, scene);
+  const coteY = A.svg('line', { stroke: C.bleu, 'stroke-width': 5, 'stroke-linecap': 'round' }, scene);
+  const nomX = A.svg('text', { 'font-size': 34, 'font-style': 'italic', 'font-weight': 700, fill: C.noir, 'text-anchor': 'middle', texte: 'x' }, scene);
+  const nomY = A.svg('text', { 'font-size': 34, 'font-style': 'italic', 'font-weight': 700, fill: C.bleu, 'text-anchor': 'middle', texte: 'y' }, scene);
+  const sommet = A.svg('circle', { cx: O.x, cy: O.y, r: 8, fill: C.noir }, scene);
+  const nomO = A.svg('text', { x: O.x - 14, y: O.y + 40, 'font-size': 32, 'font-weight': 700, fill: C.noir, 'text-anchor': 'end', texte: 'O' }, scene);
+  const vocab = A.svg('g', { 'font-size': 24, fill: C.violet, 'font-weight': 700 }, scene);
+  const vSommet = A.svg('text', { 'text-anchor': 'middle', texte: 'le sommet' }, vocab);
+  const vCote1 = A.svg('text', { 'text-anchor': 'middle', texte: 'un côté' }, vocab);
+  const vCote2 = A.svg('text', { 'text-anchor': 'middle', texte: 'un côté' }, vocab);
+  const poignee = A.svg('circle', { r: 16, fill: C.rouge, stroke: '#fff', 'stroke-width': 4, 'aria-label': 'Bout de la demi-droite [Oy), à faire tourner' }, scene);
+
+  // Commandes
+  const cmd = document.getElementById('commandes');
+  const consigne = document.getElementById('consigne');
+  let pret = false; // dessiner() seulement quand toutes les commandes existent
+  const etp = A.etapes(cmd, ['deux demi-droites de même origine', 'la portion de plan', 'on ouvre l\'angle', 'et la longueur des côtés ?'], i => { etat.etape = i; if (pret) dessiner(); });
+  A.html('h2', { texte: 'Ouverture' }, cmd);
+  const barre = A.html('div', { class: 'barre' }, cmd);
+  const lec = A.lecteur({ duree: 9000, image: t => { etat.theta = Math.round(360 * t); cTheta.fixer(etat.theta, false); dessiner(); } });
+  A.boutonLecture(barre, lec);
+  A.boutonReinitialiser(barre, reinitialiser);
+  const cTheta = A.curseur(cmd, { label: 'Ouvrir / fermer', min: 0, max: 360, pas: 1, valeur: DEPART.theta, format: v => (etat.mesure ? A.fr(v) + '°' : ''), onChange: v => { lec.pause(); etat.theta = v; dessiner(); } });
+  const voirMesure = A.caseACocher(cmd, 'Afficher la mesure', false, v => { etat.mesure = v; cTheta.fixer(etat.theta, false); dessiner(); });
+  const voirNature = A.caseACocher(cmd, 'Afficher le nom de l\'angle', false, dessiner);
+  const voirVocab = A.caseACocher(cmd, 'Afficher sommet et côtés', false, dessiner);
+  const affichage = A.html('div', { 'aria-live': 'polite' }, cmd);
+  A.html('h2', { texte: 'Les côtés et l\'arc' }, cmd);
+  const cLong = A.curseur(cmd, { label: 'Longueur des côtés', min: 70, max: 300, pas: 1, valeur: DEPART.longueur, format: () => '', onChange: v => { etat.longueur = v; dessiner(); } });
+  const arcs = A.html('div', { class: 'arcs' }, cmd);
+  const bPetit = A.bouton(arcs, 'Petit arc', () => { etat.arc = 35; dessiner(); });
+  const bGrand = A.bouton(arcs, 'Grand arc', () => { etat.arc = 150; dessiner(); });
+
+  const CONSIGNES = [
+    'Deux demi-droites ont la même origine O. Comment appelle-t-on le point O ? Et les deux demi-droites ?',
+    'La partie coloriée, c\'est l\'angle. S\'arrête-t-elle au bout des traits ?',
+    'On fait tourner [Oy) autour de O. Décrivez avec vos mots ce qui se passe. Jusqu\'où peut-on ouvrir ?',
+    'Si on allonge ou raccourcit les côtés, ou si on dessine un plus grand arc, l\'angle est-il plus grand ?',
+  ];
+
+  function dessiner() {
+    const t = etat.theta, L = etat.longueur, e = etat.etape;
+    const rArc = Math.min(etat.arc, L - 15);                  // l'arc ne dépasse jamais les côtés
+    const fx = point(0, L), fy = point(t, L);
+    A.attr(coteX, { x1: O.x, y1: O.y, x2: fx.x, y2: fx.y });
+    A.attr(coteY, { x1: O.x, y1: O.y, x2: fy.x, y2: fy.y });
+    const ex = point(0, L + 30), ey = point(t, L + 30);
+    A.attr(nomX, { x: ex.x, y: ex.y + 12 }); A.attr(nomY, { x: ey.x, y: ey.y + 12 });
+    A.attr(poignee, { cx: fy.x, cy: fy.y });
+    A.attr(remplissage, { d: portion(t, GRAND), class: e >= 1 ? null : 'cache' });
+    const droit = t === 90;
+    A.attr(marque, { d: portion(t, rArc), class: (e >= 1 && !droit && t > 0) ? null : 'cache' });
+    const c = 32;
+    A.attr(codeDroit, { points: `${O.x + c},${O.y} ${O.x + c},${O.y - c} ${O.x},${O.y - c}`, class: (e >= 1 && droit) ? null : 'cache' });
+    // vocabulaire : affiché par le professeur, après les réponses des élèves
+    A.attr(vocab, { class: voirVocab.valeur ? null : 'cache' });
+    A.attr(vSommet, { x: O.x - 70, y: O.y + 80 });
+    const m1 = point(0, L * 0.6), m2 = point(t, L * 0.6);
+    A.attr(vCote1, { x: m1.x, y: m1.y + 40 });
+    A.attr(vCote2, { x: m2.x - 50 * Math.sin(t * Math.PI / 180), y: m2.y - 30 * Math.cos(t * Math.PI / 180) - 10 });
+    // panneau
+    let h = '';
+    if (voirMesure.valeur) h += `<div class="valeur-angle">${A.fr(t)}°</div>`;
+    if (voirNature.valeur) h += `<div class="nature">${nature(t)}</div>`;
+    affichage.innerHTML = h;
+    affichage.className = h ? 'encart' : '';
+    bPetit.classList.toggle('actif', etat.arc === 35); bGrand.classList.toggle('actif', etat.arc === 150);
+    consigne.textContent = CONSIGNES[e];
+  }
+
+  A.deplacable(scene, poignee, {
+    position: () => point(etat.theta, etat.longueur),
+    deplacer: p => {
+      lec.pause();
+      let deg = Math.round(Math.atan2(O.y - p.y, p.x - O.x) * 180 / Math.PI);
+      if (deg < 0) deg += 360;
+      if (etat.theta > 300 && deg < 60) deg = 360;            // on ne « saute » pas de 359° à 0°
+      etat.theta = deg; cTheta.fixer(deg, false); dessiner();
+    },
+  });
+  function reinitialiser() {
+    lec.pause();
+    Object.assign(etat, { theta: DEPART.theta, longueur: DEPART.longueur, arc: DEPART.arc, mesure: false });
+    voirMesure.fixer(false, false); voirNature.fixer(false, false); voirVocab.fixer(false, false);
+    cTheta.fixer(DEPART.theta, false); cLong.fixer(DEPART.longueur, false);
+    etp.aller(0);
+  }
+  A.raccourcis({ espace: () => lec.basculer(), r: reinitialiser, droite: () => etp.suivante(), gauche: () => etp.precedente() });
+  pret = true;
+  dessiner();
+
+  // --- Autotests mathématiques ---
+  A.test('La demi-droite [Oy) fait bien l\'angle choisi avec [Ox) (0° à 360°)', () => {
+    for (let t = 0; t <= 360; t += 5) { const p = point(t, 200); const a = Math.atan2(O.y - p.y, p.x - O.x) * 180 / Math.PI;
+      const ecart = Math.abs((((a - t) % 360) + 540) % 360 - 180); // écart d'angle, modulo 360°
+      if (ecart > 1e-9) return { ok: false, detail: t + '°' }; }
+    return true;
+  });
+  A.test('La portion coloriée ne dépend pas de la longueur des côtés', () => {
+    etp.aller(1); etat.theta = 70; cLong.fixer(80); const d1 = remplissage.getAttribute('d');
+    cLong.fixer(300); const d2 = remplissage.getAttribute('d');
+    reinitialiser(); return { ok: d1 === d2 && d1.length > 0, detail: 'même tracé pour 80 et 300' };
+  });
+  A.test('La portion coloriée est illimitée (dépasse l\'écran) et l\'arc ne dépasse jamais les côtés', () => {
+    const a = point(0, GRAND), b = point(45, GRAND);
+    const horsEcran = a.x > 1000 && Math.hypot(b.x - O.x, b.y - O.y) > 1200;
+    etp.aller(1); etat.arc = 150; cLong.fixer(70); const r = Number((marque.getAttribute('d').match(/A([\d.]+),/) || [])[1]);
+    reinitialiser(); return { ok: horsEcran && r <= 70 - 15 + 1e-9, detail: 'rayon arc ' + r };
+  });
+  A.test('Nom de l\'angle correct (y compris les valeurs limites)', () => {
+    const cas = { 0: 'angle nul', 1: 'angle aigu', 89: 'angle aigu', 90: 'angle droit', 91: 'angle obtus', 179: 'angle obtus', 180: 'angle plat', 181: 'plus grand qu\'un angle plat', 359: 'plus grand qu\'un angle plat', 360: 'angle plein' };
+    for (const k in cas) if (nature(Number(k)) !== cas[k]) return { ok: false, detail: k + '°' };
+    return true;
+  });
+  A.test('Codage d\'angle droit seulement à 90°', () => {
+    etp.aller(1);
+    etat.theta = 89; dessiner(); const a = codeDroit.classList.contains('cache');
+    etat.theta = 90; dessiner(); const b = !codeDroit.classList.contains('cache') && marque.classList.contains('cache');
+    reinitialiser(); return a && b;
+  });
+  A.test('La lecture va de l\'angle nul (début) à l\'angle plein (fin)', () => {
+    lec.aller(0); const a = etat.theta === 0; lec.aller(1); const b = etat.theta === 360; lec.aller(0.25); const c = etat.theta === 90;
+    reinitialiser(); return a && b && c;
+  });
+  A.test('Mesure, nom et vocabulaire cachés par défaut (pas de réponse dévoilée)', () => { reinitialiser(); return affichage.textContent === '' && !voirMesure.valeur && vocab.classList.contains('cache'); });
+})();
+</script>
+</body>
+</html>

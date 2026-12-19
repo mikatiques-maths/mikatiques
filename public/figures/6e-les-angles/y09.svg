@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Quatre angles a, b, c et d à estimer">
+<title>Quatre angles a, b, c et d à estimer</title>
+<line x1="20.0" y1="120.0" x2="110.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="20.0" y1="120.0" x2="97.9" y2="75.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M20.0 120.0 L40.0 120.0 A20 20 0 0 0 37.3 110.0 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M40.0 120.0 A20 20 0 0 0 37.3 110.0" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="20.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">a</text>
+<line x1="230.0" y1="120.0" x2="320.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="230.0" y1="120.0" x2="166.4" y2="56.4" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M230.0 120.0 L250.0 120.0 A20 20 0 0 0 215.9 105.9 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M250.0 120.0 A20 20 0 0 0 215.9 105.9" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="230.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">b</text>
+<line x1="330.0" y1="120.0" x2="387.9" y2="51.1" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="330.0" y1="120.0" x2="272.1" y2="51.1" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M330.0 120.0 L342.9 104.7 A20 20 0 0 0 317.1 104.7 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M342.9 104.7 A20 20 0 0 0 317.1 104.7" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="330.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">c</text>
+<line x1="460.0" y1="120.0" x2="550.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="460.0" y1="120.0" x2="371.4" y2="104.4" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M460.0 120.0 L480.0 120.0 A20 20 0 0 0 440.3 116.5 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M480.0 120.0 A20 20 0 0 0 440.3 116.5" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="460.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">d</text>
+</svg>

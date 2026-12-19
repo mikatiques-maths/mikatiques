@@ -90,7 +90,7 @@ export default function remarkMikatiques(options = {}) {
           html = `<div class="media-clic" data-media="video" data-id="${echap(id)}" data-titre="${echap(a.titre || 'Vidéo')}"></div>`;
         } else if (node.name === 'animation') {
           const src = `${base}/animations/${echap(a.fichier || '')}`;
-          html = `<figure class="animation"><iframe src="${src}" title="${echap(a.titre || 'Animation')}" loading="lazy" sandbox="allow-scripts" style="height:${parseInt(a.hauteur) || 420}px"></iframe>${a.titre ? `<figcaption>${echap(a.titre)}</figcaption>` : ''}</figure>`;
+          html = `<figure class="animation"><iframe src="${src}" title="${echap(a.titre || 'Animation')}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-modals" allow="fullscreen" style="height:${parseInt(a.hauteur) || 420}px"></iframe>${a.titre ? `<figcaption>${echap(a.titre)}</figcaption>` : ''}</figure>`;
         }
         if (html) parent.children[index] = { type: 'html', value: html };
       }

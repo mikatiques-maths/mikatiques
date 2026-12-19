@@ -63,7 +63,7 @@ Chaque fois que tu cliques sur **Save**, le site se met à jour tout seul en 2 m
 
 ### Publier un chapitre en préparation
 
-Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/content/chapitres/` (par exemple `6e/chapitre-1/les-nombres-entiers.md`). 9 sont publiés ; « Aires et périmètres » (4e) affiche encore « bientôt ».
+Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/content/chapitres/` (par exemple `6e/chapitre-1/les-nombres-entiers.md`). Les 10 sont publiés, avec leurs exercices.
 
 1. Dans Pages CMS, ouvre **Chapitres** puis le chapitre voulu.
 2. Écris le cours dans le champ **Cours** (voir la partie 4).
@@ -100,6 +100,14 @@ Dans **Exercices générés au hasard**, choisis un ou plusieurs modèles. L'él
 | Puissances de 10 | 4e |
 
 Pour un nouveau modèle (par exemple sur les fractions), demande à Claude : il s'ajoute dans `src/scripts/generateurs.ts`.
+
+### Ajouter une animation
+
+1. Dépose le fichier `.html` dans `public/animations/` (un nom simple, sans espace ni accent, par exemple `les-fractions.html`).
+2. Ajoute une ligne dans `src/data/animations.ts` (copie une ligne existante) : elle apparaît alors dans la page **Animations**.
+3. Pour la montrer aussi dans un cours, écris à l'endroit voulu : `::animation{fichier="les-fractions.html" titre="Animation : les fractions"}`
+
+Le plus simple : dépose le fichier et demande à Claude de faire les étapes 2 et 3.
 
 ### Ajouter une énigme
 

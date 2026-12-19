@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" width="340" height="220" role="img" aria-label="Un triangle ABC et un point D sur le côté [BC], relié à A">
+<title>Un triangle ABC et un point D sur le côté [BC], relié à A</title>
+<polygon points="180.0,38.0 30.0,185.0 320.0,185.0" fill="none" stroke="#1B2A6B" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="180.0" y1="38.0" x2="220.0" y2="185.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<text x="180.0" y="24.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<text x="18.0" y="193.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="332.0" y="193.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
+<text x="220.0" y="205.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">D</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 230" width="460" height="230" role="img" aria-label="Figure : haut 11,7 cm (dont 3,4 cm à gauche et un demi-cercle creusé de rayon 2,3 cm), bas 1,7 cm, demi-cercle bombé de rayon 2,3 cm, 1,7 cm ; côtés 98 mm et 72 mm">
+<title>Figure : haut 11,7 cm (dont 3,4 cm à gauche et un demi-cercle creusé de rayon 2,3 cm), bas 1,7 cm, demi-cercle bombé de rayon 2,3 cm, 1,7 cm ; côtés 98 mm et 72 mm</title>
+<path d="M20.0 45 L108.4 45 A 59.8 59.8 0 0 0 228.0 45 L324.2 45 L431.3 198.4 L387.1 198.4 A 59.8 59.8 0 0 0 267.5 198.4 L223.3 198.4 Z" fill="none" stroke="#1B2A6B" stroke-width="2.4"/>
+<line x1="108.4" y1="45.0" x2="228.0" y2="45.0" stroke="#6F4FB0" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="267.5" y1="198.4" x2="387.1" y2="198.4" stroke="#6F4FB0" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="4 3"/>
+<text x="168.2" y="71.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#6F4FB0" text-anchor="middle" dominant-baseline="middle">r = 2,3 cm</text>
+<text x="327.3" y="176.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#6F4FB0" text-anchor="middle" dominant-baseline="middle">r = 2,3 cm</text>
+<text x="64.2" y="33.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">3,4 cm</text>
+<text x="172.1" y="15.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">11,7 cm (tout le haut)</text>
+<text x="245.4" y="214.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">1,7 cm</text>
+<text x="409.2" y="214.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">1,7 cm</text>
+<text x="107.7" y="131.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">98 mm</text>
+<text x="407.8" y="121.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">72 mm</text>
+</svg>

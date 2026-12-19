@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Quatre figures a, b, c et d : deux angles marqués en rose et en bleu">
+<title>Quatre figures a, b, c et d : deux angles marqués en rose et en bleu</title>
+<line x1="20.0" y1="120.0" x2="130.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="20.0" y1="120.0" x2="110.1" y2="56.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="20.0" y1="120.0" x2="37.4" y2="21.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M20.0 120.0 L46.0 120.0 A26 26 0 0 0 24.5 94.4 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M46.0 120.0 A26 26 0 0 0 24.5 94.4" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<path d="M20.0 120.0 L38.0 120.0 A18 18 0 0 0 34.7 109.7 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M38.0 120.0 A18 18 0 0 0 34.7 109.7" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<text x="70.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">a</text>
+<line x1="160.0" y1="120.0" x2="270.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="160.0" y1="120.0" x2="250.1" y2="56.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="160.0" y1="120.0" x2="177.4" y2="21.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M160.0 120.0 L184.0 120.0 A24 24 0 0 0 179.7 106.2 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M184.0 120.0 A24 24 0 0 0 179.7 106.2" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M160.0 120.0 L179.7 106.2 A24 24 0 0 0 164.2 96.4 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M179.7 106.2 A24 24 0 0 0 164.2 96.4" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<text x="210.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">b</text>
+<line x1="290.0" y1="120.0" x2="420.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="290.0" y1="120.0" x2="335.0" y2="42.1" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="360.0" y1="120.0" x2="416.6" y2="63.4" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M290.0 120.0 L312.0 120.0 A22 22 0 0 0 301.0 100.9 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M312.0 120.0 A22 22 0 0 0 301.0 100.9" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M360.0 120.0 L382.0 120.0 A22 22 0 0 0 375.6 104.4 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M382.0 120.0 A22 22 0 0 0 375.6 104.4" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<text x="350.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">c</text>
+<line x1="460.0" y1="120.0" x2="550.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="460.0" y1="120.0" x2="541.6" y2="82.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="460.0" y1="120.0" x2="511.6" y2="46.3" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="460.0" y1="120.0" x2="452.2" y2="30.3" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M460.0 120.0 L482.0 120.0 A22 22 0 0 0 479.9 110.7 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M482.0 120.0 A22 22 0 0 0 479.9 110.7" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M460.0 120.0 L472.6 102.0 A22 22 0 0 0 458.1 98.1 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M472.6 102.0 A22 22 0 0 0 458.1 98.1" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<text x="510.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">d</text>
+</svg>

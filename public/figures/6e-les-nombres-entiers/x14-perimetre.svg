@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 190" width="320" height="190" role="img" aria-label="Un carré de côté 4 cm accolé à un triangle de côtés 4 cm, 3 cm et 5 cm">
+<title>Un carré de côté 4 cm accolé à un triangle de côtés 4 cm, 3 cm et 5 cm</title>
+<polygon points="40.0,30.0 160.0,30.0 250.0,150.0 40.0,150.0" fill="none" stroke="#1B2A6B" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="160.0" y1="30.0" x2="160.0" y2="150.0" stroke="#1B2A6B" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="6 5"/>
+<line x1="103.5" y1="23.9" x2="96.5" y2="36.1" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/>
+<line x1="103.5" y1="143.9" x2="96.5" y2="156.1" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/>
+<line x1="33.9" y1="86.5" x2="46.1" y2="93.5" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/>
+<line x1="153.9" y1="86.5" x2="166.1" y2="93.5" stroke="#E5484D" stroke-width="2" stroke-linecap="round"/>
+<text x="22.0" y="90.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#E5484D" text-anchor="middle" dominant-baseline="middle">4 cm</text>
+<text x="205.0" y="168.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#E5484D" text-anchor="middle" dominant-baseline="middle">3 cm</text>
+<text x="222.0" y="78.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#E5484D" text-anchor="middle" dominant-baseline="middle">5 cm</text>
+</svg>

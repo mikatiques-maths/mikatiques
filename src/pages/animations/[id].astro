@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ANIMATIONS } from '../../data/animations';
+import { u } from '../../lib/url';
+
+export function getStaticPaths() {
+  return ANIMATIONS.map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props;
+const fichier = u(`/animations/${a.id}.html`);
+---
+<Base titre={a.titre} description={a.texte}>
+  <nav class="crumbs"><a href={u('/animations/')}>Animations</a> / {a.titre}</nav>
+  <h1>{a.titre}</h1>
+  <p class="muted etroit">{a.texte}</p>
+  <figure class="animation">
+    <iframe src={fichier} title={a.titre} sandbox="allow-scripts allow-same-origin allow-modals" allow="fullscreen" style="height:min(80vh, 760px)"></iframe>
+  </figure>
+  <p>
+    <a href={fichier} target="_blank" rel="noopener">Ouvrir en plein écran</a>
+    {a.chapitre && <> · Revoir le cours : <a href={u(a.chapitre.url)}>{a.chapitre.titre}</a></>}
+  </p>
+</Base>

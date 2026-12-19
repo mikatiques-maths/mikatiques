@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { ANIMATIONS } from '../../data/animations';
+import { u } from '../../lib/url';
+---
+<Base titre="Animations">
+  <h1>Animations</h1>
+  <p class="muted etroit">Pour voir les maths bouger : manipule, observe, puis essaie toi-même.</p>
+  <div class="grille-cartes">
+    {ANIMATIONS.map((a) => (
+      <article class="carte">
+        <h3><a href={u(`/animations/${a.id}/`)}>{a.titre}</a></h3>
+        <p>{a.texte}</p>
+        <p class="muted" style="margin-bottom:0">{a.niveau}{a.chapitre && <> · <a href={u(a.chapitre.url)}>{a.chapitre.titre}</a></>}</p>
+      </article>
+    ))}
+  </div>
+</Base>

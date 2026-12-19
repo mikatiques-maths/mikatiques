@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 175" width="380" height="175" role="img" aria-label="Une droite (EF), un segment [EG] et un segment [GF], et un segment qui part de E et rejoint [GF]">
+<title>Une droite (EF), un segment [EG] et un segment [GF], et un segment qui part de E et rejoint [GF]</title>
+<line x1="20.0" y1="145.0" x2="360.0" y2="145.0" stroke="#6F4FB0" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="110.0" y1="40.0" x2="270.0" y2="145.0" stroke="#6F4FB0" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="90.0" y1="145.0" x2="142.0" y2="61.0" stroke="#6F4FB0" stroke-width="2.2" stroke-linecap="round"/>
+<text x="90.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">E</text>
+<text x="270.0" y="165.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">F</text>
+<text x="122.0" y="30.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">G</text>
+</svg>

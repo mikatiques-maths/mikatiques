@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 110" width="170" height="110" role="img" aria-label="Disque de rayon r">
+<title>Disque de rayon r</title>
+<circle cx="85.0" cy="55.0" r="42" fill="#C9CED6" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
+<line x1="85.0" y1="55.0" x2="127.0" y2="55.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="106.0" y="45.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">r</text>
+</svg>

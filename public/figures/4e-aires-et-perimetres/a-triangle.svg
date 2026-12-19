@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 110" width="170" height="110" role="img" aria-label="Triangle de base b et de hauteur h">
+<title>Triangle de base b et de hauteur h</title>
+<polygon points="20.0,85.0 150.0,85.0 60.0,15.0" fill="#FBE3D6" stroke="#1B2A6B" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="60.0" y1="15.0" x2="60.0" y2="85.0" stroke="#1B2A6B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polyline points="68.0,85.0 68.0,77.0 60.0,77.0" fill="none" stroke="#E5484D" stroke-width="2.2"/>
+<text x="85.0" y="100.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">b</text>
+<text x="68.0" y="55.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="start" dominant-baseline="middle" font-style="italic">h</text>
+</svg>

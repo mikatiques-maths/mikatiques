@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Une rose des vents à huit directions">
+<title>Une rose des vents à huit directions</title>
+<line x1="120.0" y1="120.0" x2="120.0" y2="35.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="120.0,35.0 115.8,44.1 124.2,44.1" fill="#1B2A6B"/>
+<text x="120.0" y="18.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">N</text>
+<line x1="120.0" y1="120.0" x2="169.5" y2="70.5" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="169.5,70.5 160.1,73.9 166.1,79.9" fill="#1B2A6B"/>
+<text x="185.1" y="54.9" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">NE</text>
+<line x1="120.0" y1="120.0" x2="205.0" y2="120.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="205.0,120.0 195.9,115.8 195.9,124.2" fill="#1B2A6B"/>
+<text x="222.0" y="120.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">E</text>
+<line x1="120.0" y1="120.0" x2="169.5" y2="169.5" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="169.5,169.5 166.1,160.1 160.1,166.1" fill="#1B2A6B"/>
+<text x="185.1" y="185.1" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">SE</text>
+<line x1="120.0" y1="120.0" x2="120.0" y2="205.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="120.0,205.0 124.2,195.9 115.8,195.9" fill="#1B2A6B"/>
+<text x="120.0" y="222.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">S</text>
+<line x1="120.0" y1="120.0" x2="70.5" y2="169.5" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="70.5,169.5 79.9,166.1 73.9,160.1" fill="#1B2A6B"/>
+<text x="54.9" y="185.1" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">SO</text>
+<line x1="120.0" y1="120.0" x2="35.0" y2="120.0" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="35.0,120.0 44.1,124.2 44.1,115.8" fill="#1B2A6B"/>
+<text x="18.0" y="120.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">O</text>
+<line x1="120.0" y1="120.0" x2="70.5" y2="70.5" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<polygon points="70.5,70.5 73.9,79.9 79.9,73.9" fill="#1B2A6B"/>
+<text x="54.9" y="54.9" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">NO</text>
+</svg>

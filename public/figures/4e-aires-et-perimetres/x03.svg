@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" width="360" height="240" role="img" aria-label="Sur un quadrillage de 1 cm : quatre demi-cercles de diamètres 2 cm, 3 cm, 4 cm (en haut et au milieu) et 9 cm (en bas)">
+<title>Sur un quadrillage de 1 cm : quatre demi-cercles de diamètres 2 cm, 3 cm, 4 cm (en haut et au milieu) et 9 cm (en bas)</title>
+<line x1="15.0" y1="10.0" x2="15.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="49.0" y1="10.0" x2="49.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="83.0" y1="10.0" x2="83.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="117.0" y1="10.0" x2="117.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="151.0" y1="10.0" x2="151.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="185.0" y1="10.0" x2="185.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="219.0" y1="10.0" x2="219.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="253.0" y1="10.0" x2="253.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="287.0" y1="10.0" x2="287.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="321.0" y1="10.0" x2="321.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="355.0" y1="10.0" x2="355.0" y2="235.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="7.0" x2="350.0" y2="7.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="41.0" x2="350.0" y2="41.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="75.0" x2="350.0" y2="75.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="109.0" x2="350.0" y2="109.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="143.0" x2="350.0" y2="143.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="177.0" x2="350.0" y2="177.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="211.0" x2="350.0" y2="211.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<line x1="10.0" y1="245.0" x2="350.0" y2="245.0" stroke="#D5DAE3" stroke-width="1" stroke-linecap="round"/>
+<path d="M25 85 A 34 34 0 0 1 93 85 A 51.0 51.0 0 0 0 195 85 A 68 68 0 0 1 331 85 A 153.0 153.0 0 0 1 25 85 Z" fill="none" stroke="#2F7CC0" stroke-width="2.6"/>
+<circle cx="25.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="59.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="93.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="144.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="195.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="263.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<circle cx="331.0" cy="85" r="2.5" fill="#1B2A6B"/>
+<line x1="127.0" y1="20.0" x2="161.0" y2="20.0" stroke="#1B2A6B" stroke-width="2.5" stroke-linecap="round"/>
+<text x="144.0" y="32.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">1 cm</text>
+</svg>

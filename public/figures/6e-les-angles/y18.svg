@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" width="360" height="150" role="img" aria-label="A, O et B sont alignés, C est au-dessus ; l'angle AOC mesure 64°">
+<title>A, O et B sont alignés, C est au-dessus ; l'angle AOC mesure 64°</title>
+<line x1="30.0" y1="120.0" x2="330.0" y2="120.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="44.2" y1="115.8" x2="35.8" y2="124.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="35.8" y1="115.8" x2="44.2" y2="124.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="40.0" y="138.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<line x1="324.2" y1="115.8" x2="315.8" y2="124.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="315.8" y1="115.8" x2="324.2" y2="124.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="320.0" y="138.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<line x1="180.0" y1="120.0" x2="134.0" y2="25.6" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="144.8" y1="34.9" x2="136.3" y2="43.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="136.3" y1="34.9" x2="144.8" y2="43.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="154.5" y="33.1" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
+<path d="M180.0 120.0 L167.7 94.8 A28 28 0 0 0 152.0 120.0 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M167.7 94.8 A28 28 0 0 0 152.0 120.0" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M180.0 120.0 L202.0 120.0 A22 22 0 0 0 170.4 100.2 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M202.0 120.0 A22 22 0 0 0 170.4 100.2" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<text x="141.8" y="96.2" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">64°</text>
+<text x="201.2" y="86.1" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="16" fill="#E5484D" text-anchor="middle" dominant-baseline="middle" font-weight="700">?</text>
+<text x="180.0" y="140.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
+</svg>

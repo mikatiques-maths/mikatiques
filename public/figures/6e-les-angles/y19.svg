@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 200" width="380" height="200" role="img" aria-label="Deux droites sécantes (d) et (d') forment quatre angles numérotés 1, 2, 3 et 4">
+<title>Deux droites sécantes (d) et (d') forment quatre angles numérotés 1, 2, 3 et 4</title>
+<line x1="8.7" y1="184.5" x2="371.3" y2="15.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="371.3" y1="184.5" x2="8.7" y2="15.5" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M190.0 100.0 L213.6 89.0 A26 26 0 0 0 166.4 89.0 Z" fill="#4D9DE0" fill-opacity="0.35" stroke="none"/>
+<path d="M213.6 89.0 A26 26 0 0 0 166.4 89.0" fill="none" stroke="#2F7CC0" stroke-width="2.2"/>
+<path d="M190.0 100.0 L166.4 89.0 A26 26 0 0 0 166.4 111.0 Z" fill="#E05A9C" fill-opacity="0.35" stroke="none"/>
+<path d="M166.4 89.0 A26 26 0 0 0 166.4 111.0" fill="none" stroke="#C2417F" stroke-width="2.2"/>
+<path d="M190.0 100.0 L166.4 111.0 A26 26 0 0 0 213.6 111.0 Z" fill="#3BB273" fill-opacity="0.35" stroke="none"/>
+<path d="M166.4 111.0 A26 26 0 0 0 213.6 111.0" fill="none" stroke="#2E8B57" stroke-width="2.2"/>
+<path d="M190.0 100.0 L213.6 111.0 A26 26 0 0 0 213.6 89.0 Z" fill="#F28C28" fill-opacity="0.35" stroke="none"/>
+<path d="M213.6 111.0 A26 26 0 0 0 213.6 89.0" fill="none" stroke="#D06F12" stroke-width="2.2"/>
+<text x="190.0" y="54.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">1</text>
+<text x="144.0" y="100.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">2</text>
+<text x="190.0" y="146.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">3</text>
+<text x="236.0" y="100.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">4</text>
+<text x="360.0" y="20.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">(d)</text>
+<text x="20.0" y="20.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">(d')</text>
+</svg>

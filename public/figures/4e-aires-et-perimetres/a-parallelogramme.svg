@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 110" width="170" height="110" role="img" aria-label="Parallélogramme de côtés L et l, de hauteur h">
+<title>Parallélogramme de côtés L et l, de hauteur h</title>
+<polygon points="30.0,85.0 120.0,85.0 145.0,25.0 55.0,25.0" fill="#FBE3D6" stroke="#D06F12" stroke-width="2.4" stroke-linejoin="round"/>
+<line x1="55.0" y1="25.0" x2="55.0" y2="85.0" stroke="#1B2A6B" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 3"/>
+<polyline points="63.0,85.0 63.0,77.0 55.0,77.0" fill="none" stroke="#E5484D" stroke-width="2.2"/>
+<text x="100.0" y="13.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">L</text>
+<text x="62.0" y="58.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="start" dominant-baseline="middle" font-style="italic">h</text>
+<text x="30.0" y="52.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">l</text>
+</svg>

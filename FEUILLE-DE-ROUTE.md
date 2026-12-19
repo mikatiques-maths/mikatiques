@@ -14,7 +14,7 @@
 ## Prochaines étapes
 
 1. Mettre le site en ligne et brancher le back-office (voir README).
-2. ~~Convertir les leçons 6e et 4e~~ (fait le 19/12/2026, figures redessinées dans `outils/figures_chapitres.py`). Reste : la leçon « Aires et périmètres » (4e), puis les fiches d'exercices et les animations de chaque chapitre.
+2. ~~Convertir les leçons 6e et 4e~~ (fait le 19/12/2026, figures redessinées dans `outils/figures_chapitres.py`). Leçon « Aires et périmètres » (4e), environ 200 exercices des fiches et section « Animations » (3 animations sur les angles) ajoutés le 19/12/2026.
 3. Compléter la banque d'énigmes jusqu'à la fin de l'année scolaire (environ 24 de plus).
 4. Ajouter une adresse e-mail de contact.
 

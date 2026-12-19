@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Angle 1 : l'angle xOy. Angle 2 : l'angle vSu">
+<title>Angle 1 : l'angle xOy. Angle 2 : l'angle vSu</title>
+<line x1="40.0" y1="200.0" x2="260.0" y2="200.0" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="40.0" y1="200.0" x2="71.3" y2="22.7" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<text x="270.0" y="200.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text>
+<text x="73.3" y="10.9" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">y</text>
+<text x="40.0" y="218.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="140.0" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">Angle 1</text>
+<line x1="390.0" y1="190.0" x2="525.2" y2="153.8" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="390.0" y1="190.0" x2="283.9" y2="83.9" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<text x="536.8" y="150.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">u</text>
+<text x="274.0" y="74.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">v</text>
+<text x="390.0" y="208.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">S</text>
+<text x="480.0" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">Angle 2</text>
+</svg>
