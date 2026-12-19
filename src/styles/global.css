@@ -1,5 +1,5 @@
 /* =====================================================================
-   MikaTiques : style général, esprit « cahier » (palette A « Stylo bleu »)
+   MikaTiques : style général, esprit « cahier » (palette « Nature » : taupe, sable, sauge, ocre, pêche)
    Les couleurs sont regroupées ici : pour en changer une, modifie la valeur
    dans :root (mode cahier) ou [data-theme="dark"] (mode tableau noir).
    ===================================================================== */
@@ -11,31 +11,31 @@
 @import '@fontsource/opendyslexic/700.css';
 
 :root {
-  --paper: #FBFCFF;        /* papier */
-  --line: #E6ECF8;         /* lignes fines du Seyès */
-  --line-strong: #C9D6EF;  /* lignes marquées */
-  --margin: #E5484D;       /* marge rouge */
-  --ink: #1B2A6B;          /* encre bleue (titres, liens) */
-  --text: #1F2433;         /* texte courant */
-  --muted: #566079;        /* texte secondaire */
-  --fluo: #FFF35C;         /* surligneur */
-  --ok: #16794C;
-  --bad: #B3261E;
-  --postit: #FFE873;
-  --postit-rose: #FFD3DF;
-  --box: #FFFFFF;          /* fond des encadrés */
-  --pink: #FFC2C4;         /* le T du logo */
-  --logo-m: #FFF35C;       /* le M du logo */
+  --paper: #FAF6EC;        /* papier crème */
+  --line: #EFE6D2;         /* lignes fines du Seyès */
+  --line-strong: #DCCDAE;  /* lignes marquées */
+  --margin: #9C5F24;       /* marge ocre */
+  --ink: #46573C;          /* encre vert sauge (titres, liens) */
+  --text: #36312B;         /* texte courant */
+  --muted: #6B6359;        /* texte secondaire (taupe) */
+  --fluo: rgba(240,190,135,.55); /* surligneur pêche */
+  --ok: #3F6B33;
+  --bad: #A23E22;
+  --postit: #F2E4B8;
+  --postit-rose: #F7DCC0;
+  --box: #FFFDF8;          /* fond des encadrés */
+  --pink: #F0BE87;         /* le T du logo */
+  --logo-m: #E1CD8C;       /* le M du logo */
   --font-hand: 'Kalam', 'Comic Sans MS', cursive;
   --font-text: 'Andika', 'Segoe UI', Arial, sans-serif;
-  --mx: 76px;              /* position de la marge rouge */
+  --mx: 76px;              /* position de la marge */
   color-scheme: light;
 }
 [data-theme='dark'] {
-  --paper: #233A30; --line: rgba(255,255,255,.035); --line-strong: rgba(255,255,255,.075);
-  --margin: #F4A6B7; --ink: #F6E27F; --text: #EEF2EA; --muted: #BAC8BE;
-  --fluo: rgba(246,226,127,.30); --ok: #9BE3B5; --bad: #FFB4AB;
-  --postit: #2E4A3D; --postit-rose: #46383F; --box: #2A4337; --pink: #4A3A40; --logo-m: #2E4A3D;
+  --paper: #3A3F35; --line: rgba(255,255,255,.035); --line-strong: rgba(255,255,255,.09);
+  --margin: #F0BE87; --ink: #E8D497; --text: #F3EEE3; --muted: #CFC6B6;
+  --fluo: rgba(225,205,140,.28); --ok: #BFD9A8; --bad: #F4AE93;
+  --postit: #4A5140; --postit-rose: #554A3C; --box: #454B3F; --pink: #5C4B3A; --logo-m: #4A5140;
   color-scheme: dark;
 }
 
@@ -156,7 +156,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Contenu d'un chapitre ---------- */
 .prose { max-width: 46rem; }
 .prose img { display: block; margin: 1rem 0; max-height: 360px; width: auto; }
-[data-theme='dark'] .prose img, [data-theme='dark'] .exo img { background: #FBFCFF; border-radius: 10px; padding: .4rem; }
+[data-theme='dark'] .prose img, [data-theme='dark'] .exo img { background: #FAF6EC; border-radius: 10px; padding: .4rem; }
 .prose table { margin: 1rem 0; background: var(--box); font-size: .95rem; display: block; overflow-x: auto; max-width: 100%; }
 .prose th, .prose td { border: 1px solid var(--line-strong); padding: .4rem .6rem; text-align: center; }
 .prose th:first-child, .prose td:first-child { text-align: left; }
@@ -208,7 +208,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .big-search .champ { flex: 1; padding: .7rem 1rem; border-radius: 12px; }
 .binder { margin-top: 3rem; }
 .tabs { display: flex; gap: .35rem; align-items: flex-end; overflow-x: auto; padding: 0 .2rem; scrollbar-width: thin; }
-.tab { --c: #ccc; border: 0; cursor: pointer; background: var(--c); color: #1F2433; padding: .55rem 1.1rem .4rem; min-width: 78px;
+.tab { --c: #ccc; border: 0; cursor: pointer; background: var(--c); color: #36312B; padding: .55rem 1.1rem .4rem; min-width: 78px;
   border-radius: 14px 14px 0 0; font-family: var(--font-hand); font-weight: 700; font-size: 1.5rem; line-height: 1.1; text-align: left;
   transform: translateY(8px); transition: transform .15s; text-shadow: none; text-decoration: none; display: block; }
 .tab small { display: block; font-family: var(--font-text); font-size: .75rem; font-weight: 400; }

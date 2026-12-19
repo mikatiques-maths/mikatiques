@@ -3,13 +3,13 @@
 // valeur dans la liste « theme » du fichier .pages.yml (back-office).
 
 export const NIVEAUX = [
-  { id: '6e', nom: 'Sixième', court: '6e', couleur: '#F6C945', cycle: 'Collège' },
-  { id: '5e', nom: 'Cinquième', court: '5e', couleur: '#F9A26C', cycle: 'Collège' },
-  { id: '4e', nom: 'Quatrième', court: '4e', couleur: '#7FB8EA', cycle: 'Collège' },
-  { id: '3e', nom: 'Troisième', court: '3e', couleur: '#B3A6E0', cycle: 'Collège' },
-  { id: '2de', nom: 'Seconde', court: '2de', couleur: '#7ED3A0', cycle: 'Lycée' },
-  { id: '1re', nom: 'Première', court: '1re', couleur: '#F28B8A', cycle: 'Lycée' },
-  { id: 'tle', nom: 'Terminale', court: 'Tle', couleur: '#9AAFC7', cycle: 'Lycée' },
+  { id: '6e', nom: 'Sixième', court: '6e', couleur: '#E1CD8C', cycle: 'Collège' },
+  { id: '5e', nom: 'Cinquième', court: '5e', couleur: '#F0BE87', cycle: 'Collège' },
+  { id: '4e', nom: 'Quatrième', court: '4e', couleur: '#B9C7A8', cycle: 'Collège' },
+  { id: '3e', nom: 'Troisième', court: '3e', couleur: '#D6C8B4', cycle: 'Collège' },
+  { id: '2de', nom: 'Seconde', court: '2de', couleur: '#DDB07A', cycle: 'Lycée' },
+  { id: '1re', nom: 'Première', court: '1re', couleur: '#E9B092', cycle: 'Lycée' },
+  { id: 'tle', nom: 'Terminale', court: 'Tle', couleur: '#C7BFB2', cycle: 'Lycée' },
 ] as const;
 
 export const THEMES = [

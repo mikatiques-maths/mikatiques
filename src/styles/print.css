@@ -6,8 +6,8 @@
 @media print {
   @page { size: A4; margin: 15mm 14mm; }
   :root, [data-theme='dark'] {
-    --paper: #fff; --box: #fff; --text: #000; --ink: #1B2A6B; --muted: #444; --line-strong: #bbb;
-    --fluo: #FFF35C; --margin: #C62828; --postit: #FFF8C4; --postit-rose: #FFE3EA;
+    --paper: #fff; --box: #fff; --text: #000; --ink: #46573C; --muted: #444; --line-strong: #bbb;
+    --fluo: #F7DCC0; --margin: #9C5F24; --postit: #F2E4B8; --postit-rose: #F7DCC0;
   }
   body { background: #fff !important; color: #000; font-size: 11.5pt; text-shadow: none !important; }
   .site-head, .site-foot, .side-toc, .voisins, .no-print, .skip, .reponse-ligne, .qcm, .feedback,
