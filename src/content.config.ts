@@ -28,7 +28,16 @@ const exercice = z.object({
 });
 
 const chapitres = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/chapitres' }),
+  // Rangés en 6e/chapitre-1/les-nombres-entiers.md : l'identifiant reste « 6e-les-nombres-entiers »
+  // (même adresse, même progression des élèves), quel que soit le dossier.
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/chapitres',
+    generateId: ({ entry, data }) => {
+      const nom = entry.split('/').pop()!.replace(/\.md$/, '');
+      return nom.startsWith(`${data.niveau}-`) ? nom : `${data.niveau}-${nom}`;
+    },
+  }),
   schema: z.object({
     titre: z.string(),
     niveau: niveaux,

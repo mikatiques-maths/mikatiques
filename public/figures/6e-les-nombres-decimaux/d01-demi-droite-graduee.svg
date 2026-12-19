@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 150" width="560" height="150" role="img" aria-label="Une demi-droite graduée : l'origine O, l'unité de longueur et le sens de lecture">
+<title>Une demi-droite graduée : l'origine O, l'unité de longueur et le sens de lecture</title>
+<line x1="30.0" y1="70.0" x2="505.0" y2="70.0" stroke="#1B2A6B" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="510.0,70.0 499.1,64.9 499.1,75.1" fill="#1B2A6B"/>
+<line x1="40.0" y1="60.0" x2="40.0" y2="80.0" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="150.0" y1="60.0" x2="150.0" y2="80.0" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="260.0" y1="60.0" x2="260.0" y2="80.0" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="370.0" y1="60.0" x2="370.0" y2="80.0" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="480.0" y1="60.0" x2="480.0" y2="80.0" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<text x="40.0" y="96.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">0</text>
+<text x="150.0" y="96.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">1</text>
+<text x="260.0" y="96.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">2</text>
+<text x="370.0" y="96.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">3</text>
+<text x="480.0" y="96.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">4</text>
+<text x="26.0" y="50.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#E5484D" text-anchor="middle" dominant-baseline="middle" font-weight="700">O</text>
+<text x="70.0" y="20.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#E5484D" text-anchor="middle" dominant-baseline="middle">origine</text>
+<line x1="40.0" y1="125.0" x2="150.0" y2="125.0" stroke="#2F7CC0" stroke-width="2" stroke-linecap="round"/>
+<polygon points="40.0,125.0 48.2,128.8 48.2,121.2" fill="#2F7CC0"/>
+<polygon points="150.0,125.0 141.8,121.2 141.8,128.8" fill="#2F7CC0"/>
+<text x="95.0" y="142.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">unité de longueur</text>
+<text x="480.0" y="30.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2E8B57" text-anchor="end" dominant-baseline="middle">sens de lecture →</text>
+</svg>

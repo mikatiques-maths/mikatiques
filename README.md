@@ -63,7 +63,7 @@ Chaque fois que tu cliques sur **Save**, le site se met à jour tout seul en 2 m
 
 ### Publier un chapitre en préparation
 
-Tes 10 chapitres existent déjà. Seul « Les angles » est publié ; les autres affichent « bientôt ».
+Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/content/chapitres/` (par exemple `6e/chapitre-1/les-nombres-entiers.md`). 9 sont publiés ; « Aires et périmètres » (4e) affiche encore « bientôt ».
 
 1. Dans Pages CMS, ouvre **Chapitres** puis le chapitre voulu.
 2. Écris le cours dans le champ **Cours** (voir la partie 4).

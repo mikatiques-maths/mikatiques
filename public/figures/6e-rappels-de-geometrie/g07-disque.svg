@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" width="460" height="220" role="img" aria-label="Le disque de centre O et de rayon r : la surface à l'intérieur du cercle">
+<title>Le disque de centre O et de rayon r : la surface à l'intérieur du cercle</title>
+<circle cx="150.0" cy="110.0" r="85" fill="#4D9DE0" fill-opacity="0.35" stroke="#D06F12" stroke-width="3"/>
+<line x1="150.0" y1="110.0" x2="229.9" y2="139.1" stroke="#1B2A6B" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="154.2" y1="105.8" x2="145.8" y2="114.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="145.8" y1="105.8" x2="154.2" y2="114.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="136.0" y="98.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="244.9" y="144.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">H</text>
+<text x="189.9" y="138.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#E5484D" text-anchor="middle" dominant-baseline="middle" font-style="italic">r</text>
+<text x="260.0" y="60.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#D06F12" text-anchor="start" dominant-baseline="middle">le cercle</text>
+<text x="260.0" y="150.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#2F7CC0" text-anchor="start" dominant-baseline="middle">le disque (tout l'intérieur)</text>
+</svg>

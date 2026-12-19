@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 170" width="480" height="170" role="img" aria-label="La demi-droite [AB) d'origine A, passant par B">
+<title>La demi-droite [AB) d'origine A, passant par B</title>
+<line x1="40.0" y1="140.0" x2="449.0" y2="7.1" stroke="#2F7CC0" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="40" cy="140" r="5" fill="#2F7CC0"/>
+<line x1="253.5" y1="67.8" x2="245.0" y2="76.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="245.0" y1="67.8" x2="253.5" y2="76.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="249.2" y="52.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<text x="36.0" y="162.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<text x="383.8" y="78.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle" font-style="italic">se prolonge sans fin →</text>
+</svg>

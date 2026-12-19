@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 160" width="460" height="160" role="img" aria-label="La division euclidienne de 600 par 45 : dividende 600, diviseur 45, quotient 13, reste 15">
+<title>La division euclidienne de 600 par 45 : dividende 600, diviseur 45, quotient 13, reste 15</title>
+<text x="230.9" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#1B2A6B" text-anchor="end" dominant-baseline="middle">600</text>
+<text x="230.9" y="69.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#1B2A6B" text-anchor="end" dominant-baseline="middle">150</text>
+<text x="230.9" y="99.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#E5484D" text-anchor="end" dominant-baseline="middle">15</text>
+<line x1="242.9" y1="23.7" x2="242.9" y2="120.2" stroke="#1B2A6B" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="242.9" y1="54.9" x2="294.2" y2="54.9" stroke="#1B2A6B" stroke-width="2.2" stroke-linecap="round"/>
+<text x="254.9" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#2E8B57" text-anchor="start" dominant-baseline="middle">45</text>
+<text x="254.9" y="69.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="22" fill="#6F4FB0" text-anchor="start" dominant-baseline="middle">13</text>
+<text x="60.0" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#E5484D" text-anchor="middle" dominant-baseline="middle">Dividende →</text>
+<text x="360.0" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#2E8B57" text-anchor="middle" dominant-baseline="middle">← Diviseur</text>
+<text x="360.0" y="69.7" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#6F4FB0" text-anchor="middle" dominant-baseline="middle">← Quotient</text>
+<text x="90.0" y="99.4" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="17" fill="#D06F12" text-anchor="middle" dominant-baseline="middle">Reste →</text>
+</svg>
