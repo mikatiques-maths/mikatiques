@@ -1,36 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" role="img" aria-label="Trois cercles : (C1) de centre M, (C2) de centre N, (C3) de centre O">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="460" height="310" role="img" aria-label="Trois cercles : (C1) de centre M, (C2) de centre N, (C3) de centre O">
 <title>Trois cercles : (C1) de centre M, (C2) de centre N, (C3) de centre O</title>
-<circle cx="130.0" cy="160.0" r="85" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
-<circle cx="300.0" cy="145.0" r="130" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
-<circle cx="137.6" cy="87.6" r="43.81379609933653" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
-<line x1="98.3" y1="78.7" x2="89.8" y2="87.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="89.8" y1="78.7" x2="98.3" y2="87.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="82.1" y="73.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
-<line x1="185.5" y1="87.9" x2="177.0" y2="96.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="177.0" y1="87.9" x2="185.5" y2="96.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="189.2" y="108.2" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
-<line x1="196.6" y1="213.6" x2="188.1" y2="222.1" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="188.1" y1="213.6" x2="196.6" y2="222.1" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="178.3" y="227.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">D</text>
-<line x1="181.6" y1="64.8" x2="173.1" y2="73.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="173.1" y1="64.8" x2="181.6" y2="73.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="191.4" y="69.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
-<line x1="292.9" y1="11.3" x2="284.4" y2="19.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="284.4" y1="11.3" x2="292.9" y2="19.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="288.7" y="-0.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">E</text>
-<line x1="49.2" y1="155.8" x2="40.8" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="40.8" y1="155.8" x2="49.2" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="31.0" y="160.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">F</text>
-<line x1="134.2" y1="155.8" x2="125.8" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="125.8" y1="155.8" x2="134.2" y2="164.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="144.0" y="160.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">M</text>
-<line x1="141.9" y1="83.3" x2="133.4" y2="91.8" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="133.4" y1="83.3" x2="141.9" y2="91.8" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="151.6" y="87.6" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">N</text>
-<line x1="304.2" y1="140.8" x2="295.8" y2="149.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<line x1="295.8" y1="140.8" x2="304.2" y2="149.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
-<text x="314.0" y="145.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
-<text x="40.0" y="85.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">(C1)</text>
-<text x="147.6" y="31.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">(C2)</text>
-<text x="440.0" y="40.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="end" dominant-baseline="middle">(C3)</text>
+<circle cx="130.0" cy="185.0" r="85" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
+<circle cx="300.0" cy="170.0" r="130" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
+<circle cx="137.6" cy="112.6" r="43.81379609933653" fill="none" fill-opacity="1" stroke="#1B2A6B" stroke-width="2"/>
+<line x1="98.3" y1="103.7" x2="89.8" y2="112.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="89.8" y1="103.7" x2="98.3" y2="112.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="82.1" y="98.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">A</text>
+<line x1="185.5" y1="112.9" x2="177.0" y2="121.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="177.0" y1="112.9" x2="185.5" y2="121.4" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="189.2" y="133.2" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">C</text>
+<line x1="196.6" y1="238.6" x2="188.1" y2="247.1" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="188.1" y1="238.6" x2="196.6" y2="247.1" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="178.3" y="252.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">D</text>
+<line x1="181.6" y1="89.8" x2="173.1" y2="98.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="173.1" y1="89.8" x2="181.6" y2="98.3" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="191.4" y="94.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">B</text>
+<line x1="292.9" y1="36.3" x2="284.4" y2="44.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="284.4" y1="36.3" x2="292.9" y2="44.7" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="300.7" y="28.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">E</text>
+<line x1="49.2" y1="180.8" x2="40.8" y2="189.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="40.8" y1="180.8" x2="49.2" y2="189.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="31.0" y="185.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">F</text>
+<line x1="134.2" y1="180.8" x2="125.8" y2="189.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="125.8" y1="180.8" x2="134.2" y2="189.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="144.0" y="185.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">M</text>
+<line x1="141.9" y1="108.3" x2="133.4" y2="116.8" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="133.4" y1="108.3" x2="141.9" y2="116.8" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="151.6" y="112.6" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">N</text>
+<line x1="304.2" y1="165.8" x2="295.8" y2="174.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<line x1="295.8" y1="165.8" x2="304.2" y2="174.2" stroke="#1B2A6B" stroke-width="2" stroke-linecap="round"/>
+<text x="314.0" y="170.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle">O</text>
+<text x="40.0" y="110.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">(C1)</text>
+<text x="147.6" y="56.8" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="middle" dominant-baseline="middle">(C2)</text>
+<text x="450.0" y="55.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="15" fill="#2F7CC0" text-anchor="end" dominant-baseline="middle">(C3)</text>
 </svg>

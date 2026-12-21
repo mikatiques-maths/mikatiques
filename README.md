@@ -109,6 +109,10 @@ Pour un nouveau modèle (par exemple sur les fractions), demande à Claude : il 
 
 Le plus simple : dépose le fichier et demande à Claude de faire les étapes 2 et 3.
 
+### Modifier les dates importantes (calendrier)
+
+Toutes les dates sont dans `src/data/calendrier.ts`, une ligne par date. Pour une date pas encore officielle, laisse `estimation: true` : le site affiche « date estimée ». Quand elle devient officielle, corrige la date et enlève `estimation: true`. Les dates passées disparaissent toutes seules. Chaque été, ajoute les dates de l'année suivante (ou demande à Claude).
+
 ### Ajouter une énigme
 
 Les énigmes changent toutes seules chaque lundi. La banque contient déjà 12 énigmes, jusqu'au 15 février 2027.

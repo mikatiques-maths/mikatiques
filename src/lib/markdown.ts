@@ -18,7 +18,7 @@ const processeur = unified()
   .use(remarkDirective)
   .use(remarkMikatiques, { base: import.meta.env.BASE_URL })
   .use(remarkRehype, { allowDangerousHtml: true })
-  .use(rehypeKatex, { strict: false })
+  .use(rehypeKatex, { strict: false, trust: (c) => c.command === '\\htmlClass' })
   .use(rehypeStringify, { allowDangerousHtml: true });
 
 export function md(texte?: string | null): string {

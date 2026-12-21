@@ -62,12 +62,12 @@ exercices:
     difficulte: 2
     type: libre
     enonce: |
-      L'équipage d'un capitaine pirate a trouvé un trésor de 140 pièces d'or. Le capitaine dit aux 24 pirates présents : « Comme je suis généreux, je partage équitablement les 140 pièces entre vous et je ne prendrai que ce qu'il reste ! »
+      L'équipage de Baggy le Clown a trouvé un trésor de 140 pièces d'or. Baggy, le capitaine, dit aux 24 pirates présents : « Comme je suis généreux, je partage équitablement les 140 pièces entre vous et je ne prendrai que ce qu'il reste ! »
 
-      Le capitaine est-il aussi généreux qu'il le dit ?
+      Baggy est-il aussi généreux qu'il le dit ?
     indice: Effectue la division euclidienne de 140 par 24, puis compare le quotient et le reste.
     correction: |
-      $140 = 24 \times 5 + 20$. Chaque pirate reçoit 5 pièces… et le capitaine garde les **20 pièces** restantes !
+      $140 = 24 \times 5 + 20$. Chaque pirate reçoit 5 pièces… et Baggy garde les **20 pièces** restantes !
       Il n'est **pas** si généreux : il garde quatre fois plus que chaque pirate.
   - titre: Le stylo qui a fui
     difficulte: 3
@@ -156,17 +156,17 @@ fiche: ""
 ## 1) Effectuer une division euclidienne
 
 :::definition[Division euclidienne]
-Effectuer la **division euclidienne** d'un nombre entier, appelé le **dividende**, par un nombre entier différent de 0, appelé le **diviseur**, revient à trouver deux nombres entiers, appelés le **quotient** et le **reste**, qui vérifient :
+Effectuer la **division euclidienne** d'un nombre entier, appelé le <strong class="c-dividende">dividende</strong>, par un nombre entier différent de 0, appelé le <strong class="c-diviseur">diviseur</strong>, revient à trouver deux nombres entiers, appelés le <strong class="c-quotient">quotient</strong> et le <strong class="c-reste">reste</strong>, qui vérifient :
 
-$$\text{dividende} = \text{quotient} \times \text{diviseur} + \text{reste}$$
+$$\htmlClass{c-dividende}{\text{dividende}} = \htmlClass{c-quotient}{\text{quotient}} \times \htmlClass{c-diviseur}{\text{diviseur}} + \htmlClass{c-reste}{\text{reste}}$$
 
-avec le **reste plus petit que le diviseur**.
+avec le <strong class="c-reste">reste</strong> **plus petit que le** <strong class="c-diviseur">diviseur</strong>.
 :::
 
 :::exemple
 ![La division de 600 par 45 posée : quotient 13, reste 15](/figures/6e-la-division-euclidienne/e01-potence-600-45.svg)
 
-Ici, $600 = 13 \times 45 + 15$, et le reste 15 est bien plus petit que le diviseur 45.
+Ici, $\htmlClass{c-dividende}{600} = \htmlClass{c-quotient}{13} \times \htmlClass{c-diviseur}{45} + \htmlClass{c-reste}{15}$, et le reste $\htmlClass{c-reste}{15}$ est bien plus petit que le diviseur $\htmlClass{c-diviseur}{45}$.
 :::
 
 :::methode[Poser une division euclidienne]

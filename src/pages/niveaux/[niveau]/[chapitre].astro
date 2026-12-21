@@ -27,6 +27,12 @@ const i = voisins.findIndex((x) => x.id === c.id);
 const precedent = voisins[i - 1];
 const suivant = voisins[i + 1];
 const sommaire = headings.filter((h) => h.depth === 2);
+// Sommaire de la marge : numéro du grand titre (« 1) … ») + intitulé complet au survol
+const marge = [
+  ...sommaire.map((h, k) => ({ id: h.slug, num: h.text.match(/^(\d+)\)/)?.[1] ?? String(k + 1), texte: h.text.replace(/^\d+\)\s*/, '') })),
+  ...(d.exercices.length > 0 || d.generateurs.some((g) => GENERATEURS[g]) ? [{ id: 'exercices', num: '✎', texte: 'Exercices' }] : []),
+  ...(d.fiche ? [{ id: 'fiche', num: '★', texte: 'Fiche de révision' }] : []),
+];
 const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
 ---
 <Base titre={`${d.titre} (${niv.court})`} description={d.resume || undefined}>
@@ -93,6 +99,12 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
       </nav>
     </article>
 
+    <nav class="marge-toc no-print" aria-label="Sommaire du chapitre" data-pagefind-ignore>
+      <ol>
+        {marge.map((m) => <li><a href={`#${m.id}`} data-cible={m.id}><span class="marge-num">{m.num}</span><span class="marge-texte">{m.texte}</span></a></li>)}
+      </ol>
+    </nav>
+
     <aside class="side-toc no-print" aria-label="Dans ce chapitre" data-pagefind-ignore>
       <ol>
         {sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\)\s*/, '')}</a></li>)}
@@ -111,6 +123,18 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
 <script>
   import '../../../scripts/exercices';
   import { lire, marquerVu, basculerTravaille, basculerFavori } from '../../../scripts/progression';
+
+  // Sommaire de la marge : met en valeur la partie en cours de lecture
+  const liens = [...document.querySelectorAll<HTMLAnchorElement>('.marge-toc a')];
+  const parties = liens.map((a) => document.getElementById(a.dataset.cible!)).filter((x): x is HTMLElement => !!x);
+  const suivre = () => {
+    const ligne = innerHeight * 0.3;
+    let actuelle = parties[0];
+    for (const p of parties) if (p.getBoundingClientRect().top <= ligne) actuelle = p;
+    liens.forEach((a) => a.toggleAttribute('aria-current', a.dataset.cible === actuelle?.id));
+  };
+  addEventListener('scroll', suivre, { passive: true });
+  suivre();
 
   const id = document.querySelector<HTMLElement>('[data-chapitre]')!.dataset.chapitre!;
   marquerVu(id);

@@ -232,7 +232,7 @@ Une **fraction décimale** est une fraction dont le dénominateur vaut 10, 100, 
 :::
 
 ::::exemple[Repère les fractions décimales]
-$\dfrac{8}{10}$ ; $\dfrac{5}{7}$ ; $\dfrac{126}{100}$ ; $\dfrac{4}{1\,000}$ ; $\dfrac{12}{3}$ ; $\dfrac{100}{4}$ ; $\dfrac{4}{100}$ ; $\dfrac{8}{1\,000\,000}$
+$\dfrac{8}{10}$&emsp;;&emsp;$\dfrac{5}{7}$&emsp;;&emsp;$\dfrac{126}{100}$&emsp;;&emsp;$\dfrac{4}{1\,000}$&emsp;;&emsp;$\dfrac{12}{3}$&emsp;;&emsp;$\dfrac{100}{4}$&emsp;;&emsp;$\dfrac{4}{100}$&emsp;;&emsp;$\dfrac{8}{1\,000\,000}$
 
 :::reponse
 Les fractions décimales sont $\dfrac{8}{10}$, $\dfrac{126}{100}$, $\dfrac{4}{1\,000}$, $\dfrac{4}{100}$ et $\dfrac{8}{1\,000\,000}$ : leur dénominateur est 10, 100, 1 000…
@@ -246,9 +246,17 @@ $\dfrac{5}{7}$, $\dfrac{12}{3}$ et $\dfrac{100}{4}$ n'en sont pas.
 - Tout nombre décimal peut s'écrire comme la somme d'un nombre entier, appelé sa **partie entière**, et d'une fraction décimale inférieure à 1, appelée sa **partie décimale**.
 :::
 
-| centaines de mille | dizaines de mille | unités de mille | centaines | dizaines | unités | , | dixièmes | centièmes | millièmes |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 100 000 | 10 000 | 1 000 | 100 | 10 | 1 | , | 0,1 ou $\frac{1}{10}$ | 0,01 ou $\frac{1}{100}$ | 0,001 ou $\frac{1}{1\,000}$ |
+<table class="numeration num-decimale">
+<caption>Valeur de chaque rang, et le nombre 452,371 placé dans le tableau</caption>
+<thead>
+<tr><th colspan="3" class="cl-mille">Classe des mille</th><th colspan="3" class="cl-unites">Classe des unités</th><th rowspan="2" class="virgule"></th><th colspan="3" class="cl-decimale">Partie décimale</th></tr>
+<tr class="rangs"><th class="cl-mille">centaines de mille</th><th class="cl-mille">dizaines de mille</th><th class="cl-mille">unités de mille</th><th class="cl-unites">centaines</th><th class="cl-unites">dizaines</th><th class="cl-unites">unités</th><th class="cl-decimale">dixièmes</th><th class="cl-decimale">centièmes</th><th class="cl-decimale">millièmes</th></tr>
+</thead>
+<tbody>
+<tr><td class="cl-mille">100 000</td><td class="cl-mille">10 000</td><td class="cl-mille">1 000</td><td class="cl-unites">100</td><td class="cl-unites">10</td><td class="cl-unites">1</td><td class="virgule">,</td><td class="cl-decimale">0,1<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>10</span></span></td><td class="cl-decimale">0,01<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>100</span></span></td><td class="cl-decimale">0,001<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>1 000</span></span></td></tr>
+<tr class="chiffres"><td class="cl-mille"></td><td class="cl-mille"></td><td class="cl-mille"></td><td class="cl-unites">4</td><td class="cl-unites">5</td><td class="cl-unites">2</td><td class="virgule">,</td><td class="cl-decimale">3</td><td class="cl-decimale">7</td><td class="cl-decimale">1</td></tr>
+</tbody>
+</table>
 
 La **partie entière** est à gauche de la virgule, la **partie décimale** à droite.
 
@@ -268,7 +276,7 @@ La **partie entière** est à gauche de la virgule, la **partie décimale** à d
 :::
 
 ::::exemple[Écris sous forme d'écriture décimale ou de fraction décimale]
-$\dfrac{125}{10}$ ; $\dfrac{34}{100}$ ; $\dfrac{32\,458}{100}$ ; $\dfrac{2\,005}{10\,000}$ ; $34{,}26$ ; $0{,}054$ ; $0{,}3065$ ; $406{,}8$
+$\dfrac{125}{10}$&emsp;;&emsp;$\dfrac{34}{100}$&emsp;;&emsp;$\dfrac{32\,458}{100}$&emsp;;&emsp;$\dfrac{2\,005}{10\,000}$&emsp;;&emsp;$34{,}26$&emsp;;&emsp;$0{,}054$&emsp;;&emsp;$0{,}3065$&emsp;;&emsp;$406{,}8$
 
 :::reponse
 - $\dfrac{125}{10} = 12{,}5$ ; $\dfrac{34}{100} = 0{,}34$ ; $\dfrac{32\,458}{100} = 324{,}58$ ; $\dfrac{2\,005}{10\,000} = 0{,}2005$

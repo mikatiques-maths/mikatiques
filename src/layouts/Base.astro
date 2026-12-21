@@ -4,6 +4,7 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import '../styles/print.css';
 import Logo from '../components/Logo.astro';
+import DatesImportantes from '../components/DatesImportantes.astro';
 import { u } from '../lib/url';
 
 interface Props { titre: string; description?: string; recherche?: boolean }
@@ -62,9 +63,30 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     </div>
   </header>
 
-  <main class="page" id="contenu">
+  <main class="page" id="contenu" tabindex="-1">
     <slot />
   </main>
+
+  {!chemin.startsWith(u('/calendrier/')) && (
+    <aside class="colonne-dates" aria-labelledby="col-dates-titre">
+      <div class="col-dates-tete">
+        <h2 id="col-dates-titre"><a href={u('/calendrier/')}>Dates importantes</a></h2>
+        <div class="defile-boutons">
+          <button class="tool" type="button" id="defile-haut" aria-label="Remonter dans les dates" title="Remonter">▲</button>
+          <button class="tool" type="button" id="defile-pause" aria-pressed="false" title="Mettre en pause le défilement">⏸</button>
+          <button class="tool" type="button" id="defile-bas" aria-label="Descendre dans les dates" title="Descendre">▼</button>
+        </div>
+      </div>
+      <div class="defile">
+        <div class="defile-piste">
+          <DatesImportantes />
+          <div aria-hidden="true" inert class="defile-copie"><DatesImportantes /></div>
+        </div>
+      </div>
+    </aside>
+  )}
+
+  <button class="haut no-print" type="button" id="btn-haut" aria-label="Remonter en haut de la page" title="Remonter en haut" hidden>↑</button>
 
   <footer class="site-foot">
     <div>MikaTiques, par M.K. Contenus sous licence <a href={u('/licence/')}>Creative Commons BY-NC-SA 4.0</a>. Aucun cookie, aucune statistique.</div>
@@ -75,6 +97,81 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       <a href={u('/formules/')}>Éditeur de formules</a>
     </nav>
   </footer>
+
+  <script>
+    // Colonne des dates : défilement lent en boucle, avec pause (mémorisée) et boutons monter / descendre
+    const zone = document.querySelector<HTMLElement>('.defile');
+    if (zone) {
+      const piste = zone.querySelector<HTMLElement>('.defile-piste')!;
+      const btnPause = document.getElementById('defile-pause')!;
+      let pause = false;
+      try { pause = localStorage.getItem('mk-defile') === 'pause'; } catch (e) {}
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause = true;
+      let survol = false, avant = 0, reste = 0;
+      const majBouton = () => {
+        btnPause.setAttribute('aria-pressed', String(pause));
+        btnPause.textContent = pause ? '▶' : '⏸';
+        btnPause.title = pause ? 'Relancer le défilement' : 'Mettre en pause le défilement';
+        btnPause.setAttribute('aria-label', btnPause.title);
+      };
+      // La liste est écrite deux fois : arrivé au bout de la première, on revient au début sans que ça se voie
+      const boucler = () => {
+        const moitie = piste.scrollHeight / 2;
+        if (zone.scrollTop >= moitie) zone.scrollTop -= moitie;
+        else if (zone.scrollTop <= 0) zone.scrollTop += moitie;
+      };
+      const avancer = (t: number) => {
+        if (avant && !pause && !survol && zone.offsetParent) {
+          reste += (t - avant) * 0.02; // 20 pixels par seconde
+          const pas = Math.floor(reste);
+          if (pas) { zone.scrollTop += pas; reste -= pas; boucler(); }
+        }
+        avant = t;
+        requestAnimationFrame(avancer);
+      };
+      requestAnimationFrame(avancer);
+      zone.addEventListener('scroll', boucler, { passive: true });
+      zone.addEventListener('mouseenter', () => { survol = true; });
+      zone.addEventListener('mouseleave', () => { survol = false; });
+      btnPause.addEventListener('click', () => {
+        pause = !pause;
+        try { localStorage.setItem('mk-defile', pause ? 'pause' : 'marche'); } catch (e) {}
+        majBouton();
+      });
+      document.getElementById('defile-haut')!.addEventListener('click', () => { zone.scrollTop -= 160; boucler(); });
+      document.getElementById('defile-bas')!.addEventListener('click', () => { zone.scrollTop += 160; boucler(); });
+      majBouton();
+    }
+  </script>
+
+  <script>
+    // Animations intégrées : le cadre grandit jusqu'à la hauteur réelle de l'animation (pas de défilement à l'intérieur)
+    document.querySelectorAll<HTMLIFrameElement>('.animation iframe').forEach((f) => {
+      const ajuster = () => {
+        const doc = f.contentDocument;
+        if (!doc?.documentElement) return;
+        const h = doc.documentElement.scrollHeight;
+        if (h > f.clientHeight) f.style.height = `${Math.min(h + f.offsetHeight - f.clientHeight, 1600)}px`; // + les bordures du cadre
+      };
+      const suivre = () => {
+        ajuster();
+        const doc = f.contentDocument;
+        if (doc?.body) new ResizeObserver(ajuster).observe(doc.body);
+      };
+      f.addEventListener('load', suivre);
+      // l'animation a peut-être déjà fini de charger avant ce script
+      if (f.contentDocument?.readyState === 'complete' && f.contentDocument.URL !== 'about:blank') suivre();
+    });
+  </script>
+
+  <script>
+    // Bouton « remonter en haut » : visible dès qu'on a un peu descendu
+    const btnHaut = document.getElementById('btn-haut')!;
+    const majHaut = () => { btnHaut.hidden = scrollY < 500; };
+    addEventListener('scroll', majHaut, { passive: true });
+    majHaut();
+    btnHaut.addEventListener('click', () => { scrollTo({ top: 0 }); document.getElementById('contenu')?.focus({ preventScroll: true }); });
+  </script>
 
   <script>
     // Boutons « tableau noir » et « lecture facilitée » (choix mémorisés)

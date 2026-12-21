@@ -367,9 +367,18 @@ Chaque chiffre a une valeur en fonction de sa **position** dans le nombre :
 
 La position d'un chiffre dans l'écriture d'un nombre indique son **rang** et sa **classe**. Chaque classe contient trois rangs : les centaines, les dizaines et les unités.
 
-| Classe des milliards | Classe des millions | Classe des mille | Classe des unités |
-|:---:|:---:|:---:|:---:|
-| 25 | 204 | 879 | 603 |
+<table class="numeration">
+<caption>Le nombre 25 204 879 603 dans le tableau de numération</caption>
+<thead>
+<tr><th colspan="3" class="cl-milliards">Classe des milliards</th><th colspan="3" class="cl-millions">Classe des millions</th><th colspan="3" class="cl-mille">Classe des mille</th><th colspan="3" class="cl-unites">Classe des unités</th></tr>
+<tr class="rangs"><th class="cl-milliards" title="centaines de milliards">c</th><th class="cl-milliards" title="dizaines de milliards">d</th><th class="cl-milliards" title="unités de milliards">u</th><th class="cl-millions" title="centaines de millions">c</th><th class="cl-millions" title="dizaines de millions">d</th><th class="cl-millions" title="unités de millions">u</th><th class="cl-mille" title="centaines de mille">c</th><th class="cl-mille" title="dizaines de mille">d</th><th class="cl-mille" title="unités de mille">u</th><th class="cl-unites" title="centaines">c</th><th class="cl-unites" title="dizaines">d</th><th class="cl-unites" title="unités">u</th></tr>
+</thead>
+<tbody>
+<tr><td class="cl-milliards"></td><td class="cl-milliards">2</td><td class="cl-milliards">5</td><td class="cl-millions">2</td><td class="cl-millions">0</td><td class="cl-millions">4</td><td class="cl-mille">8</td><td class="cl-mille">7</td><td class="cl-mille">9</td><td class="cl-unites">6</td><td class="cl-unites">0</td><td class="cl-unites">3</td></tr>
+</tbody>
+</table>
+
+<p class="numeration-legende">c = centaines · d = dizaines · u = unités. Chaque classe regroupe trois chiffres : 25 milliards, 204 millions, 879 mille et 603 unités.</p>
 
 On peut ainsi **décomposer** ce nombre :
 
@@ -406,9 +415,18 @@ Place ces nombres dans le tableau, puis décompose-les comme dans l'exemple au-d
 
 Prenons comme exemple le nombre **3 457 801**.
 
-| millions | centaines de mille | dizaines de mille | unités de mille | centaines | dizaines | unités |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 3 | 4 | 5 | 7 | **8** | 0 | 1 |
+<table class="numeration">
+<caption>Le nombre 3 457 801 dans le tableau de numération</caption>
+<thead>
+<tr><th colspan="3" class="cl-millions">Classe des millions</th><th colspan="3" class="cl-mille">Classe des mille</th><th colspan="3" class="cl-unites">Classe des unités</th></tr>
+<tr class="rangs"><th class="cl-millions" title="centaines de millions">c</th><th class="cl-millions" title="dizaines de millions">d</th><th class="cl-millions" title="unités de millions">u</th><th class="cl-mille" title="centaines de mille">c</th><th class="cl-mille" title="dizaines de mille">d</th><th class="cl-mille" title="unités de mille">u</th><th class="cl-unites" title="centaines">c</th><th class="cl-unites" title="dizaines">d</th><th class="cl-unites" title="unités">u</th></tr>
+</thead>
+<tbody>
+<tr><td class="cl-millions"></td><td class="cl-millions"></td><td class="cl-millions">3</td><td class="cl-mille">4</td><td class="cl-mille">5</td><td class="cl-mille">7</td><td class="cl-unites marque">8</td><td class="cl-unites">0</td><td class="cl-unites">1</td></tr>
+</tbody>
+</table>
+
+<p class="numeration-legende">c = centaines · d = dizaines · u = unités. Le chiffre entouré est celui des centaines.</p>
 
 :::retenir[Ne pas confondre]
 - **Le chiffre des** centaines, c'est le seul chiffre écrit au rang des centaines : dans 3 457 801, le chiffre des centaines est **8**.

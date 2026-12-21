@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import DatesImportantes from '../components/DatesImportantes.astro';
+---
+<Base titre="Calendrier" description="Les dates importantes de l'année : brevet, bac, vacances scolaires et concours enseignants.">
+  <h1>Calendrier de l'année</h1>
+  <p class="muted etroit">Brevet, bac, vacances et concours enseignants (CAPES, agrégation, CRPE). Quand une date n'est pas encore officielle, elle est marquée <span class="agenda-estime">date estimée</span> : c'est une approximation d'après les années précédentes et les annonces du ministère. Les dates passées disparaissent toutes seules.</p>
+  <DatesImportantes />
+  <p class="muted">Sources : <a href="https://www.education.gouv.fr/calendrier-scolaire-100148">calendrier scolaire</a>, <a href="https://eduscol.education.gouv.fr/5697/dates-des-examens-2027">dates des examens 2027</a>, <a href="https://www.devenirenseignant.gouv.fr/">devenirenseignant.gouv.fr</a>. En cas de doute, la convocation fait foi.</p>
+</Base>

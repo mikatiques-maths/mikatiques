@@ -18,6 +18,6 @@ export default defineConfig({
   trailingSlash: 'always',
   markdown: {
     remarkPlugins: [remarkMath, remarkDirective, [remarkMikatiques, { base }]],
-    rehypePlugins: [[rehypeKatex, { strict: false }]],
+    rehypePlugins: [[rehypeKatex, { strict: false, trust: (c) => c.command === '\\htmlClass' }]],
   },
 });

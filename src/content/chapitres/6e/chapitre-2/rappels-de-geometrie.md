@@ -12,19 +12,20 @@ exercices:
     difficulte: 1
     type: qcm
     enonce: |
-      Enzo et Manon mesurent la longueur du segment [EG].
-      - Enzo place le point E sur la graduation **0** de sa règle et lit EG = 3 cm.
-      - Manon place le point E **au bord** de sa règle, un peu avant la graduation 0, et lit EG = 3,4 cm.
+      Enzo et Manon mesurent la longueur du même segment [EG]. Regarde bien où chacun place le point E sur sa règle.
 
       Qui a raison ?
+    figure: /figures/6e-rappels-de-geometrie/x01-regles.svg
     choix:
       - Enzo
       - Manon
       - Les deux
-    reponse: Enzo
+    reponse: Manon
     indice: Où doit-on placer la première extrémité du segment pour mesurer ?
     correction: |
-      **Enzo** a raison : pour mesurer, on place une extrémité du segment sur la graduation **0**, pas au bord de la règle.
+      **Manon** a raison : elle place le point E sur la graduation **0**, donc elle lit directement la longueur, EG = 3,4 cm.
+
+      Enzo place E **au bord** de sa règle, avant le 0 : il oublie le petit morceau entre le bord et le 0, et trouve 3 cm, ce qui est faux.
   - titre: Des points alignés
     difficulte: 1
     type: libre

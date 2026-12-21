@@ -11,8 +11,8 @@
 @import '@fontsource/opendyslexic/700.css';
 
 :root {
-  --paper: #FAF6EC;        /* papier crème */
-  --line: #EFE6D2;         /* lignes fines du Seyès */
+  --paper: #FAF0E6;        /* papier « linen » (blanc chaud) */
+  --line: #F0E3D3;         /* lignes fines du Seyès */
   --line-strong: #DCCDAE;  /* lignes marquées */
   --margin: #9C5F24;       /* marge ocre */
   --ink: #46573C;          /* encre vert sauge (titres, liens) */
@@ -23,7 +23,7 @@
   --bad: #A23E22;
   --postit: #F2E4B8;
   --postit-rose: #F7DCC0;
-  --box: #FFFDF8;          /* fond des encadrés */
+  --box: #FFF5EE;          /* encadrés « seashell » (blanc chaud) */
   --pink: #F0BE87;         /* le T du logo */
   --logo-m: #E1CD8C;       /* le M du logo */
   --font-hand: 'Kalam', 'Comic Sans MS', cursive;
@@ -156,10 +156,19 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Contenu d'un chapitre ---------- */
 .prose { max-width: 46rem; }
 .prose img { display: block; margin: 1rem 0; max-height: 360px; width: auto; }
-[data-theme='dark'] .prose img, [data-theme='dark'] .exo img { background: #FAF6EC; border-radius: 10px; padding: .4rem; }
-.prose table { margin: 1rem 0; background: var(--box); font-size: .95rem; display: block; overflow-x: auto; max-width: 100%; }
-.prose th, .prose td { border: 1px solid var(--line-strong); padding: .4rem .6rem; text-align: center; }
-.prose th:first-child, .prose td:first-child { text-align: left; }
+[data-theme='dark'] .prose img, [data-theme='dark'] .exo img { background: #FAF0E6; border-radius: 10px; padding: .4rem; }
+/* Tableaux des cours ET des exercices : bordures, en-tête coloré, une ligne sur deux teintée */
+.prose table, .exo table { margin: 1rem 0; background: var(--box); font-size: .95rem; display: block; overflow-x: auto; max-width: 100%;
+  width: max-content; border: 2px solid var(--line-strong); border-radius: 10px; border-collapse: separate; border-spacing: 0; }
+.prose th, .prose td, .exo th, .exo td { border: 0; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
+  padding: .5rem .8rem; text-align: center; vertical-align: middle; line-height: 1.45; }
+.prose tr > :last-child, .exo tr > :last-child { border-right: 0; }
+.prose tbody tr:last-child > *, .exo tbody tr:last-child > * { border-bottom: 0; }
+.prose th, .exo th { background: color-mix(in srgb, var(--ink) 16%, var(--box)); color: var(--ink); font-weight: 700; }
+.prose tbody tr:nth-child(even), .exo tbody tr:nth-child(even) { background: color-mix(in srgb, var(--ink) 6%, var(--box)); }
+.prose th:first-child, .prose td:first-child, .exo th:first-child, .exo td:first-child { text-align: left; }
+/* Tableau sans titres de colonnes (ligne d'en-tête vide) : on cache cette ligne */
+.prose thead:not(:has(th:not(:empty))), .exo thead:not(:has(th:not(:empty))) { display: none; }
 .katex { font-size: 1.08em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: .2rem 0; }
 
@@ -207,7 +216,8 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .big-search { display: flex; gap: .5rem; margin-top: 1.2rem; max-width: 30rem; }
 .big-search .champ { flex: 1; padding: .7rem 1rem; border-radius: 12px; }
 .binder { margin-top: 3rem; }
-.tabs { display: flex; gap: .35rem; align-items: flex-end; overflow-x: auto; padding: 0 .2rem; scrollbar-width: thin; }
+.tabs { display: flex; gap: .35rem; align-items: flex-end; overflow-x: auto; overflow-y: hidden; padding: 0 .2rem; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
 .tab { --c: #ccc; border: 0; cursor: pointer; background: var(--c); color: #36312B; padding: .55rem 1.1rem .4rem; min-width: 78px;
   border-radius: 14px 14px 0 0; font-family: var(--font-hand); font-weight: 700; font-size: 1.5rem; line-height: 1.1; text-align: left;
   transform: translateY(8px); transition: transform .15s; text-shadow: none; text-decoration: none; display: block; }
@@ -274,3 +284,110 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
   .page::before { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
+
+/* ---------- Calendrier (dates importantes) ---------- */
+.dates-accueil { margin-top: 2.5rem; }
+.agenda { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
+.agenda li { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; align-items: start; background: var(--box); border: 2px solid var(--line-strong); border-left: 6px solid var(--c, var(--ink)); border-radius: 12px; padding: .7rem .9rem; }
+.agenda li[hidden] { display: none; }
+.agenda-examen { --c: var(--margin); }
+.agenda-vacances { --c: var(--ok); }
+.agenda-concours { --c: var(--ink); }
+.agenda-cat { font-family: var(--font-hand); font-weight: 700; color: var(--c); }
+.agenda .muted { font-size: .92rem; }
+.agenda-note { font-size: .88rem; margin-top: .25rem; }
+.agenda-estime { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border: 1.5px dashed var(--margin); border-radius: 999px; font-size: .78rem; color: var(--margin); white-space: nowrap; }
+
+/* Colonne de droite (grands écrans) : les dates défilent lentement, pause au survol */
+.colonne-dates { display: none; }
+@media (min-width: 1500px) {
+  .colonne-dates { display: flex; flex-direction: column; position: fixed; top: 5.5rem; bottom: 1.5rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; }
+  .col-dates-tete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
+  .colonne-dates h2 { margin: 0; font-size: 1.5rem; }
+  .defile-boutons { display: flex; gap: .3rem; }
+  .defile-boutons .tool { width: 2rem; padding: .2rem 0; text-align: center; }
+  .colonne-dates h2 a { text-decoration: none; color: var(--ink); }
+  .defile { flex: 1; overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
+  .defile::-webkit-scrollbar { display: none; }
+  .defile .agenda { grid-template-columns: minmax(0, 1fr); margin: 0; padding-bottom: .8rem; }
+  .defile .agenda li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
+  .dates-accueil { display: none; }
+}
+
+/* ---------- Menu du haut qui reste visible (ordinateur) ---------- */
+@media (min-width: 861px) {
+  .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); }
+  html { scroll-padding-top: 5.5rem; }
+  .side-toc { top: 5.5rem; }
+  .side-toc ol { display: none; } /* le sommaire est dans la marge */
+}
+
+/* ---------- Sommaire dans la marge (ordinateur) ---------- */
+.marge-toc { display: none; }
+@media (min-width: 861px) {
+  .marge-toc { display: block; position: fixed; left: 0; width: var(--mx); top: 50%; transform: translateY(-50%); z-index: 15; }
+  .marge-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; justify-items: center; }
+  .marge-toc a { position: relative; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;
+    border: 2px solid var(--line-strong); background: var(--box); color: var(--ink); text-decoration: none;
+    font-family: var(--font-hand); font-weight: 700; font-size: 1.15rem; }
+  .marge-toc a[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .marge-texte { position: absolute; left: calc(100% + .6rem); top: 50%; transform: translateY(-50%); white-space: nowrap;
+    background: var(--ink); color: var(--paper); padding: .25rem .7rem; border-radius: 8px; font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
+  .marge-toc a:hover .marge-texte, .marge-toc a:focus-visible .marge-texte { opacity: 1; }
+}
+
+/* ---------- Bouton « remonter en haut » ---------- */
+.haut { position: fixed; bottom: 1.2rem; left: calc(var(--mx) / 2 - 1.3rem); z-index: 20; width: 2.6rem; height: 2.6rem; border-radius: 50%;
+  border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-size: 1.4rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+.haut:hover { filter: brightness(1.15); }
+@media (max-width: 860px) { .haut { left: auto; right: 1rem; } }
+.page:focus { outline: none; }
+
+/* ---------- Tableau de numération (classes et rangs) ---------- */
+.prose table.numeration, .exo table.numeration { border: 0; border-radius: 0; display: table; width: 100%; max-width: 36rem; table-layout: fixed; border-collapse: separate; border-spacing: 0; background: none; margin: 1.2rem 0 .4rem; }
+.prose table.numeration:has(.cl-milliards) { max-width: 46rem; }
+.numeration caption { caption-side: top; text-align: left; font-size: .9rem; color: var(--muted); padding-bottom: .4rem; }
+.prose .numeration th, .prose .numeration td, .exo .numeration th, .exo .numeration td { text-align: center; border: 0; border-bottom: 1px solid var(--line-strong); padding: .35rem 0; }
+.numeration .cl-millions { background: color-mix(in srgb, #E1CD8C 40%, var(--box)); }
+.numeration .cl-mille { background: color-mix(in srgb, #B9C7A8 45%, var(--box)); }
+.numeration .cl-unites { background: color-mix(in srgb, #F0BE87 40%, var(--box)); }
+.numeration thead tr:first-child th { font-family: var(--font-hand); font-size: 1rem; padding: .45rem .2rem; border-radius: 10px 10px 0 0; }
+.numeration th + th, .numeration td + td { border-left: 1px dashed var(--line-strong) !important; }
+.numeration th:nth-child(3n+1):not(:first-child), .numeration .rangs th:nth-child(3n+1):not(:first-child), .numeration td:nth-child(3n+1):not(:first-child) { border-left: 3px solid var(--ink) !important; }
+.numeration thead tr:first-child th + th { border-left: 3px solid var(--ink) !important; }
+.numeration .rangs th { font-size: .85rem; font-weight: 700; color: var(--muted); }
+.numeration td { font-family: var(--font-hand); font-weight: 700; font-size: 1.7rem; color: var(--text); padding: .3rem 0 .15rem; border-radius: 0; }
+.numeration tbody td:first-child { border-bottom-left-radius: 10px; }
+.numeration tbody td:last-child { border-bottom-right-radius: 10px; }
+.numeration td.marque { position: relative; color: var(--margin); }
+.numeration td.marque::after { content: ''; position: absolute; inset: .15rem 18%; border: 2.5px solid var(--margin); border-radius: 50%; }
+.numeration-legende { font-size: .85rem; color: var(--muted); margin-top: .2rem; }
+.numeration tbody tr:nth-child(even) { background: none; }
+.numeration .cl-milliards { background: color-mix(in srgb, #C7BFB2 45%, var(--box)); }
+
+/* Couleurs de la division euclidienne (mêmes que sur les potences) — usage : $\htmlClass{c-dividende}{600}$ */
+.c-dividende { color: #C8323A; } .c-diviseur { color: #2E7D4F; } .c-quotient { color: #6F4FB0; } .c-reste { color: #B85C00; }
+[data-theme='dark'] .c-dividende { color: #FF8F8F; } [data-theme='dark'] .c-diviseur { color: #8ED6A6; }
+[data-theme='dark'] .c-quotient { color: #C9B1F4; } [data-theme='dark'] .c-reste { color: #F6B26B; }
+.c-dividende, .c-diviseur, .c-quotient, .c-reste { font-weight: 700; }
+
+/* Fractions dans le texte : un peu d'air autour */
+.prose .katex:has(.mfrac), .exo .katex:has(.mfrac) { margin-inline: .2em; }
+
+/* Tableau de numération des nombres décimaux */
+.prose table.num-decimale { max-width: 48rem; }
+.numeration .cl-decimale { background: color-mix(in srgb, #F0BE87 55%, var(--box)); }
+.num-decimale .rangs th { font-size: .78rem; line-height: 1.25; padding: .35rem .15rem; text-transform: none; color: var(--text); }
+.num-decimale td { font-family: var(--font-text); font-size: 1.05rem; font-weight: 700; line-height: 1.3; padding: .5rem .15rem; }
+.num-decimale .virgule { width: 1.6rem; background: none; font-family: var(--font-hand); font-size: 2rem; font-weight: 700; color: var(--margin); border-left: 3px solid var(--ink) !important; }
+.num-decimale .ou { font-weight: 400; font-size: .8rem; color: var(--muted); }
+.fr { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: .95em; line-height: 1.1; }
+.fr > :first-child { border-bottom: 1.5px solid currentColor; padding: 0 .15em; }
+.num-decimale tbody td:nth-child(10) { border-left: 1px dashed var(--line-strong) !important; }
+.num-decimale tr.chiffres td { font-family: var(--font-hand); font-size: 1.8rem; padding: .25rem 0 .1rem; border-top: 2px solid var(--line-strong); }
+.num-decimale tr.chiffres td.virgule { font-size: 2.2rem; }
+
+/* Dessin dans une définition : à droite du texte (sous le texte sur téléphone) */
+.bloc-def img { float: right; width: 38%; max-width: 250px; margin: 0 0 .6rem 1rem; }
+.bloc-def::after { content: ''; display: block; clear: both; }
+@media (max-width: 600px) { .bloc-def img { float: none; width: auto; margin: .4rem 0; } }

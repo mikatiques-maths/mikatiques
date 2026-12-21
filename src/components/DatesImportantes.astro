@@ -1,0 +1,44 @@
+---
+// Liste des dates importantes à venir. `limite` : nombre de dates montrées (toutes si absent).
+import { CATEGORIES, DATES } from '../data/calendrier';
+
+interface Props { limite?: number }
+const { limite } = Astro.props;
+
+const jour = (s: string, annee = false) =>
+  new Date(`${s}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'long', ...(annee ? { year: 'numeric' } : {}) });
+const quand = (d: { debut: string; fin?: string }) =>
+  d.fin ? `du ${jour(d.debut)} au ${jour(d.fin, true)}` : jour(d.debut, true);
+
+const dates = [...DATES].sort((a, b) => a.debut.localeCompare(b.debut));
+// Masquage déjà fait à la construction (évite que la liste « saute » au chargement) ; le script le refait chaque jour.
+const construit = new Date().toISOString().slice(0, 10);
+const visibles = new Set(dates.filter((d) => (d.fin ?? d.debut) >= construit).slice(0, limite ?? Infinity));
+---
+<ul class="agenda" data-limite={limite ?? ''}>
+  {dates.map((d) => (
+    <li class={`agenda-${d.categorie}`} data-fin={d.fin ?? d.debut} hidden={!visibles.has(d)}>
+      <span class="agenda-cat">{CATEGORIES[d.categorie]}</span>
+      <div>
+        <b>{d.titre}</b>{d.estimation && <span class="agenda-estime">date estimée</span>}
+        <div class="muted">{quand(d)}</div>
+        {d.note && <div class="agenda-note">{d.note}</div>}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<script>
+  // Cache les dates passées (le site n'est reconstruit qu'à chaque mise en ligne), puis applique la limite.
+  const aujourdhui = new Date().toISOString().slice(0, 10);
+  document.querySelectorAll<HTMLElement>('.agenda').forEach((liste) => {
+    const limite = Number(liste.dataset.limite) || Infinity;
+    let vues = 0;
+    liste.querySelectorAll<HTMLElement>('li').forEach((li) => {
+      const visible = li.dataset.fin! >= aujourdhui && vues < limite;
+      li.hidden = !visible;
+      if (visible) vues++;
+    });
+  });
+
+</script>

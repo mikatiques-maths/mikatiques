@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 190" width="250" height="190" role="img" aria-label="Deux angles adjacents : même sommet A, un côté commun [Ay) en rouge, et les deux angles de part et d'autre de ce côté">
+<title>Deux angles adjacents : même sommet A, un côté commun [Ay) en rouge, et les deux angles de part et d'autre de ce côté</title>
+<path d="M40.0 160.0 L85.6 153.6 A46 46 0 0 0 70.8 125.8 Z" fill="#3BB273" fill-opacity="0.35" stroke="none"/>
+<path d="M85.6 153.6 A46 46 0 0 0 70.8 125.8" fill="none" stroke="#2E8B57" stroke-width="2.2"/>
+<path d="M40.0 160.0 L62.8 134.7 A34 34 0 0 0 34.1 126.5 Z" fill="#8E6CCF" fill-opacity="0.35" stroke="none"/>
+<path d="M62.8 134.7 A34 34 0 0 0 34.1 126.5" fill="none" stroke="#6F4FB0" stroke-width="2.2"/>
+<line x1="40.0" y1="160.0" x2="228.2" y2="133.6" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="40.0" y1="160.0" x2="15.7" y2="22.1" stroke="#1B2A6B" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="40.0" y1="160.0" x2="173.8" y2="11.4" stroke="#E5484D" stroke-width="4" stroke-linecap="round"/>
+<circle cx="40" cy="160" r="5" fill="#E5484D"/>
+<text x="28.0" y="174.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-weight="700">A</text>
+<text x="247.0" y="127.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">x</text>
+<text x="181.9" y="2.5" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#E5484D" text-anchor="middle" dominant-baseline="middle" font-style="italic">y</text>
+<text x="23.6" y="10.3" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="18" fill="#1B2A6B" text-anchor="middle" dominant-baseline="middle" font-style="italic">z</text>
+<text x="150.0" y="72.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="14" fill="#E5484D" text-anchor="start" dominant-baseline="middle" font-weight="700">côté commun</text>
+<text x="70.0" y="178.0" font-family="Andika, 'Segoe UI', Arial, sans-serif" font-size="13" fill="#E5484D" text-anchor="start" dominant-baseline="middle">sommet commun</text>
+</svg>

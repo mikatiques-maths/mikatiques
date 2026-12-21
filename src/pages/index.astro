@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import EnigmeSemaine from '../components/EnigmeSemaine.astro';
 import ListeChapitres from '../components/ListeChapitres.astro';
 import Logo from '../components/Logo.astro';
+import DatesImportantes from '../components/DatesImportantes.astro';
 import { NIVEAUX, THEMES } from '../data/niveaux';
 import { chapitres, parNiveau, parTheme, urlChapitre } from '../lib/chapitres';
 import { u } from '../lib/url';
@@ -83,6 +84,12 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
       ) : <p class="muted">Les premiers chapitres arrivent très vite.</p>}
     </section>
   </div>
+
+  <section class="dates-accueil" aria-labelledby="dates-titre">
+    <h2 id="dates-titre">Dates importantes</h2>
+    <DatesImportantes limite={6} />
+    <p><a href={u('/calendrier/')}>Voir tout le calendrier de l'année</a></p>
+  </section>
 
   <section class="carte-jeu" aria-labelledby="jeu-titre">
     <Logo taille={110} />

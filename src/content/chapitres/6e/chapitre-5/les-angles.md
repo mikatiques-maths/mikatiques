@@ -548,11 +548,7 @@ $\widehat{FEG} = 35°$, $\widehat{IHJ} = 135°$, $\widehat{LKM} = 90°$, $\wideh
 
 ## 3) Les différentes natures d'angles
 
-![Les natures d'angles](/figures/6e-les-angles/f07-natures.svg)
-
-| Angle $\widehat{BAC}$ | nul | aigu | droit | obtus | plat | plein |
-|---|---|---|---|---|---|---|
-| **Mesure** | 0° | entre 0° et 90° | 90° | entre 90° et 180° | 180° | 360° |
+![Les natures d'angles et leurs mesures : nul 0°, aigu entre 0° et 90°, droit 90°, obtus entre 90° et 180°, plat 180°, plein 360°](/figures/6e-les-angles/f07-natures.svg)
 
 :::definition[Angle saillant]
 Un angle dont la mesure est inférieure à 180° est appelé un angle **saillant**.
@@ -577,6 +573,8 @@ Pour construire un angle $\widehat{BAC}$ de 40° :
 ## 5) Propriétés sur les angles
 
 :::definition[Angles adjacents]
+![Deux angles adjacents de sommet A, avec le côté commun Ay en rouge](/figures/6e-les-angles/f09b-adjacents-definition.svg)
+
 Deux angles sont **adjacents** si :
 - ils ont le même sommet ;
 - ils ont un côté commun ;
