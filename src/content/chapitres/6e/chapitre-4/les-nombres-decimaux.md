@@ -222,7 +222,48 @@ exercices:
     correction: |
       9,536 est entre 9,53 et 9,54, plus proche de **9,54** (le chiffre des millièmes est 6).
 generateurs: []
-fiche: ""
+fiche: |
+  :::definition[Fraction décimale et nombre décimal]
+  - Une **fraction décimale** a pour dénominateur 10, 100, 1 000…
+  - Un **nombre décimal** peut s'écrire sous forme de fraction décimale. Il a une **partie entière** (à gauche de la virgule) et une **partie décimale** (à droite).
+  :::
+
+  <table class="numeration num-decimale">
+  <caption>Le nombre 452,371 dans le tableau</caption>
+  <thead>
+  <tr><th colspan="3" class="cl-unites">Partie entière</th><th rowspan="2" class="virgule"></th><th colspan="3" class="cl-decimale">Partie décimale</th></tr>
+  <tr class="rangs"><th class="cl-unites">centaines</th><th class="cl-unites">dizaines</th><th class="cl-unites">unités</th><th class="cl-decimale">dixièmes</th><th class="cl-decimale">centièmes</th><th class="cl-decimale">millièmes</th></tr>
+  </thead>
+  <tbody>
+  <tr><td class="cl-unites">100</td><td class="cl-unites">10</td><td class="cl-unites">1</td><td class="virgule">,</td><td class="cl-decimale">0,1<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>10</span></span></td><td class="cl-decimale">0,01<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>100</span></span></td><td class="cl-decimale">0,001<br><span class="ou">ou</span> <span class="fr"><span>1</span><span>1 000</span></span></td></tr>
+  <tr class="chiffres"><td class="cl-unites">4</td><td class="cl-unites">5</td><td class="cl-unites">2</td><td class="virgule">,</td><td class="cl-decimale">3</td><td class="cl-decimale">7</td><td class="cl-decimale">1</td></tr>
+  </tbody>
+  </table>
+
+  :::retenir[Passer d'une écriture à l'autre]
+  - $\frac{654}{1\,000} = 0{,}654$ et $2{,}08 = \frac{208}{100}$
+  - Nombre mixte : $9{,}54 = 9 + \frac{54}{100}$
+  - Pourcentage : $45\,\% = \frac{45}{100}$
+  :::
+
+  :::retenir[× et ÷ par 10, 100, 1 000]
+  - **× 10, 100, 1 000** : la virgule se déplace vers la **droite** de 1, 2, 3 rangs. $9{,}5 \times 100 = 950$.
+  - **÷ 10, 100, 1 000** : la virgule se déplace vers la **gauche** de 1, 2, 3 rangs. $38 \div 1\,000 = 0{,}038$.
+  :::
+
+  :::methode[Comparer deux décimaux]
+  1. Je compare les **parties entières**.
+  2. Si elles sont égales, je compare les **dixièmes**, puis les **centièmes**, puis les **millièmes**…
+  :::
+
+  :::erreur
+  Plus de chiffres ne veut pas dire plus grand : $41{,}987 < 42$.
+  :::
+
+  :::retenir[Encadrer et arrondir]
+  - $17 < 17{,}6 < 18$ est un **encadrement à l'unité** de 17,6.
+  - L'**arrondi** est la valeur la plus proche : 3,538 ≈ **4** à l'unité, **3,5** au dixième, **3,54** au centième.
+  :::
 ---
 
 ## 1) Écriture d'un nombre décimal

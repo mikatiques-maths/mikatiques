@@ -150,7 +150,31 @@ exercices:
       2. $1\,728 = 70 \times 24 + 48$ : 24 rouleaux ne suffisent pas, il en faut **25**. Prix : $25 \times 19 =$ **475 €**.
 generateurs:
   - division-euclidienne
-fiche: ""
+fiche: |
+  :::definition[Division euclidienne]
+  Diviser le **dividende** par le **diviseur** (différent de 0), c'est trouver le **quotient** et le **reste** tels que :
+
+  $$\text{dividende} = \text{quotient} \times \text{diviseur} + \text{reste}$$
+
+  avec le **reste plus petit que le diviseur**.
+  :::
+
+  :::methode[Poser une division]
+  1. Je prends le premier « morceau » du dividende qui contient le diviseur.
+  2. Je cherche combien de fois le diviseur y entre : c'est un chiffre du quotient. Je calcule le reste.
+  3. J'abaisse le chiffre suivant et je recommence.
+  4. Quand tous les chiffres sont abaissés, le reste doit être plus petit que le diviseur.
+  :::
+
+  :::astuce
+  Je vérifie : quotient × diviseur + reste = dividende. Exemple : $600 = 13 \times 45 + 15$.
+  :::
+
+  :::retenir[Deux types de problèmes (38 bonbons, 5)]
+  $38 = 7 \times 5 + 3$
+  - **Partage** entre 5 élèves : chacun reçoit **7** bonbons, il en reste **3**.
+  - **Groupement** en paquets de 5 : on fait **7** paquets, il reste **3** bonbons.
+  :::
 ---
 
 ## 1) Effectuer une division euclidienne

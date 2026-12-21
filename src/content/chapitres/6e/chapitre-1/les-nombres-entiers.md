@@ -343,7 +343,44 @@ exercices:
       2. $50 \times 7 = 350$ ; $350 + 10 = 360$ ; $360 + 5 - 3 = 362$.
       3. $50 \times 10 = 500$ ; $500 - 5 + 3 = 498$.
 generateurs: []
-fiche: ""
+fiche: |
+  :::definition[Chiffres et nombres]
+  Les **chiffres** sont 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. Pour lire un grand nombre, on regroupe les chiffres **par trois à partir de la droite** : 25 204 879 603.
+  :::
+
+  | Classe | milliards | millions | mille | unités |
+  |---|---|---|---|---|
+  | Rangs | c d u | c d u | c d u | c d u |
+
+  - 1 dizaine = 10 unités ; 1 centaine = 10 dizaines ; 1 millier = 10 centaines.
+  - 1 million = 1 000 milliers ; 1 milliard = 1 000 millions.
+  - Décomposer : $3\,412\,323 = (3 \times 1\,000\,000) + (412 \times 1\,000) + (323 \times 1)$.
+
+  :::retenir[Ne pas confondre (dans 3 457 801)]
+  - **Le chiffre des** centaines : le seul chiffre à ce rang, ici **8**.
+  - **Le nombre de** centaines : tous les chiffres jusqu'à ce rang, ici **34 578**.
+  :::
+
+  :::retenir[Vocabulaire des opérations]
+  | Opération | Les nombres s'appellent | Le résultat s'appelle | Commutative et associative ? |
+  |---|---|---|---|
+  | addition | termes | somme | **oui** |
+  | soustraction | termes | différence | **non** |
+  | multiplication | facteurs | produit | **oui** |
+
+  - **Commutative** : on peut changer l'ordre. $4 + 7 = 7 + 4$
+  - **Associative** : on peut regrouper. $2 + (3 + 7) = (2 + 3) + 7$
+  :::
+
+  :::methode[Poser une opération]
+  1. J'aligne les chiffres de même rang (unités sous les unités…).
+  2. Je calcule de droite à gauche, en commençant par les unités.
+  3. Je n'oublie pas les **retenues**.
+  :::
+
+  :::astuce
+  Dans une suite d'additions ou de multiplications, on peut **changer l'ordre** et **regrouper** : $5 \times 36 \times 2 = 10 \times 36 = 360$.
+  :::
 ---
 
 ## 1) Lire et écrire des nombres entiers

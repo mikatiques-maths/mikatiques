@@ -158,10 +158,14 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .prose img { display: block; margin: 1rem 0; max-height: 360px; width: auto; }
 [data-theme='dark'] .prose img, [data-theme='dark'] .exo img { background: #FAF0E6; border-radius: 10px; padding: .4rem; }
 /* Tableaux des cours ET des exercices : bordures, en-tête coloré, une ligne sur deux teintée */
-.prose table, .exo table { margin: 1rem 0; background: var(--box); font-size: .95rem; display: block; overflow-x: auto; max-width: 100%;
+.prose table, .exo table { margin: 1rem 0; background: var(--box); font-size: 1.05rem; display: block; overflow-x: auto; max-width: 100%;
   width: max-content; border: 2px solid var(--line-strong); border-radius: 10px; border-collapse: separate; border-spacing: 0; }
 .prose th, .prose td, .exo th, .exo td { border: 0; border-right: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
-  padding: .5rem .8rem; text-align: center; vertical-align: middle; line-height: 1.45; }
+  padding: .7rem 1.1rem; text-align: center; vertical-align: middle; line-height: 1.5; }
+.prose td .katex, .exo td .katex { font-size: 1.15em; }
+.exo .enonce li + li, .exo .correction li + li { margin-top: .7rem; }
+/* Tableau à compléter : toute la largeur, pour laisser de la place dans les cases vides */
+.prose .tableau-large table { display: table; width: 100%; }
 .prose tr > :last-child, .exo tr > :last-child { border-right: 0; }
 .prose tbody tr:last-child > *, .exo tbody tr:last-child > * { border-bottom: 0; }
 .prose th, .exo th { background: color-mix(in srgb, var(--ink) 16%, var(--box)); color: var(--ink); font-weight: 700; }

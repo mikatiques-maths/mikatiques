@@ -12,13 +12,38 @@ exercices:
     difficulte: 1
     type: libre
     enonce: |
-      1. Écris avec des exposants :
+      **1. Écris avec des exposants.**
 
-         $2 \times 2 \times 2 \times 2 \times 2 \times 2$ ; $(-5) \times (-5) \times (-5) \times (-5)$ ; $\dfrac{1}{4 \times 4 \times 4}$ ; $8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8$ ; $-3 \times 3 \times 3 \times 3 \times 3$ ; $7 \times 7 \times 7 \times 8 \times 7 \times 8$ ; $\dfrac{1}{(-2) \times (-2)}$ ; $6 \times 6 \times 6 \times (-6) \times 6$ ; $\dfrac{2 \times 2 \times 2}{9 \times 9 \times 9}$
-      2. Décompose : $5^6$ ; $4^3$ ; $-7^4$ ; $(-9)^2$ ; $97^0$ ; $4^1$.
+      | | |
+      |---|---|
+      | a) $2 \times 2 \times 2 \times 2 \times 2 \times 2$ | b) $(-5) \times (-5) \times (-5) \times (-5)$ |
+      | c) $\dfrac{1}{4 \times 4 \times 4}$ | d) $8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8 \times 8$ |
+      | e) $-3 \times 3 \times 3 \times 3 \times 3$ | f) $7 \times 7 \times 7 \times 8 \times 7 \times 8$ |
+      | g) $\dfrac{1}{(-2) \times (-2)}$ | h) $6 \times 6 \times 6 \times (-6) \times 6$ |
+      | i) $\dfrac{2 \times 2 \times 2}{9 \times 9 \times 9}$ | |
+
+      **2. Décompose** (écris sous forme de produit).
+
+      | | | |
+      |---|---|---|
+      | a) $5^6$ | b) $4^3$ | c) $-7^4$ |
+      | d) $(-9)^2$ | e) $97^0$ | f) $4^1$ |
     correction: |
-      1. $2^6$ ; $(-5)^4$ ; $\dfrac{1}{4^3}$ ; $8^9$ ; $-3^5$ ; $7^4 \times 8^2$ ; $\dfrac{1}{(-2)^2}$ ; $-6^5$ ; $\dfrac{2^3}{9^3}$
-      2. $5^6 = 5 \times 5 \times 5 \times 5 \times 5 \times 5$ ; $4^3 = 4 \times 4 \times 4$ ; $-7^4 = -(7 \times 7 \times 7 \times 7)$ ; $(-9)^2 = (-9) \times (-9)$ ; $97^0 = 1$ ; $4^1 = 4$
+      **1.**
+
+      | | | |
+      |---|---|---|
+      | a) $2^6$ | b) $(-5)^4$ | c) $\dfrac{1}{4^3}$ |
+      | d) $8^9$ | e) $-3^5$ | f) $7^4 \times 8^2$ |
+      | g) $\dfrac{1}{(-2)^2}$ | h) $-6^5$ | i) $\dfrac{2^3}{9^3}$ |
+
+      **2.**
+      - a) $5^6 = 5 \times 5 \times 5 \times 5 \times 5 \times 5$
+      - b) $4^3 = 4 \times 4 \times 4$
+      - c) $-7^4 = -(7 \times 7 \times 7 \times 7)$
+      - d) $(-9)^2 = (-9) \times (-9)$
+      - e) $97^0 = 1$
+      - f) $4^1 = 4$
   - titre: Associer
     difficulte: 1
     type: libre
@@ -55,14 +80,33 @@ exercices:
     difficulte: 3
     type: libre
     enonce: |
-      On observe que $3^4 \times 3^2 = (3 \times 3 \times 3 \times 3) \times (3 \times 3) = 3^6$.
-      1. Prouve l'égalité $5^4 \times 5^2 = 5^6$.
-      2. Simplifie : $C = 7^2 \times 7^5$ ; $D = 5^3 \times 5^6$ ; $E = 3^4 \times 3^7$ ; $F = 9^3 \times 9^3$ ; $G = 6^{34} \times 6^{66}$ ; $H = 2^3 \times 2^{87}$.
-      3. Que remarques-tu ?
+      On observe que :
+
+      $$
+      3^4 \times 3^2 = (3 \times 3 \times 3 \times 3) \times (3 \times 3) = 3^6
+      $$
+
+      **1.** Prouve l'égalité $5^4 \times 5^2 = 5^6$.
+
+      **2.** Écris chaque produit sous la forme d'une seule puissance.
+
+      | | | |
+      |---|---|---|
+      | $C = 7^2 \times 7^5$ | $D = 5^3 \times 5^6$ | $E = 3^4 \times 3^7$ |
+      | $F = 9^3 \times 9^3$ | $G = 6^{34} \times 6^{66}$ | $H = 2^3 \times 2^{87}$ |
+
+      **3.** Que remarques-tu ?
     correction: |
-      1. $5^4 \times 5^2 = (5 \times 5 \times 5 \times 5) \times (5 \times 5)$ : cela fait 6 facteurs égaux à 5, donc $5^6$.
-      2. $C = 7^7$ ; $D = 5^9$ ; $E = 3^{11}$ ; $F = 9^6$ ; $G = 6^{100}$ ; $H = 2^{90}$.
-      3. Quand on multiplie deux puissances d'un même nombre, on **additionne les exposants** : $a^n \times a^m = a^{n+m}$.
+      **1.** $5^4 \times 5^2 = (5 \times 5 \times 5 \times 5) \times (5 \times 5)$ : cela fait 6 facteurs égaux à 5, donc $5^6$.
+
+      **2.**
+
+      | | | |
+      |---|---|---|
+      | $C = 7^7$ | $D = 5^9$ | $E = 3^{11}$ |
+      | $F = 9^6$ | $G = 6^{100}$ | $H = 2^{90}$ |
+
+      **3.** Quand on multiplie deux puissances d'un même nombre, on **additionne les exposants** : $a^n \times a^m = a^{n+m}$.
   - titre: Puissances de 10
     difficulte: 1
     type: libre
@@ -196,11 +240,27 @@ exercices:
     difficulte: 2
     type: libre
     enonce: |
-      Donne la notation scientifique des nombres :
+      Donne la notation scientifique de chaque nombre.
 
-      A = 0,046 ; B = 0,000 000 45 ; C = 0,000 000 025 ; D = 0,001 001 ; E = 148 ; F = 74 200 ; G = 89 000 000 000
+      | Nombre | Notation scientifique |
+      |---|:---:|
+      | A = 0,046 | A = … |
+      | B = 0,000 000 45 | B = … |
+      | C = 0,000 000 025 | C = … |
+      | D = 0,001 001 | D = … |
+      | E = 148 | E = … |
+      | F = 74 200 | F = … |
+      | G = 89 000 000 000 | G = … |
     correction: |
-      $A = 4{,}6 \times 10^{-2}$ ; $B = 4{,}5 \times 10^{-7}$ ; $C = 2{,}5 \times 10^{-8}$ ; $D = 1{,}001 \times 10^{-3}$ ; $E = 1{,}48 \times 10^2$ ; $F = 7{,}42 \times 10^4$ ; $G = 8{,}9 \times 10^{10}$
+      | Nombre | Notation scientifique |
+      |---|:---:|
+      | A = 0,046 | $A = 4{,}6 \times 10^{-2}$ |
+      | B = 0,000 000 45 | $B = 4{,}5 \times 10^{-7}$ |
+      | C = 0,000 000 025 | $C = 2{,}5 \times 10^{-8}$ |
+      | D = 0,001 001 | $D = 1{,}001 \times 10^{-3}$ |
+      | E = 148 | $E = 1{,}48 \times 10^2$ |
+      | F = 74 200 | $F = 7{,}42 \times 10^4$ |
+      | G = 89 000 000 000 | $G = 8{,}9 \times 10^{10}$ |
   - titre: Comparer en notation scientifique
     difficulte: 2
     type: libre
@@ -339,7 +399,48 @@ exercices:
       2. $10^{100}$ (ce nombre s'appelle un « gogol »).
 generateurs:
   - puissance-de-10
-fiche: ""
+fiche: |
+  :::definition[Puissance]
+  $a^n = \underbrace{a \times a \times \ldots \times a}_{n \text{ facteurs}}$ se lit « $a$ exposant $n$ ». Exemple : $2^5 = 32$.
+  :::
+
+  :::retenir[Cas particuliers]
+  $a^0 = 1$ (si $a \neq 0$) ; $\quad a^1 = a$ ; $\quad a^2$ : « $a$ au carré » ; $\quad a^3$ : « $a$ au cube ».
+  :::
+
+  :::erreur
+  $(-4)^4 = 256$ : l'exposant porte sur $-4$. Mais $-4^4 = -256$ : l'exposant porte seulement sur 4.
+  :::
+
+  :::retenir[Priorités opératoires]
+  1. les **puissances** ;
+  2. les **multiplications et divisions** ;
+  3. les **additions et soustractions**.
+
+  $1 + 3 \times 2^3 = 1 + 3 \times 8 = 1 + 24 = 25$
+  :::
+
+  :::retenir[Puissances de 10]
+  - $10^n = 1\underbrace{00\ldots0}_{n \text{ zéros}}$ : $10^3 = 1\,000$.
+  - $10^{-n} = \frac{1}{10^n}$ s'écrit avec **$n$ zéros** avant le 1 : $10^{-3} = 0{,}001$.
+  :::
+
+  | Préfixe | Symbole | Puissance de 10 | Nombre |
+  |---|:---:|:---:|---|
+  | giga | G | $10^{9}$ | 1 000 000 000 (un milliard) |
+  | méga | M | $10^{6}$ | 1 000 000 (un million) |
+  | kilo | k | $10^{3}$ | 1 000 (mille) |
+  | hecto | h | $10^{2}$ | 100 (cent) |
+  | déca | da | $10^{1}$ | 10 (dix) |
+  | déci | d | $10^{-1}$ | 0,1 (un dixième) |
+  | centi | c | $10^{-2}$ | 0,01 (un centième) |
+  | milli | m | $10^{-3}$ | 0,001 (un millième) |
+  | micro | µ | $10^{-6}$ | 0,000 001 (un millionième) |
+  | nano | n | $10^{-9}$ | 0,000 000 001 (un milliardième) |
+
+  :::definition[Écriture scientifique]
+  $a \times 10^n$ avec $1 \leq a < 10$ et $n$ entier relatif. Exemple : $2\,560\,000\,000 = 2{,}56 \times 10^9$.
+  :::
 ---
 
 ## 1) Puissances d'exposant positif
@@ -375,6 +476,8 @@ Calcule $(-4)^4$ et $-4^4$.
 :::
 
 ::::exemple[Calcule]
+<div class="tableau-large">
+
 | Puissance | Produit | Résultat |
 |---|---|---|
 | $3^5$ | $3 \times 3 \times 3 \times 3 \times 3$ | $243$ |
@@ -387,6 +490,8 @@ Calcule $(-4)^4$ et $-4^4$.
 | $-5^4$ | | |
 | $10^3$ | | |
 | $10^9$ | | |
+
+</div>
 
 :::reponse
 | Puissance | Produit | Résultat |

@@ -286,7 +286,48 @@ exercices:
       | $\frac{3}{4}$ | $\frac{5}{12}$ | $\frac{1}{12}$ |
       | $\frac{1}{3}$ | $\frac{1}{4}$ | $\frac{2}{3}$ |
 generateurs: []
-fiche: ""
+fiche: |
+  :::definition[Vocabulaire]
+  Dans $\dfrac{a}{b}$ ($b \neq 0$) : $a$ est le **numérateur**, $b$ le **dénominateur**.
+  - Nombre **rationnel** : il s'écrit sous forme de fraction ($\dfrac{2}{3}$, $5 = \dfrac{5}{1}$).
+  - Nombre **décimal** : il s'écrit sous forme de fraction décimale ($1{,}39 = \dfrac{139}{100}$).
+  - Tout décimal est rationnel, mais $\dfrac{2}{3} = 0{,}666\ldots$ n'est pas décimal.
+  :::
+
+  :::retenir[Fractions égales]
+  On ne change pas une fraction en multipliant ou en divisant le numérateur et le dénominateur par un **même nombre non nul** :
+
+  $$
+  \dfrac{a}{b} = \dfrac{a \times k}{b \times k} = \dfrac{a \div k}{b \div k}
+  $$
+  :::
+
+  :::methode[Rendre une fraction irréductible]
+  1. Je décompose le numérateur et le dénominateur en facteurs premiers.
+  2. Je barre les facteurs communs.
+
+  $$
+  \dfrac{60}{84} = \dfrac{\cancel{2} \times \cancel{2} \times \cancel{3} \times 5}{\cancel{2} \times \cancel{2} \times \cancel{3} \times 7} = \dfrac{5}{7}
+  $$
+  :::
+
+  :::retenir[Produits en croix]
+  $\dfrac{a}{b} = \dfrac{c}{d}$ si et seulement si $a \times d = b \times c$.
+  :::
+
+  :::methode[Comparer, additionner, soustraire]
+  1. J'écris les fractions avec le **même dénominateur**.
+  2. Je compare, j'additionne ou je soustrais les **numérateurs** et je **garde le dénominateur**.
+  3. Je simplifie si possible.
+
+  $$
+  \dfrac{3}{4} + \dfrac{1}{6} = \dfrac{9}{12} + \dfrac{2}{12} = \dfrac{11}{12}
+  $$
+  :::
+
+  :::erreur
+  On n'additionne **jamais** les dénominateurs : $\dfrac{1}{2} + \dfrac{1}{2} = 1$, et non $\dfrac{2}{4}$.
+  :::
 ---
 
 ## 1) Reconnaître un nombre décimal ou un nombre rationnel

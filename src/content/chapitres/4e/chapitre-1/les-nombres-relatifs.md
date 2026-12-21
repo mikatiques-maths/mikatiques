@@ -67,11 +67,17 @@ exercices:
     enonce: |
       Andréa, Jade et Louis ont voulu calculer $A = 10 - (-4) + (-1) + 5 - 9$.
 
-      | Andréa | Jade | Louis |
-      |---|---|---|
-      | $A = 10 + (-4) + (-1) + 5 + 9$ | $A = -10 + 4 + (-1) + (-5) + (-9)$ | $A = 10 + 4 + (-1) + 5 + (-9)$ |
-      | $A = 24 + (-5)$ | $A = -25 + 4$ | $A = 19 + (-10)$ |
-      | $A = 19$ | $A = -19$ | $A = 9$ |
+      **Calcul d'Andréa**
+
+      $$\begin{aligned} A &= 10 + (-4) + (-1) + 5 + 9 \\ A &= 24 + (-5) \\ A &= 19 \end{aligned}$$
+
+      **Calcul de Jade**
+
+      $$\begin{aligned} A &= -10 + 4 + (-1) + (-5) + (-9) \\ A &= -25 + 4 \\ A &= -19 \end{aligned}$$
+
+      **Calcul de Louis**
+
+      $$\begin{aligned} A &= 10 + 4 + (-1) + 5 + (-9) \\ A &= 19 + (-10) \\ A &= 9 \end{aligned}$$
 
       1. Qui a raison ?
       2. Explique les erreurs des deux autres.
@@ -84,22 +90,29 @@ exercices:
     difficulte: 2
     type: libre
     enonce: |
-      Donne à chaque fois la distance entre les deux points.
+      Sur une droite graduée, H(−7) veut dire : le point H a pour abscisse −7.
+      Calcule la distance entre les deux points de chaque ligne.
 
-      | | | |
-      |---|---|---|
-      | H(−7) et F(3) | D(−7) et E(5) | P(4) et B(7) |
-      | R(−6) et B(−3) | G(−15) et H(45) | T(44) et U(376) |
-      | A(−3) et B(5) | C(−7) et D(−2) | I(−10) et J(−4) |
-      | K(8) et L(2) | M(347) et B(143) | T(−34) et Y(−76) |
+      *Exemple : M(−2) et N(4) → MN = 4 − (−2) = 6.*
+
+      | Points | Distance | Points | Distance |
+      |---|:---:|---|:---:|
+      | H(−7) et F(3) | HF = … | G(−15) et H(45) | GH = … |
+      | D(−7) et E(5) | DE = … | T(44) et U(376) | TU = … |
+      | P(4) et B(7) | PB = … | C(−7) et D(−2) | CD = … |
+      | R(−6) et B(−3) | RB = … | I(−10) et J(−4) | IJ = … |
+      | A(−3) et B(5) | AB = … | M(347) et B(143) | MB = … |
+      | K(8) et L(2) | KL = … | T(−34) et Y(−76) | TY = … |
     indice: La distance entre deux points se calcule en soustrayant la plus petite abscisse à la plus grande.
     correction: |
-      | | | |
-      |---|---|---|
-      | HF = 10 | DE = 12 | PB = 3 |
-      | RB = 3 | GH = 60 | TU = 332 |
-      | AB = 8 | CD = 5 | IJ = 6 |
-      | KL = 6 | MB = 204 | TY = 42 |
+      | Points | Distance | Points | Distance |
+      |---|:---:|---|:---:|
+      | H(−7) et F(3) | HF = **10** | G(−15) et H(45) | GH = **60** |
+      | D(−7) et E(5) | DE = **12** | T(44) et U(376) | TU = **332** |
+      | P(4) et B(7) | PB = **3** | C(−7) et D(−2) | CD = **5** |
+      | R(−6) et B(−3) | RB = **3** | I(−10) et J(−4) | IJ = **6** |
+      | A(−3) et B(5) | AB = **8** | M(347) et B(143) | MB = **204** |
+      | K(8) et L(2) | KL = **6** | T(−34) et Y(−76) | TY = **42** |
   - titre: Dans un immeuble
     difficulte: 1
     type: libre
@@ -149,7 +162,30 @@ exercices:
       5. $-4 + 13 = 9$ ou $-4 - 13 = -17$ : B(**9**) ou B(**−17**).
 generateurs:
   - addition-relatifs
-fiche: ""
+fiche: |
+  :::definition[Nombres relatifs et opposés]
+  - Les **nombres relatifs** sont les nombres **positifs** et **négatifs**.
+  - Deux nombres sont **opposés** s'ils ont des **signes contraires** et la **même distance à zéro** : 3,2 et −3,2.
+  :::
+
+  :::retenir[Additionner deux relatifs]
+  | Les deux nombres sont… | Signe du résultat | Distance à zéro du résultat | Exemple |
+  |---|---|---|---|
+  | de **même signe** | ce signe commun | **somme** des distances à zéro | $-3 + (-5) = -8$ |
+  | de **signes contraires** | celui du nombre le plus loin de zéro | **différence** des distances à zéro | $-5{,}6 + 3{,}4 = -2{,}2$ |
+  :::
+
+  :::retenir[Soustraire un relatif]
+  Soustraire un nombre, c'est **ajouter son opposé** : $3 - (-6{,}2) = 3 + 6{,}2 = 9{,}2$.
+  :::
+
+  :::methode[Distance entre deux points d'une droite graduée]
+  On soustrait la plus petite abscisse à la plus grande : A(−3) et B(5) donnent $AB = 5 - (-3) = 8$.
+  :::
+
+  :::astuce
+  Pense au thermomètre : à −3 °C, si la température baisse de 5 degrés, il fait −8 °C.
+  :::
 ---
 
 ## 1) Les nombres relatifs

@@ -214,7 +214,38 @@ exercices:
       220 et 284 sont donc amicaux.
 generateurs:
   - division-euclidienne
-fiche: ""
+fiche: |
+  :::retenir[Division euclidienne]
+  **dividende = diviseur × quotient + reste**, avec le reste plus petit que le diviseur. $247 = 22 \times 11 + 5$.
+  :::
+
+  :::definition[Multiple et diviseur]
+  Si le reste de la division de $a$ par $b$ est **nul** ($a = b \times k$) : $b$ est un **diviseur** de $a$, $a$ est un **multiple** de $b$, $a$ est **divisible** par $b$.
+
+  Exemple : $10 = 2 \times 5$, donc 2 divise 10 et 10 est un multiple de 2.
+  :::
+
+  :::retenir[Critères de divisibilité]
+  | Divisible par | si… |
+  |---|---|
+  | **2** | le chiffre des unités est 0, 2, 4, 6 ou 8 (nombre **pair**) |
+  | **3** | la **somme des chiffres** est divisible par 3 |
+  | **5** | le chiffre des unités est 0 ou 5 |
+  | **9** | la **somme des chiffres** est divisible par 9 |
+  | **10** | le chiffre des unités est 0 |
+  :::
+
+  :::definition[Nombre premier]
+  Un nombre est **premier** s'il a **exactement deux diviseurs** : 1 et lui-même. 1 n'est pas premier.
+
+  2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19 ; 23 ; 29 ; 31 ; 37…
+  :::
+
+  :::methode[Décomposer en facteurs premiers]
+  Je divise par 2 tant que c'est possible, puis par 3, puis par 5, 7… jusqu'à obtenir 1.
+
+  $\begin{array}{r|l} 60 & 2 \\ 30 & 2 \\ 15 & 3 \\ 5 & 5 \\ 1 & \end{array}$ $\qquad 60 = 2 \times 2 \times 3 \times 5 = 2^2 \times 3 \times 5$
+  :::
 ---
 
 ## 1) Rappel : la division euclidienne

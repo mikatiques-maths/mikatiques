@@ -286,7 +286,36 @@ exercices:
       1. Les emplacements possibles sont les points où la **médiatrice de [V₁V₂]** coupe la rivière (il peut y en avoir plusieurs, car la rivière fait des virages).
       2. Le plus judicieux est le point le plus proche des deux villages, c'est-à-dire le plus proche du segment [V₁V₂] : les habitants auront moins de chemin à faire.
 generateurs: []
-fiche: ""
+fiche: |
+  | Notation | Se lit | Remarque |
+  |---|---|---|
+  | (AB) | la droite qui passe par A et B | illimitée des deux côtés |
+  | [AB) | la demi-droite d'origine A qui passe par B | s'arrête en A |
+  | [AB] | le segment d'extrémités A et B | s'arrête en A et en B |
+  | AB | la longueur AB | c'est un nombre |
+
+  :::retenir[Points alignés]
+  Des points sont **alignés** s'ils appartiennent à la même droite. $C \in (AB)$ : C appartient à (AB). $H \notin (AB)$ : H n'appartient pas à (AB).
+  :::
+
+  :::definition[Milieu]
+  Le **milieu** d'un segment est le point de ce segment situé à **égale distance** de ses extrémités.
+  :::
+
+  :::definition[Cercle et disque]
+  - **Cercle** de centre O : tous les points à la même distance de O. Cette distance est le **rayon**.
+  - **Diamètre** : segment qui relie deux points du cercle en passant par le centre. $d = 2 \times r$.
+  - **Corde** : segment qui relie deux points du cercle.
+  - **Disque** : la surface à l'intérieur du cercle (cercle compris).
+  :::
+
+  :::definition[Médiatrice]
+  La **médiatrice** d'un segment est la droite **perpendiculaire** à ce segment qui passe par son **milieu**.
+  :::
+
+  :::retenir[Propriété]
+  Un point est sur la médiatrice de [AB] si et seulement s'il est **équidistant** de A et de B.
+  :::
 ---
 
 ## 1) Premiers éléments de géométrie

@@ -189,7 +189,37 @@ exercices:
       | 8,3 dm² = 0,083 m² | 365 dam² = 3 650 000 dm² |
       | 5,72 hm² = 0,0572 km² | 3 000 000 m² = 3 km² |
 generateurs: []
-fiche: ""
+fiche: |
+  :::erreur
+  Le **périmètre**, c'est le **tour** de la figure (en cm, m…). L'**aire**, c'est la **surface** à l'intérieur (en cm², m²…).
+  :::
+
+  | Figure | Périmètre $P$ | Aire $A$ |
+  |---|---|---|
+  | **Rectangle** | $P = 2 \times (L + l)$ | $A = L \times l$ |
+  | **Carré** | $P = 4 \times c$ | $A = c^2$ |
+  | **Parallélogramme** | $P = 2 \times (L + l)$ | $A = L \times h$ |
+  | **Triangle rectangle** | $P = a + b + c$ | $A = \dfrac{a \times b}{2}$ |
+  | **Triangle** | $P = a + b + c$ | $A = \dfrac{b \times h}{2}$ |
+  | **Disque** | $P = 2 \times \pi \times r$ | $A = \pi \times r^2$ |
+
+  :::remarque
+  On utilise la touche $\pi$ de la calculatrice, ou $\pi \approx 3{,}14$.
+  :::
+
+  :::retenir[Conversions d'aires]
+  | km² | hm² | dam² | **m²** | dm² | cm² | mm² |
+  |:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+
+  Chaque unité a **deux colonnes** : d'une unité à sa voisine, on multiplie ou on divise par **100**.
+  1 m² = 100 dm² = 10 000 cm².
+  :::
+
+  :::methode[Figures complexes]
+  1. Je **découpe** la figure en morceaux connus.
+  2. J'**additionne** ou je **soustrais** les aires des morceaux.
+  3. Pour le périmètre, je suis le **contour** sans compter les traits intérieurs.
+  :::
 ---
 
 ## 1) Définitions
