@@ -214,6 +214,12 @@ exercices:
       220 et 284 sont donc amicaux.
 generateurs:
   - division-euclidienne
+pense_bete: |
+  - **Par 2** : finit par 0, 2, 4, 6 ou 8.
+  - **Par 5** : finit par 0 ou 5. **Par 10** : finit par 0.
+  - **Par 3** ou **par 9** : la somme des chiffres est divisible par 3 ou par 9.
+  - **Premier** : exactement deux diviseurs, 1 et lui-même.
+  - 2 ; 3 ; 5 ; 7 ; 11 ; 13 ; 17 ; 19…
 fiche: |
   :::retenir[Division euclidienne]
   **dividende = diviseur × quotient + reste**, avec le reste plus petit que le diviseur. $247 = 22 \times 11 + 5$.

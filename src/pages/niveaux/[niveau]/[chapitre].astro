@@ -62,6 +62,12 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
       {(d.exercices.length > 0 || generateurs.length > 0) && (
         <section id="exercices">
           <h2>Exercices</h2>
+          {d.pense_bete && (
+            <details class="postit pense-bete no-print" open>
+              <summary class="bloc-titre">Pense-bête</summary>
+              <Fragment set:html={md(d.pense_bete)} />
+            </details>
+          )}
           <div class="print-row no-print">
             <button class="btn ghost petit" type="button" data-imprimer="exos">Imprimer les exercices</button>
             <label><input type="checkbox" id="avec-corrige" checked /> avec les corrigés</label>
@@ -99,23 +105,25 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
       </nav>
     </article>
 
-    <nav class="marge-toc no-print" aria-label="Sommaire du chapitre" data-pagefind-ignore>
-      <ol>
-        {marge.map((m) => <li><a href={`#${m.id}`} data-cible={m.id}><span class="marge-num">{m.num}</span><span class="marge-texte">{m.texte}</span></a></li>)}
-      </ol>
-    </nav>
-
     <aside class="side-toc no-print" aria-label="Dans ce chapitre" data-pagefind-ignore>
       <ol>
         {sommaire.map((h) => <li><a href={`#${h.slug}`}>{h.text.replace(/^\d+\)\s*/, '')}</a></li>)}
         {(d.exercices.length > 0 || generateurs.length > 0) && <li><a href="#exercices">Exercices</a></li>}
         {d.fiche && <li><a href="#fiche">Fiche de révision</a></li>}
       </ol>
-      <div class="actions">
-        <button class="btn ghost petit" type="button" id="btn-travaille" aria-pressed="false">Marquer comme travaillé</button>
-        <button class="btn ghost petit" type="button" id="btn-favori" aria-pressed="false">☆ Ajouter aux favoris</button>
-      </div>
     </aside>
+
+    <div class="marge-toc no-print" data-pagefind-ignore>
+      <nav aria-label="Sommaire du chapitre">
+        <ol>
+          {marge.map((m) => <li><a href={`#${m.id}`} data-cible={m.id}><span class="marge-num">{m.num}</span><span class="marge-texte">{m.texte}</span></a></li>)}
+        </ol>
+      </nav>
+      <div class="marge-actions">
+        <button class="btn ghost petit" type="button" id="btn-travaille"><span aria-hidden="true">✔&#xFE0E;</span><span class="marge-texte">Marquer comme travaillé</span></button>
+        <button class="btn ghost petit" type="button" id="btn-favori"><span aria-hidden="true">♥&#xFE0E;</span><span class="marge-texte">Ajouter aux favoris</span></button>
+      </div>
+    </div>
   </div>
   </div>
 </Base>
@@ -144,10 +152,10 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
   function maj() {
     const p = lire();
     const t = !!p.travailles[id], f = p.favoris.includes(id);
-    btnT.setAttribute('aria-pressed', String(t));
-    btnT.textContent = t ? '✔ Chapitre travaillé' : 'Marquer comme travaillé';
-    btnF.setAttribute('aria-pressed', String(f));
-    btnF.textContent = f ? '★ Dans mes favoris' : '☆ Ajouter aux favoris';
+    btnT.classList.toggle('actif', t);
+    btnT.querySelector('.marge-texte')!.textContent = t ? 'Chapitre travaillé (cliquer pour annuler)' : 'Marquer comme travaillé';
+    btnF.classList.toggle('actif', f);
+    btnF.querySelector('.marge-texte')!.textContent = f ? 'Dans mes favoris (cliquer pour retirer)' : 'Ajouter aux favoris';
   }
   btnT.addEventListener('click', () => { basculerTravaille(id); maj(); });
   btnF.addEventListener('click', () => { basculerFavori(id); maj(); });

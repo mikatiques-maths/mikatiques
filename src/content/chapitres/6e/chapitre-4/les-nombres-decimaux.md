@@ -222,6 +222,12 @@ exercices:
     correction: |
       9,536 est entre 9,53 et 9,54, plus proche de **9,54** (le chiffre des millièmes est 6).
 generateurs: []
+pense_bete: |
+  - $0{,}1 = \frac{1}{10}$ ; $0{,}01 = \frac{1}{100}$
+  - **× 10, 100, 1 000** : virgule vers la droite.
+  - **÷ 10, 100, 1 000** : virgule vers la gauche.
+  - **Comparer** : la partie entière, puis les dixièmes, les centièmes…
+  - $45\,\% = \frac{45}{100}$
 fiche: |
   :::definition[Fraction décimale et nombre décimal]
   - Une **fraction décimale** a pour dénominateur 10, 100, 1 000…

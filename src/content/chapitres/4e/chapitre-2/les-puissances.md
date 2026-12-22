@@ -399,6 +399,13 @@ exercices:
       2. $10^{100}$ (ce nombre s'appelle un « gogol »).
 generateurs:
   - puissance-de-10
+pense_bete: |
+  - $a^n$ : $n$ facteurs égaux à $a$
+  - $a^1 = a$ ; $a^0 = 1$ (si $a \neq 0$)
+  - $(-4)^2 = 16$ mais $-4^2 = -16$
+  - $10^3 = 1\,000$ ; $10^{-3} = 0{,}001$
+  - **Écriture scientifique** : $a \times 10^n$ avec $1 \leq a < 10$
+  - **Priorités** : puissances, puis × et ÷, puis + et −.
 fiche: |
   :::definition[Puissance]
   $a^n = \underbrace{a \times a \times \ldots \times a}_{n \text{ facteurs}}$ se lit « $a$ exposant $n$ ». Exemple : $2^5 = 32$.

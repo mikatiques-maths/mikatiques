@@ -132,6 +132,22 @@ table { border-collapse: collapse; }
 .postit-rose { background: var(--postit-rose); }
 .postit > :last-child { margin-bottom: 0; }
 
+/* Pense-bête : l'essentiel du chapitre, à côté des exercices */
+.pense-bete, .pense-bete:nth-of-type(even) { transform: none; padding: 1.1rem 1.2rem .9rem; }
+.pense-bete summary { cursor: pointer; margin: 0; }
+.pense-bete ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.pense-bete li + li { margin-top: .45rem; }
+
+/* Grands écrans : les post-it du cours et le pense-bête vont dans l'espace libre à droite */
+@media screen and (min-width: 1200px) {
+  .chapitre { --postit-l: 18rem; --pense-l: 15.5rem; }
+  /* remonté de sa propre hauteur : le post-it se place en face du paragraphe qui le précède */
+  #cours > .postit { float: right; clear: right; width: var(--postit-l); margin: 0 calc(-2rem - var(--postit-l)) 0 0; translate: 0 -100%; }
+  .pense-bete { float: right; position: sticky; top: 8.8rem; width: var(--pense-l); margin: 0 calc(-1.5rem - var(--pense-l)) 0 0; }
+}
+@media screen and (min-width: 1500px) { .pense-bete { top: 6.5rem; } } /* menu du haut sur une seule ligne */
+@media screen and (min-width: 1800px) { .chapitre { --postit-l: 24rem; --pense-l: 22rem; } }
+
 /* ---------- Encadrés du cours ---------- */
 .bloc { background: var(--box); padding: .9rem 1.2rem; margin: 1.2rem 0; border-radius: 4px; }
 .bloc > :last-child { margin-bottom: 0; }
@@ -185,12 +201,11 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .animation figcaption { font-size: .9rem; color: var(--muted); }
 
 /* ---------- Mise en page du chapitre ---------- */
-.chapitre { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 2.5rem; }
-.side-toc { position: sticky; top: 1rem; align-self: start; }
+.chapitre { display: grid; grid-template-columns: minmax(0, 50rem); gap: 2.5rem; }
 .side-toc ol { list-style: none; padding: 0; margin: 0; border-left: 3px solid var(--line-strong); font-family: var(--font-hand); font-size: 1.12rem; }
 .side-toc a { display: block; padding: .2rem .8rem; text-decoration: none; }
 .side-toc a:hover { background: var(--fluo); color: var(--text); }
-.side-toc .actions { display: grid; gap: .5rem; margin-top: 1rem; }
+.marge-actions .actif { background: var(--ink); color: var(--paper); }
 .voisins { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 2px dashed var(--line-strong); }
 
 /* ---------- Exercices ---------- */
@@ -235,15 +250,12 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .chap-list .etat { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .chap-list .etat.vu { color: var(--ok); }
 .chap-list .a-venir { color: var(--muted); }
-.two-cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; }
+.toc-large { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: 3rem; }
 .toc { list-style: none; padding: 0; margin: 0; }
 .toc li { display: flex; align-items: baseline; gap: .4rem; padding: .3rem 0; }
 .toc li::after { content: ''; order: 2; flex: 1; border-bottom: 2px dotted var(--line-strong); }
 .toc a, .toc .nom { order: 1; font-weight: 700; }
 .toc span.nb { order: 3; color: var(--muted); font-size: .95rem; }
-.news { list-style: none; padding: 0; margin: 0; }
-.news li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .8rem; padding: .45rem 0; }
-.news time { font-family: var(--font-hand); color: var(--margin); font-size: 1.15rem; font-weight: 700; }
 .carte-jeu { display: flex; gap: 1.4rem; align-items: center; margin-top: 2rem; padding: 1.4rem; border: 3px dashed var(--ink); border-radius: 18px; background: var(--box); }
 .carte-jeu h2, .carte-jeu h3 { margin: 0 0 .3rem; }
 .grille-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
@@ -274,13 +286,14 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Téléphone ---------- */
 @media (max-width: 860px) {
   :root { --mx: 18px; }
-  .hero, .two-cols, .chapitre { grid-template-columns: minmax(0, 1fr); }
+  .hero, .chapitre { grid-template-columns: minmax(0, 1fr); }
   .big-search .btn, .enigme .btn { padding-inline: .8rem; }
   .postit { margin-inline: 0; }
-  .side-toc { position: static; order: -1; }
+  .side-toc, .marge-toc { order: -1; }
+  .marge-toc ol { display: none; }
   .side-toc ol { display: flex; overflow-x: auto; border-left: 0; border-bottom: 3px solid var(--line-strong); }
   .side-toc a { white-space: nowrap; }
-  .side-toc .actions { grid-template-columns: 1fr 1fr; }
+  .marge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .head-tools { margin-left: 0; width: 100%; }
   .head-tools form { flex: 1; }
   .search { flex: 1; width: auto; }
@@ -322,22 +335,21 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 @media (min-width: 861px) {
   .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); }
   html { scroll-padding-top: 5.5rem; }
-  .side-toc { top: 5.5rem; }
-  .side-toc ol { display: none; } /* le sommaire est dans la marge */
+  .side-toc { display: none; } /* le sommaire est dans la marge */
 }
 
-/* ---------- Sommaire dans la marge (ordinateur) ---------- */
-.marge-toc { display: none; }
+/* ---------- Sommaire et boutons dans la marge (ordinateur) ---------- */
 @media (min-width: 861px) {
   .marge-toc { display: block; position: fixed; left: 0; width: var(--mx); top: 50%; transform: translateY(-50%); z-index: 15; }
   .marge-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; justify-items: center; }
-  .marge-toc a { position: relative; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%;
+  .marge-actions { display: grid; gap: .45rem; justify-items: center; margin-top: .9rem; padding-top: .9rem; border-top: 2px solid var(--line-strong); }
+  .marge-toc a, .marge-actions .btn { position: relative; display: grid; place-items: center; width: 2.3rem; height: 2.3rem; padding: 0; border-radius: 50%;
     border: 2px solid var(--line-strong); background: var(--box); color: var(--ink); text-decoration: none;
     font-family: var(--font-hand); font-weight: 700; font-size: 1.15rem; }
-  .marge-toc a[aria-current] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .marge-toc a[aria-current], .marge-actions .btn.actif { background: var(--ink); color: var(--paper); border-color: var(--ink); }
   .marge-texte { position: absolute; left: calc(100% + .6rem); top: 50%; transform: translateY(-50%); white-space: nowrap;
     background: var(--ink); color: var(--paper); padding: .25rem .7rem; border-radius: 8px; font-size: 1rem; opacity: 0; pointer-events: none; transition: opacity .15s; }
-  .marge-toc a:hover .marge-texte, .marge-toc a:focus-visible .marge-texte { opacity: 1; }
+  .marge-toc :is(a, button):is(:hover, :focus-visible) .marge-texte { opacity: 1; }
 }
 
 /* ---------- Bouton « remonter en haut » ---------- */

@@ -81,7 +81,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
     const favs = liste.filter((c: any) => p.favoris.includes(c.id));
     $('favoris').innerHTML = favs.length
       ? favs.map((c: any) => `<li><a href="${c.url}">${echap(c.titre)}</a></li>`).join('')
-      : '<li class="muted">Pas encore de favori. Clique sur « ☆ Ajouter aux favoris » dans un chapitre.</li>';
+      : '<li class="muted">Pas encore de favori. Clique sur le cœur ♥︎ « Ajouter aux favoris » dans un chapitre.</li>';
   }
   afficher();
   window.addEventListener('progression', afficher);

@@ -51,6 +51,7 @@ const chapitres = defineCollection({
     exercices: z.array(exercice).nullish().transform((v) => v ?? []),
     generateurs: z.array(z.string()).nullish().transform((v) => v ?? []),
     fiche: texte,
+    pense_bete: texte, // l'essentiel, affiché à côté des exercices
   }),
 });
 

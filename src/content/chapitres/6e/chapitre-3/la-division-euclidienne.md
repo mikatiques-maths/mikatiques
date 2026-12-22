@@ -150,6 +150,11 @@ exercices:
       2. $1\,728 = 70 \times 24 + 48$ : 24 rouleaux ne suffisent pas, il en faut **25**. Prix : $25 \times 19 =$ **475 €**.
 generateurs:
   - division-euclidienne
+pense_bete: |
+  - dividende = quotient × diviseur + reste
+  - Le **reste** est plus petit que le **diviseur**.
+  - Exemple : $38 = 7 \times 5 + 3$
+  - Je vérifie toujours avec l'égalité.
 fiche: |
   :::definition[Division euclidienne]
   Diviser le **dividende** par le **diviseur** (différent de 0), c'est trouver le **quotient** et le **reste** tels que :

@@ -343,6 +343,12 @@ exercices:
       2. $50 \times 7 = 350$ ; $350 + 10 = 360$ ; $360 + 5 - 3 = 362$.
       3. $50 \times 10 = 500$ ; $500 - 5 + 3 = 498$.
 generateurs: []
+pense_bete: |
+  - **Classes** : milliards, millions, mille, unités.
+  - **Le chiffre des** centaines : un seul chiffre.
+  - **Le nombre de** centaines : tous les chiffres jusqu'à ce rang.
+  - **Somme** (+), **différence** (−), **produit** (×).
+  - J'aligne les unités et je pense aux retenues.
 fiche: |
   :::definition[Chiffres et nombres]
   Les **chiffres** sont 0, 1, 2, 3, 4, 5, 6, 7, 8 et 9. Pour lire un grand nombre, on regroupe les chiffres **par trois à partir de la droite** : 25 204 879 603.

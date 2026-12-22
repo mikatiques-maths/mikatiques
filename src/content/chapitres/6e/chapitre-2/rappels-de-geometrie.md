@@ -286,6 +286,14 @@ exercices:
       1. Les emplacements possibles sont les points où la **médiatrice de [V₁V₂]** coupe la rivière (il peut y en avoir plusieurs, car la rivière fait des virages).
       2. Le plus judicieux est le point le plus proche des deux villages, c'est-à-dire le plus proche du segment [V₁V₂] : les habitants auront moins de chemin à faire.
 generateurs: []
+pense_bete: |
+  - **(AB)** : droite
+  - **[AB)** : demi-droite d'origine A
+  - **[AB]** : segment
+  - **AB** : longueur
+  - $\in$ : appartient à ; $\notin$ : n'appartient pas à
+  - Diamètre = 2 × rayon
+  - **Médiatrice** : perpendiculaire au segment, en son milieu.
 fiche: |
   | Notation | Se lit | Remarque |
   |---|---|---|

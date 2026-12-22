@@ -162,6 +162,11 @@ exercices:
       5. $-4 + 13 = 9$ ou $-4 - 13 = -17$ : B(**9**) ou B(**−17**).
 generateurs:
   - addition-relatifs
+pense_bete: |
+  - **Même signe** : j'ajoute les distances à zéro et je garde le signe.
+  - **Signes contraires** : je soustrais les distances à zéro et je prends le signe du plus loin de zéro.
+  - **Soustraire**, c'est ajouter l'opposé.
+  - **Distance** : plus grande abscisse − plus petite abscisse.
 fiche: |
   :::definition[Nombres relatifs et opposés]
   - Les **nombres relatifs** sont les nombres **positifs** et **négatifs**.

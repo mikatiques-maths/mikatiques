@@ -286,6 +286,12 @@ exercices:
       | $\frac{3}{4}$ | $\frac{5}{12}$ | $\frac{1}{12}$ |
       | $\frac{1}{3}$ | $\frac{1}{4}$ | $\frac{2}{3}$ |
 generateurs: []
+pense_bete: |
+  - **Fractions égales** : je multiplie ou divise en haut et en bas par le même nombre non nul.
+  - **Comparer, additionner, soustraire** : d'abord le même dénominateur.
+  - Je n'additionne **jamais** les dénominateurs.
+  - **Produits en croix** : ${\frac{a}{b} = \frac{c}{d}}$ si $a \times d = b \times c$.
+  - Je simplifie le résultat.
 fiche: |
   :::definition[Vocabulaire]
   Dans $\dfrac{a}{b}$ ($b \neq 0$) : $a$ est le **numérateur**, $b$ le **dénominateur**.

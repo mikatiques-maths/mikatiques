@@ -67,7 +67,7 @@ Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/co
 
 1. Dans Pages CMS, ouvre **Chapitres** puis le chapitre voulu.
 2. Écris le cours dans le champ **Cours** (voir la partie 4).
-3. Ajoute des exercices, une fiche de révision, et une date de mise à jour.
+3. Ajoute des exercices, une fiche de révision, un pense-bête (`pense_bete`, 3 à 5 lignes courtes affichées à côté des exercices), et une date de mise à jour.
 4. Coche **Publié**, puis **Save**.
 
 Ouvre le chapitre « Les angles » dans le back-office pour avoir un modèle complet sous les yeux.

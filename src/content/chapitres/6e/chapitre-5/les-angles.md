@@ -436,6 +436,13 @@ exercices:
       - Dans CHA : $\widehat{HAC} = 180° - 90° - 45° = 45°$.
       - Dans TPA : $\widehat{PAT} = 180° - 90° - 43° = 47°$.
       - $\widehat{HAP}$ est plat : $\widehat{CAT} = 180° - 45° - 47° =$ **88°**.
+pense_bete: |
+  - $\widehat{BAC}$ : le sommet est **A**, la lettre du milieu.
+  - **Aigu** : moins de 90°. **Droit** : 90°.
+  - **Obtus** : entre 90° et 180°. **Plat** : 180°.
+  - **Supplémentaires** : la somme fait 180°.
+  - **Bissectrice** : partage l'angle en deux angles égaux.
+  - **Triangle** : la somme des angles fait 180°.
 fiche: |
   :::definition[Angle]
   Portion de plan délimitée par deux demi-droites de même origine. L'origine est le **sommet**, les demi-droites sont les **côtés**. On note $\widehat{BAC}$ : **le sommet est la lettre du milieu**.

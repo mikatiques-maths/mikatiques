@@ -189,6 +189,13 @@ exercices:
       | 8,3 dm² = 0,083 m² | 365 dam² = 3 650 000 dm² |
       | 5,72 hm² = 0,0572 km² | 3 000 000 m² = 3 km² |
 generateurs: []
+pense_bete: |
+  - **Rectangle** : $P = 2 \times (L + l)$, $A = L \times l$
+  - **Carré** : $P = 4 \times c$, $A = c^2$
+  - **Parallélogramme** : $A = L \times h$
+  - **Triangle** : $A = b \times h \div 2$
+  - **Disque** : $P = 2 \times \pi \times r$, $A = \pi \times r^2$
+  - 1 m² = 100 dm² = 10 000 cm²
 fiche: |
   :::erreur
   Le **périmètre**, c'est le **tour** de la figure (en cm, m…). L'**aire**, c'est la **surface** à l'intérieur (en cm², m²…).

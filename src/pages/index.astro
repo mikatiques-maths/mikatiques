@@ -6,14 +6,10 @@ import ListeChapitres from '../components/ListeChapitres.astro';
 import Logo from '../components/Logo.astro';
 import DatesImportantes from '../components/DatesImportantes.astro';
 import { NIVEAUX, THEMES } from '../data/niveaux';
-import { chapitres, parNiveau, parTheme, urlChapitre } from '../lib/chapitres';
+import { chapitres, parNiveau, parTheme } from '../lib/chapitres';
 import { u } from '../lib/url';
 
 const tous = await chapitres();
-const nouveautes = tous
-  .filter((c) => c.data.publie && c.data.mise_a_jour)
-  .sort((a, b) => b.data.mise_a_jour!.getTime() - a.data.mise_a_jour!.getTime())
-  .slice(0, 5);
 // Premier onglet ouvert : le premier niveau qui a du contenu
 const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).length > 0));
 ---
@@ -58,32 +54,15 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
     ))}
   </section>
 
-  <div class="two-cols">
-    <section aria-labelledby="th-titre">
-      <h2 id="th-titre">Par thème</h2>
-      <ul class="toc">
-        {THEMES.map((t) => {
-          const nb = parTheme(tous, t.id).length;
-          return <li><a href={u(`/themes/${t.id}/`)}>{t.nom}</a><span class="nb">{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</span></li>;
-        })}
-      </ul>
-    </section>
-    <section aria-labelledby="new-titre">
-      <h2 id="new-titre">Nouveautés</h2>
-      {nouveautes.length ? (
-        <ul class="news">
-          {nouveautes.map((c) => (
-            <li>
-              <time datetime={c.data.mise_a_jour!.toISOString().slice(0, 10)}>
-                {c.data.mise_a_jour!.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
-              </time>
-              <span><a href={urlChapitre(c)}>{c.data.titre}</a> ({c.data.niveau}){c.data.resume && ` : ${c.data.resume}`}</span>
-            </li>
-          ))}
-        </ul>
-      ) : <p class="muted">Les premiers chapitres arrivent très vite.</p>}
-    </section>
-  </div>
+  <section aria-labelledby="th-titre">
+    <h2 id="th-titre">Par thème</h2>
+    <ul class="toc toc-large">
+      {THEMES.map((t) => {
+        const nb = parTheme(tous, t.id).length;
+        return <li><a href={u(`/themes/${t.id}/`)}>{t.nom}</a><span class="nb">{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</span></li>;
+      })}
+    </ul>
+  </section>
 
   <section class="dates-accueil" aria-labelledby="dates-titre">
     <h2 id="dates-titre">Dates importantes</h2>
