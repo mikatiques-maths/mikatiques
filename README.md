@@ -86,7 +86,7 @@ L'élève gagne un coffre tous les 5 exercices réussis, 5 par jour au plus, et 
 
 ### Les exploits et les titres
 
-La page **Exploits** propose de très longues quêtes (500 exercices, 10 énigmes, 30 jours de travail…). Chacune donne un titre à porter sous le personnage, et parfois une pièce exclusive. Pour changer un nombre ou un titre, demande à Claude : la liste est dans `src/rpg/exploits.js`. Fais-le avant la mise en ligne, sinon des élèves pourraient perdre un titre déjà gagné.
+La page **Exploits** propose de très longues quêtes (500 exercices, 10 énigmes, 30 jours de travail…). Chacune donne un titre à porter sous le personnage, et parfois une pièce exclusive. Pour changer un nombre ou un titre, demande à Claude : la liste est dans `src/rpg/exploits.js`. Attention : le site est en ligne, un changement peut faire perdre un titre déjà gagné.
 
 L'exploit « 30 énigmes » demande au moins 30 énigmes dans la banque, qui en contient 12.
 

@@ -20,19 +20,19 @@
 
 ## Aventure (système RPG)
 
-1. Création et sauvegarde du personnage : fait le 22/12/2026, pas encore mis en ligne. Cinq espèces, fille ou garçon pour l'humain, couleurs libres, avatar dans le menu.
-2. Expérience et niveaux : fait le 22/12/2026, pas encore mis en ligne. Exercice corrigé 25 XP, exercice libre 12 XP, énigme 60 XP, calcul mental 12 XP par palier, exercices à volonté 3 XP (24 par jour au plus). Niveau 2 à 70 XP, puis 84, 98, 112… jusqu'au niveau 50, le maximum (19 894 XP en tout).
-3. Inventaire et équipements : fait le 22/12/2026, pas encore mis en ligne. 97 objets dessinés. Se gagnent déjà : 11 par les niveaux (2 à 50) et 10 par les chapitres (moitié des exercices faits, puis « Marquer comme travaillé »). 9 autres se gagnent par les exploits. Les 67 derniers sont dans les coffres.
-4. Coffres et raretés : fait le 22/12/2026, pas encore mis en ligne. Un coffre tous les 5 exercices, 5 par jour au plus, plus celui de l'énigme. 67 objets, 4 raretés, jamais de doublon.
-5. Quêtes quotidiennes et hebdomadaires : fait le 22/12/2026, pas encore mis en ligne. 3 par jour (10 XP), 3 par semaine (40 XP, et un coffre pour les trois), les mêmes pour tous. Quêtes et coffres sont aussi résumés à droite de presque toutes les pages (grand écran) et sur l'accueil.
-6. Exploits et titres : fait le 22/12/2026, pas encore mis en ligne. Page « Exploits », 5 familles, 16 titres, 9 pièces exclusives, compteur d'exercices à volonté (30 par jour au plus).
+1. Création et sauvegarde du personnage : fait le 22/12/2026, en ligne. Cinq espèces, fille ou garçon pour l'humain, couleurs libres, avatar dans le menu.
+2. Expérience et niveaux : fait le 22/12/2026, en ligne. Exercice corrigé 25 XP, exercice libre 12 XP, énigme 60 XP, calcul mental 12 XP par palier, exercices à volonté 3 XP (24 par jour au plus). Niveau 2 à 70 XP, puis 84, 98, 112… jusqu'au niveau 50, le maximum (19 894 XP en tout).
+3. Inventaire et équipements : fait le 22/12/2026, en ligne. 97 objets dessinés. Se gagnent déjà : 11 par les niveaux (2 à 50) et 10 par les chapitres (moitié des exercices faits, puis « Marquer comme travaillé »). 9 autres se gagnent par les exploits. Les 67 derniers sont dans les coffres.
+4. Coffres et raretés : fait le 22/12/2026, en ligne. Un coffre tous les 5 exercices, 5 par jour au plus, plus celui de l'énigme. 67 objets, 4 raretés, jamais de doublon.
+5. Quêtes quotidiennes et hebdomadaires : fait le 22/12/2026, en ligne. 3 par jour (10 XP), 3 par semaine (40 XP, et un coffre pour les trois), les mêmes pour tous. Quêtes et coffres sont aussi résumés à droite de presque toutes les pages (grand écran) et sur l'accueil.
+6. Exploits et titres : fait le 22/12/2026, en ligne. Page « Exploits », 5 familles, 16 titres, 9 pièces exclusives, compteur d'exercices à volonté (30 par jour au plus).
 7. Quêtes pédagogiques et récompenses de chapitre (demande plus de questions corrigées automatiquement).
 
-À décider avant la mise en ligne : le nom de domaine. La sauvegarde des élèves est liée à l'adresse du site, et serait perdue en cas de changement.
+À décider au plus vite : le nom de domaine. La sauvegarde des élèves est liée à l'adresse du site, et serait perdue en cas de changement.
 
 ## Page « S'entraîner »
 
-Faite le 22/12/2026, pas encore mise en ligne : 173 modèles d'exercices corrigés par le site, pour les 10 chapitres, avec 3 types et 3 difficultés. À faire : ajouter des modèles avec chaque nouveau chapitre.
+Faite le 22/12/2026, en ligne : 173 modèles d'exercices corrigés par le site, pour les 10 chapitres, avec 3 types et 3 difficultés. À faire : ajouter des modèles avec chaque nouveau chapitre.
 
 ## Jeux à venir
 
