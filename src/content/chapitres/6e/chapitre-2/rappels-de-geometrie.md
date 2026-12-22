@@ -367,7 +367,7 @@ Une **demi-droite** est une portion de droite limitée d'un seul côté par un p
 Par exemple, la demi-droite [AB) est la partie de la droite (AB) qui a pour origine le point A et qui contient le point B.
 :::
 
-![La demi-droite [AB) part de A, passe par B et continue sans fin](/figures/6e-rappels-de-geometrie/g03-demi-droite.svg)
+![La demi-droite \[AB) part de A, passe par B et continue sans fin](/figures/6e-rappels-de-geometrie/g03-demi-droite.svg)
 
 On nomme une demi-droite avec un **crochet** du côté de l'origine et une **parenthèse** du côté du point qu'elle traverse.
 

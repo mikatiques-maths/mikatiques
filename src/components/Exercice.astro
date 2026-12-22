@@ -2,6 +2,7 @@
 // Un exercice : énoncé, zone de réponse (si corrigé automatiquement), indice, correction.
 import { md, mdLigne } from '../lib/markdown';
 import { u } from '../lib/url';
+import { BAREME } from '../rpg/experience.js';
 
 interface Props { exo: any; id: string; numero: number }
 const { exo, id, numero } = Astro.props;
@@ -46,6 +47,8 @@ const figure = exo.figure ? (exo.figure.startsWith('/') ? u(exo.figure) : exo.fi
     <details><summary>Indice</summary><div set:html={md(exo.indice)} /></details>
   )}
   {exo.correction && (
-    <details class="correction"><summary>Correction</summary><div set:html={md(exo.correction)} /></details>
+    <details class="correction"><summary>Correction</summary><div set:html={md(exo.correction)} />
+      {!auto && <button class="btn ghost petit fait no-print" type="button" data-fait data-pagefind-ignore>J'ai fait l'exercice et comparé avec le corrigé (+{BAREME.exerciceLibre} XP)</button>}
+    </details>
   )}
 </article>

@@ -18,7 +18,7 @@ https://github.com
 ## Données personnelles
 
 - MikaTiques ne collecte **aucune donnée personnelle** : pas de compte, pas de formulaire, pas de statistiques de visite, pas de publicité, **aucun cookie**.
-- La progression, les favoris, les records et les réglages d'affichage sont enregistrés **uniquement dans ton navigateur** (stockage local). Ils ne quittent jamais ton appareil. Tu peux les effacer à tout moment depuis la page « Ma progression ».
+- La progression, l'expérience (XP), le personnage et ses objets, les favoris, les records et les réglages d'affichage sont enregistrés **uniquement dans ton navigateur** (stockage local). Ils ne quittent jamais ton appareil. Tu peux les effacer à tout moment depuis la page « Ma progression ».
 - Les figures GeoGebra et les vidéos YouTube ne sont chargées **que si tu cliques** pour les afficher. Elles sont alors fournies par ces services, selon leurs propres règles de confidentialité (les vidéos utilisent le mode « sans cookies » de YouTube).
 
 ## Propriété intellectuelle

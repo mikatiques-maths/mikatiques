@@ -1,0 +1,95 @@
+---
+// Page « Coffres » : ouvrir ses coffres et suivre sa collection. Tout se passe dans le navigateur.
+import Base from '../layouts/Base.astro';
+import { COFFRES, CHANCES } from '../rpg/coffres.js';
+import { dessinerCoffre } from '../rpg/dessin/coffre.js';
+import { OBJETS } from '../rpg/objets.js';
+import LiensAventure from '../components/LiensAventure.astro';
+import { u } from '../lib/url';
+const total = (r: string) => Object.values(OBJETS).filter((o: any) => o.rarete === r).length;
+---
+<Base titre="Coffres" description="Des coffres à gagner en faisant des exercices, pour équiper son personnage.">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol><li><a href={u('/')}>Accueil</a></li><li><a href={u('/progression/')}>Ma progression</a></li><li aria-current="page">Coffres</li></ol>
+  </nav>
+  <h1>Coffres</h1>
+  <LiensAventure />
+  <div class="coffres">
+    <section class="carte salle" id="salle" aria-label="Coffre">
+      <div class="coffre" id="coffre" style="--magie:#ffd36b" set:html={dessinerCoffre()} />
+      <div class="trouvaille" id="trouvaille" hidden></div>
+      <p id="resultat" role="status"></p>
+      <button class="btn" type="button" id="ouvrir" disabled>Ouvrir un coffre</button>
+      <a class="btn ghost" id="vers-sac" href={u('/personnage/') + '#sac'} hidden>Voir dans mon sac</a>
+    </section>
+    <div>
+      <section class="carte">
+        <h2>Prochain coffre</h2>
+        <div class="barre" role="progressbar" id="avance" aria-label="Exercices vers le prochain coffre" aria-valuemin="0" aria-valuemax={COFFRES.exercices}><span></span></div>
+        <p id="avance-texte"></p>
+        <p class="muted">Un coffre tous les {COFFRES.exercices} exercices réussis, {COFFRES.parJour} par jour au plus. L'énigme de la semaine en donne un de plus.</p>
+      </section>
+      <section class="carte">
+        <h2>Ma collection</h2>
+        <ul class="collection">
+          {Object.entries(CHANCES).map(([r, c]) => <li data-rarete={r}><b>{r[0].toUpperCase() + r.slice(1)}</b> <span class="muted">{c} chances sur 100</span> <span data-nombre>0</span> / {total(r)}</li>)}
+        </ul>
+        <p class="muted">Un coffre contient toujours un objet que tu n'as pas encore.</p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { COFFRES, coffresDuJour, restants } from '../rpg/coffres.js';
+  import { jourLocal } from '../rpg/experience.js';
+  import { EMPLACEMENTS, OBJETS } from '../rpg/objets.js';
+  import { lire, ouvrirCoffre } from '../scripts/progression';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const bouton = $('ouvrir') as HTMLButtonElement;
+  let occupe = false;
+
+  function afficher() {
+    const p = lire(), { fermes, avance } = p.coffres, jour = coffresDuJour(p.coffres, jourLocal()), reste = restants(p.objets).length, manque = COFFRES.exercices - avance;
+    bouton.disabled = occupe || !fermes;
+    bouton.textContent = fermes ? `Ouvrir un coffre (${fermes})` : 'Aucun coffre à ouvrir';
+    $('avance').setAttribute('aria-valuenow', String(avance));
+    $('avance').querySelector('span')!.style.width = `${(100 * avance) / COFFRES.exercices}%`;
+    $('avance-texte').textContent = !reste ? 'Tu as trouvé tous les objets des coffres. Quelle collection !'
+      : fermes >= reste ? "Ouvre tes coffres : ils contiennent les derniers objets de ta collection !"
+      : jour ? `Encore ${manque} exercice${manque > 1 ? 's' : ''}. Aujourd'hui, tu peux encore gagner ${jour} coffre${jour > 1 ? 's' : ''}.`
+      : "Tu as gagné tous les coffres d'aujourd'hui. Reviens demain !";
+    document.querySelectorAll<HTMLElement>('.collection [data-rarete]').forEach((li) => {
+      li.querySelector('[data-nombre]')!.textContent = String(Object.keys(p.objets).filter((id) => (OBJETS as any)[id].rarete === li.dataset.rarete).length);
+    });
+  }
+  afficher();
+  addEventListener('progression', afficher);
+  addEventListener('storage', afficher);
+
+  bouton.addEventListener('click', async () => {
+    occupe = true; bouton.disabled = true;
+    $('trouvaille').hidden = true; $('vers-sac').hidden = true; $('resultat').textContent = '';
+    $('salle').className = 'carte salle secoue';
+    const dessins = import('../rpg/personnage.js').catch(() => null); // chargé pendant que le coffre tremble
+    await new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900));
+    const d = await dessins, id = ouvrirCoffre();
+    occupe = false;
+    afficher();
+    if (!id) { $('salle').className = 'carte salle'; $('resultat').textContent = "Ton navigateur refuse d'enregistrer : le coffre reste fermé."; return; }
+    const o = (OBJETS as any)[id];
+    $('salle').className = 'carte salle ouvert';
+    $('trouvaille').dataset.rarete = o.rarete;
+    if (d) {
+      d.charger(lire().personnage);
+      $('trouvaille').innerHTML = d.dessinerObjet(id, 'trouve-');
+      d.peindre($('trouvaille'), d.couleursDe());
+      $('trouvaille').hidden = false;
+      d.cadrerObjet($('trouvaille').querySelector('svg')!, id);
+    }
+    $('resultat').textContent = `${o.nom} ! Objet ${o.rarete}, ${(EMPLACEMENTS as any)[o.emplacement].toLowerCase()}.`;
+    $('vers-sac').hidden = false;
+    if (!bouton.disabled) bouton.focus({ preventScroll: true });
+  });
+</script>

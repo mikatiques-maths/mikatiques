@@ -73,7 +73,7 @@ content:
         default: false
       - name: mise_a_jour
         label: Date de mise à jour
-        description: Sert à afficher le chapitre dans les « Nouveautés » de l'accueil.
+        description: Pour ton suivi, elle n'est pas affichée sur le site.
         type: date
         options: { format: yyyy-MM-dd }
       - name: resume
@@ -96,6 +96,10 @@ content:
         fields:
           - name: titre
             label: Titre de l'exercice
+            type: string
+          - name: identifiant
+            label: Identifiant fixe (pour tout nouvel exercice)
+            description: "Un nom court et unique dans le chapitre, par exemple rapporteur-1. Il évite de décaler les réussites des élèves quand tu insères un exercice. Ne le change plus ensuite. Laisse vide pour les anciens exercices."
             type: string
           - name: difficulte
             label: Difficulté (1 à 3)
@@ -156,6 +160,10 @@ content:
             - { value: division-euclidienne, label: Division euclidienne (6e) }
             - { value: addition-relatifs, label: Addition de relatifs (4e) }
             - { value: puissance-de-10, label: Puissances de 10 (4e) }
+      - name: pense_bete
+        label: Pense-bête (3 à 7 lignes courtes, à côté des exercices)
+        type: code
+        options: { format: markdown }
       - name: fiche
         label: Fiche de révision
         type: code

@@ -1,0 +1,9 @@
+---
+// Liens entre les pages de l'aventure. La page ouverte est mise en valeur.
+import { u } from '../lib/url';
+const pages = [['/personnage/', 'Personnage'], ['/quetes/', 'Quêtes'], ['/coffres/', 'Coffres'], ['/exploits/', 'Exploits'], ['/progression/', 'Progression']]
+  .filter(([p]) => !(Astro.url.pathname === u('/') && p === '/personnage/')); // l'accueil a déjà un bouton pour le personnage
+---
+<nav class="liens-aventure" aria-label="Aventure">
+  {pages.map(([p, nom]) => <a class="btn ghost petit" href={u(p)} aria-current={Astro.url.pathname === u(p) ? 'page' : undefined}>{nom}</a>)}
+</nav>

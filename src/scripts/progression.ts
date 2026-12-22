@@ -1,6 +1,11 @@
 // Suivi de progression de l'élève.
 // Tout est enregistré dans le navigateur (localStorage) : rien n'est envoyé
 // sur Internet. Effacer les données du navigateur efface la progression.
+import { crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerGains, totalXp } from '../rpg/experience.js';
+import { avancerCoffres, nettoyerCoffres, tirer } from '../rpg/coffres.js';
+import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
+import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
+import { exercicesManquants, nettoyerObjets, objetDuChapitre } from '../rpg/objets.js';
 
 const CLE = 'mikatiques-progression';
 
@@ -11,14 +16,34 @@ export interface Progression {
   favoris: string[];                  // chapitres favoris
   enigmes: Record<string, string>;    // énigmes trouvées
   records: Record<string, number>;    // meilleurs scores des jeux
+  gains: Record<string, { xp: number; le: string }>; // XP gagnée, par activité (règles : src/rpg/experience.js)
+  objets: Record<string, string>;     // objets gagnés autrement que par le niveau : id → date (liste : src/rpg/objets.js)
+  aleatoires: { total: number; jour: string; n: number }; // exercices à volonté réussis (exploits)
+  coffres: { fermes: number; avance: number; jour: string; n: number }; // coffres à ouvrir (règles : src/rpg/coffres.js)
+  quetes: ReturnType<typeof quetesVides>; // compteurs du jour et de la semaine (règles : src/rpg/quetes.js)
+  personnage?: unknown;               // personnage de l'élève (relu et vérifié par src/rpg/personnage.js)
 }
 
-const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {} });
+const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
+
+/** Complète une progression enregistrée ou importée, et donne l'XP des réussites qui ne l'ont pas encore reçue. */
+function completer(brut: object): Progression {
+  const p: any = { ...vide(), ...brut };
+  for (const [cle, defaut] of Object.entries(vide())) {
+    if (!p[cle] || typeof p[cle] !== 'object' || Array.isArray(p[cle]) !== Array.isArray(defaut)) p[cle] = defaut;
+  }
+  p.gains = nettoyerGains(p.gains);
+  p.objets = nettoyerObjets(p.objets);
+  p.aleatoires = nettoyerAleatoires(p.aleatoires);
+  p.coffres = nettoyerCoffres(p.coffres);
+  p.quetes = nettoyerQuetes(p.quetes);
+  crediter(p, jourLocal());
+  return p;
+}
 
 export function lire(): Progression {
   try {
-    const p = JSON.parse(localStorage.getItem(CLE) || '{}');
-    return { ...vide(), ...p };
+    return completer(JSON.parse(localStorage.getItem(CLE) || '{}'));
   } catch {
     return vide();
   }
@@ -33,26 +58,78 @@ function ecrire(p: Progression) {
   window.dispatchEvent(new CustomEvent('progression'));
 }
 
-const aujourdhui = () => new Date().toISOString().slice(0, 10);
-
 export function modifier(f: (p: Progression) => void) {
   const p = lire();
+  const avant = totalXp(p.gains), exploits = exploitsReussis(p).map((x) => x.id);
+  const exercices = exercicesFaits(p), enigmes = Object.keys(p.enigmes).length, coffres = p.coffres.fermes;
+  const volonte = p.aleatoires.total, dejaReussis = new Set(Object.keys(p.reussis));
   f(p);
+  crediter(p, jourLocal());
+  avancerCoffres(p, jourLocal(), exercicesFaits(p) - exercices, Object.keys(p.enigmes).length - enigmes);
+  const quetes = avancerQuetes(p, jourLocal(), {
+    exercices: exercicesFaits(p) - exercices, volonte: p.aleatoires.total - volonte,
+    chapitres: Object.keys(p.reussis).filter((id) => !dejaReussis.has(id)).map((id) => id.split('-exo-')[0]),
+  });
   ecrire(p);
+  const relu = lire(), apres = totalXp(relu.gains); // relu : on n'annonce que ce qui est vraiment enregistré
+  if (apres > avant) window.dispatchEvent(new CustomEvent('gain-xp', { detail: { xp: apres - avant, avant: etatNiveau(avant), apres: etatNiveau(apres) } }));
+  if (apres > avant) for (const quete of quetes) window.dispatchEvent(new CustomEvent('quete-reussie', { detail: quete }));
+  if (relu.coffres.fermes > coffres) window.dispatchEvent(new CustomEvent('coffre-gagne'));
+  for (const exploit of exploitsReussis(relu)) if (!exploits.includes(exploit.id)) window.dispatchEvent(new CustomEvent('exploit-reussi', { detail: exploit }));
 }
 
-export const marquerVu = (id: string) => modifier((p) => { p.vus[id] ??= aujourdhui(); });
+export const marquerVu = (id: string) => modifier((p) => { p.vus[id] ??= jourLocal(); });
 export const basculerTravaille = (id: string) =>
-  modifier((p) => { if (p.travailles[id]) delete p.travailles[id]; else p.travailles[id] = aujourdhui(); });
+  modifier((p) => { if (p.travailles[id]) delete p.travailles[id]; else p.travailles[id] = jourLocal(); });
+/**
+ * Donne la pièce d'un chapitre marqué « travaillé » dont la moitié des exercices est faite. Une pièce gagnée reste acquise.
+ * Renvoie l'état, pour l'afficher : la pièce (ou undefined), si elle est gagnée, et le nombre d'exercices qui manquent.
+ */
+export function recompenserChapitre(chapitre: string, exercices: string[]) {
+  const piece = objetDuChapitre(chapitre), p = lire();
+  const manquants = exercicesManquants(exercices, p.reussis);
+  if (piece && !p.objets[piece] && p.travailles[chapitre] && !manquants) {
+    modifier((q) => { q.objets[piece] ??= jourLocal(); });
+    if (lire().objets[piece]) window.dispatchEvent(new CustomEvent('objet-gagne', { detail: { id: piece } }));
+  }
+  return { piece, gagnee: !!piece && !!lire().objets[piece], manquants };
+}
 export const basculerFavori = (id: string) =>
   modifier((p) => { p.favoris = p.favoris.includes(id) ? p.favoris.filter((f) => f !== id) : [...p.favoris, id]; });
-export const marquerReussi = (id: string) => modifier((p) => { p.reussis[id] ??= aujourdhui(); });
-export const marquerEnigme = (id: string) => modifier((p) => { p.enigmes[id] ??= aujourdhui(); });
+export const marquerReussi = (id: string) => modifier((p) => { p.reussis[id] ??= jourLocal(); });
+export const marquerFait = (id: string) => modifier((p) => declarerFait(p, id, jourLocal()));
+/** Exercice au hasard réussi. Renvoie false si l'XP du jour est déjà au maximum. */
+export function marquerAleatoire(chapitre = ''): boolean {
+  let gagne = false;
+  modifier((p) => { gagne = crediterAleatoire(p, jourLocal()); compterAleatoire(p, jourLocal()); noterChapitre(p, jourLocal(), chapitre); });
+  return gagne;
+}
+export const marquerEnigme = (id: string) => modifier((p) => { p.enigmes[id] ??= jourLocal(); });
 export function enregistrerRecord(jeu: string, score: number): boolean {
   let nouveau = false;
-  modifier((p) => { if (score > (p.records[jeu] ?? 0)) { p.records[jeu] = score; nouveau = true; } });
+  modifier((p) => { noterPartie(p, jourLocal(), score); if (score > (p.records[jeu] ?? 0)) { p.records[jeu] = score; nouveau = true; } });
   return nouveau;
 }
+
+/** Enregistre le personnage avec le reste de la progression. Renvoie false si le navigateur refuse d'enregistrer. */
+export function enregistrerPersonnage(personnage: unknown): boolean {
+  modifier((p) => { p.personnage = personnage; });
+  return JSON.stringify(lire().personnage) === JSON.stringify(personnage);
+}
+
+/** Ouvre un coffre et range l'objet dans le sac. Renvoie l'objet, ou undefined s'il n'y a rien à ouvrir ou si le navigateur refuse d'enregistrer. */
+export function ouvrirCoffre(): string | undefined {
+  let id: string | undefined;
+  modifier((p) => {
+    if (!p.coffres.fermes) return;
+    id = tirer(p.objets);
+    if (id) { p.objets[id] = jourLocal(); p.coffres.fermes--; } else p.coffres.fermes = 0;
+  });
+  return id && lire().objets[id] ? id : undefined;
+}
+
+/** Fait porter un titre gagné au personnage, ou l'enlève s'il le portait déjà. */
+export const porterTitre = (id: string) => modifier((p) => { const q = p.personnage as { titre?: string } | undefined; if (q) q.titre = q.titre === id ? '' : id; });
 
 export function toutEffacer() {
   try { localStorage.removeItem(CLE); } catch { /* rien */ }
@@ -66,8 +143,12 @@ export function exporter(): string {
 export function importer(code: string): boolean {
   try {
     const p = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if (typeof p !== 'object' || !p) return false;
-    ecrire({ ...vide(), ...p });
+    if (typeof p !== 'object' || !p || Array.isArray(p)) return false;
+    // Un code fait avant l'arrivée des personnages, de l'XP ou des objets n'en contient pas : on garde ceux de cet appareil.
+    const { personnage, gains, objets, aleatoires, coffres, quetes } = lire();
+    const importee = completer({ ...(personnage ? { personnage } : {}), gains, objets, coffres, quetes, ...p });
+    if (!p.aleatoires && aleatoires.total > importee.aleatoires.total) importee.aleatoires = aleatoires;
+    ecrire(importee);
     return true;
   } catch {
     return false;

@@ -4,11 +4,11 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import '../styles/print.css';
 import Logo from '../components/Logo.astro';
-import DatesImportantes from '../components/DatesImportantes.astro';
+import PanneauAventure from '../components/PanneauAventure.astro';
 import { u } from '../lib/url';
 
-interface Props { titre: string; description?: string; recherche?: boolean }
-const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true } = Astro.props;
+interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean }
+const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true, large = false } = Astro.props; // large : page pleine largeur, sans la colonne de droite
 const titreComplet = titre === 'MikaTiques' ? 'MikaTiques : les maths du cahier à l\'écran' : `${titre} | MikaTiques`;
 const chemin = Astro.url.pathname;
 const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefined);
@@ -42,6 +42,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     <nav class="site-nav" aria-label="Menu principal">
       <a href={u('/niveaux/')} aria-current={actif('/niveaux/')}>Niveaux</a>
       <a href={u('/themes/')} aria-current={actif('/themes/')}>Thèmes</a>
+      <a href={u('/entrainement/')} aria-current={actif('/entrainement/')}>S'entraîner</a>
       <a href={u('/enigme/')} aria-current={actif('/enigme/')}>Énigme</a>
       <a href={u('/jeux/')} aria-current={actif('/jeux/')}>Jeux</a>
       <a href={u('/animations/')} aria-current={actif('/animations/')}>Animations</a>
@@ -60,31 +61,24 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
         Aa<span class="sr-only"> : lecture facilitée</span>
       </button>
       <a class="tool" href={u('/progression/')}>Ma progression</a>
+      <a class="tool lien-coffres" href={u('/coffres/')} title="Coffres à ouvrir" data-coffres hidden><span aria-hidden="true">🎁</span> <span data-coffres-nb>0</span><span class="sr-only"> coffre à ouvrir</span></a>
+      <a class="lien-avatar" href={u('/personnage/')} title="Mon personnage" aria-current={actif('/personnage/')}>
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" data-sans-personnage><circle cx="20" cy="16" r="7" /><path d="M7 37c1-9 6-12 13-12s12 3 13 12" /></svg>
+        <img data-avatar alt="" width="40" height="40" hidden /><span class="sr-only">Mon personnage</span>
+        <span class="niveau-menu" data-avec-xp hidden><span class="sr-only">niveau </span><span data-xp-niveau>1</span></span>
+      </a>
     </div>
   </header>
 
-  <main class="page" id="contenu" tabindex="-1">
+  <main class:list={['page', { 'page-large': large }]} id="contenu" tabindex="-1">
     <slot />
   </main>
 
-  {!chemin.startsWith(u('/calendrier/')) && (
-    <aside class="colonne-dates" aria-labelledby="col-dates-titre">
-      <div class="col-dates-tete">
-        <h2 id="col-dates-titre"><a href={u('/calendrier/')}>Dates importantes</a></h2>
-        <div class="defile-boutons">
-          <button class="tool" type="button" id="defile-haut" aria-label="Remonter dans les dates" title="Remonter">▲</button>
-          <button class="tool" type="button" id="defile-pause" aria-pressed="false" title="Mettre en pause le défilement">⏸</button>
-          <button class="tool" type="button" id="defile-bas" aria-label="Descendre dans les dates" title="Descendre">▼</button>
-        </div>
-      </div>
-      <div class="defile">
-        <div class="defile-piste">
-          <DatesImportantes />
-          <div aria-hidden="true" inert class="defile-copie"><DatesImportantes /></div>
-        </div>
-      </div>
-    </aside>
+  {!large && !['/quetes/', '/coffres/'].some((p) => chemin.startsWith(u(p))) && (
+    <aside class="colonne-aventure no-print" aria-label="Quêtes et coffres" data-pagefind-ignore><PanneauAventure nom="colonne" /></aside>
   )}
+
+  <div class="annonces-xp no-print" id="annonces-xp" role="status" data-personnage={u('/personnage/')} data-exploits={u('/exploits/')} data-page-coffres={u('/coffres/')} data-page-quetes={u('/quetes/')}></div>
 
   <button class="haut no-print" type="button" id="btn-haut" aria-label="Remonter en haut de la page" title="Remonter en haut" hidden>↑</button>
 
@@ -94,54 +88,15 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       <a href={u('/mentions-legales/')}>Mentions légales</a>
       <a href={u('/licence/')}>Licence</a>
       <a href={u('/contact/')}>Contact</a>
+      <a href={u('/calendrier/')}>Dates importantes</a>
       <a href={u('/formules/')}>Éditeur de formules</a>
     </nav>
   </footer>
 
   <script>
-    // Colonne des dates : défilement lent en boucle, avec pause (mémorisée) et boutons monter / descendre
-    const zone = document.querySelector<HTMLElement>('.defile');
-    if (zone) {
-      const piste = zone.querySelector<HTMLElement>('.defile-piste')!;
-      const btnPause = document.getElementById('defile-pause')!;
-      let pause = false;
-      try { pause = localStorage.getItem('mk-defile') === 'pause'; } catch (e) {}
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) pause = true;
-      let survol = false, avant = 0, reste = 0;
-      const majBouton = () => {
-        btnPause.setAttribute('aria-pressed', String(pause));
-        btnPause.textContent = pause ? '▶' : '⏸';
-        btnPause.title = pause ? 'Relancer le défilement' : 'Mettre en pause le défilement';
-        btnPause.setAttribute('aria-label', btnPause.title);
-      };
-      // La liste est écrite deux fois : arrivé au bout de la première, on revient au début sans que ça se voie
-      const boucler = () => {
-        const moitie = piste.scrollHeight / 2;
-        if (zone.scrollTop >= moitie) zone.scrollTop -= moitie;
-        else if (zone.scrollTop <= 0) zone.scrollTop += moitie;
-      };
-      const avancer = (t: number) => {
-        if (avant && !pause && !survol && zone.offsetParent) {
-          reste += (t - avant) * 0.02; // 20 pixels par seconde
-          const pas = Math.floor(reste);
-          if (pas) { zone.scrollTop += pas; reste -= pas; boucler(); }
-        }
-        avant = t;
-        requestAnimationFrame(avancer);
-      };
-      requestAnimationFrame(avancer);
-      zone.addEventListener('scroll', boucler, { passive: true });
-      zone.addEventListener('mouseenter', () => { survol = true; });
-      zone.addEventListener('mouseleave', () => { survol = false; });
-      btnPause.addEventListener('click', () => {
-        pause = !pause;
-        try { localStorage.setItem('mk-defile', pause ? 'pause' : 'marche'); } catch (e) {}
-        majBouton();
-      });
-      document.getElementById('defile-haut')!.addEventListener('click', () => { zone.scrollTop -= 160; boucler(); });
-      document.getElementById('defile-bas')!.addEventListener('click', () => { zone.scrollTop += 160; boucler(); });
-      majBouton();
-    }
+    import '../scripts/avatar';
+    import '../scripts/xp';
+    import '../scripts/quetes';
   </script>
 
   <script>

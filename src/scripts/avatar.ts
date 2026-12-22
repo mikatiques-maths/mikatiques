@@ -1,0 +1,31 @@
+// Affiche l'avatar de l'élève partout où la page contient <img data-avatar>.
+// L'image est gardée en mémoire : les dessins (plus lourds) ne sont chargés que si elle manque.
+import { lire } from './progression';
+
+const CLE = 'mk-avatar';
+
+async function image(personnage: unknown): Promise<string | null> {
+  const marque = JSON.stringify(personnage);
+  try {
+    const garde = JSON.parse(localStorage.getItem(CLE) || 'null');
+    if (garde?.marque === marque && String(garde.image).startsWith('data:image/')) return garde.image;
+  } catch { /* image illisible : on la refait */ }
+  const { fabriquerAvatar } = await import('../rpg/avatar.js');
+  const nouvelle = await fabriquerAvatar(personnage);
+  try { localStorage.setItem(CLE, JSON.stringify({ marque, image: nouvelle })); } catch { /* sans mémoire, on la refera */ }
+  return nouvelle;
+}
+
+/** Met à jour les avatars ; data-sans et data-avec montrent un bloc selon qu'un personnage existe ou non. */
+export async function afficherAvatar() {
+  const { personnage } = lire();
+  // toggleAttribute et non « hidden = » : la silhouette est un dessin SVG, qui n'a pas cette propriété
+  document.querySelectorAll('[data-sans-personnage]').forEach((e) => e.toggleAttribute('hidden', !!personnage));
+  document.querySelectorAll('[data-avec-personnage]').forEach((e) => e.toggleAttribute('hidden', !personnage));
+  const src = personnage ? await image(personnage) : null;
+  document.querySelectorAll<HTMLImageElement>('img[data-avatar]').forEach((i) => { i.hidden = !src; if (src) i.src = src; });
+  if (!personnage) try { localStorage.removeItem(CLE); } catch { /* rien */ }
+}
+afficherAvatar();
+addEventListener('progression', afficherAvatar);
+addEventListener('storage', afficherAvatar); // changement fait dans un autre onglet

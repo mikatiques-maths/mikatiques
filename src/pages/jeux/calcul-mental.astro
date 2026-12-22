@@ -2,6 +2,8 @@
 // Jeu de calcul mental : 60 secondes pour faire un maximum de calculs justes.
 import Base from '../../layouts/Base.astro';
 import { u } from '../../lib/url';
+import { BAREME } from '../../rpg/experience.js';
+const paliers = new Intl.ListFormat('fr').format(BAREME.paliersCalculMental.map(String));
 ---
 <Base titre="Calcul mental chrono">
   <nav class="crumbs" aria-label="Fil d'Ariane">
@@ -9,6 +11,7 @@ import { u } from '../../lib/url';
   </nav>
   <h1>Calcul mental chrono</h1>
   <p class="muted etroit">Tu as une minute. Tape le résultat puis appuie sur Entrée. Une bonne réponse rapporte 1 point ; une erreur ne fait pas perdre de point, mais fait perdre du temps !</p>
+  <p class="muted etroit">Dans chaque niveau, tu gagnes {BAREME.calculMental} XP la première fois que tu atteins {paliers} points.</p>
 
   <div class="jeu" id="jeu">
     <div id="ecran-depart">

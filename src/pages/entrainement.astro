@@ -1,0 +1,162 @@
+---
+// Page « S'entraîner » : l'élève choisit ce qu'il veut travailler, et le navigateur fabrique une série d'exercices.
+// Les modèles sont dans src/entrainement/.
+import Base from '../layouts/Base.astro';
+import { NIVEAUX } from '../data/niveaux';
+import { MODELES, TYPES } from '../entrainement/modeles';
+import { chapitres, urlChapitre } from '../lib/chapitres';
+import { u } from '../lib/url';
+const liste = (await chapitres()).filter((c) => c.data.publie && MODELES.some((m) => m.chapitre === c.id));
+const niveaux = NIVEAUX.filter((n) => liste.some((c) => c.data.niveau === n.id));
+const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, url: urlChapitre(c) }]));
+---
+<Base titre="S'entraîner" description="Choisis un chapitre, un type d'exercice et une difficulté : le site fabrique une série d'exercices corrigés, différente à chaque fois.">
+  <h1 class="no-print">S'entraîner</h1>
+  <p class="etroit no-print">Choisis ce que tu veux travailler. Le site fabrique des exercices avec de nouveaux nombres à chaque fois, et corrige tes réponses.</p>
+  <form class="carte filtres no-print" id="filtres">
+    <fieldset>
+      <legend>Ma classe</legend>
+      <div class="choix">
+        {niveaux.map((n, i) => <label><input type="radio" name="niveau" value={n.id} checked={i === 0} /> {n.nom}</label>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Les chapitres</legend>
+      <div class="choix">
+        <label><input type="checkbox" id="tous" checked /> Tous</label>
+        {liste.map((c) => <label data-niveau-chapitre={c.data.niveau} hidden={c.data.niveau !== niveaux[0].id}><input type="checkbox" name="chapitre" value={c.id} /> {c.data.titre}</label>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le type d'exercice</legend>
+      <div class="choix">
+        {Object.entries(TYPES).map(([id, x]) => <label><input type="checkbox" name="type" value={id} checked /> <span><b>{x.nom}</b> <small>: {x.aide}</small></span></label>)}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>La difficulté</legend>
+      <div class="choix">
+        {[['1', 'Facile'], ['2', 'Moyen'], ['3', 'Difficile']].map(([v, nom]) => (
+          <label><input type="checkbox" name="difficulte" value={v} checked={v === '1'} /> {nom} <span class="stars" aria-hidden="true">{'★'.repeat(Number(v))}</span></label>
+        ))}
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Le nombre d'exercices</legend>
+      <div class="choix">
+        {[5, 10, 20, 30].map((n) => <label><input type="radio" name="nombre" value={n} checked={n === 5} /> {n}</label>)}
+      </div>
+    </fieldset>
+    <div><button class="btn">Créer mes exercices</button></div>
+    <p class="feedback bad" id="alerte" role="alert"></p>
+  </form>
+
+  <div class="serie-tete" id="serie-tete" hidden>
+    <h2 id="serie-titre" tabindex="-1">Mes exercices</h2>
+    <p id="bilan" class="no-print" role="status"></p>
+    <button class="btn ghost petit no-print" type="button" id="imprimer">Imprimer</button>
+    <label class="no-print"><input type="checkbox" id="avec-corrige" /> avec les corrigés</label>
+  </div>
+  <div id="serie"></div>
+  <p class="no-print" id="encore" hidden><button class="btn" type="button" id="nouvelle">Une nouvelle série</button> <a class="btn ghost" href="#filtres">Changer mes choix</a></p>
+  <noscript><p class="bloc bloc-def">Cette page a besoin de JavaScript pour fabriquer les exercices.</p></noscript>
+
+  <template id="modele-exo">
+    <article class="exo">
+      <header><h3></h3><span class="muted"></span></header>
+      <div class="enonce"></div>
+      <form class="verif" novalidate>
+        <div class="zone-reponse"></div>
+        <div class="reponse-ligne"><button class="btn">Vérifier</button><button class="btn ghost autre" type="button">Un autre du même genre</button></div>
+        <p class="feedback" aria-live="polite"></p>
+      </form>
+      <details class="correction"><summary>Correction</summary><div></div></details>
+      <p class="no-print revoir"><a>Revoir le cours</a></p>
+    </article>
+  </template>
+  <script type="application/json" id="cours" set:html={JSON.stringify(cours)} />
+</Base>
+
+<script>
+  import { TYPES, serie, tirer, type Difficulte, type Exercice, type Type } from '../entrainement/modeles';
+  import { brancher, remplir } from '../scripts/exercices';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('filtres'), zone = $('serie');
+  const cours = JSON.parse($('cours').textContent!) as Record<string, { titre: string; url: string }>;
+  const cases = (nom: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name=${nom}]`)];
+  const coches = (nom: string) => cases(nom).filter((c) => c.checked).map((c) => c.value);
+  const tous = $<HTMLInputElement>('tous');
+  const niveau = () => coches('niveau')[0];
+  const chapitresDe = (n: string) => cases('chapitre').filter((c) => c.closest<HTMLElement>('label')!.dataset.niveauChapitre === n);
+
+  // Changer de classe montre ses chapitres ; « Tous » et les chapitres s'excluent
+  function majChapitres() {
+    for (const c of cases('chapitre')) {
+      const label = c.closest<HTMLElement>('label')!;
+      label.hidden = label.dataset.niveauChapitre !== niveau();
+      if (label.hidden) c.checked = false;
+    }
+    if (!chapitresDe(niveau()).some((c) => c.checked)) tous.checked = true;
+  }
+  form.addEventListener('change', (e) => {
+    const c = e.target as HTMLInputElement;
+    if (c === tous) { if (tous.checked) cases('chapitre').forEach((x) => { x.checked = false; }); else tous.checked = !coches('chapitre').length; }
+    if (c.name === 'chapitre') tous.checked = !coches('chapitre').length;
+    if (c.name === 'niveau') { tous.checked = true; majChapitres(); }
+  });
+
+  const enonces = () => [...zone.querySelectorAll<HTMLElement>('.exo')].map((x) => x.dataset.enonce!);
+  function placer(bloc: HTMLElement, x: Exercice) {
+    bloc.dataset.enonce = x.question.enonce;
+    remplir(bloc, x.question);
+  }
+  function bilan() {
+    const n = zone.querySelectorAll('.exo').length, ok = zone.querySelectorAll('.exo.reussi').length;
+    $('bilan').textContent = ok === n ? `Bravo, ${n} sur ${n} !` : `${ok} réussi${ok > 1 ? 's' : ''} sur ${n}`;
+  }
+  function creer(defiler: boolean) {
+    const types = coches('type') as Type[], difficultes = coches('difficulte').map(Number) as Difficulte[];
+    const chapitres = tous.checked ? chapitresDe(niveau()).map((c) => c.value) : coches('chapitre');
+    $('alerte').textContent = !types.length ? "Choisis au moins un type d'exercice." : !difficultes.length ? 'Choisis au moins une difficulté.' : '';
+    if ($('alerte').textContent) return;
+    zone.replaceChildren(...serie({ chapitres, types, difficultes }, Number(coches('nombre')[0])).map((x, i) => {
+      const bloc = $<HTMLTemplateElement>('modele-exo').content.cloneNode(true) as DocumentFragment, exo = bloc.querySelector<HTMLElement>('.exo')!;
+      exo.dataset.chapitre = x.modele.chapitre;
+      exo.querySelector('h3')!.textContent = `${i + 1}. ${x.modele.titre}`;
+      exo.querySelector('header .muted')!.textContent = `${TYPES[x.modele.type].nom.replace(/s\b/g, '')} · ${['facile', 'moyen', 'difficile'][x.d - 1]}`;
+      const lien = exo.querySelector<HTMLAnchorElement>('.revoir a')!;
+      lien.href = cours[x.modele.chapitre].url;
+      lien.textContent = `Revoir le cours : ${cours[x.modele.chapitre].titre}`;
+      placer(exo, x);
+      brancher(exo);
+      exo.querySelector('.autre')!.addEventListener('click', () => { placer(exo, tirer(x.modele, x.d, enonces())); bilan(); });
+      return exo;
+    }));
+    $('serie-tete').hidden = false;
+    $('encore').hidden = false;
+    bilan();
+    if (defiler) { $('serie-tete').scrollIntoView({ block: 'start' }); $('serie-titre').focus({ preventScroll: true }); }
+  }
+  form.addEventListener('submit', (e) => { e.preventDefault(); creer(true); });
+  $('nouvelle').addEventListener('click', () => creer(true));
+  addEventListener('progression', bilan); // un exercice vient d'être réussi
+
+  // Lien depuis un chapitre : ?chapitre=6e-les-angles
+  const voulu = cases('chapitre').find((c) => c.value === new URLSearchParams(location.search).get('chapitre'));
+  if (voulu) {
+    const n = voulu.closest<HTMLElement>('label')!.dataset.niveauChapitre;
+    cases('niveau').forEach((c) => { c.checked = c.value === n; });
+    voulu.checked = true;
+    tous.checked = false;
+  }
+  majChapitres();
+
+  $('imprimer').addEventListener('click', () => {
+    const avec = $<HTMLInputElement>('avec-corrige').checked, fermes = [...zone.querySelectorAll<HTMLDetailsElement>('details:not([open])')];
+    if (avec) fermes.forEach((d) => { d.open = true; }); else document.body.classList.add('sans-corrige');
+    window.print();
+    document.body.classList.remove('sans-corrige');
+    if (avec) fermes.forEach((d) => { d.open = false; });
+  });
+</script>

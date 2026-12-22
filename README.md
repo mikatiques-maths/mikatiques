@@ -72,6 +72,24 @@ Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/co
 
 Ouvre le chapitre « Les angles » dans le back-office pour avoir un modèle complet sous les yeux.
 
+### La pièce d'équipement d'un chapitre
+
+Chacun des 10 chapitres offre une pièce unique au personnage de l'élève. Il la gagne quand il a fait la moitié des exercices et qu'il a cliqué sur « Marquer comme travaillé ». Une pièce gagnée reste acquise. Un nouveau chapitre fonctionne sans pièce : demande à Claude d'en dessiner une.
+
+### Les quêtes
+
+Chaque jour, 3 quêtes (10 XP chacune) ; chaque semaine, 3 quêtes (40 XP chacune, et un coffre pour les trois). Elles changent toutes seules et sont les mêmes pour tous les élèves : tu peux donc en parler en classe. La liste et les récompenses sont dans `src/rpg/quetes.js`.
+
+### Les coffres
+
+L'élève gagne un coffre tous les 5 exercices réussis, 5 par jour au plus, et un de plus avec l'énigme de la semaine. Un coffre contient toujours un objet qu'il n'a pas encore : commun (60 chances sur 100), rare (28), épique (10) ou légendaire (2). Ces nombres sont en haut de `src/rpg/coffres.js`.
+
+### Les exploits et les titres
+
+La page **Exploits** propose de très longues quêtes (500 exercices, 10 énigmes, 30 jours de travail…). Chacune donne un titre à porter sous le personnage, et parfois une pièce exclusive. Pour changer un nombre ou un titre, demande à Claude : la liste est dans `src/rpg/exploits.js`. Fais-le avant la mise en ligne, sinon des élèves pourraient perdre un titre déjà gagné.
+
+L'exploit « 30 énigmes » demande au moins 30 énigmes dans la banque, qui en contient 12.
+
 ### Ajouter un exercice
 
 Dans un chapitre, section **Exercices**, clique sur **Add an entry** et choisis le **Type de correction** :
@@ -84,6 +102,13 @@ Dans un chapitre, section **Exercices**, clique sur **Add an entry** et choisis 
 | Vrai ou faux | Énoncé et **Bonne réponse** : `vrai` ou `faux` |
 
 Les écritures équivalentes sont acceptées automatiquement : `0,5` = `0.5` = `1/2` = `2/4`.
+
+**Remplis aussi « Identifiant fixe » pour chaque nouvel exercice** : un nom court, unique dans le chapitre, par exemple `rapporteur-1`. Les réussites et l'XP des élèves sont attachées à cet identifiant.
+
+- Avec un identifiant, tu peux insérer l'exercice où tu veux : les réussites des autres exercices ne bougent pas.
+- Les exercices déjà en ligne n'en ont pas besoin : laisse la case vide.
+- Ne change plus un identifiant une fois l'exercice en ligne.
+- Pour supprimer ou déplacer un ancien exercice sans identifiant, demande à Claude : cela décalerait les réussites des suivants.
 
 ### Exercices générés au hasard
 
@@ -109,7 +134,17 @@ Pour un nouveau modèle (par exemple sur les fractions), demande à Claude : il 
 
 Le plus simple : dépose le fichier et demande à Claude de faire les étapes 2 et 3.
 
+### La page « S'entraîner »
+
+L'élève choisit sa classe, ses chapitres, le type d'exercice (automatismes, problèmes, problèmes ouverts) et la difficulté. Le navigateur fabrique alors une série, avec de nouveaux nombres à chaque fois. Tu peux aussi l'imprimer, avec ou sans les corrigés.
+
+Les exercices de géométrie ont une figure, dessinée avec les nombres de l'énoncé. Les exercices viennent de 173 modèles écrits à l'avance, dans `src/entrainement/` : le site n'invente pas de nouvelles situations tout seul. Pour en ajouter, par exemple pour un nouveau chapitre, demande à Claude. La commande `npm test` recalcule toutes les égalités des corrigés.
+
+Pour envoyer tes élèves sur un chapitre précis, ajoute son nom à l'adresse : `/entrainement/?chapitre=4e-les-fractions`.
+
 ### Modifier les dates importantes (calendrier)
+
+Elles s'affichent tout en bas de l'accueil et dans la page **Dates importantes** (lien en bas de chaque page).
 
 Toutes les dates sont dans `src/data/calendrier.ts`, une ligne par date. Pour une date pas encore officielle, laisse `estimation: true` : le site affiche « date estimée ». Quand elle devient officielle, corrige la date et enlève `estimation: true`. Les dates passées disparaissent toutes seules. Chaque été, ajoute les dates de l'année suivante (ou demande à Claude).
 
@@ -196,7 +231,9 @@ Ouvre la page **Éditeur de formules** du site (lien en bas de chaque page) : ta
 
 **J'ai fait une erreur, comment revenir en arrière ?** Sur GitHub, chaque modification est gardée dans l'historique. Demande à Claude de restaurer une version précédente.
 
-**Les élèves ont-ils besoin d'un compte ?** Non. Leur progression reste dans leur navigateur. Elle n'est partagée ni entre appareils ni avec toi, sauf avec le code de sauvegarde de la page « Ma progression ».
+**Les élèves ont-ils besoin d'un compte ?** Non. Leur progression reste dans leur navigateur. Elle n'est partagée ni entre appareils ni avec toi, sauf avec le code de sauvegarde de la page « Ma progression ». Leur personnage, leur XP, leurs coffres et leurs exploits sont enregistrés de la même façon et font partie du code.
+
+**Un élève peut-il tricher sur son XP ?** Oui. Sans compte ni serveur, rien ne peut l'empêcher : il peut déclarer un exercice qu'il n'a pas fait, ou modifier sa sauvegarde. L'XP sert à motiver, pas à noter.
 
 **Et mes PDF d'origine ?** Ne mets en téléchargement que des documents dont tu as les droits. Les pages scannées de manuels ne doivent pas être publiées.
 
@@ -210,4 +247,7 @@ Ouvre la page **Éditeur de formules** du site (lien en bas de chaque page) : ta
 
 - Prévisualiser le site sur ton ordinateur : `npm install` une fois, puis `npm run dev`, et ouvre http://localhost:4321.
 - Fabriquer le site complet (avec la recherche) : `npm run build`, puis `npm run preview`.
+- Vérifier la sauvegarde, l'XP et les dessins du personnage : `npm test`.
+- L'XP et les niveaux sont dans `src/rpg/experience.js` : le barème (`BAREME`) et la progression des niveaux (`NIVEAUX_XP`) sont tout en haut. Changer le barème ne modifie pas les gains déjà enregistrés ; changer `NIVEAUX_XP` recalcule le niveau de tous les élèves. Les objets du sac et la façon de les gagner sont dans `src/rpg/objets.js`, leurs dessins dans `src/rpg/dessin/equipements.js` et `equipements-coffres.js`. L'affichage est dans `src/scripts/xp.ts` et `src/components/BarreXp.astro`.
+- Le personnage des élèves est dans `src/rpg/` : `dessin/` contient les espèces, visages, coiffures et équipements (une entrée par option), `personnage.js` ce qui est enregistré, `interface/` l'écran de création. Ne renomme jamais l'identifiant d'une option déjà en ligne : les élèves qui l'ont choisie perdraient ce choix.
 - Le site est fait avec Astro (https://astro.build), les formules avec KaTeX, la recherche avec Pagefind.

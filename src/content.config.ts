@@ -4,6 +4,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { enIdentifiant } from './lib/identifiants';
 
 const niveaux = z.enum(['6e', '5e', '4e', '3e', '2de', '1re', 'tle']);
 const themes = z.enum([
@@ -14,6 +15,7 @@ const texte = z.string().nullish().transform((v) => v ?? '');
 
 const exercice = z.object({
   titre: z.string().nullish(),
+  identifiant: z.union([z.string(), z.number()]).nullish().transform(enIdentifiant), // voir lib/identifiants.ts
   difficulte: z.coerce.number().int().min(1).max(3).default(1),
   // libre : correction à lire ; qcm, nombre, vrai-faux : corrigé automatiquement
   type: z.enum(['libre', 'qcm', 'nombre', 'vrai-faux']).default('libre'),

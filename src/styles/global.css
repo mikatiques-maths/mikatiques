@@ -28,7 +28,7 @@
   --logo-m: #E1CD8C;       /* le M du logo */
   --font-hand: 'Kalam', 'Comic Sans MS', cursive;
   --font-text: 'Andika', 'Segoe UI', Arial, sans-serif;
-  --mx: 76px;              /* position de la marge */
+  --mx: 92px;              /* position de la marge */
   color-scheme: light;
 }
 [data-theme='dark'] {
@@ -295,8 +295,8 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
   .side-toc a { white-space: nowrap; }
   .marge-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .head-tools { margin-left: 0; width: 100%; }
-  .head-tools form { flex: 1; }
-  .search { flex: 1; width: auto; }
+  .head-tools form { flex: 1 1 9rem; } /* passe à la ligne plutôt que de devenir minuscule */
+  .head-tools form, .search { min-width: 0; } .search { flex: 1; width: auto; }
   .carte-jeu { flex-direction: column; text-align: center; }
   .page::before { opacity: .5; }
 }
@@ -310,25 +310,15 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .agenda-examen { --c: var(--margin); }
 .agenda-vacances { --c: var(--ok); }
 .agenda-concours { --c: var(--ink); }
-.agenda-cat { font-family: var(--font-hand); font-weight: 700; color: var(--c); }
+.agenda-cat { overflow-wrap: anywhere; font-family: var(--font-hand); font-weight: 700; color: var(--c); }
 .agenda .muted { font-size: .92rem; }
 .agenda-note { font-size: .88rem; margin-top: .25rem; }
 .agenda-estime { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border: 1.5px dashed var(--margin); border-radius: 999px; font-size: .78rem; color: var(--margin); white-space: nowrap; }
 
-/* Colonne de droite (grands écrans) : les dates défilent lentement, pause au survol */
-.colonne-dates { display: none; }
+/* Colonne de droite (grands écrans) : quêtes et coffres. Sur les autres écrans, ils sont dans l'accueil. */
+.colonne-aventure { display: none; }
 @media (min-width: 1500px) {
-  .colonne-dates { display: flex; flex-direction: column; position: fixed; top: 5.5rem; bottom: 1.5rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; }
-  .col-dates-tete { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .6rem; }
-  .colonne-dates h2 { margin: 0; font-size: 1.5rem; }
-  .defile-boutons { display: flex; gap: .3rem; }
-  .defile-boutons .tool { width: 2rem; padding: .2rem 0; text-align: center; }
-  .colonne-dates h2 a { text-decoration: none; color: var(--ink); }
-  .defile { flex: 1; overflow-y: auto; scrollbar-width: none; mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent); }
-  .defile::-webkit-scrollbar { display: none; }
-  .defile .agenda { grid-template-columns: minmax(0, 1fr); margin: 0; padding-bottom: .8rem; }
-  .defile .agenda li { grid-template-columns: minmax(0, 1fr); gap: .15rem; }
-  .dates-accueil { display: none; }
+  .colonne-aventure { display: block; position: fixed; top: 5.5rem; bottom: 1rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; overflow-y: auto; scrollbar-width: thin; }
 }
 
 /* ---------- Menu du haut qui reste visible (ordinateur) ---------- */
@@ -407,3 +397,180 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .bloc-def img { float: right; width: 38%; max-width: 250px; margin: 0 0 .6rem 1rem; }
 .bloc-def::after { content: ''; display: block; clear: both; }
 @media (max-width: 600px) { .bloc-def img { float: none; width: auto; margin: .4rem 0; } }
+
+/* ---------- Personnage : avatar du menu et carte de l'accueil ---------- */
+.lien-avatar { position: relative; display: block; width: 46px; height: 46px; border: 2px solid var(--ink); border-radius: 50%; background: var(--postit); }
+.lien-avatar[aria-current] { box-shadow: 0 0 0 3px var(--margin); }
+.lien-avatar img, .lien-avatar svg { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.lien-avatar svg { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.lien-avatar [hidden], .aventure [hidden] { display: none; }
+.aventure { display: flex; align-items: center; gap: 1rem 1.6rem; margin-top: 2rem; }
+.aventure h2 { margin: 0 0 .3rem; }
+.aventure p { margin: 0 0 .8rem; }
+.aventure > img { flex: none; width: 24rem; max-width: 48%; }
+.aventure > img[data-avatar] { width: 8rem; border: 3px solid var(--ink); border-radius: 50%; background: var(--postit); }
+.page-large { max-width: 1560px; padding: 1rem 1.2rem 1.5rem calc(var(--mx) + 1.2rem); }
+@media (max-width: 600px) { .aventure { flex-direction: column; text-align: center; } .aventure > img { width: 100%; max-width: 22rem; } }
+@media (max-width: 860px) { .page-large { padding: .5rem .5rem 1.5rem calc(var(--mx) + .5rem); } .page-large ~ .haut { bottom: 6rem; } }
+
+/* ---------- Expérience et niveaux ---------- */
+.niveau-menu { position: absolute; right: -9px; bottom: -6px; min-width: 1.45rem; padding: 0 .3rem; border-radius: 999px; border: 2px solid var(--box);
+  background: var(--margin); color: var(--paper); font-size: .8rem; font-weight: 700; line-height: 1.3; text-align: center; }
+.xp { max-width: 24rem; margin: .5rem 0 .9rem; }
+.xp-ligne { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: .15rem; }
+.xp-ligne .hand { font-size: 1.25rem; }
+.xp .barre > span { background: var(--margin); transition: width .6s ease-out; }
+.historique-xp { max-height: 24rem; overflow-y: auto; padding-right: .6rem; }
+.historique-xp h3 { font-size: 1.15rem; margin: .9rem 0 .2rem; }
+.historique-xp ul { margin: 0; }
+.exo .fait { margin-top: .8rem; }
+.fait:disabled { opacity: .75; cursor: default; filter: none; }
+.annonces-xp { position: fixed; inset: auto 0 1.2rem; z-index: 40; display: grid; gap: .5rem; justify-items: center; pointer-events: none; }
+.annonce-xp { pointer-events: auto; display: flex; align-items: center; gap: .9rem; max-width: calc(100vw - 2rem); padding: .45rem 1.2rem; border-radius: 999px; cursor: pointer;
+  border: 3px solid var(--margin); background: var(--box); color: var(--text); box-shadow: 0 8px 22px -8px rgba(0,0,0,.5); animation: annonce 2.4s ease-out both; }
+.annonce-xp b { display: block; font-size: 1.5rem; color: var(--margin); }
+.annonce-xp a { display: block; font-weight: 700; }
+.annonce-xp.monte, .annonce-xp.invite { border-radius: 20px; animation-duration: 6s; }
+.annonce-xp.monte { padding: .8rem 1.4rem; }
+.annonce-xp.monte b { font-size: 2rem; }
+.annonce-xp img { flex: none; border: 3px solid var(--margin); border-radius: 50%; background: var(--postit); animation: bond .7s .2s ease-out; }
+.annonce-xp:hover, .annonce-xp:focus-within { animation-play-state: paused; }
+@keyframes annonce { 0% { opacity: 0; transform: translateY(24px) scale(.9); } 8% { opacity: 1; transform: translateY(-4px) scale(1.03); } 12%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-10px); } }
+@keyframes annonce-calme { 0%, 95% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bond { 40% { transform: translateY(-12px) rotate(-5deg) scale(1.08); } 75% { transform: translateY(2px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .annonce-xp { animation-name: annonce-calme; } .annonce-xp img { animation: none; } }
+
+/* ---------- Pièce unique du chapitre ---------- */
+.piece-chapitre { display: flex; align-items: center; gap: 1.4rem; margin-top: 1.6rem; }
+.piece-chapitre h3 { margin: 0 0 .2rem; }
+.piece-chapitre p { margin: 0 0 .7rem; }
+.piece-chapitre [hidden] { display: none; }
+.piece-image { flex: none; width: 9rem; height: 9rem; padding: .5rem; border: 3px solid var(--line-strong); border-radius: 16px; background: #efdfb4; }
+.piece-image svg { display: block; width: 100%; height: 100%; }
+.piece-chapitre:not(.gagnee) .piece-image svg { filter: grayscale(1) brightness(.55); opacity: .7; }
+.piece-chapitre.gagnee .piece-image { border-color: var(--margin); }
+@media (max-width: 600px) { .piece-chapitre { flex-direction: column; text-align: center; } }
+
+/* ---------- Exploits et titres ---------- */
+.titre-porte { width: fit-content; padding: .05rem 1.1rem; border: 3px solid #2a2320; border-radius: 999px; background: #ffe9a0; color: #5a3414; font: 700 1.2rem var(--font-hand); text-decoration: none; text-shadow: none; }
+.titre-porte[hidden] { display: none; }
+@media (max-width: 600px) { .aventure .titre-porte { margin-inline: auto; } }
+#titre-actuel { font-weight: 700; min-height: 1.6em; }
+.exploits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.2rem; align-items: start; }
+.exploits h2 { margin: 0 0 .2rem; font-size: 1.5rem; }
+.exploits .carte > p { margin: 0 0 .5rem; }
+.exploits .barre > span { background: var(--margin); transition: width .6s ease-out; }
+.exploits ol { list-style: none; margin: 0; padding: 0; }
+.exploits li { display: grid; grid-template-columns: 4rem minmax(0, 1fr) auto; gap: .8rem; align-items: center; padding: .55rem 0; border-top: 1px dashed var(--line-strong); }
+.exploits li .hand { font-size: 1.35rem; margin-right: .3rem; }
+.exploits li small { display: block; color: var(--muted); }
+.exploits .piece-image { width: 4rem; height: 4rem; padding: .2rem; border-width: 2px; border-radius: 12px; }
+.exploit-medaille { display: grid; place-items: center; width: 4rem; height: 4rem; font-size: 1.8rem; color: var(--muted); border: 2px dashed var(--line-strong); border-radius: 50%; }
+.exploits li:not(.gagnee) .piece-image svg { filter: grayscale(1) brightness(.55); opacity: .7; }
+.exploits .gagnee .exploit-medaille { color: #5a3414; background: #ffe9a0; border: 2px solid var(--margin); }
+.exploits .gagnee .piece-image { border-color: var(--margin); }
+.exploits button:disabled { opacity: .6; cursor: default; filter: none; }
+.exploits button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+/* Peu de place : le bouton passe sous le titre */
+[data-dys='on'] .exploits li { grid-template-columns: 4rem minmax(0, 1fr); }
+[data-dys='on'] .exploits li button { grid-column: 2; justify-self: start; }
+@media (max-width: 600px) { .exploits li { grid-template-columns: 4rem minmax(0, 1fr); } .exploits li button { grid-column: 2; justify-self: start; } }
+
+/* ---------- Coffres ---------- */
+.lien-coffres[hidden], .salle [hidden] { display: none; }
+.lien-coffres { background: #ffe9a0; color: #5a3414; border-color: var(--margin); }
+.coffres { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.2rem; align-items: start; }
+.coffres h2 { margin: 0 0 .5rem; font-size: 1.5rem; }
+.coffres .carte + .carte { margin-top: 1.2rem; }
+.coffres .barre > span { background: var(--margin); transition: width .6s ease-out; }
+.salle { position: relative; text-align: center; overflow: hidden; }
+.salle p { min-height: 3.2em; margin: .4rem 0; font-weight: 700; font-size: 1.15rem; }
+.salle .btn { margin: .2rem; }
+.coffre svg { display: block; width: min(100%, 21rem); margin: auto; overflow: visible; }
+.coffre [data-couche='couvercle'] { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 300px 420px; }
+.coffre .lueur { opacity: 0; transition: opacity .4s; }
+.salle.secoue .coffre { animation: tremble .9s ease-in; transform-origin: 50% 90%; }
+.salle.ouvert [data-couche='couvercle'] { transform: translateY(-74px) scaleY(.62) rotate(-5deg); }
+.salle.ouvert .lueur { opacity: 1; }
+.trouvaille { --r: #a59c8c; position: absolute; left: 50%; top: 1rem; width: 11rem; height: 11rem; margin-left: -5.5rem; padding: .7rem; border: 5px solid var(--r); border-radius: 20px; background: #efdfb4; box-shadow: 0 0 34px 6px var(--r); animation: surgit .6s cubic-bezier(.3, 1.4, .5, 1); }
+.trouvaille svg { display: block; width: 100%; height: 100%; }
+.trouvaille[data-rarete='rare'] { --r: #4f8fc0; } .trouvaille[data-rarete='épique'] { --r: #9a5ac8; } .trouvaille[data-rarete='légendaire'] { --r: #e0a02c; }
+.collection { list-style: none; margin: 0 0 .6rem; padding: 0; }
+.collection li { --r: #a59c8c; padding: .4rem .8rem; border-left: 6px solid var(--r); margin-bottom: .4rem; }
+.collection li[data-rarete='rare'] { --r: #4f8fc0; } .collection li[data-rarete='épique'] { --r: #9a5ac8; } .collection li[data-rarete='légendaire'] { --r: #e0a02c; }
+.collection [data-nombre] { font-weight: 700; margin-left: .6rem; }
+@keyframes tremble { 15%, 45%, 75% { transform: rotate(-3deg) translateY(-2px); } 30%, 60%, 90% { transform: rotate(3deg); } }
+@keyframes surgit { from { opacity: 0; transform: translateY(9rem) scale(.3); } }
+@media (max-width: 860px) { .coffres { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { .salle.secoue .coffre, .trouvaille { animation: none; } }
+
+/* ---------- Quêtes et liens de l'aventure ---------- */
+.liens-aventure { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0 1.2rem; }
+.liens-aventure [aria-current] { background: var(--ink); color: var(--paper); }
+.aventure .liens-aventure { margin-bottom: 0; }
+@media (max-width: 600px) { .aventure .liens-aventure { justify-content: center; } }
+.quetes { margin-bottom: 1.2rem; }
+.quetes li { grid-template-columns: 3rem minmax(0, 1fr) auto; }
+.quetes .exploit-medaille { width: 3rem; height: 3rem; font-size: 1.4rem; }
+.quetes li .barre { margin-top: .3rem; }
+[data-dys='on'] .quetes li { grid-template-columns: 3rem minmax(0, 1fr); }
+[data-dys='on'] .quetes li > b { grid-column: 2; }
+
+/* ---------- Panneau quêtes et coffres ---------- */
+.panneau-accueil { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
+.panneau-accueil .panneau-quetes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.8rem; }
+.panneau-coffre { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .9rem; align-items: center; }
+.panneau-coffre svg { display: block; width: 100%; }
+.panneau-coffre.a-ouvrir { border-color: var(--margin); }
+.panneau-coffre h2, .panneau-quetes h2 { margin: 0 0 .2rem; font-size: 1.35rem; }
+.panneau-quetes h2 a { color: inherit; text-decoration: none; } .panneau-quetes h2 a:hover { text-decoration: underline; }
+.panneau-coffre p { margin: 0 0 .4rem; line-height: 1.35; }
+.panneau-coffre .barre { margin-bottom: .6rem; }
+.panneau-coffre .barre > span, .panneau-quetes .barre > span { background: var(--margin); transition: width .6s ease-out; }
+.panneau-quetes ol { list-style: none; margin: 0; padding: 0; }
+.colonne-aventure .panneau-quetes div + div { margin-top: .9rem; }
+.panneau-quetes li { display: grid; gap: .7rem; align-items: center; padding: .4rem 0; border-top: 1px dashed var(--line-strong); font-size: .96rem; line-height: 1.3; }
+.panneau-quetes .exploit-medaille { width: 2.2rem; height: 2.2rem; font-size: 1.05rem; }
+.panneau-quetes li, [data-dys='on'] .panneau-quetes li { grid-template-columns: 2.2rem minmax(0, 1fr) auto; }
+.panneau-quetes .barre { height: 10px; }
+.quetes .gagnee .exploit-medaille { color: #5a3414; background: #ffe9a0; border: 2px solid var(--margin); }
+.panneau-quetes { margin-bottom: 0; }
+.colonne-aventure .carte + .carte { margin-top: .8rem; }
+@media (max-width: 860px) { .panneau-accueil .panneau-quetes { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 1500px) { .panneau-accueil { display: none; } }
+
+/* ---------- Page « S'entraîner » ---------- */
+.filtres { display: grid; gap: 1rem; }
+.filtres fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filtres legend { font: 700 1.25rem var(--font-hand); color: var(--ink); padding: 0; margin-bottom: .3rem; }
+.filtres .choix { display: flex; flex-wrap: wrap; gap: .5rem; }
+.filtres label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .3rem .8rem; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--paper); cursor: pointer; }
+.filtres label:has(input:checked) { border-color: var(--ink); background: var(--fluo); color: var(--text); }
+.filtres label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+.filtres label[hidden] { display: none; }
+.filtres input { accent-color: var(--ink); }
+.filtres small { color: inherit; opacity: .85; }
+.serie-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.6rem; }
+.serie-tete[hidden] { display: none; }
+.serie-tete h2 { margin: 0; }
+.serie-tete p { margin: 0; font-weight: 700; }
+#serie .exo { max-width: 50rem; }
+#serie .exo header .muted { font-size: .95rem; }
+@media print { body.sans-corrige #serie details { display: none !important; } #serie .zone-reponse { height: 3.5rem; } }
+
+/* Figures des exercices générés (src/entrainement/figures.ts) */
+.figure-exo { margin: .8rem 0 .2rem; }
+.figure-exo svg { display: block; max-width: 100%; height: auto; }
+.figure-exo path, .figure-exo circle { fill: none; stroke: var(--text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.figure-exo .fond { fill: var(--fluo); }
+.figure-exo .vide { fill: var(--box); }
+.figure-exo .cle { stroke: var(--margin); stroke-width: 2.4; }
+.figure-exo .arc { stroke: var(--margin); }
+.figure-exo .epais { stroke-width: 4.5; }
+.figure-exo .cote { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.figure-exo .code { stroke: var(--margin); stroke-width: 1.8; }
+.figure-exo .point { fill: var(--text); stroke: none; }
+.figure-exo .ouverture { stroke: var(--box); stroke-width: 6; stroke-linecap: butt; }
+.figure-exo text { fill: var(--text); font: 700 15px var(--font-text); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--box); stroke-width: 4px; stroke-linejoin: round; }
+.figure-exo .cherche { fill: var(--margin); font-size: 19px; }
+[data-dys='on'] .figure-exo text { font-size: 13px; word-spacing: 0; }

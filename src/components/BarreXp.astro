@@ -1,0 +1,9 @@
+---
+// Niveau et barre d'XP de l'élève, remplis dans le navigateur par src/scripts/xp.ts.
+interface Props { siGagnee?: boolean } // siGagnee : reste cachée tant que l'élève n'a pas d'XP
+const { siGagnee = false } = Astro.props;
+---
+<div class="xp" data-xp data-avec-xp={siGagnee ? '' : undefined} hidden={siGagnee}>
+  <div class="xp-ligne"><b class="hand">Niveau <span data-xp-niveau>1</span></b><span data-xp-texte></span></div>
+  <div class="barre" role="progressbar" aria-label="XP vers le niveau suivant" aria-valuemin="0"><span></span></div>
+</div>

@@ -1,0 +1,20 @@
+---
+// La pièce d'équipement unique du chapitre, gagnée avec « Marquer comme travaillé » (textes remplis dans le navigateur par la page).
+import { OBJETS, objetDuChapitre } from '../rpg/objets.js';
+import ImageObjet from './ImageObjet.astro';
+import { u } from '../lib/url';
+interface Props { chapitre: string }
+const id = objetDuChapitre(Astro.props.chapitre);
+const o = id && OBJETS[id as keyof typeof OBJETS];
+---
+{id && o && (
+  <section class="carte piece-chapitre no-print" id="piece-chapitre" aria-labelledby="piece-titre" data-pagefind-ignore>
+    <ImageObjet id={id} />
+    <div>
+      <h3 id="piece-titre">{o.nom}</h3>
+      <p id="piece-texte" role="status">La pièce d'équipement de ce chapitre.</p>
+      <button class="btn" type="button" id="btn-piece" hidden>Marquer comme travaillé</button>
+      <a class="btn" id="lien-piece" href={u('/personnage/') + '#sac'} hidden>Voir dans mon sac</a>
+    </div>
+  </section>
+)}

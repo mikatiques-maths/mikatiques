@@ -1,15 +1,45 @@
 ---
 // Tableau de bord « Ma progression » : tout est lu dans le navigateur de l'élève.
 import Base from '../layouts/Base.astro';
+import LiensAventure from '../components/LiensAventure.astro';
+import BarreXp from '../components/BarreXp.astro';
+import { BAREME } from '../rpg/experience.js';
+import { RECOMPENSES } from '../rpg/quetes.js';
+import { identifiantsExercices } from '../lib/identifiants';
 import { chapitres, urlChapitre } from '../lib/chapitres';
 import { NIVEAUX } from '../data/niveaux';
+import { u } from '../lib/url';
 const publies = (await chapitres()).filter((c) => c.data.publie);
-const liste = publies.map((c) => ({ id: c.id, titre: c.data.titre, niveau: c.data.niveau, url: urlChapitre(c), nbExos: c.data.exercices.length }));
+const liste = publies.map((c) => ({ id: c.id, titre: c.data.titre, niveau: c.data.niveau, url: urlChapitre(c), exos: identifiantsExercices(c.data.exercices, c.data.titre).map((x) => `${c.id}-exo-${x}`) }));
 const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id)).map((n) => ({ id: n.id, nom: n.nom }));
 ---
 <Base titre="Ma progression" recherche={false}>
   <h1>Ma progression</h1>
   <p class="bloc bloc-def etroit">Ta progression est enregistrée <b>uniquement sur cet appareil</b>, dans ce navigateur. Rien n'est envoyé sur Internet. Pour la retrouver sur un autre appareil, utilise le code de sauvegarde en bas de la page.</p>
+
+  <section class="carte aventure etroit" aria-label="Mon personnage">
+    <img data-avatar alt="Ton personnage" width="128" height="128" hidden />
+    <div data-avec-personnage hidden><h2>Mon personnage</h2><p class="titre-porte" data-titre-porte hidden></p><a class="btn" href={u('/personnage/')}>Changer son apparence</a></div>
+    <div data-sans-personnage><h2>Mon personnage</h2><p>Tu n'as pas encore de personnage.</p><a class="btn" href={u('/personnage/')}>Commencer l'aventure</a></div>
+  </section>
+
+  <h2>Mon niveau</h2>
+  <BarreXp />
+  <p><span id="xp-total"></span> <span id="prochain-objet"></span></p>
+  <details class="depliable etroit"><summary>Comment gagner de l'XP ?</summary>
+    <ul>
+      <li>Un exercice corrigé par le site : {BAREME.exercice} XP.</li>
+      <li>Un exercice que tu fais sur ton cahier et que tu compares avec le corrigé : {BAREME.exerciceLibre} XP.</li>
+      <li>L'énigme de la semaine : {BAREME.enigme} XP.</li>
+      <li>Le calcul mental : {BAREME.calculMental} XP à chaque nouveau palier de points.</li>
+      <li>Une quête du jour : {RECOMPENSES.jour} XP ; une quête de la semaine : {RECOMPENSES.semaine} XP.</li>
+      <li>Un exercice « à volonté » : {BAREME.aleatoire} XP, jusqu'à {BAREME.aleatoireParJour} XP par jour.</li>
+    </ul>
+    <p>Chaque réussite compte une seule fois. Une erreur ne fait jamais perdre d'XP.</p>
+  </details>
+  <details class="depliable etroit"><summary>Historique de mes gains</summary><div class="historique-xp" id="historique" tabindex="0" role="region" aria-label="Historique de mes gains"></div></details>
+
+  <LiensAventure />
 
   <h2>En bref</h2>
   <div class="grille-cartes" id="resume"></div>
@@ -25,7 +55,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
 
   <h2>Sauvegarde</h2>
   <div class="etroit">
-    <p>Copie ce code et garde-le (dans un message, sur une feuille…). Colle-le sur un autre appareil pour y retrouver ta progression.</p>
+    <p>Copie ce code et garde-le (dans un message, sur une feuille…). Colle-le sur un autre appareil pour y retrouver ta progression et ton personnage.</p>
     <div class="print-row">
       <button class="btn ghost" type="button" id="exporter">Afficher mon code de sauvegarde</button>
       <button class="btn ghost" type="button" id="copier" hidden>Copier le code</button>
@@ -43,12 +73,37 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
 <script>
   import { lire, exporter, importer, toutEffacer, BADGES } from '../scripts/progression';
 
+  import { etatNiveau, totalXp } from '../rpg/experience.js';
+  import { prochainObjet } from '../rpg/objets.js';
+
   const { liste, niveaux } = JSON.parse(document.getElementById('donnees')!.textContent!);
   const $ = (id: string) => document.getElementById(id)!;
   const echap = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
+  /** « exo:6e-les-angles-exo-3 » → « Les angles, exercice 3 » */
+  function nomGain(id: string): string {
+    const [type, a, b] = id.split(':');
+    if (type === 'enigme') return 'Énigme de la semaine';
+    if (type === 'quete') return 'Quêtes';
+    if (type === 'alea') return "Exercices à volonté";
+    if (type === 'calcul') return `Calcul mental, niveau ${a} : ${b} points`;
+    const c = liste.find((x: any) => x.exos.includes(a));
+    return c ? `${c.titre}, exercice ${c.exos.indexOf(a) + 1}` : 'Exercice';
+  }
+  function historique(gains: Record<string, { xp: number; le: string }>) {
+    const jours = new Map<string, [string, number][]>();
+    for (const [id, g] of Object.entries(gains).reverse()) jours.set(g.le, [...(jours.get(g.le) ?? []), [id, g.xp]]);
+    return [...jours].sort(([a], [b]) => b.localeCompare(a)).map(([jour, lignes]) =>
+      `<h3>${new Date(jour + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })} : +${lignes.reduce((t, [, xp]) => t + xp, 0)} XP</h3>
+        <ul>${lignes.map(([id, xp]) => `<li>${echap(nomGain(id))} : +${xp} XP</li>`).join('')}</ul>`).join('') || '<p class="muted">Pas encore de gain.</p>';
+  }
+
   function afficher() {
     const p = lire();
+    $('xp-total').textContent = `${totalXp(p.gains)} XP en tout.`;
+    const objet = prochainObjet(etatNiveau(totalXp(p.gains)).niveau);
+    $('prochain-objet').textContent = objet ? `Prochain objet pour ton personnage : ${objet.nom}, au niveau ${objet.niveau}.` : '';
+    $('historique').innerHTML = historique(p.gains);
     const nb = (o: object) => Object.keys(o).length;
     const cartes: [string, number][] = [
       ['chapitres ouverts', nb(p.vus)], ['chapitres travaillés', nb(p.travailles)],
@@ -71,9 +126,9 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
           return `<section class="etroit" style="margin-bottom:1.4rem"><h3>${n.nom} : ${faits} / ${chaps.length} chapitre${chaps.length > 1 ? 's' : ''} travaillé${faits > 1 ? 's' : ''}</h3>
             <div class="barre" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${n.nom}"><span style="width:${pct}%"></span></div>
             <ul>${chaps.map((c: any) => {
-              const exos = Object.keys(p.reussis).filter((k) => k.startsWith(c.id + '-exo-')).length;
+              const exos = c.exos.filter((k: string) => p.reussis[k]).length;
               const etat = p.travailles[c.id] ? '✔ travaillé' : p.vus[c.id] ? 'ouvert' : 'pas encore ouvert';
-              return `<li><a href="${c.url}">${echap(c.titre)}</a> : ${etat}${c.nbExos ? `, ${exos} / ${c.nbExos} exercices réussis` : ''}</li>`;
+              return `<li><a href="${c.url}">${echap(c.titre)}</a> : ${etat}${c.exos.length ? `, ${exos} / ${c.exos.length} exercices réussis` : ''}</li>`;
             }).join('')}</ul></section>`;
         }).join('')
       : '<p class="muted">Aucun chapitre pour le moment.</p>';
@@ -98,6 +153,6 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
     importer(code.value) ? dire(true, 'Progression importée !') : dire(false, "Ce code n'est pas valide. Vérifie que tu l'as copié en entier.");
   });
   $('effacer').addEventListener('click', () => {
-    if (confirm('Effacer toute ta progression sur cet appareil ? Cette action est définitive.')) { toutEffacer(); dire(true, 'Progression effacée.'); }
+    if (confirm('Effacer toute ta progression et ton personnage sur cet appareil ? Cette action est définitive.')) { toutEffacer(); dire(true, 'Progression effacée.'); }
   });
 </script>

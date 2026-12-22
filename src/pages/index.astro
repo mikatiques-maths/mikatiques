@@ -3,6 +3,9 @@
 import Base from '../layouts/Base.astro';
 import EnigmeSemaine from '../components/EnigmeSemaine.astro';
 import ListeChapitres from '../components/ListeChapitres.astro';
+import LiensAventure from '../components/LiensAventure.astro';
+import PanneauAventure from '../components/PanneauAventure.astro';
+import BarreXp from '../components/BarreXp.astro';
 import Logo from '../components/Logo.astro';
 import DatesImportantes from '../components/DatesImportantes.astro';
 import { NIVEAUX, THEMES } from '../data/niveaux';
@@ -26,6 +29,27 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
     </div>
     <EnigmeSemaine />
   </div>
+
+  <section class="carte aventure" aria-labelledby="aventure-titre">
+    <img src={u('/troupe.svg')} alt="Un lapin, un chat, une aventurière, un renard et un dragon" width="1500" height="975" loading="lazy" data-sans-personnage />
+    <img data-avatar alt="Ton personnage" width="128" height="128" hidden />
+    <div data-sans-personnage>
+      <h2 id="aventure-titre">Crée ton personnage</h2>
+      <p>Choisis ton espèce, son visage et ses couleurs : ton personnage t'accompagne ensuite sur tout le site. Sans inscription.</p>
+      <BarreXp siGagnee />
+      <a class="btn" href={u('/personnage/')}>Commencer l'aventure</a>
+    </div>
+    <div data-avec-personnage hidden>
+      <h2>Content de te revoir !</h2>
+      <p class="titre-porte" data-titre-porte hidden></p>
+      <p>Ton personnage est prêt. Tu peux changer son apparence quand tu veux.</p>
+      <BarreXp />
+      <a class="btn" href={u('/personnage/')}>Mon personnage</a>
+      <LiensAventure />
+    </div>
+  </section>
+
+  <div class="panneau-accueil"><PanneauAventure nom="accueil" /></div>
 
   <section class="binder" id="niveaux" aria-labelledby="niv-titre">
     <h2 id="niv-titre">Choisis ton niveau</h2>
@@ -64,12 +88,6 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
     </ul>
   </section>
 
-  <section class="dates-accueil" aria-labelledby="dates-titre">
-    <h2 id="dates-titre">Dates importantes</h2>
-    <DatesImportantes limite={6} />
-    <p><a href={u('/calendrier/')}>Voir tout le calendrier de l'année</a></p>
-  </section>
-
   <section class="carte-jeu" aria-labelledby="jeu-titre">
     <Logo taille={110} />
     <div>
@@ -78,6 +96,12 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
       <a class="btn" href={u('/jeux/calcul-mental/')}>Jouer</a>
       <a href={u('/jeux/')} style="margin-left:1rem">Voir tous les jeux</a>
     </div>
+  </section>
+
+  <section class="dates-accueil" aria-labelledby="dates-titre">
+    <h2 id="dates-titre">Dates importantes</h2>
+    <DatesImportantes limite={6} />
+    <p><a href={u('/calendrier/')}>Voir tout le calendrier de l'année</a></p>
   </section>
 </Base>
 

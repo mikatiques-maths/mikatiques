@@ -3,11 +3,14 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import Exercice from '../../../components/Exercice.astro';
+import PieceChapitre from '../../../components/PieceChapitre.astro';
 import ExerciceAleatoire from '../../../components/ExerciceAleatoire.astro';
 import { chapitres, parNiveau, slugChapitre, urlChapitre, type Chapitre } from '../../../lib/chapitres';
 import { niveau as infoNiveau, theme as infoTheme } from '../../../data/niveaux';
+import { MODELES } from '../../../entrainement/modeles';
 import { GENERATEURS } from '../../../scripts/generateurs';
 import { md } from '../../../lib/markdown';
+import { identifiantsExercices } from '../../../lib/identifiants';
 import { u } from '../../../lib/url';
 
 export async function getStaticPaths() {
@@ -33,6 +36,7 @@ const marge = [
   ...(d.exercices.length > 0 || d.generateurs.some((g) => GENERATEURS[g]) ? [{ id: 'exercices', num: '✎', texte: 'Exercices' }] : []),
   ...(d.fiche ? [{ id: 'fiche', num: '★', texte: 'Fiche de révision' }] : []),
 ];
+const idsExos = identifiantsExercices(d.exercices, d.titre);
 const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
 ---
 <Base titre={`${d.titre} (${niv.court})`} description={d.resume || undefined}>
@@ -72,7 +76,7 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
             <button class="btn ghost petit" type="button" data-imprimer="exos">Imprimer les exercices</button>
             <label><input type="checkbox" id="avec-corrige" checked /> avec les corrigés</label>
           </div>
-          {d.exercices.map((exo, n) => <Exercice exo={exo} id={`${c.id}-exo-${n + 1}`} numero={n + 1} />)}
+          {d.exercices.map((exo, n) => <Exercice exo={exo} id={`${c.id}-exo-${idsExos[n]}`} numero={n + 1} />)}
 
           {generateurs.length > 0 && (
             <div class="no-print">
@@ -81,6 +85,8 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
               {generateurs.map((g) => <ExerciceAleatoire modele={g} titre={GENERATEURS[g].titre} />)}
             </div>
           )}
+          {MODELES.some((m) => m.chapitre === c.id) && <p class="no-print"><a class="btn ghost" href={`${u('/entrainement/')}?chapitre=${c.id}`}>D'autres exercices sur ce chapitre</a></p>}
+          {d.exercices.length > 0 && <PieceChapitre chapitre={c.id} />}
         </section>
       )}
 
@@ -130,7 +136,7 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
 
 <script>
   import '../../../scripts/exercices';
-  import { lire, marquerVu, basculerTravaille, basculerFavori } from '../../../scripts/progression';
+  import { lire, marquerVu, basculerTravaille, basculerFavori, recompenserChapitre } from '../../../scripts/progression';
 
   // Sommaire de la marge : met en valeur la partie en cours de lecture
   const liens = [...document.querySelectorAll<HTMLAnchorElement>('.marge-toc a')];
@@ -157,7 +163,23 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
     btnF.classList.toggle('actif', f);
     btnF.querySelector('.marge-texte')!.textContent = f ? 'Dans mes favoris (cliquer pour retirer)' : 'Ajouter aux favoris';
   }
-  btnT.addEventListener('click', () => { basculerTravaille(id); maj(); });
+  // Pièce unique du chapitre : elle demande la moitié des exercices, et reste acquise ensuite
+  const exercices = [...document.querySelectorAll<HTMLElement>('.exo[data-exo]')].map((e) => e.dataset.exo!);
+  function majPiece() {
+    const texte = document.getElementById('piece-texte');
+    if (!texte) return;
+    const { gagnee, manquants } = recompenserChapitre(id, exercices), travaille = !!lire().travailles[id];
+    texte.textContent = gagnee ? 'Tu as gagné la pièce unique de ce chapitre. Bravo !'
+      : manquants ? `La pièce unique de ce chapitre. Fais encore ${manquants} exercice${manquants > 1 ? 's' : ''}${travaille ? '' : ', puis marque le chapitre comme travaillé'} pour la gagner.`
+      : 'Tu as fait assez d\'exercices : marque le chapitre comme travaillé pour gagner sa pièce unique !';
+    document.getElementById('piece-chapitre')!.classList.toggle('gagnee', gagnee);
+    document.getElementById('btn-piece')!.hidden = gagnee || travaille || !!manquants;
+    document.getElementById('lien-piece')!.hidden = !gagnee;
+  }
+  majPiece();
+  addEventListener('gain-xp', majPiece); // un exercice vient d'être réussi
+  document.getElementById('btn-piece')?.addEventListener('click', () => { basculerTravaille(id); maj(); majPiece(); });
+  btnT.addEventListener('click', () => { basculerTravaille(id); maj(); majPiece(); });
   btnF.addEventListener('click', () => { basculerFavori(id); maj(); });
   maj();
 

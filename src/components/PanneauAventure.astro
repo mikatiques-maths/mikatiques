@@ -1,0 +1,21 @@
+---
+// Quêtes et coffres en résumé : colonne de droite des grands écrans, et accueil des écrans plus étroits (rempli par scripts/quetes.ts).
+import { COFFRES } from '../rpg/coffres.js';
+import { dessinerCoffre } from '../rpg/dessin/coffre.js';
+import { u } from '../lib/url';
+interface Props { nom: string } // différent à chaque utilisation dans une même page
+const { nom } = Astro.props;
+---
+<section class="carte panneau-coffre" data-coffre-etat aria-labelledby={`${nom}-coffres`}>
+  <div style="--magie:#ffd36b" set:html={dessinerCoffre(`${nom}-coffre-`)} />
+  <div>
+    <h2 id={`${nom}-coffres`}>Coffres</h2>
+    <p data-coffre-texte></p>
+    <div class="barre" role="progressbar" aria-label="Exercices vers le prochain coffre" aria-valuemin="0" aria-valuemax={COFFRES.exercices}><span></span></div>
+    <a class="btn petit" href={u('/coffres/')}>Voir mes coffres</a>
+  </div>
+</section>
+<section class="carte panneau-quetes quetes" aria-labelledby={`${nom}-quetes`}>
+  <div><h2 id={`${nom}-quetes`}><a href={u('/quetes/')}>Quêtes du jour</a></h2><ol data-quetes="jour"></ol></div>
+  <div><h2><a href={u('/quetes/')}>Quêtes de la semaine</a></h2><ol data-quetes="semaine"></ol></div>
+</section>

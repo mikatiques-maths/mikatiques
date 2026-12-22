@@ -1,0 +1,28 @@
+---
+// Page « Quêtes » : celles du jour et de la semaine, calculées dans le navigateur à partir de la date (scripts/quetes.ts).
+import Base from '../layouts/Base.astro';
+import LiensAventure from '../components/LiensAventure.astro';
+import { RECOMPENSES } from '../rpg/quetes.js';
+import { u } from '../lib/url';
+---
+<Base titre="Quêtes" description="Chaque jour et chaque semaine, de petites quêtes de maths pour gagner de l'expérience.">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol><li><a href={u('/')}>Accueil</a></li><li><a href={u('/progression/')}>Ma progression</a></li><li aria-current="page">Quêtes</li></ol>
+  </nav>
+  <h1>Quêtes</h1>
+  <LiensAventure />
+  <p class="etroit">De petits objectifs, les mêmes pour tout le monde. Si tu manques un jour, tu ne perds rien.</p>
+  <div class="exploits quetes">
+    <section class="carte" aria-labelledby="t-jour">
+      <h2 id="t-jour">Quêtes du jour</h2>
+      <p class="muted">{RECOMPENSES.jour} XP chacune. Elles changent à minuit.</p>
+      <ol data-quetes="jour"></ol>
+    </section>
+    <section class="carte" aria-labelledby="t-semaine">
+      <h2 id="t-semaine">Quêtes de la semaine</h2>
+      <p class="muted">{RECOMPENSES.semaine} XP chacune, et <b>un coffre</b> pour les trois. Elles changent le lundi.</p>
+      <ol data-quetes="semaine"></ol>
+    </section>
+  </div>
+  <p><a class="btn" href={u('/niveaux/')}>Choisir un chapitre</a> <a class="btn ghost" href={u('/entrainement/')}>S'entraîner</a> <a class="btn ghost" href={u('/jeux/calcul-mental/')}>Calcul mental</a></p>
+</Base>
