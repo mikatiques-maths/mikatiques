@@ -1,7 +1,7 @@
 // Suivi de progression de l'élève.
 // Tout est enregistré dans le navigateur (localStorage) : rien n'est envoyé
 // sur Internet. Effacer les données du navigateur efface la progression.
-import { crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerGains, totalXp } from '../rpg/experience.js';
+import { corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerAides, nettoyerGains, noterAide, totalXp } from '../rpg/experience.js';
 import { avancerCoffres, nettoyerCoffres, tirer } from '../rpg/coffres.js';
 import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
 import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
@@ -17,6 +17,7 @@ export interface Progression {
   enigmes: Record<string, string>;    // énigmes trouvées
   records: Record<string, number>;    // meilleurs scores des jeux
   gains: Record<string, { xp: number; le: string }>; // XP gagnée, par activité (règles : src/rpg/experience.js)
+  aides: Record<string, number>;      // indices et corrections ouverts avant de réussir : ils réduisent l'XP
   objets: Record<string, string>;     // objets gagnés autrement que par le niveau : id → date (liste : src/rpg/objets.js)
   aleatoires: { total: number; jour: string; n: number }; // exercices à volonté réussis (exploits)
   coffres: { fermes: number; avance: number; jour: string; n: number }; // coffres à ouvrir (règles : src/rpg/coffres.js)
@@ -24,7 +25,7 @@ export interface Progression {
   personnage?: unknown;               // personnage de l'élève (relu et vérifié par src/rpg/personnage.js)
 }
 
-const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
+const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
 
 /** Complète une progression enregistrée ou importée, et donne l'XP des réussites qui ne l'ont pas encore reçue. */
 function completer(brut: object): Progression {
@@ -33,6 +34,7 @@ function completer(brut: object): Progression {
     if (!p[cle] || typeof p[cle] !== 'object' || Array.isArray(p[cle]) !== Array.isArray(defaut)) p[cle] = defaut;
   }
   p.gains = nettoyerGains(p.gains);
+  p.aides = nettoyerAides(p.aides);
   p.objets = nettoyerObjets(p.objets);
   p.aleatoires = nettoyerAleatoires(p.aleatoires);
   p.coffres = nettoyerCoffres(p.coffres);
@@ -68,7 +70,7 @@ export function modifier(f: (p: Progression) => void) {
   avancerCoffres(p, jourLocal(), exercicesFaits(p) - exercices, Object.keys(p.enigmes).length - enigmes);
   const quetes = avancerQuetes(p, jourLocal(), {
     exercices: exercicesFaits(p) - exercices, volonte: p.aleatoires.total - volonte,
-    chapitres: Object.keys(p.reussis).filter((id) => !dejaReussis.has(id)).map((id) => id.split('-exo-')[0]),
+    chapitres: Object.keys(p.reussis).filter((id) => !dejaReussis.has(id) && !corrigeVu(p, id)).map((id) => id.split('-exo-')[0]),
   });
   ecrire(p);
   const relu = lire(), apres = totalXp(relu.gains); // relu : on n'annonce que ce qui est vraiment enregistré
@@ -97,6 +99,8 @@ export function recompenserChapitre(chapitre: string, exercices: string[]) {
 export const basculerFavori = (id: string) =>
   modifier((p) => { p.favoris = p.favoris.includes(id) ? p.favoris.filter((f) => f !== id) : [...p.favoris, id]; });
 export const marquerReussi = (id: string) => modifier((p) => { p.reussis[id] ??= jourLocal(); });
+/** Aide ouverte : « exo:… » ou « enigme:… », et nombre d'indices (ou AIDES.correction). */
+export const marquerAide = (cle: string, aides: number) => modifier((p) => noterAide(p, cle, aides));
 export const marquerFait = (id: string) => modifier((p) => declarerFait(p, id, jourLocal()));
 /** Exercice au hasard réussi. Renvoie false si l'XP du jour est déjà au maximum. */
 export function marquerAleatoire(chapitre = ''): boolean {
@@ -145,8 +149,8 @@ export function importer(code: string): boolean {
     const p = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     if (typeof p !== 'object' || !p || Array.isArray(p)) return false;
     // Un code fait avant l'arrivée des personnages, de l'XP ou des objets n'en contient pas : on garde ceux de cet appareil.
-    const { personnage, gains, objets, aleatoires, coffres, quetes } = lire();
-    const importee = completer({ ...(personnage ? { personnage } : {}), gains, objets, coffres, quetes, ...p });
+    const { personnage, gains, aides, objets, aleatoires, coffres, quetes } = lire();
+    const importee = completer({ ...(personnage ? { personnage } : {}), gains, aides, objets, coffres, quetes, ...p });
     if (!p.aleatoires && aleatoires.total > importee.aleatoires.total) importee.aleatoires = aleatoires;
     ecrire(importee);
     return true;

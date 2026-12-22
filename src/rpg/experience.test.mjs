@@ -1,7 +1,7 @@
 // Vérifications de l'XP et des niveaux. Lancer : npm test
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
-import { BAREME, NIVEAUX_XP, etatNiveau, jourLocal, nettoyerGains, seuil, totalXp } from './experience.js';
+import { AIDES, BAREME, NIVEAUX_XP, etatNiveau, jourLocal, nettoyerGains, seuil, totalXp, xpAvecAides } from './experience.js';
 import { quetesVides } from './quetes.js';
 import { enIdentifiant, identifiantsExercices } from '../lib/identifiants.ts';
 
@@ -92,8 +92,31 @@ test('une sauvegarde abîmée ou trafiquée est nettoyée sans bloquer le site',
   assert.deepEqual(nettoyerGains({ 'exo:a': g(20), 'exo:b': g(-5), 'exo:c': g('20'), 'exo:d': g(1e9), 'exo:e': g(1.5), 'exo:f': g(20, '<img>'), 'x:g': g(20), 'exo:h': null }), { 'exo:a': g(20) });
   assert.deepEqual(nettoyerGains('x'), {});
   memoire.set(CLE, JSON.stringify({ reussis: null, favoris: {}, gains: [], enigmes: 'x', records: 3, vus: { a: '2026-12-22' } }));
-  assert.deepEqual(pr.lire(), { vus: { a: '2026-12-22' }, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
+  assert.deepEqual(pr.lire(), { vus: { a: '2026-12-22' }, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
   assert.equal(pr.importer(btoa('[]')), false);
+});
+
+test('indices : l’XP baisse à chaque indice, jamais sous le minimum', () => {
+  assert.deepEqual([0, 1, 2, 3, 4, 9].map((n) => xpAvecAides(60, n)), [60, 48, 36, 24, 24, 24]);
+  pr.marquerAide('exo:a', 1); pr.marquerAide('exo:a', 1); pr.marquerReussi('a'); // rouvrir le même indice ne coûte rien de plus
+  assert.equal(xp(), 20);
+  pr.marquerAide('enigme:e', 1); pr.marquerAide('enigme:e', 2); pr.marquerEnigme('e');
+  assert.equal(xp(), 20 + 36);
+  pr.marquerAide('exo:l', 1); pr.marquerFait('l');
+  assert.equal(xp(), 20 + 36 + 10);
+});
+
+test('correction : pas d’XP si elle est ouverte avant de réussir, même après rechargement ; sans effet après', () => {
+  pr.marquerAide('exo:a', AIDES.correction); pr.marquerAide('exo:a', 1); pr.marquerReussi('a'); pr.marquerReussi('a'); pr.marquerVu('b');
+  const p = pr.lire();
+  assert.deepEqual([xp(), annonces.length, !!p.reussis.a], [0, 0, true]);
+  assert.deepEqual([p.coffres.avance, p.quetes.jour.exercices ?? 0], [0, 0]); // ni coffre ni quête
+  pr.marquerReussi('c'); pr.marquerAide('exo:c', AIDES.correction);
+  assert.deepEqual([xp(), pr.lire().aides], [BAREME.exercice, { 'exo:a': AIDES.correction }]);
+  const code = pr.exporter(); memoire.clear(); pr.importer(code);
+  assert.equal(xp(), BAREME.exercice);
+  memoire.set(CLE, JSON.stringify({ aides: { 'exo:a': -3, 'exo:b': 'x', 'autre:c': 2, 'exo:d': 1e9, 'exo:e': 2 } }));
+  assert.deepEqual(pr.lire().aides, { 'exo:e': 2 });
 });
 
 test('plafond quotidien et changement de jour à minuit, heure locale', () => {

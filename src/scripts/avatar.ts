@@ -5,7 +5,7 @@ import { lire } from './progression';
 const CLE = 'mk-avatar';
 
 async function image(personnage: unknown): Promise<string | null> {
-  const marque = JSON.stringify(personnage);
+  const marque = `2${JSON.stringify(personnage)}`; // augmenter ce numéro quand les dessins changent
   try {
     const garde = JSON.parse(localStorage.getItem(CLE) || 'null');
     if (garde?.marque === marque && String(garde.image).startsWith('data:image/')) return garde.image;
@@ -22,6 +22,7 @@ export async function afficherAvatar() {
   // toggleAttribute et non « hidden = » : la silhouette est un dessin SVG, qui n'a pas cette propriété
   document.querySelectorAll('[data-sans-personnage]').forEach((e) => e.toggleAttribute('hidden', !!personnage));
   document.querySelectorAll('[data-avec-personnage]').forEach((e) => e.toggleAttribute('hidden', !personnage));
+  document.querySelectorAll('[data-ancienne-espece]').forEach((e) => e.toggleAttribute('hidden', !['lapin', 'chat', 'renard', 'dragon'].includes((personnage as { espece?: string })?.espece ?? '')));
   const src = personnage ? await image(personnage) : null;
   document.querySelectorAll<HTMLImageElement>('img[data-avatar]').forEach((i) => { i.hidden = !src; if (src) i.src = src; });
   if (!personnage) try { localStorage.removeItem(CLE); } catch { /* rien */ }

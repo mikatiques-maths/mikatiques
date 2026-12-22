@@ -3,8 +3,8 @@
 // « pour » : réservé à la fille ou au garçon ; sans « pour », le trait va aux deux.
 import { ENCRE, piece } from './base.js';
 import { BANDEAUX, BOUCHES, FORMES, HAUT_CRANE, LEVRE, MARQUES, NEZ, PEAU_OMBRE, SUR_YEUX, VISAGES, fin } from './visages.js';
-import { LANGUE } from './variantes.js';
 
+const LANGUE = '<path d="M288 290C288 312 312 312 312 290C304 294 296 294 288 290Z" fill="#e57b74" stroke="#4a1d18" stroke-width="2.4" stroke-linejoin="round"/><path d="M300 293V302" stroke="#b5485a" stroke-width="1.8" stroke-linecap="round"/>';
 Object.assign(FORMES, {
   triangle: `M223 178C220 224 228 254 246 278L280 312C288 320 294 323 300 323C306 323 312 320 320 312L354 278C372 254 380 224 377 178C374 ${HAUT_CRANE} 223 178Z`,
   pleine: `M217 188C211 236 218 268 243 292C262 309 283 319 300 319C317 319 338 309 357 292C382 268 389 236 383 188C379 ${HAUT_CRANE} 217 188Z`,

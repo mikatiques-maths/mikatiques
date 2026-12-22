@@ -26,7 +26,8 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
 
 <script>
   import { canonique } from '../lib/reponses';
-  import { lire, marquerEnigme } from '../scripts/progression';
+  import { BAREME, xpAvecAides } from '../rpg/experience.js';
+  import { lire, marquerAide, marquerEnigme } from '../scripts/progression';
 
   type E = { id: string; titre: string; date: string; niveau: string; format: string; enonce: string; indices: string[]; empreintes: string[] };
 
@@ -60,18 +61,20 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
     btnIndice.type = 'button';
     btnIndice.className = 'btn ghost petit';
     const majIndice = () => {
-      btnIndice.textContent = montres === 0 ? 'Voir un indice' : 'Voir un autre indice';
+      const cout = lire().enigmes[e.id] ? 0 : xpAvecAides(BAREME.enigme, montres) - xpAvecAides(BAREME.enigme, montres + 1);
+      btnIndice.textContent = (montres === 0 ? 'Voir un indice' : 'Voir un autre indice') + (cout ? ` (−${cout} XP)` : '');
       btnIndice.hidden = montres >= e.indices.length;
     };
-    btnIndice.addEventListener('click', () => {
+    const montrer = () => {
       const d = document.createElement('div');
       d.className = 'depliable';
       d.innerHTML = `<p style="margin:.6rem 0 .2rem"><b>Indice ${montres + 1}</b></p>${e.indices[montres]}`;
       zoneIndices.insertBefore(d, btnIndice);
       montres++;
-      majIndice();
-    });
+    };
+    btnIndice.addEventListener('click', () => { montrer(); marquerAide('enigme:' + e.id, montres); majIndice(); });
     zoneIndices.append(btnIndice);
+    while (montres < Math.min(lire().aides['enigme:' + e.id] ?? 0, e.indices.length)) montrer(); // indices déjà ouverts : on les garde sous les yeux
     majIndice();
 
     const bravo = () => {
@@ -94,6 +97,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
       if (e.empreintes.includes(h)) {
         bravo();
         marquerEnigme(e.id);
+        majIndice();
       } else {
         fb.className = 'feedback bad';
         fb.textContent = montres < e.indices.length ? "Ce n'est pas ça. Réessaie, ou regarde un indice !" : "Ce n'est pas ça. Relis bien l'énoncé et réessaie !";

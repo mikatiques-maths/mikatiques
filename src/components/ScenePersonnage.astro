@@ -1,0 +1,20 @@
+---
+// Le personnage de l'élève en situation, selon la page (dessiné par scripts/scene.ts ; positions : rpg/dessin/scenes.js).
+import { u } from '../lib/url';
+
+const chemin = Astro.url.pathname, debut = (...pages: string[]) => pages.some((p) => chemin.startsWith(u(p)));
+const scene = chemin === u('/') ? 'tele'
+  : debut('/entrainement/') ? 'sport'
+  : debut('/jeux/') ? 'jeux'
+  : debut('/enigme/', '/recherche/') ? 'enigme'
+  : debut('/animations/') ? 'tableau'
+  : debut('/progression/', '/exploits/', '/quetes/', '/coffres/') ? 'trophee'
+  : debut('/niveaux/') && chemin.slice(u('/niveaux/').length).split('/').filter(Boolean).length > 1 ? 'bureau' // un chapitre
+  : debut('/niveaux/', '/themes/') ? 'livre'
+  : 'salut';
+---
+<a class="carte scene-personnage" href={u('/personnage/')} title="Mon personnage">
+  <div data-scene={scene}></div>
+  <p data-sans-personnage><b>Crée ton personnage</b> : il prendra place ici.</p>
+  <p data-ancienne-espece hidden><b>De nouvelles espèces sont arrivées !</b> Choisis la tienne.</p>
+</a>

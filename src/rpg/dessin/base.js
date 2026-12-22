@@ -18,6 +18,12 @@ export function piece(d, teinte, { s = 9, o = '', l = '', t = '', w = 4, brut = 
   <path d="${d}" fill="none" stroke="${ENCRE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>
   ${t && `<path d="${t}" fill="none" stroke="${ENCRE}" stroke-width="2.3" stroke-opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`;
 }
+/** Contour d'un membre : de a (rayon ra) à b (rayon rb), bouts arrondis. */
+export function membre(a, b, ra, rb) {
+  const n = Math.hypot(b[0] - a[0], b[1] - a[1]), x = -(b[1] - a[1]) / n, y = (b[0] - a[0]) / n;
+  const p = (c, r) => `${(c[0] + x * r).toFixed(1)} ${(c[1] + y * r).toFixed(1)}`;
+  return `M${p(a, ra)}L${p(b, rb)}A${rb} ${rb} 0 0 0 ${p(b, -rb)}L${p(a, -ra)}A${ra} ${ra} 0 0 0 ${p(a, ra)}Z`;
+}
 export const rivet = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#or)" stroke="${ENCRE}" stroke-width="1.8"/>`;
 export const gemme = (x, y, r, c = 'var(--magie)') => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${ENCRE}" stroke-width="2.6"/><path d="M${x - r * 0.8} ${y + r * 0.2}A${r} ${r} 0 0 0 ${x + r * 0.8} ${y + r * 0.3}A${r * 1.3} ${r * 1.3} 0 0 1 ${x - r * 0.8} ${y + r * 0.2}Z" fill="#fff" fill-opacity=".45"/><ellipse cx="${x - r * 0.3}" cy="${y - r * 0.4}" rx="${r * 0.32}" ry="${r * 0.22}" fill="#fff" transform="rotate(-30 ${x - r * 0.3} ${y - r * 0.4})"/></g>`;
 
@@ -30,6 +36,8 @@ const DEFS_AVENTURIER = `
   <radialGradient id="halo"><stop offset="0" stop-color="var(--magie)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--magie)" stop-opacity=".25"/><stop offset="1" stop-color="var(--magie)" stop-opacity="0"/></radialGradient>
   <radialGradient id="rouge"><stop offset="0" stop-color="#d9543f" stop-opacity=".38"/><stop offset="1" stop-color="#d9543f" stop-opacity="0"/></radialGradient>`;
 
+/** Main ouverte, doigts vers le bas, au bout du bras droit. */
+export const mainOuverte = () => piece('M388 534C402 544 426 542 440 528C450 544 452 566 446 584C440 600 426 606 414 600C408 604 400 600 400 590C390 578 386 556 388 534Z', 'var(--gant)', { s: 8, t: 'M402 560C400 572 400 582 402 590M416 566C416 580 415 592 414 600M430 564C430 578 429 590 426 600' });
 export const HEROS = {
   capeDos: () => piece('M236 356C196 420 170 520 150 640L172 628L168 676L196 652L204 706L232 668L262 716L292 676L330 742L356 700L392 778L412 726L456 790L462 728L498 744C486 610 446 440 372 356Z', 'var(--cape)', { s: 16,
     o: 'M300 360C330 470 340 600 330 742L356 700L392 778C396 640 380 480 340 360ZM420 450C446 560 456 680 456 790L462 728L498 744C486 610 456 500 420 450ZM210 430C196 520 190 600 196 652L204 706C214 600 224 500 240 420Z',
@@ -71,7 +79,7 @@ export const HEROS = {
     piece('M352 356C378 356 396 374 402 400C410 428 418 450 426 472C414 490 392 494 378 488C364 462 352 430 346 400Z', 'var(--chemise)', { s: 11, o: 'M384 372C392 420 398 456 396 492L430 474C420 440 408 400 398 380Z', t: 'M366 414C376 420 386 420 396 412M374 452C386 458 400 456 412 448' }),
     piece('M374 482C392 490 414 484 430 468L442 528C430 542 402 546 388 536Z', 'var(--cuir)', { s: 9, t: 'M380 500C398 506 418 500 434 488M384 520C402 526 424 520 438 508' }),
     piece('M366 476C390 484 416 476 432 456L442 472C428 492 396 502 372 494Z', 'var(--cuir2)', { s: 5, w: 3.6 }),
-    piece('M388 534C402 544 426 542 440 528C450 544 452 566 446 584C440 600 426 606 414 600C408 604 400 600 400 590C390 578 386 556 388 534Z', 'var(--gant)', { s: 8, t: 'M402 560C400 572 400 582 402 590M416 566C416 580 415 592 414 600M430 564C430 578 429 590 426 600' })].join(''),
+    mainOuverte()].join(''),
   epaule: () => [
     piece('M172 414C166 380 186 346 222 338C246 334 262 344 268 362C262 392 238 418 206 428C192 430 178 426 172 414Z', 'url(#acier)', { s: 11, t: 'M184 408C186 382 204 360 232 352', brut: '<path d="M172 414C166 380 186 346 222 338C246 334 262 344 268 362C262 392 238 418 206 428C192 430 178 426 172 414Z" fill="none" stroke="url(#or)" stroke-width="15"/>' }),
     piece('M176 416C190 432 220 426 246 402C250 418 236 440 210 448C190 452 176 440 176 416Z', 'url(#acier)', { s: 7, w: 3.6, brut: '<path d="M176 440C196 452 226 446 250 416" fill="none" stroke="url(#or)" stroke-width="8"/>' }),
@@ -88,13 +96,19 @@ export const HEROS = {
     '<g fill="#fff"><path d="M92 122l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM226 142l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4zM210 96l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".95"/></g>'].join(''),
 };
 
-export const ORDRE_COUCHES = ['capeDos', 'ailes', 'queue', 'cheveuxDos', 'jambes', 'bottes', 'brasD', 'cou', 'tunique', 'baudrier', 'ceintures', 'brasDevant', 'brasG', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux', 'baton', 'mainG', 'bouclier'];
+export const ORDRE_COUCHES = ['capeDos', 'cheveuxDos', 'jambes', 'bottes', 'brasD', 'cou', 'tunique', 'baudrier', 'ceintures', 'brasDevant', 'brasG', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux', 'baton', 'mainG', 'bouclier'];
+const DECOR = ['fond', 'dos', 'siege', 'devant']; // meubles des scènes (scenes.js) : même taille pour toutes les espèces
 const TETE_COUCHES = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'cheveux', 'cheveuxDevant'];
 export const COUCHE_OBJET = { capeDos: 'cape', echarpe: 'cape', epaule: 'epaule', baton: 'baton', baudrier: 'ceintures', ceintures: 'ceintures', bouclier: 'bouclier' };
-/** « prefixe » évite que deux personnages d'une même page partagent leurs dégradés. « carrure » : largeur du corps ; « inclinaison » : tête penchée ; « haut » : place au-dessus de la tête. */
-export function dessinerHeros(nom, prefixe, { propre = {}, carrure = 1, couches = ORDRE_COUCHES, inclinaison = 0, haut = -20 } = {}) {
-  const dessins = { ...HEROS, ...propre };
+/**
+ * « prefixe » évite que deux personnages d'une même page partagent leurs dégradés. « carrure », « taille » : largeur et hauteur du corps, posé sur « sol » ;
+ * « echelle » : taille de la tête ; « inclinaison » : tête penchée ; « haut » : place au-dessus de la tête.
+ */
+export function dessinerHeros(nom, prefixe, { propre = {}, carrure = 1, taille = 1, sol = 850, echelle = 1, couches = ORDRE_COUCHES, inclinaison = 0, haut = -20 } = {}) {
+  const dessins = { ...HEROS, ...propre }, fixes = couches.includes('fond') ? [...DECOR, 'baton', 'bouclier'] : DECOR; // dans une scène, l'arme est posée au sol
+  const corps = ` transform="translate(${300 * (1 - carrure)} ${sol * (1 - taille)}) scale(${carrure} ${taille})"`;
+  const tete = ` transform="translate(${300 * (1 - echelle)} ${(1 - taille) * (sol - 340) + 340 * (1 - echelle)}) scale(${echelle}) rotate(${inclinaison} 300 320)"`;
   return (`<svg viewBox="0 ${haut} 600 ${900 - haut}" role="img" aria-label="${nom}"><defs>${DEFS_AVENTURIER}</defs><ellipse cx="312" cy="852" rx="190" ry="24" fill="#1d1420" opacity=".28"/>`
-    + couches.filter((c) => dessins[c]).map((c) => `<g data-couche="${c}"${COUCHE_OBJET[c] ? ` data-objet="${COUCHE_OBJET[c]}"` : ''}${TETE_COUCHES.includes(c) ? (inclinaison && c !== 'cou' ? ` transform="rotate(${inclinaison} 300 320)"` : '') : ` transform="translate(${300 * (1 - carrure)} 0) scale(${carrure} 1)"`}>${dessins[c]()}</g>`).join('') + '</svg>')
+    + couches.filter((c) => dessins[c]).map((c) => `<g data-couche="${c}"${COUCHE_OBJET[c] ? ` data-objet="${COUCHE_OBJET[c]}"` : ''}${fixes.includes(c) ? '' : TETE_COUCHES.includes(c) ? tete : corps}>${dessins[c]()}</g>`).join('') + '</svg>')
     .replace(/ id="/g, ` id="${prefixe}`).replace(/url\(#/g, `url(#${prefixe}`);
 }

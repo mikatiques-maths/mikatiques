@@ -1,9 +1,8 @@
 // Écran « Mon personnage » : affiche les choix, dessine le personnage et l'enregistre.
-import { ANIMAUX } from '../dessin/animaux.js';
-import { CATEGORIES } from '../dessin/variantes.js';
+import { CREATURES, choixDuModele, modeleExact } from '../dessin/creatures.js';
 import { VISAGES } from '../dessin/visages.js';
 import { TRAITS, traitsDe, traitsDuModele } from '../dessin/traits.js';
-import { BASE, BASE_HUMAIN, ORDRE_ESPECES, ZOOM, actuel, cadrerObjet, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, dessinerObjet, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones } from '../personnage.js';
+import { ANCIENNES_ESPECES, BASE, BASE_HUMAIN, ORDRE_ESPECES, actuel, cadrerObjet, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, couleursDuModele, dessinerObjet, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones, zoomDe } from '../personnage.js';
 import { auHasard, couleurAuHasard, creerSelecteur } from './selecteur.js';
 import { possedes as objetsPossedes, titrePorte } from '../exploits.js';
 import { EMPLACEMENTS, OBJETS, nettoyerEquipement } from '../objets.js';
@@ -11,7 +10,8 @@ import { enregistrerPersonnage, lire } from '../../scripts/progression';
 
 const $ = (id) => document.getElementById(id);
 const adresse = (chemin) => import.meta.env.BASE_URL.replace(/\/$/, '') + chemin;
-let existe = !!nettoyer(lire().personnage); // l'élève a-t-il déjà un personnage ?
+const ancienneEspece = ANCIENNES_ESPECES.includes(lire().personnage?.espece); // espèce retirée du site : il faut en choisir une autre
+let existe = !ancienneEspece && !!nettoyer(lire().personnage); // l'élève a-t-il déjà un personnage ?
 let modifie = false;
 charger(lire().personnage);
 const possedes = objetsPossedes(lire());
@@ -37,7 +37,7 @@ function retenir(groupe) {
 }
 
 // ---------- Dessin ----------
-$('especes').innerHTML = ORDRE_ESPECES.map((e) => `<button type="button" class="espece" data-espece="${e}" aria-label="${e === 'humain' ? 'Humain' : ANIMAUX[e].nom}"></button>`).join('');
+$('especes').innerHTML = ORDRE_ESPECES.map((e) => `<button type="button" class="espece" data-espece="${e}" aria-label="${e === 'humain' ? 'Humain' : CREATURES[e].nom}"></button>`).join('');
 /** Le portrait d'une espèce garde ses propres couleurs, même quand une autre est choisie. */
 function portraitEspece(e) {
   const b = document.querySelector(`[data-espece=${e}]`);
@@ -51,17 +51,18 @@ function dessiner() {
 /** Le personnage tel qu'il serait avec une option de la liste ouverte. */
 function essai(id) {
   const a = actuel();
-  if (!humain()) return { ...a, animal: { ...a.animal, [liste]: id } };
+  if (!humain()) return { ...a, choix: liste === 'modele' ? choixDuModele(a.espece, id) : { ...a.choix, [liste]: id } };
   if (TRAITS[liste]) return { ...a, traits: { ...a.traits, [liste]: id } };
   return liste === 'visage' ? { ...a, visage: id, traits: traitsDuModele(id), coiffure: VISAGES[id].coiffure } : { ...a, coiffure: id };
 }
-const optionActuelle = () => (!humain() ? choixDe()[liste] : liste === 'coiffure' ? coiffureDe() : liste === 'visage' ? (Object.keys(choixDe().traits).length ? null : choixDe().visage) : traitsActuels()[liste]);
+const optionActuelle = () => (!humain() ? (liste === 'modele' ? modeleExact(perso.espece, choixDe()) : choixDe()[liste]) : liste === 'coiffure' ? coiffureDe() : liste === 'visage' ? (Object.keys(choixDe().traits).length ? null : choixDe().visage) : traitsActuels()[liste]);
 function colorier() {
   const c = couleursDe();
   peindre($('ecran'), c);
   peindre(document.querySelector(`[data-espece=${perso.espece}]`), c);
   // Une vignette de modèle montre les couleurs qu'on obtiendra en la choisissant
   if (humain() && liste === 'visage' && !sansListe()) $('choix').querySelectorAll('button').forEach((b) => peindre(b, { ...BASE, ...BASE_HUMAIN[perso.sexe], ...VISAGES[b.dataset.option].couleurs, ...choixDe().couleurs }));
+  if (liste === 'modele' && !sansListe()) $('choix').querySelectorAll('button').forEach((b) => peindre(b, { ...couleursDuModele(perso.espece, b.dataset.option), ...choixDe().couleurs }));
   $('zones').querySelectorAll('.zone').forEach((b) => { b.firstChild.style.background = c[b.dataset.zone]; b.setAttribute('aria-pressed', b.dataset.zone === zone); });
 }
 /** Affiche la rubrique ouverte : puces, vignettes ou couleurs. */
@@ -74,7 +75,7 @@ function feuille() {
   $('puces').hidden = r.listes.length < 2 && rubrique !== 'sac';
   $('puces').innerHTML = rubrique === 'sac' ? Object.entries({ '': 'Tout', ...EMPLACEMENTS }).map(([k, nom]) => `<button type="button" data-place="${k}" aria-pressed="${k === emplacement}">${nom}</button>`).join('') : r.listes.map((l) => `<button type="button" data-liste="${l}" aria-pressed="${l === liste}">${nomListe(l)}</button>`).join('');
   $('p-couleurs').hidden = !couleurs; $('choix').hidden = couleurs; $('defileur').hidden = sansListe();
-  const cadre = CATEGORIES[perso.espece]?.[liste]?.corps ? liste : humain() && TRAITS[liste]?.gros ? 'gros' : true;
+  const cadre = liste === 'modele' || CREATURES[perso.espece]?.listes[liste]?.corps ? 'corps' : humain() && TRAITS[liste]?.gros ? 'gros' : true;
   $('choix').innerHTML = couleurs ? '' : rubrique === 'sac' ? sac() : optionsDe(liste).map(([id, nom]) => `<button type="button" class="vignette" data-option="${id}">${dessinerPerso(essai(id), `o-${id}-`, { portrait: cadre })}<span>${nom}</span></button>`).join('');
   if (rubrique === 'sac') $('choix').querySelectorAll('svg').forEach((s) => cadrerObjet(s, s.closest('button').dataset.equiper));
   const zs = zones(equipement);
@@ -99,7 +100,7 @@ function equiper(id) {
   dessiner(); colorier(); marquer(); sauter();
 }
 function devise() {
-  if (!humain()) return ANIMAUX[perso.espece].caractere;
+  if (!humain()) return CREATURES[perso.espece].caractere;
   const v = VISAGES[choixDe().visage];
   return Object.keys(choixDe().traits).length ? 'Un visage rien qu’à toi.' : `${v.nom} : ${v.trait.toLowerCase()}.`;
 }
@@ -114,7 +115,7 @@ function marquer() {
   $('titre-porte').textContent = titre; $('titre-porte').hidden = !titre;
   if (!sansListe()) { $('d-liste').textContent = nomListe(liste); $('d-option').textContent = optionsDe(liste).find(([k]) => k === o)?.[1] ?? 'Rien qu’à toi'; }
   $('equipement').setAttribute('aria-pressed', equipement); $('loupe').setAttribute('aria-pressed', entier);
-  $('scene').dataset.zoom = entier || sansListe() ? 'corps' : ZOOM[liste] ?? 'corps';
+  $('scene').dataset.zoom = entier || sansListe() ? 'corps' : zoomDe(liste);
 }
 const toutAfficher = () => { dessiner(); feuille(); colorier(); marquer(); };
 const ouvrir = () => { feuille(); colorier(); marquer(); $('tiroir').scrollTop = 0; };
@@ -126,6 +127,7 @@ function choisir(id) {
   retenir();
   const c = choixDe();
   if (humain() && TRAITS[liste]) c.traits[liste] = id; else c[liste] = id;
+  if (liste === 'modele') Object.assign(c, choixDuModele(perso.espece, id));
   if (liste === 'visage') Object.assign(c, { traits: {}, coiffure: null }); // un modèle remplit tout d'un coup
   dessiner(); colorier(); marquer();
 }
@@ -152,7 +154,7 @@ $('hasard').addEventListener('click', () => {
   retenir();
   const c = choixDe();
   if (humain()) { c.visage = auHasard(visagesDe(perso.sexe)); c.coiffure = auHasard(coiffuresDe(perso.sexe)); c.traits = Object.fromEntries(Object.keys(TRAITS).map((k) => [k, auHasard(traitsDe(k, perso.sexe))])); }
-  else Object.entries(CATEGORIES[perso.espece]).forEach(([k, cat]) => { c[k] = auHasard(Object.keys(cat.options)); });
+  else Object.entries(CREATURES[perso.espece].listes).forEach(([k, l]) => { c[k] = auHasard(Object.keys(l.options)); });
   c.couleurs = Object.fromEntries(zones(true).map((z) => [z.id, couleurAuHasard(z)]));
   toutAfficher(); sauter();
 });
@@ -188,3 +190,7 @@ new ResizeObserver(() => $('ecran').style.setProperty('--entete', entete.offsetH
 ORDRE_ESPECES.forEach(portraitEspece);
 toutAfficher();
 boutonEnregistrer();
+if (ancienneEspece) {
+  $('message').textContent = 'Les animaux ont quitté le site. Choisis ta nouvelle espèce : ton XP, tes objets et ton titre sont gardés.';
+  $('message').hidden = false;
+}

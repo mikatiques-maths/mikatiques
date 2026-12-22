@@ -79,6 +79,7 @@ table { border-collapse: collapse; }
 /* ---------- Boutons et champs ---------- */
 .btn { display: inline-flex; align-items: center; gap: .4rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
   padding: .55rem 1.05rem; border-radius: 12px; font-weight: 700; cursor: pointer; text-decoration: none; line-height: 1.2; }
+.btn[hidden] { display: none; }
 .btn:hover { filter: brightness(1.12); }
 .btn.ghost { background: transparent; color: var(--ink); }
 .btn.petit { padding: .3rem .7rem; font-size: .95rem; }
@@ -222,6 +223,9 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .qcm label:has(input:checked) { border-color: var(--ink); background: var(--fluo); color: var(--text); }
 .qcm input { accent-color: var(--ink); }
 .exo details { margin-top: .6rem; }
+.exo .cout { font-weight: 400; font-size: .92em; color: var(--muted); }
+.avis-correction { margin: .6rem 0 0; padding: .5rem .8rem; border-left: 4px solid var(--margin); background: var(--box); }
+.avis-correction:empty { display: none; }
 .exo details > div { padding-left: 1rem; border-left: 3px solid var(--fluo); }
 .aleatoire { border-style: dashed; }
 
@@ -232,8 +236,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Accueil ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr); gap: 2.5rem; align-items: start; margin-top: .5rem; }
 .hero .lead { font-size: 1.2rem; max-width: 34em; }
-.big-search { display: flex; gap: .5rem; margin-top: 1.2rem; max-width: 30rem; }
-.big-search .champ { flex: 1; padding: .7rem 1rem; border-radius: 12px; }
 .binder { margin-top: 3rem; }
 .tabs { display: flex; gap: .35rem; align-items: flex-end; overflow-x: auto; overflow-y: hidden; padding: 0 .2rem; scrollbar-width: none; }
 .tabs::-webkit-scrollbar { display: none; }
@@ -287,7 +289,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 @media (max-width: 860px) {
   :root { --mx: 18px; }
   .hero, .chapitre { grid-template-columns: minmax(0, 1fr); }
-  .big-search .btn, .enigme .btn { padding-inline: .8rem; }
+  .enigme .btn { padding-inline: .8rem; }
   .postit { margin-inline: 0; }
   .side-toc, .marge-toc { order: -1; }
   .marge-toc ol { display: none; }
@@ -318,7 +320,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* Colonne de droite (grands écrans) : quêtes et coffres. Sur les autres écrans, ils sont dans l'accueil. */
 .colonne-aventure { display: none; }
 @media (min-width: 1500px) {
-  .colonne-aventure { display: block; position: fixed; top: 5.5rem; bottom: 1rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; overflow-y: auto; scrollbar-width: thin; }
+  .colonne-aventure { display: flex; flex-direction: column; position: fixed; top: 5.5rem; bottom: 1rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; overflow-y: auto; scrollbar-width: thin; }
 }
 
 /* ---------- Menu du haut qui reste visible (ordinateur) ---------- */
@@ -535,7 +537,16 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .panneau-quetes .barre { height: 10px; }
 .quetes .gagnee .exploit-medaille { color: #5a3414; background: #ffe9a0; border: 2px solid var(--margin); }
 .panneau-quetes { margin-bottom: 0; }
-.colonne-aventure .carte + .carte { margin-top: .8rem; }
+.colonne-aventure .carte { flex: none; }
+.colonne-aventure { gap: .8rem; }
+.colonne-aventure .carte { margin: 0; }
+@media (max-height: 940px), (max-width: 1650px) { .colonne-aventure .scene-personnage { order: -1; } } /* écran bas ou colonne étroite : le personnage reste visible, les quêtes défilent */
+.scene-personnage { display: flex; flex-direction: column; padding: .5rem; color: inherit; text-decoration: none; }
+.scene-personnage:hover { border-color: var(--margin); }
+.scene-personnage [data-scene] { flex: 1; min-height: 0; aspect-ratio: 1275 / 935; max-width: 32rem; width: 100%; margin: 0 auto; }
+.scene-personnage svg { display: block; width: 100%; height: 100%; }
+.scene-personnage p { margin: .2rem 0; text-align: center; }
+.colonne-aventure .scene-personnage { flex: 0 1 auto; min-height: 15rem; } /* se réduit un peu si l'écran est bas */
 @media (max-width: 860px) { .panneau-accueil .panneau-quetes { grid-template-columns: minmax(0, 1fr); } }
 @media (min-width: 1500px) { .panneau-accueil { display: none; } }
 

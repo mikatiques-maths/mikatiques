@@ -3,7 +3,8 @@
 import katex from 'katex';
 import { canonique, valeur } from '../lib/reponses';
 import { GENERATEURS, type Question } from './generateurs';
-import { lire, marquerAleatoire, marquerFait, marquerReussi } from './progression';
+import { AIDES, BAREME, xpAvecAides } from '../rpg/experience.js';
+import { lire, marquerAide, marquerAleatoire, marquerFait, marquerReussi } from './progression';
 
 const BRAVO = ['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !', 'Excellent !'];
 const ENCORE = ['Pas tout à fait. Réessaie !', "Ce n'est pas ça. Regarde l'indice si tu bloques.", 'Non, mais tu vas y arriver. Réessaie !'];
@@ -27,11 +28,52 @@ function estJuste(proposee: string, attendue: string, tolerance?: number, choix?
   return canonique(proposee) === canonique(attendue);
 }
 
+/** Affiche ce que coûtent encore l'indice et la correction, et ce que rapporte un exercice à déclarer. */
+function afficherCouts(exo: HTMLElement) {
+  const id = exo.dataset.exo, libre = exo.dataset.type === 'libre', reussi = exo.classList.contains('reussi');
+  const aides = id ? lire().aides['exo:' + id] ?? 0 : exo.dataset.corrige ? AIDES.correction : 0, base = libre ? BAREME.exerciceLibre : BAREME.exercice;
+  const ecrire = (s: string, texte: string) => {
+    const summary = exo.querySelector(`:scope > ${s} > summary`);
+    if (!summary) return;
+    const cout = summary.querySelector('.cout') ?? summary.appendChild(Object.assign(document.createElement('span'), { className: 'cout no-print' }));
+    cout.textContent = texte && ` (${texte})`;
+  };
+  ecrire('details:not(.correction)', reussi || aides ? '' : `−${xpAvecAides(base) - xpAvecAides(base, 1)} XP`);
+  ecrire('.correction', reussi || libre ? '' : aides >= AIDES.correction ? "pas d'XP pour cet exercice" : "plus d'XP ensuite");
+  const fait = exo.querySelector<HTMLButtonElement>('[data-fait]');
+  if (fait && !reussi) fait.textContent = `J'ai fait l'exercice et comparé avec le corrigé (+${xpAvecAides(base, aides)} XP)`;
+}
+/** Note l'indice et la correction ouverts avant de réussir. Pour la correction, le premier clic prévient, le second ouvre. */
+function surveillerAides(exo: HTMLElement) {
+  const id = exo.dataset.exo, detail = (s: string) => exo.querySelector<HTMLDetailsElement>(`:scope > ${s}`);
+  // « click » et non « toggle » : l'impression ouvre les corrections toute seule, et ne doit rien coûter
+  detail('details:not(.correction)')?.querySelector('summary')!.addEventListener('click', () => { if (id) marquerAide('exo:' + id, 1); afficherCouts(exo); });
+  const correction = detail('.correction');
+  if (!correction || exo.dataset.type === 'libre') return;
+  const avis = Object.assign(document.createElement('p'), { className: 'avis-correction no-print' });
+  avis.setAttribute('role', 'status');
+  correction.before(avis);
+  correction.querySelector('summary')!.addEventListener('click', (e) => {
+    if (correction.open || exo.classList.contains('reussi') || exo.dataset.corrige) return;
+    if (!avis.textContent) {
+      e.preventDefault();
+      avis.textContent = "Si tu ouvres la correction maintenant, cet exercice ne te donnera pas d'XP. Clique encore une fois pour l'ouvrir quand même.";
+      return;
+    }
+    avis.textContent = '';
+    exo.dataset.corrige = '1';
+    if (id) marquerAide('exo:' + id, AIDES.correction);
+    afficherCouts(exo);
+  });
+}
+
 /** Branche la vérification sur un exercice (fixe ou généré). */
 export function brancher(exo: HTMLElement) {
   const form = exo.querySelector<HTMLFormElement>('form.verif');
   if (!form || form.dataset.branche) return;
   form.dataset.branche = '1';
+  surveillerAides(exo);
+  afficherCouts(exo);
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const fb = form.querySelector<HTMLElement>('.feedback')!;
@@ -44,18 +86,24 @@ export function brancher(exo: HTMLElement) {
     if (!juste || exo.classList.contains('reussi')) return;
     exo.classList.add('reussi');
     if (exo.dataset.exo) marquerReussi(exo.dataset.exo);
+    exo.querySelector('.avis-correction')!.textContent = '';
+    afficherCouts(exo);
+    if (exo.dataset.corrige) fb.textContent += " Pas d'XP cette fois : tu avais ouvert la correction.";
+    else if (exo.dataset.exo) return;
     else if (!marquerAleatoire(exo.closest<HTMLElement>('[data-chapitre]')?.dataset.chapitre)) fb.textContent += " Tu as déjà gagné toute l'XP d'entraînement du jour, mais tu peux continuer !";
   });
 }
 
 // Exercices fixes
-const reussis = lire().reussis;
+const { reussis, aides } = lire();
 document.querySelectorAll<HTMLElement>('.exo[data-exo]').forEach((exo) => {
   if (reussis[exo.dataset.exo!]) exo.classList.add('reussi');
+  if (aides['exo:' + exo.dataset.exo] === AIDES.correction) exo.dataset.corrige = '1';
   brancher(exo);
+  if (exo.dataset.type === 'libre') { surveillerAides(exo); afficherCouts(exo); }
   // Exercice sans correction automatique : l'élève déclare l'avoir fait
   const fait = exo.querySelector<HTMLButtonElement>('[data-fait]');
-  const noter = () => { exo.classList.add('reussi'); fait!.disabled = true; fait!.textContent = 'Exercice fait ✔'; };
+  const noter = () => { exo.classList.add('reussi'); fait!.disabled = true; fait!.textContent = 'Exercice fait ✔'; afficherCouts(exo); };
   if (fait && reussis[exo.dataset.exo!]) noter();
   fait?.addEventListener('click', () => { marquerFait(exo.dataset.exo!); noter(); });
 });
@@ -78,6 +126,7 @@ export function remplir(bloc: HTMLElement, q: Question & { texte?: boolean; figu
   bloc.dataset.reponse = String(q.reponse);
   if (q.tolerance) bloc.dataset.tolerance = String(q.tolerance); else delete bloc.dataset.tolerance;
   bloc.classList.remove('reussi');
+  delete bloc.dataset.corrige;
   ecrireAvecFormules(bloc.querySelector('.enonce')!, q.enonce);
   if (q.figure) bloc.querySelector('.enonce')!.insertAdjacentHTML('beforeend', `<div class="figure-exo">${q.figure}</div>`);
   ecrireAvecFormules(bloc.querySelector('.correction > div')!, q.correction);
@@ -91,6 +140,8 @@ export function remplir(bloc: HTMLElement, q: Question & { texte?: boolean; figu
   const fb = bloc.querySelector<HTMLElement>('.feedback')!;
   fb.textContent = '';
   fb.className = 'feedback';
+  const avis = bloc.querySelector('.avis-correction');
+  if (avis) { avis.textContent = ''; afficherCouts(bloc); } // déjà branché : « Un autre ! »
 }
 
 // Exercices générés au hasard

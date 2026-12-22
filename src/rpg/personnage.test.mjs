@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict';
 import { beforeEach, test } from 'node:test';
 import { hexVersHsl, hslVersHex, lireHex, nuances } from './couleurs.js';
-import { ORDRE_ESPECES, actuel, charger, coiffuresDe, couleursDe, dessinerObjet, dessinerPerso, nettoyer, perso, styleDe, visagesDe } from './personnage.js';
-import { CATEGORIES } from './dessin/variantes.js';
+import { ANCIENNES_ESPECES, ORDRE_ESPECES, actuel, charger, coiffuresDe, couleursDe, dessinerObjet, dessinerPerso, nettoyer, perso, styleDe, visagesDe, zones } from './personnage.js';
+import { CREATURES, choixDuModele, modeleExact } from './dessin/creatures.js';
 import { TRAITS, traitsDe } from './dessin/traits.js';
+import { SCENES } from './dessin/scenes.js';
 import { OBJETS, exercicesManquants, nettoyerEquipement, nettoyerObjets, objetDuChapitre, objetsGagnes, prochainObjet } from './objets.js';
 import { possedes } from './exploits.js';
 import { readdirSync } from 'node:fs';
@@ -27,7 +28,7 @@ beforeEach(() => { memoire.clear(); plein = false; charger(null); });
 test('une ancienne sauvegarde garde tout quand on ajoute un personnage', () => {
   memoire.set(CLE, JSON.stringify(ANCIENNE));
   assert.equal(progression.enregistrerPersonnage(perso), true);
-  const { personnage, gains, objets, aleatoires, coffres, quetes, ...reste } = progression.lire();
+  const { personnage, gains, aides, objets, aleatoires, coffres, quetes, ...reste } = progression.lire();
   assert.deepEqual(reste, ANCIENNE);
   assert.deepEqual(nettoyer(personnage), copie(perso));
 });
@@ -39,7 +40,7 @@ test('le personnage survit aux autres gestes : exercice réussi, favori, record'
 });
 
 test('le code de sauvegarde transporte le personnage', () => {
-  perso.espece = 'dragon'; perso.animaux.dragon.oreilles = 'belier'; perso.animaux.dragon.couleurs.peau = '#186279';
+  perso.espece = 'golem'; perso.creatures.golem.sommet = 'flammes'; perso.creatures.golem.couleurs.peau = '#186279';
   progression.enregistrerPersonnage(perso);
   const code = progression.exporter();
   memoire.clear();
@@ -70,19 +71,42 @@ test("un enregistrement refusé par le navigateur est signalé", () => {
 
 test('un personnage trafiqué est nettoyé', () => {
   for (const faux of [null, undefined, 'x', 12, [], {}, { espece: 'elfe' }, { espece: '__proto__' }]) assert.equal(nettoyer(faux), null);
-  const p = nettoyer({ espece: 'humain', sexe: 'garcon', humain: { garcon: { visage: 'franche', coiffure: 'couettes', traits: { nez: '<img onerror=x>', yeux: 'vifs', __proto__: 'x' }, couleurs: { peau: 'red;}</style>', cheveux: '#186279', inconnu: '#000000' } } }, animaux: { chat: { queue: 'constructor', couleurs: 'x' } } });
+  const p = nettoyer({ espece: 'humain', sexe: 'garcon', humain: { garcon: { visage: 'franche', coiffure: 'couettes', traits: { nez: '<img onerror=x>', yeux: 'vifs', __proto__: 'x' }, couleurs: { peau: 'red;}</style>', cheveux: '#186279', inconnu: '#000000' } } }, creatures: { nain: { barbe: 'constructor', modele: '__proto__', couleurs: 'x' }, robot: { modele: 'vapeur', tete: 'ecran' } } });
   assert.equal(p.humain.garcon.visage, 'determine'); // visage de fille refusé pour un garçon
   assert.equal(p.humain.garcon.coiffure, null);
   assert.deepEqual(p.humain.garcon.traits, { yeux: 'vifs' });
   assert.deepEqual(p.humain.garcon.couleurs, { cheveux: '#186279' });
-  assert.equal(p.animaux.chat.queue, 'longue');
+  assert.deepEqual(p.creatures.nain, { ...choixDuModele('nain'), couleurs: {} });
+  assert.deepEqual(p.creatures.robot, { ...choixDuModele('robot', 'vapeur'), tete: 'ecran', couleurs: {} });
+  assert.equal(modeleExact('robot', p.creatures.robot), null);
+  assert.equal(modeleExact('nain', p.creatures.nain), 'forgeron');
+});
+
+test('un ancien lapin, chat, renard ou dragon garde son équipement et son titre', () => {
+  for (const espece of ANCIENNES_ESPECES) {
+    const p = nettoyer({ espece, sexe: 'garcon', equipement: { cape: 'cape' }, titre: 'enigmes-1', animaux: { [espece]: { queue: 'longue' } } });
+    assert.deepEqual([p.espece, p.sexe, p.equipement, p.titre, 'animaux' in p], ['humain', 'garcon', { cape: 'cape' }, 'enigmes-1', false]);
+  }
 });
 
 test('toutes les options se dessinent, pour toutes les espèces', () => {
   const verifier = (nom) => { const h = dessinerPerso(actuel(), 't-', { equipement: true }) + styleDe(couleursDe()); assert.doesNotMatch(h, /undefined|NaN|\[object/, nom); };
   for (const e of ORDRE_ESPECES.slice(1)) {
     charger({ espece: e });
-    for (const [k, c] of Object.entries(CATEGORIES[e])) for (const o of Object.keys(c.options)) { perso.animaux[e][k] = o; verifier(`${e} ${k} ${o}`); }
+    for (const m of Object.keys(CREATURES[e].modeles)) {
+      Object.assign(perso.creatures[e], choixDuModele(e, m));
+      for (const [k, l] of Object.entries(CREATURES[e].listes)) for (const o of Object.keys(l.options)) {
+        perso.creatures[e][k] = o; verifier(`${e} ${m} ${k} ${o}`);
+        for (const z of zones(true)) assert.ok(z.nom && z.choix && /^#/.test(z.couleur), `${e} ${z.id}`);
+        const variables = styleDe(couleursDe()), dessin = dessinerPerso(actuel(), 't-', { equipement: true });
+        for (const [, v] of dessin.matchAll(/var\(--(\w+)\)/g)) assert.ok(variables.includes(`--${v}:`), `${e} : couleur --${v} absente`);
+      }
+      const { modele, ...listes } = choixDuModele(e, m);
+      assert.deepEqual(Object.keys(listes).sort(), Object.keys(CREATURES[e].listes).sort());
+      for (const [k, v] of Object.entries(listes)) assert.ok(CREATURES[e].listes[k].options[v], `${e} ${m} ${k}`);
+    }
+    const { visage, cheveux, style } = CREATURES[e].rubriques;
+    assert.deepEqual([...visage.slice(1), ...cheveux.slice(1), ...style].sort(), Object.keys(CREATURES[e].listes).sort()); // aucune liste oubliée à l'écran
   }
   for (const s of ['fille', 'garcon']) {
     charger({ espece: 'humain', sexe: s });
@@ -93,6 +117,7 @@ test('toutes les options se dessinent, pour toutes les espèces', () => {
 });
 
 test('aucune coiffure commune aux filles et aux garçons', () => {
+  assert.deepEqual([coiffuresDe('fille').length, coiffuresDe('garcon').length], [12, 12]); // toutes branchées
   assert.deepEqual(coiffuresDe('fille').filter((c) => coiffuresDe('garcon').includes(c)), []);
 });
 
@@ -120,25 +145,30 @@ test("équipement : enregistré avec le personnage, relu et vérifié", () => {
   progression.enregistrerPersonnage(perso);
   assert.equal(progression.importer(progression.exporter()), true);
   assert.deepEqual(nettoyer(progression.lire().personnage).equipement, { cape: 'cape' });
-  assert.deepEqual(nettoyer({ espece: 'chat' }).equipement, {}); // personnage créé avant le sac
+  assert.deepEqual(nettoyer({ espece: 'nain' }).equipement, {}); // personnage créé avant le sac
   for (const faux of [null, 'x', [], { cape: 'baton' }, { cape: 'constructor' }, { autre: 'cape' }, { cape: {} }]) assert.deepEqual(nettoyerEquipement(faux), {});
   assert.deepEqual(nettoyerEquipement({ cape: 'cape', ceintures: 'harnais' }, ['harnais']), { ceintures: 'harnais' }); // cape pas encore gagnée
 });
 
-test('seuls les objets portés sont dessinés ; la cape remplace les ailes du dragon', () => {
+test('seuls les objets portés sont dessinés ; une épaulière remplace la mousse du golem', () => {
   const couches = (options) => [...dessinerPerso(actuel(), 't-', options).matchAll(/data-couche="(\w+)"/g)].map((m) => m[1]);
   for (const e of ORDRE_ESPECES) {
     charger({ espece: e });
-    assert.ok(!couches().some((c) => ['capeDos', 'echarpe', 'epaule', 'baton', 'ceintures'].includes(c)), e);
+    assert.ok(!couches().some((c) => ['capeDos', 'echarpe', 'baton', 'ceintures', ...(e === 'golem' ? [] : ['epaule'])].includes(c)), e);
+    assert.ok(couches({ equipement: { cape: 'cape' } }).includes('capeDos'));
   }
-  assert.ok(couches().includes('ailes'));
-  assert.ok(couches({ equipement: { baton: 'baton' } }).includes('ailes'));
-  const cape = couches({ equipement: { cape: 'cape' } });
-  assert.ok(cape.includes('capeDos') && !cape.includes('ailes') && !cape.includes('baton'));
+  charger({ espece: 'golem' });
+  const nu = dessinerPerso(actuel(), 't-'), epaule = (svg) => svg.split('data-couche="epaule"')[1].split('data-couche=')[0].replace(/a\d+/g, '');
+  assert.notEqual(epaule(nu), epaule(dessinerPerso(actuel(), 't-', { equipement: { epaule: 'epaule-cuir' } })));
+  for (const p of [{ espece: 'humain', sexe: 'fille' }, { espece: 'humain', sexe: 'garcon' }, { espece: 'zombie' }]) { // main ouverte, sauf si elle tient un objet
+    charger(p);
+    const main = (equipement) => dessinerPerso(actuel(), 't-', { equipement }).split('data-couche="mainG"')[1].replace(/a\d+/g, '');
+    assert.notEqual(main({}), main({ baton: 'baton' }), p.espece);
+  }
 });
 
 test('tous les objets se dessinent, portés et seuls, dans toutes les coupes', () => {
-  for (const [espece, sexe] of [['humain', 'fille'], ['humain', 'garcon'], ['chat'], ['dragon']]) {
+  for (const [espece, sexe] of [['humain', 'fille'], ['humain', 'garcon'], ['robot'], ['nain'], ['golem'], ['zombie']]) {
     charger({ espece, sexe });
     for (const [id, o] of Object.entries(OBJETS)) {
       const porte = dessinerPerso(actuel(), 't-', { equipement: { [o.emplacement]: id } }), seul = dessinerObjet(id, 't-');
@@ -183,4 +213,19 @@ test('objets : export, ancien code et sauvegarde trafiquée', () => {
   memoire.clear(); progression.importer(code);
   assert.deepEqual(progression.lire().objets, { 'epee-partage': '2026-12-22' });
   assert.deepEqual(nettoyerObjets('x'), {});
+});
+
+test('chaque scène se dessine pour toutes les espèces, avec les couches et les objets portés', () => {
+  const equipement = Object.fromEntries(Object.entries(OBJETS).map(([id, o]) => [o.emplacement, id]));
+  for (const scene of Object.keys(SCENES)) for (const espece of ORDRE_ESPECES) for (const sexe of ['fille', 'garcon']) {
+    charger({ espece, sexe, equipement });
+    const nu = dessinerPerso(actuel(), 'x-', { scene }), habille = dessinerPerso(actuel(), 'x-', { scene, equipement });
+    for (const svg of [nu, habille]) {
+      assert.doesNotMatch(svg, /undefined|NaN|\[object/);
+      const ids = [...svg.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]);
+      for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), `${id} manque : ${scene}`);
+    }
+    assert.doesNotMatch(nu, /data-pose/);
+    assert.equal(habille.match(/data-pose/g).length, 2);
+  }
 });

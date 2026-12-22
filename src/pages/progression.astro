@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import LiensAventure from '../components/LiensAventure.astro';
 import BarreXp from '../components/BarreXp.astro';
-import { BAREME } from '../rpg/experience.js';
+import { AIDES, BAREME } from '../rpg/experience.js';
 import { RECOMPENSES } from '../rpg/quetes.js';
 import { identifiantsExercices } from '../lib/identifiants';
 import { chapitres, urlChapitre } from '../lib/chapitres';
@@ -36,6 +36,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
       <li>Un exercice « à volonté » : {BAREME.aleatoire} XP, jusqu'à {BAREME.aleatoireParJour} XP par jour.</li>
     </ul>
     <p>Chaque réussite compte une seule fois. Une erreur ne fait jamais perdre d'XP.</p>
+    <p>Chaque indice ouvert avant de réussir retire {AIDES.indice * 100} % de l'XP de l'exercice ou de l'énigme (il en reste toujours au moins {AIDES.minimum * 100} %). Si tu ouvres la correction avant de réussir, l'exercice compte pour ton chapitre, mais il ne donne pas d'XP. Une fois l'exercice réussi, tu peux tout relire librement.</p>
   </details>
   <details class="depliable etroit"><summary>Historique de mes gains</summary><div class="historique-xp" id="historique" tabindex="0" role="region" aria-label="Historique de mes gains"></div></details>
 

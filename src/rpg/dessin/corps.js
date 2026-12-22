@@ -1,6 +1,6 @@
 // Corps et coupes d'équipement propres au garçon et à la fille.
 // Chaque entrée remplace une couche de HEROS (aventurier.js). La main gauche reste au même endroit : le bâton va aux deux.
-import { ENCRE, HEROS, gemme, piece, rivet } from './base.js';
+import { ENCRE, HEROS, gemme, mainOuverte, piece, rivet } from './base.js';
 import { PEAU_OMBRE } from './visages.js';
 
 const placer = (t, x) => `<g transform="${t}">${x}</g>`;
@@ -23,6 +23,7 @@ export const CORPS = {
       piece('M244 356C214 352 192 372 184 402C178 426 168 448 158 468C172 490 204 496 226 488C244 462 256 432 260 398Z', 'var(--chemise)', { s: 11, o: 'M232 370C230 412 220 456 204 494L230 488C248 456 260 420 262 388Z', t: 'M196 412C208 422 222 422 232 414M180 448C194 458 208 460 220 456' }),
       piece('M156 458C174 478 202 488 230 480L210 522C196 532 168 528 154 514Z', 'var(--cuir)', { s: 9, t: 'M158 478C176 494 200 500 220 496M156 498C174 510 194 516 210 512' }),
       piece('M150 448C172 470 204 482 238 474L232 494C204 502 170 488 146 466Z', 'var(--cuir2)', { s: 5, w: 3.6 }), rivet(168, 474, 3.4), rivet(218, 486, 3.4)].join(''),
+    mainLibre: () => placer('translate(638 -73) scale(-1.1 1.1)', mainOuverte()), // à la place du poing quand il ne tient rien
     brasD: () => placer('translate(-22 -36) scale(1.1)', HEROS.brasD()),
     epaule: () => placer('translate(-56 -34) scale(1.12)', HEROS.epaule()),
     echarpe: () => placer('translate(-21 -22) scale(1.07)', HEROS.echarpe()),
@@ -67,6 +68,7 @@ export const CORPS = {
       piece('M264 356C234 344 204 364 200 398C200 416 214 426 232 424C250 424 262 414 268 398Z', 'var(--chemise)', { s: 10, o: 'M250 356C250 384 244 408 232 426C252 426 264 414 270 396Z', t: 'M222 372C214 384 212 398 214 412M240 364C232 380 230 398 230 414' }), piece('M203 404C216 420 244 422 264 408L262 420C244 434 214 432 202 416Z', 'var(--cape)', { s: 4, w: 3.2 }),
       piece('M176 456C190 474 208 482 226 478L208 520C196 528 174 524 163 513Z', 'var(--cuir)', { s: 8, t: 'M176 478C188 490 202 494 214 492M170 496C182 508 196 512 208 508' }),
       piece('M170 448C186 468 210 478 232 472C230 482 226 490 220 494C200 496 178 484 166 466Z', 'var(--cuir2)', { s: 5, w: 3.6 }), gemme(198, 482, 5.5)].join(''),
+    mainLibre: () => placer('translate(579 7) scale(-.95 .95)', mainOuverte()),
     brasD: () => '',
     brasDevant: () => [ // main posée sur la hanche
       piece('M338 398C348 426 372 452 398 474C414 478 428 470 432 454C416 434 392 410 374 384Z', 'var(--peau)', { s: 8, ombre: PEAU_OMBRE }),

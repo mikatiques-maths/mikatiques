@@ -1,5 +1,5 @@
 // Équipements des chapitres, des niveaux 20 à 50 et premiers coffres.
-// Même technique que le personnage (piece : encre, ombres, lumière). « coupe » : fille, garcon ou neutre (animaux).
+// Même technique que le personnage (piece : encre, ombres, lumière). « coupe » : fille, garcon ou neutre (objet montré seul).
 import { ENCRE, HEROS, gemme, piece, rivet } from './base.js';
 import { CORPS } from './corps.js';
 
@@ -12,7 +12,7 @@ export const borde = (d, c, w) => traits(d, ENCRE, w + 5) + traits(d, c, w); // 
 export const etoile = (x, y, r, c = '#ffe9a0') => `<path d="M${x} ${y - r}L${x + r * 0.28} ${y - r * 0.28}L${x + r} ${y}L${x + r * 0.28} ${y + r * 0.28}L${x} ${y + r}L${x - r * 0.28} ${y + r * 0.28}L${x - r} ${y}L${x - r * 0.28} ${y - r * 0.28}Z" fill="${c}"/>`;
 export const OR = 'url(#or)', ACIER = 'url(#acier)';
 
-// ---------- Tête (dessin pour les humains ; réduit et remonté entre les oreilles des animaux) ----------
+// ---------- Tête (en coupe neutre, un peu réduit : cadres d'ImageObjet) ----------
 const plume = (c = '#d9583f') => piece('M356 128C382 116 404 84 402 34C424 52 432 86 418 112C408 132 384 146 360 146Z', c, { s: 6, w: 3.4, t: 'M362 138C386 124 404 96 408 58M392 114L410 108M398 96L418 88' });
 export const noeud = (x, y, c) => piece(`M${x} ${y}C${x - 14} ${y - 20} ${x - 36} ${y - 18} ${x - 36} ${y}C${x - 36} ${y + 18} ${x - 14} ${y + 20} ${x} ${y}Z`, c, { s: 4, w: 3.2 }) + piece(`M${x} ${y}C${x + 14} ${y - 20} ${x + 36} ${y - 18} ${x + 36} ${y}C${x + 36} ${y + 18} ${x + 14} ${y + 20} ${x} ${y}Z`, c, { s: 4, w: 3.2 }) + `<circle cx="${x}" cy="${y}" r="8" fill="${c}" stroke="${ENCRE}" stroke-width="3"/>`;
 const COURONNE = 'M212 98L238 118L258 70L280 110L300 56L320 110L342 70L362 118L388 98L380 154C332 172 268 172 220 154Z';

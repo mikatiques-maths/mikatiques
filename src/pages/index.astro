@@ -5,6 +5,7 @@ import EnigmeSemaine from '../components/EnigmeSemaine.astro';
 import ListeChapitres from '../components/ListeChapitres.astro';
 import LiensAventure from '../components/LiensAventure.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
+import ScenePersonnage from '../components/ScenePersonnage.astro';
 import BarreXp from '../components/BarreXp.astro';
 import Logo from '../components/Logo.astro';
 import DatesImportantes from '../components/DatesImportantes.astro';
@@ -21,17 +22,12 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
     <div>
       <h1>Ouvre ton cahier de maths.</h1>
       <p class="lead">Des cours clairs, des méthodes pas à pas, des exercices corrigés et des jeux, de la 6e à la Terminale. Gratuit, sans inscription.</p>
-      <form class="big-search" action={u('/recherche/')} role="search">
-        <label class="sr-only" for="q-accueil">Rechercher une notion</label>
-        <input class="champ" id="q-accueil" name="q" type="search" placeholder="Ex. : angles, fractions, puissances" />
-        <button class="btn">Rechercher</button>
-      </form>
     </div>
     <EnigmeSemaine />
   </div>
 
   <section class="carte aventure" aria-labelledby="aventure-titre">
-    <img src={u('/troupe.svg')} alt="Un lapin, un chat, une aventurière, un renard et un dragon" width="1500" height="975" loading="lazy" data-sans-personnage />
+    <img src={u('/troupe.svg')} alt="Un golem, un robot, une aventurière, un zombie et un nain" width="1810" height="975" loading="lazy" data-sans-personnage />
     <img data-avatar alt="Ton personnage" width="128" height="128" hidden />
     <div data-sans-personnage>
       <h2 id="aventure-titre">Crée ton personnage</h2>
@@ -49,7 +45,7 @@ const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).lengt
     </div>
   </section>
 
-  <div class="panneau-accueil"><PanneauAventure nom="accueil" /></div>
+  <div class="panneau-accueil"><PanneauAventure nom="accueil" /><ScenePersonnage /></div>
 
   <section class="binder" id="niveaux" aria-labelledby="niv-titre">
     <h2 id="niv-titre">Choisis ton niveau</h2>

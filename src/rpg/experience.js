@@ -13,6 +13,10 @@ export const BAREME = {
   calculMental: 12,     // chaque palier de points atteint, une fois par palier et par niveau du jeu
   paliersCalculMental: [5, 10, 15, 20, 25, 30],
 };
+/** Aides ouvertes avant de réussir : chaque indice retire une part de l'XP, jusqu'à un minimum ; après la correction, l'exercice ne rapporte plus d'XP. */
+export const AIDES = { indice: 0.2, minimum: 0.4, correction: 100 };
+/** XP d'une activité selon l'aide ouverte : nombre d'indices, ou AIDES.correction. */
+export const xpAvecAides = (xp, aides = 0) => (aides >= AIDES.correction ? 0 : Math.round(xp * Math.max(AIDES.minimum, 1 - AIDES.indice * aides)));
 /** XP pour passer du niveau 1 au niveau 2, puis ce qui s'ajoute à chaque niveau suivant : 70, 84, 98, 112… jusqu'au niveau maximum (19 894 XP en tout). */
 export const NIVEAUX_XP = { premier: 70, enPlus: 14, max: 50 };
 
@@ -39,6 +43,18 @@ export function nettoyerGains(brut) {
     .map(([id, { xp, le }]) => [id, { xp, le }]));
 }
 
+/** Relit les aides enregistrées : { 'exo:…' ou 'enigme:…' : nombre d'indices, ou AIDES.correction }. */
+export function nettoyerAides(brut) {
+  if (!brut || typeof brut !== 'object') return {};
+  return Object.fromEntries(Object.entries(brut).filter(([id, n]) => /^(exo|enigme):./.test(id) && id.length <= 200 && Number.isInteger(n) && n > 0 && n <= AIDES.correction));
+}
+/** Retient l'aide ouverte. Une fois l'activité réussie, relire un indice ou la correction ne change plus rien. */
+export function noterAide(p, cle, aides) {
+  const id = cle.slice(cle.indexOf(':') + 1);
+  if (!p.reussis[id] && !p.enigmes[id]) p.aides[cle] = Math.max(p.aides[cle] ?? 0, aides);
+}
+export const corrigeVu = (p, id) => p.aides['exo:' + id] === AIDES.correction;
+
 // Avant ce module, chaque exercice au hasard réussi laissait une ligne « modèle-date-numéro » dans « reussis »
 const ANCIEN_ALEATOIRE = /-\d{13}-\d+$/;
 
@@ -47,7 +63,7 @@ const ANCIEN_ALEATOIRE = /-\d{13}-\d+$/;
  * Modifie la progression ; la relancer ne change plus rien.
  */
 export function crediter(p, jour) {
-  const donner = (id, xp, le) => { p.gains[id] ??= { xp, le: estJour(le) ? le : jour }; };
+  const donner = (id, base, le) => { const xp = xpAvecAides(base, p.aides[id]); if (xp) p.gains[id] ??= { xp, le: estJour(le) ? le : jour }; };
   const anciens = {};
   for (const [id, le] of Object.entries(p.reussis)) {
     if (!ANCIEN_ALEATOIRE.test(id)) { donner('exo:' + id, BAREME.exercice, le); continue; }
@@ -68,7 +84,7 @@ export function crediter(p, jour) {
 export function declarerFait(p, id, jour) {
   if (p.reussis[id]) return;
   p.reussis[id] = jour;
-  p.gains['exo:' + id] ??= { xp: BAREME.exerciceLibre, le: jour };
+  p.gains['exo:' + id] ??= { xp: xpAvecAides(BAREME.exerciceLibre, p.aides['exo:' + id]), le: jour }; // ici, lire la correction est normal : elle n'est pas notée
 }
 /** Exercice au hasard réussi : une seule ligne par jour, plafonnée. Renvoie false si le plafond du jour est déjà atteint. */
 export function crediterAleatoire(p, jour) {

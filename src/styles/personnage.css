@@ -22,6 +22,7 @@
 .ecran .acteur { position:absolute; inset:3.6rem 0 4.4rem; z-index:-1; transform-origin:50% 29%; transition:transform .6s cubic-bezier(.3,.9,.3,1); }
 .ecran .scene[data-zoom=tete] .acteur { transform:translateY(17%) scale(1.95); }
 .ecran .scene[data-zoom=buste] .acteur { transform:translateY(11%) scale(1.42); }
+.ecran .scene[data-zoom=bas] .acteur { transform:translateY(2%) scale(1.5); } /* nain : sa tête est plus basse */
 .ecran .acteur > svg, .ecran #grand, .ecran #grand svg { position:absolute; inset:0; width:100%; height:100%; }
 .ecran .vivant { transform-origin:50% 91%; animation:souffle 3.8s ease-in-out infinite; }
 @keyframes souffle { 50% { transform:scale(1.005,.991); } }

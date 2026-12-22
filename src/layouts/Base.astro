@@ -5,6 +5,7 @@ import '../styles/global.css';
 import '../styles/print.css';
 import Logo from '../components/Logo.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
+import ScenePersonnage from '../components/ScenePersonnage.astro';
 import { u } from '../lib/url';
 
 interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean }
@@ -74,8 +75,11 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     <slot />
   </main>
 
-  {!large && !['/quetes/', '/coffres/'].some((p) => chemin.startsWith(u(p))) && (
-    <aside class="colonne-aventure no-print" aria-label="Quêtes et coffres" data-pagefind-ignore><PanneauAventure nom="colonne" /></aside>
+  {!large && (
+    <aside class="colonne-aventure no-print" aria-label="Quêtes, coffres et personnage" data-pagefind-ignore>
+      {!['/quetes/', '/coffres/'].some((p) => chemin.startsWith(u(p))) && <PanneauAventure nom="colonne" />}
+      <ScenePersonnage />
+    </aside>
   )}
 
   <div class="annonces-xp no-print" id="annonces-xp" role="status" data-personnage={u('/personnage/')} data-exploits={u('/exploits/')} data-page-coffres={u('/coffres/')} data-page-quetes={u('/quetes/')}></div>
@@ -95,6 +99,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
 
   <script>
     import '../scripts/avatar';
+    import '../scripts/scene';
     import '../scripts/xp';
     import '../scripts/quetes';
   </script>

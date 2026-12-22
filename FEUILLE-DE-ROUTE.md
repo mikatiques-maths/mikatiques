@@ -53,3 +53,11 @@ Pour ajouter un jeu : créer sa page dans `src/pages/jeux/` (en copiant `calcul-
 - Nouveaux modèles d'exercices générés au hasard pour chaque chapitre (fractions, puissances, aires…).
 - Niveaux 5e, 3e et lycée.
 - Mode « interro » : 10 questions tirées au hasard dans un chapitre, avec une note.
+
+## Personnage en situation (décembre 2026)
+
+Le personnage de l'élève apparaît en entier dans la colonne de droite, dans une position qui dépend de la page. Positions et décors : `src/rpg/dessin/scenes.js`. Choix de la scène selon la page : `src/components/ScenePersonnage.astro`. Sur les écrans de moins de 1500 px, il n'est visible que dans l'accueil. En ligne depuis le 23 décembre 2026.
+
+## Nouvelles espèces (décembre 2026)
+
+Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
