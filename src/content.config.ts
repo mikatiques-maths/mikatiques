@@ -71,9 +71,24 @@ const enigmes = defineCollection({
   }),
 });
 
+// Préparation d'un contrôle : la leçon, la fiche et les exercices viennent du chapitre. « ouvert » ouvre le cadenas de l'accueil.
+const controles = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/controles' }),
+  schema: z.object({
+    chapitre: z.string(), // identifiant du chapitre, par exemple 4e-les-fractions
+    ouvert: z.boolean().default(false),
+    date: z.coerce.date().nullish(),
+    objectifs: texte,
+    conseils: texte,
+    pieges: texte,
+    remarques: texte,
+    sujets: z.array(z.object({ titre: z.string(), fichier: z.string(), corrige: z.string().nullish() })).nullish().transform((v) => v ?? []), // PDF
+  }),
+});
+
 const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({ titre: z.string(), description: texte }),
 });
 
-export const collections = { chapitres, enigmes, pages };
+export const collections = { chapitres, controles, enigmes, pages };

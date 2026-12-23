@@ -11,12 +11,16 @@ import { ANIMATIONS } from '../data/animations';
 import { JEUX } from '../data/jeux';
 import { NIVEAUX } from '../data/niveaux';
 import { chapitres, parNiveau } from '../lib/chapitres';
+import { controlesOuverts } from '../lib/controles';
+import { md } from '../lib/markdown';
 import { u } from '../lib/url';
 import { MODELES } from '../entrainement/modeles';
 import { ORDRE_ESPECES } from '../rpg/personnage.js';
 
 const tous = await chapitres();
 const classes = NIVEAUX.filter((n) => parNiveau(tous, n.id).length);
+const controles = await controlesOuverts();
+const classesControles = NIVEAUX.filter((n) => controles.some((c) => c.niveau === n.id));
 const exercices = tous.filter((c) => c.data.publie && MODELES.some((m) => m.chapitre === c.id)); // chapitres de la page S'entraîner
 const classesExercices = NIVEAUX.filter((n) => exercices.some((c) => c.data.niveau === n.id));
 const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [c.id, c.data.titre])); // pour dire où gagner une pièce
@@ -82,6 +86,12 @@ const symboles = Array.from({ length: 30 }, (_, i) => {
       <a class="a-ouvrir-ici" href={u('/coffres/')} data-ouvre="quetes" data-coffres hidden>Coffres à ouvrir : <span data-coffres-nb>0</span></a>
     </article>
 
+    <article class:list={['case rubrique controle', { ferme: !controles.length }]}>
+      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d={`M5 11H19V20H5ZM12 14.5V16.5M8 11V7.5A4 4 0 0 1 ${controles.length ? '15.7 6' : '16 7.5V11'}`} /></svg></span>
+      <h2>{controles.length ? <a href={controles[0].liens[0].url} data-ouvre="controle">Se préparer au prochain contrôle</a> : 'Se préparer au prochain contrôle'}</h2>
+      {controles.length ? controles.map((c) => <p><b>{c.titre}</b> · {c.quand}</p>) : <p>Aucun contrôle prévu</p>}
+    </article>
+
     <MenuCase id="cours" titre="Cours">
       <fieldset class="options"><legend>Ta classe</legend>
         {classes.map((n) => <label><input type="radio" name="classe-cours" value={n.id} data-choix-classe /> {n.court}</label>)}
@@ -119,6 +129,29 @@ const symboles = Array.from({ length: 30 }, (_, i) => {
       <PanneauAventure nom="menu" />
       <LiensAventure />
     </MenuCase>
+
+    {controles.length > 0 && <MenuCase id="controle" titre="Se préparer au prochain contrôle">
+      {classesControles.length > 1 && <fieldset class="options"><legend>Ta classe</legend>
+        {classesControles.map((n) => <label><input type="radio" name="classe-controle" value={n.id} data-choix-classe /> {n.court}</label>)}
+      </fieldset>}
+      {controles.map((c) => <div class="prepa" data-classe={classesControles.length > 1 ? c.niveau : undefined} hidden={classesControles.length > 1}>
+        <h3>{c.titre} <span class="muted">· contrôle {c.quand}</span></h3>
+        <ul class="entrees">{c.liens.map((l) => <li><a href={l.url}><b>{l.nom}</b><span>{l.texte}</span></a></li>)}</ul>
+        {c.data.sujets.length > 0 && <section><h3>Sujets d'entraînement</h3>
+          <ul class="sujets">{c.data.sujets.map((s) => <li><b>{s.titre}</b> <a class="btn petit" href={u(s.fichier)} target="_blank">Sujet (PDF)</a>{s.corrige && <a class="btn ghost petit" href={u(s.corrige)} target="_blank">Corrigé (PDF)</a>}</li>)}</ul>
+        </section>}
+        <div class="prepa-textes">
+          {(c.data.objectifs || c.data.conseils) && <section class="prose">
+            {c.data.objectifs && <><h3>Ce qu'il faut savoir faire</h3><Fragment set:html={md(c.data.objectifs)} /></>}
+            {c.data.conseils && <><h3>Conseils</h3><Fragment set:html={md(c.data.conseils)} /></>}
+          </section>}
+          {(c.data.pieges || c.data.remarques) && <section class="prose">
+            {c.data.pieges && <><h3>Les pièges</h3><Fragment set:html={md(c.data.pieges)} /></>}
+            {c.data.remarques && <><h3>Remarques</h3><Fragment set:html={md(c.data.remarques)} /></>}
+          </section>}
+        </div>
+      </div>)}
+    </MenuCase>}
 
     <MenuCase id="perso" titre="Mon personnage">
       <script is:inline type="application/json" data-inv-chapitres set:html={JSON.stringify(titres)} />

@@ -309,7 +309,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Menu du haut qui reste visible (ordinateur) ---------- */
 @media (min-width: 861px) {
   .site-head { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(6px); }
-  html { scroll-padding-top: 5.5rem; }
+  html { scroll-padding-top: 9rem; } /* le menu peut prendre deux lignes */
   .side-toc { display: none; } /* le sommaire est dans la marge */
 }
 

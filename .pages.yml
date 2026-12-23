@@ -224,6 +224,64 @@ content:
         options: { format: markdown }
 
   # ------------------------------------------------------------------
+  - name: controles
+    label: Préparation des contrôles
+    type: collection
+    path: src/content/controles
+    filename: '{chapitre}.md'
+    view:
+      fields: [chapitre, ouvert, date]
+      primary: chapitre
+    fields:
+      - name: chapitre
+        label: Chapitre
+        description: "L'identifiant du chapitre, par exemple 4e-les-fractions."
+        type: string
+        required: true
+      - name: ouvert
+        label: Cadenas ouvert
+        description: Coche quand le contrôle est annoncé, décoche quand il est terminé.
+        type: boolean
+        default: false
+      - name: date
+        label: Date du contrôle (facultatif)
+        type: date
+        options: { format: yyyy-MM-dd }
+      - name: objectifs
+        label: Ce qu'il faut savoir faire
+        type: code
+        options: { format: markdown }
+      - name: conseils
+        label: Conseils
+        type: code
+        options: { format: markdown }
+      - name: pieges
+        label: Pièges
+        type: code
+        options: { format: markdown }
+      - name: remarques
+        label: Remarques
+        type: code
+        options: { format: markdown }
+      - name: sujets
+        label: Sujets d'entraînement en PDF
+        description: Jamais le vrai sujet du contrôle, il serait visible.
+        type: object
+        list: true
+        fields:
+          - name: titre
+            label: Titre
+            type: string
+            required: true
+          - name: fichier
+            label: Sujet (PDF)
+            type: file
+            required: true
+          - name: corrige
+            label: Corrigé (PDF, facultatif)
+            type: file
+
+  # ------------------------------------------------------------------
   - name: pages
     label: Pages (mentions légales, licence, contact)
     type: collection

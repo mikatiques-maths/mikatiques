@@ -148,6 +148,14 @@ Elles s'affichent tout en bas de l'accueil et dans la page **Dates importantes**
 
 Toutes les dates sont dans `src/data/calendrier.ts`, une ligne par date. Pour une date pas encore officielle, laisse `estimation: true` : le site affiche « date estimée ». Quand elle devient officielle, corrige la date et enlève `estimation: true`. Les dates passées disparaissent toutes seules. Chaque été, ajoute les dates de l'année suivante (ou demande à Claude).
 
+### Ouvrir ou fermer « Se préparer au prochain contrôle »
+
+Le plus simple : dis à Claude « prochain contrôle sur les fractions en 4e, le 15 janvier » ou « contrôle terminé ».
+
+À la main, dans Pages CMS, ouvre **Préparation des contrôles**, puis coche ou décoche **Cadenas ouvert**. Un fichier par chapitre : garde-le après le contrôle, il resservira l'an prochain. La leçon, la fiche et les exercices viennent du chapitre, qui doit être publié. La case de l'accueil montre directement les conseils, les pièges, les remarques et tes sujets d'entraînement en PDF, et renvoie au chapitre pour le reste. Pour ajouter un PDF, donne-le à Claude ou envoie-le dans **Sujets d'entraînement en PDF**. Deux contrôles peuvent être ouverts en même temps (un en 6e, un en 4e).
+
+**N'écris jamais le vrai sujet ici**, même cadenas fermé : les fichiers du site sont publics.
+
 ### Ajouter une énigme
 
 Les énigmes changent toutes seules chaque lundi. La banque contient déjà 12 énigmes, jusqu'au 15 février 2027.

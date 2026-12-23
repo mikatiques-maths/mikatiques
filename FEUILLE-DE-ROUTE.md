@@ -62,6 +62,10 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 
 Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
 
+## Se préparer au prochain contrôle (décembre 2026)
+
+Case de l'accueil sous le personnage, avec un cadenas. Contenu : `src/content/controles/` (un fichier par chapitre, `ouvert: true` ouvre le cadenas) ; règles : `src/lib/controles.ts`. Tout se lit dans la case agrandie, sans page à part : liens vers la leçon, la fiche et les exercices du chapitre, puis sujets en PDF (`public/sujets/`), conseils, pièges et remarques. Aucun contrôle pour le moment : le dossier est vide.
+
 ## Nouvel accueil (décembre 2026)
 
 Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur place, Cours, S'entraîner, Jeux, Quêtes et coffres), sur un fond de symboles animés. Page : `src/pages/index.astro` ; styles et couleurs : `src/styles/accueil.css`. Les classes proposées dans « Cours » sont celles qui ont des chapitres : rien à changer en ajoutant un niveau. Un clic sur une case l'agrandit en petit menu (`src/components/MenuCase.astro`) : classe puis chapitre, réglages d'une série d'exercices, jeux et animations disponibles, quêtes et coffres. Le personnage du centre ouvre son inventaire (`src/rpg/interface/inventaire.js`), enregistré à chaque objet ; la page de création ne s'ouvre plus que par « Modifier mon personnage ». En ligne depuis le 23 décembre 2026.
