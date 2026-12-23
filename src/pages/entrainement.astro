@@ -1,77 +1,102 @@
 ---
-// Page « S'entraîner » : l'élève choisit ce qu'il veut travailler, et le navigateur fabrique une série d'exercices.
-// Les modèles sont dans src/entrainement/.
+// Page « S'entraîner » : un cahier. À gauche, l'élève choisit ce qu'il veut travailler puis suit sa liste ; à droite, un exercice à la fois,
+// fabriqué par le navigateur (modèles : src/entrainement/). Styles : styles/cahier.css ; page qui tourne : scripts/tourner.ts
 import Base from '../layouts/Base.astro';
+import ScenePersonnage from '../components/ScenePersonnage.astro';
+import '../styles/decor.css';
+import '../styles/cahier.css';
+import { COULEURS_LIVRES, COUVERTURES } from '../data/couvertures';
 import { NIVEAUX } from '../data/niveaux';
 import { MODELES, TYPES } from '../entrainement/modeles';
 import { chapitres, urlChapitre } from '../lib/chapitres';
-import { u } from '../lib/url';
 const liste = (await chapitres()).filter((c) => c.data.publie && MODELES.some((m) => m.chapitre === c.id));
 const niveaux = NIVEAUX.filter((n) => liste.some((c) => c.data.niveau === n.id));
 const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, url: urlChapitre(c) }]));
+const couleur = (c: (typeof liste)[number]) => COULEURS_LIVRES[liste.filter((x) => x.data.niveau === c.data.niveau).indexOf(c) % COULEURS_LIVRES.length];
+const ICONES = { automatisme: 'M13 2L5 14H11L10 22L19 9H13Z', probleme: 'M4 4H20V16H11L6 21V16H4ZM8 8.5H16M8 12H13', ouvert: 'M12 2.5A9.5 9.5 0 1 0 12 21.5A9.5 9.5 0 1 0 12 2.5M15.5 8.5L13.5 13.5L8.5 15.5L10.5 10.5Z' };
 ---
-<Base titre="S'entraîner" description="Choisis un chapitre, un type d'exercice et une difficulté : le site fabrique une série d'exercices corrigés, différente à chaque fois.">
-  <h1 class="no-print">S'entraîner</h1>
-  <p class="etroit no-print">Choisis ce que tu veux travailler. Le site fabrique des exercices avec de nouveaux nombres à chaque fois, et corrige tes réponses.</p>
-  <form class="carte filtres no-print" id="filtres">
-    <fieldset>
-      <legend>Ma classe</legend>
-      <div class="choix">
-        {niveaux.map((n, i) => <label><input type="radio" name="niveau" value={n.id} checked={i === 0} /> {n.nom}</label>)}
+<Base titre="S'entraîner" description="Choisis un chapitre, un type d'exercice et une difficulté : le site fabrique une série d'exercices corrigés, différente à chaque fois." large decor>
+  <div class="cahier" data-vue="choix">
+    <section class="feuille gauche" aria-label="Page de gauche">
+      <h1 tabindex="-1" class="no-print">Mon cahier d'entraînement</h1>
+      <form id="filtres" class="no-print">
+        <fieldset class="classe">
+          <legend>Ma classe</legend>
+          <div class="choix">
+            {niveaux.map((n, i) => <label><input type="radio" name="niveau" value={n.id} checked={i === 0} /> {n.nom}</label>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Les chapitres</legend>
+          <div class="liste-chapitres">
+            <label style="--c:#46573C"><input type="checkbox" id="tous" checked /><i aria-hidden="true">∑</i> Tous les chapitres</label>
+            {liste.map((c) => {
+              const signe = COUVERTURES[c.id] ?? '∑';
+              return <label data-niveau-chapitre={c.data.niveau} hidden={c.data.niveau !== niveaux[0].id} style={`--c:${couleur(c)}`}><input type="checkbox" name="chapitre" value={c.id} /><i aria-hidden="true">{/^M\d/.test(signe) ? <svg viewBox="0 0 24 24"><path d={signe} /></svg> : signe}</i> {c.data.titre}</label>;
+            })}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Le type d'exercice</legend>
+          <div class="choix">
+            {Object.entries(TYPES).map(([id, x]) => <label title={x.aide}><input type="checkbox" name="type" value={id} checked /><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONES[id as keyof typeof ICONES]} /></svg> {x.nom}</label>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>La difficulté</legend>
+          <div class="choix">
+            {[['1', 'Facile'], ['2', 'Moyen'], ['3', 'Difficile']].map(([v, nom]) => (
+              <label><input type="checkbox" name="difficulte" value={v} checked={v === '1'} /> {nom} <span class="stars" aria-hidden="true">{'★'.repeat(Number(v))}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Le nombre d'exercices</legend>
+          <div class="choix">
+            {[5, 10, 20, 30].map((n) => <label><input type="radio" name="nombre" value={n} checked={n === 5} /> {n}</label>)}
+          </div>
+        </fieldset>
+      </form>
+      <div class="suivi no-print">
+        <button class="btn ghost" type="button" data-changer>← Changer mes choix</button>
+        <h2>Mes exercices : <span id="compte" role="status"></span></h2>
+        <ol id="liste"></ol>
+        <div class="imprimer"><button class="btn ghost petit" type="button" id="imprimer">Imprimer</button><label><input type="checkbox" id="avec-corrige" /> avec les corrigés</label></div>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>Les chapitres</legend>
-      <div class="choix">
-        <label><input type="checkbox" id="tous" checked /> Tous</label>
-        {liste.map((c) => <label data-niveau-chapitre={c.data.niveau} hidden={c.data.niveau !== niveaux[0].id}><input type="checkbox" name="chapitre" value={c.id} /> {c.data.titre}</label>)}
+    </section>
+    <div class="spirale" aria-hidden="true"></div>
+    <section class="feuille droite" aria-label="Page de droite">
+      <div class="resume no-print">
+        <h2>Ma page du jour</h2>
+        <p class="phrase" id="phrase" aria-live="polite"></p>
+        <ul id="aides-types"></ul>
+        <button class="btn btn-page" form="filtres">Ouvrir ma page</button>
+        <p class="feedback bad" id="alerte" role="alert"></p>
+        <ScenePersonnage />
+        <noscript><p class="bloc bloc-def">Cette page a besoin de JavaScript pour fabriquer les exercices.</p></noscript>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>Le type d'exercice</legend>
-      <div class="choix">
-        {Object.entries(TYPES).map(([id, x]) => <label><input type="checkbox" name="type" value={id} checked /> <span><b>{x.nom}</b> <small>: {x.aide}</small></span></label>)}
+      <h2 class="titre-papier">Mes exercices</h2>
+      <div id="serie"></div>
+      <div class="bilan no-print">
+        <h2 tabindex="-1" id="bilan-titre"></h2>
+        <p id="bilan-texte"></p>
+        <ul id="bilan-liste"></ul>
+        <div><button class="btn" type="button" id="refaire">Les refaire avec d'autres nombres</button><button class="btn ghost" type="button" id="nouvelle">Une nouvelle série</button><button class="btn ghost" type="button" data-changer>Changer mes choix</button></div>
       </div>
-    </fieldset>
-    <fieldset>
-      <legend>La difficulté</legend>
-      <div class="choix">
-        {[['1', 'Facile'], ['2', 'Moyen'], ['3', 'Difficile']].map(([v, nom]) => (
-          <label><input type="checkbox" name="difficulte" value={v} checked={v === '1'} /> {nom} <span class="stars" aria-hidden="true">{'★'.repeat(Number(v))}</span></label>
-        ))}
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Le nombre d'exercices</legend>
-      <div class="choix">
-        {[5, 10, 20, 30].map((n) => <label><input type="radio" name="nombre" value={n} checked={n === 5} /> {n}</label>)}
-      </div>
-    </fieldset>
-    <div><button class="btn">Créer mes exercices</button></div>
-    <p class="feedback bad" id="alerte" role="alert"></p>
-  </form>
-
-  <div class="serie-tete" id="serie-tete" hidden>
-    <h2 id="serie-titre" tabindex="-1">Mes exercices</h2>
-    <p id="bilan" class="no-print" role="status"></p>
-    <button class="btn ghost petit no-print" type="button" id="imprimer">Imprimer</button>
-    <label class="no-print"><input type="checkbox" id="avec-corrige" /> avec les corrigés</label>
+    </section>
   </div>
-  <div id="serie"></div>
-  <p class="no-print" id="encore" hidden><button class="btn" type="button" id="nouvelle">Une nouvelle série</button> <a class="btn ghost" href="#filtres">Changer mes choix</a></p>
-  <noscript><p class="bloc bloc-def">Cette page a besoin de JavaScript pour fabriquer les exercices.</p></noscript>
 
   <template id="modele-exo">
     <article class="exo">
-      <header><h3></h3><span class="muted"></span></header>
+      <header><h3 tabindex="-1"></h3><span class="muted"></span></header>
       <div class="enonce"></div>
       <form class="verif" novalidate>
         <div class="zone-reponse"></div>
-        <div class="reponse-ligne"><button class="btn">Vérifier</button><button class="btn ghost autre" type="button">Un autre du même genre</button></div>
+        <div class="reponse-ligne"><button class="btn verifier">Vérifier</button><button class="btn ghost suite" type="button">Passer</button></div>
         <p class="feedback" aria-live="polite"></p>
       </form>
       <details class="correction"><summary>Correction</summary><div></div></details>
-      <p class="no-print revoir"><a>Revoir le cours</a></p>
+      <div class="aides no-print"><button class="lien autre" type="button">Un autre du même genre</button><p class="revoir"><a target="_blank"></a></p></div>
     </article>
   </template>
   <script type="application/json" id="cours" set:html={JSON.stringify(cours)} />
@@ -80,16 +105,19 @@ const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, 
 <script>
   import { TYPES, serie, tirer, type Difficulte, type Exercice, type Type } from '../entrainement/modeles';
   import { brancher, remplir } from '../scripts/exercices';
+  import { tourner } from '../scripts/tourner';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const form = $<HTMLFormElement>('filtres'), zone = $('serie');
+  const form = $<HTMLFormElement>('filtres'), zone = $('serie'), cahier = document.querySelector<HTMLElement>('.cahier')!, titre = cahier.querySelector<HTMLElement>('h1')!;
   const cours = JSON.parse($('cours').textContent!) as Record<string, { titre: string; url: string }>;
   const cases = (nom: string) => [...form.querySelectorAll<HTMLInputElement>(`input[name=${nom}]`)];
   const coches = (nom: string) => cases(nom).filter((c) => c.checked).map((c) => c.value);
   const tous = $<HTMLInputElement>('tous');
   const niveau = () => coches('niveau')[0];
   const chapitresDe = (n: string) => cases('chapitre').filter((c) => c.closest<HTMLElement>('label')!.dataset.niveauChapitre === n);
+  const NOMS = ['facile', 'moyen', 'difficile'];
 
+  // ---------- Page de gauche : les choix ----------
   // Changer de classe montre ses chapitres ; « Tous » et les chapitres s'excluent
   function majChapitres() {
     for (const c of cases('chapitre')) {
@@ -99,48 +127,125 @@ const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, 
     }
     if (!chapitresDe(niveau()).some((c) => c.checked)) tous.checked = true;
   }
+  const et = (l: string[]) => (l.length < 2 ? l.join('') : `${l.slice(0, -1).join(', ')} et ${l.at(-1)}`);
+  function resumer() {
+    const types = coches('type') as Type[], chapitres = coches('chapitre').map((c) => cours[c].titre.toLowerCase());
+    const fluo = (texte: string) => Object.assign(document.createElement('mark'), { textContent: texte });
+    $('phrase').replaceChildren(fluo(`${coches('nombre')[0]} exercices`), ' sur ', fluo(tous.checked ? 'tous les chapitres' : et(chapitres)), `, niveau ${et(coches('difficulte').map((d) => NOMS[Number(d) - 1])) || '…'}.`);
+    $('aides-types').replaceChildren(...types.map((t) => { const li = document.createElement('li'); li.append(Object.assign(document.createElement('b'), { textContent: TYPES[t].nom }), ` : ${TYPES[t].aide}`); return li; }));
+    $('alerte').textContent = '';
+  }
   form.addEventListener('change', (e) => {
     const c = e.target as HTMLInputElement;
     if (c === tous) { if (tous.checked) cases('chapitre').forEach((x) => { x.checked = false; }); else tous.checked = !coches('chapitre').length; }
     if (c.name === 'chapitre') tous.checked = !coches('chapitre').length;
     if (c.name === 'niveau') { tous.checked = true; majChapitres(); }
+    resumer();
   });
 
-  const enonces = () => [...zone.querySelectorAll<HTMLElement>('.exo')].map((x) => x.dataset.enonce!);
-  function placer(bloc: HTMLElement, x: Exercice) {
-    bloc.dataset.enonce = x.question.enonce;
+  // ---------- La série : un bloc par exercice, un seul visible à la fois ----------
+  let exos: { x: Exercice; bloc: HTMLElement }[] = [], ici = 0;
+  type Etat = '' | 'ok' | 'revoir';
+  /** Réussi seul ; à revoir (corrigé ouvert ou passé) ; pas encore fait. */
+  const etat = ({ bloc }: { bloc: HTMLElement }): Etat => (bloc.dataset.corrige ? 'revoir' : bloc.classList.contains('reussi') ? 'ok' : bloc.dataset.passe ? 'revoir' : '');
+  const enonces = () => exos.map((e) => e.x.question.enonce);
+  const reussis = () => exos.filter((e) => etat(e) === 'ok').length;
+  /** Le prochain exercice pas encore fait, en reprenant au début de la liste s'il le faut ; après le dernier, le bilan. */
+  function suivant() {
+    const reste = exos.map((_, i) => i).filter((i) => i !== ici && !etat(exos[i]));
+    return reste.find((i) => i > ici) ?? reste[0] ?? exos.length;
+  }
+  function suivre() {
+    $('compte').textContent = `${reussis()} sur ${exos.length}`;
+    const liste = $('liste'), garde = liste.contains(document.activeElement);
+    liste.className = exos.length > 10 ? 'deux' : '';
+    liste.style.setProperty('--n', String(Math.ceil(exos.length / 2)));
+    liste.replaceChildren(...exos.map((e, i) => {
+      const li = document.createElement('li'), b = document.createElement('button'), marque = document.createElement('i'), s = etat(e);
+      b.type = 'button';
+      b.className = s;
+      b.dataset.i = String(i);
+      if (i === ici && cahier.dataset.vue === 'exos') b.setAttribute('aria-current', 'true');
+      marque.textContent = s === 'ok' ? '✔' : s ? '↻' : '';
+      marque.setAttribute('aria-hidden', 'true');
+      b.append(marque, `${i + 1}. ${e.x.modele.titre}`);
+      if (s) b.append(Object.assign(document.createElement('span'), { className: 'sr-only', textContent: s === 'ok' ? ' (réussi)' : ' (à revoir)' }));
+      li.append(b);
+      return li;
+    }));
+    if (garde) liste.querySelector<HTMLElement>('[aria-current]')?.focus({ preventScroll: true });
+    const e = exos[ici];
+    if (!e) return;
+    const bouton = e.bloc.querySelector<HTMLButtonElement>('.suite')!, fini = e.bloc.classList.contains('reussi') || !!e.bloc.dataset.corrige;
+    bouton.textContent = !fini ? 'Passer' : suivant() < exos.length ? 'Tourner la page →' : 'Voir mon bilan';
+    bouton.classList.toggle('ghost', !e.bloc.classList.contains('reussi'));
+  }
+  function fabriquer(x: Exercice, i: number) {
+    const bloc = $<HTMLTemplateElement>('modele-exo').content.firstElementChild!.cloneNode(true) as HTMLElement, e = { x, bloc };
+    const chapitre = x.modele.chapitre, lien = bloc.querySelector<HTMLAnchorElement>('.revoir a')!;
+    bloc.dataset.chapitre = chapitre;
+    bloc.querySelector('h3')!.textContent = `${i + 1}. ${x.modele.titre}`;
+    bloc.querySelector('header .muted')!.textContent = `${cours[chapitre].titre} · ${TYPES[x.modele.type].nom.replace(/s\b/g, '')} · ${NOMS[x.d - 1]}`;
+    lien.href = cours[chapitre].url;
+    lien.textContent = 'Revoir le cours';
     remplir(bloc, x.question);
+    brancher(bloc);
+    // Ces écouteurs passent après ceux de brancher() : l'état de l'exercice est à jour
+    bloc.querySelector('form')!.addEventListener('submit', () => { suivre(); if (bloc.classList.contains('reussi')) bloc.querySelector<HTMLElement>('.suite')!.focus({ preventScroll: true }); });
+    bloc.querySelector('.correction summary')!.addEventListener('click', suivre);
+    bloc.querySelector('.suite')!.addEventListener('click', () => {
+      if (!etat(e)) bloc.dataset.passe = '1';
+      aller(suivant());
+    });
+    bloc.querySelector('.autre')!.addEventListener('click', () => {
+      e.x = tirer(x.modele, x.d, enonces());
+      delete bloc.dataset.passe;
+      remplir(bloc, e.x.question);
+      suivre();
+      viser(bloc);
+    });
+    return e;
   }
+  /** Sur ordinateur, on peut écrire tout de suite ; sur téléphone, le clavier ne doit pas s'ouvrir tout seul. */
+  const viser = (bloc: HTMLElement) => ((matchMedia('(pointer: fine)').matches && !bloc.classList.contains('reussi') && bloc.querySelector<HTMLElement>('input.champ')) || bloc.querySelector<HTMLElement>('h3')!).focus({ preventScroll: true });
+  const enHaut = () => { if (cahier.getBoundingClientRect().top < 0) cahier.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+
+  function montrer(i: number) {
+    ici = i;
+    cahier.dataset.vue = i < exos.length ? 'exos' : 'bilan';
+    exos.forEach((e, k) => e.bloc.classList.toggle('ici', k === i));
+    if (i >= exos.length) bilan();
+    suivre();
+    enHaut();
+  }
+  const cible = () => (ici < exos.length ? viser(exos[ici].bloc) : $('bilan-titre').focus({ preventScroll: true }));
+  function aller(i: number) { tourner(cahier, () => montrer(i), i < ici ? -1 : 1); cible(); }
   function bilan() {
-    const n = zone.querySelectorAll('.exo').length, ok = zone.querySelectorAll('.exo.reussi').length;
-    $('bilan').textContent = ok === n ? `Bravo, ${n} sur ${n} !` : `${ok} réussi${ok > 1 ? 's' : ''} sur ${n}`;
+    const n = exos.length, ok = reussis(), reste = exos.filter((e) => etat(e) !== 'ok');
+    $('bilan-titre').textContent = ok === n ? `Bravo, ${n} sur ${n} !` : `${ok} sur ${n}`;
+    $('bilan-texte').textContent = ok === n ? 'Tu as tout réussi. Prêt pour plus difficile ?' : 'Voici ce que tu peux encore travailler :';
+    $('bilan-liste').replaceChildren(...reste.slice(0, 8).map((e) => Object.assign(document.createElement('li'), { textContent: `${e.x.modele.titre} (${cours[e.x.modele.chapitre].titre.toLowerCase()})` })));
+    if (reste.length > 8) $('bilan-liste').append(Object.assign(document.createElement('li'), { textContent: `et ${reste.length - 8} autre${reste.length > 9 ? 's' : ''}` }));
+    $('refaire').hidden = !reste.length;
+    $('nouvelle').classList.toggle('ghost', reste.length > 0);
   }
-  function creer(defiler: boolean) {
+  function ouvrir(liste: Exercice[], anime = true) {
+    const faire = () => { exos = liste.map(fabriquer); zone.replaceChildren(...exos.map((e) => e.bloc)); montrer(0); };
+    if (anime) tourner(cahier, faire); else faire();
+    cible();
+  }
+  function creer(anime = true) {
     const types = coches('type') as Type[], difficultes = coches('difficulte').map(Number) as Difficulte[];
     const chapitres = tous.checked ? chapitresDe(niveau()).map((c) => c.value) : coches('chapitre');
     $('alerte').textContent = !types.length ? "Choisis au moins un type d'exercice." : !difficultes.length ? 'Choisis au moins une difficulté.' : '';
     if ($('alerte').textContent) return;
-    zone.replaceChildren(...serie({ chapitres, types, difficultes }, Number(coches('nombre')[0])).map((x, i) => {
-      const bloc = $<HTMLTemplateElement>('modele-exo').content.cloneNode(true) as DocumentFragment, exo = bloc.querySelector<HTMLElement>('.exo')!;
-      exo.dataset.chapitre = x.modele.chapitre;
-      exo.querySelector('h3')!.textContent = `${i + 1}. ${x.modele.titre}`;
-      exo.querySelector('header .muted')!.textContent = `${TYPES[x.modele.type].nom.replace(/s\b/g, '')} · ${['facile', 'moyen', 'difficile'][x.d - 1]}`;
-      const lien = exo.querySelector<HTMLAnchorElement>('.revoir a')!;
-      lien.href = cours[x.modele.chapitre].url;
-      lien.textContent = `Revoir le cours : ${cours[x.modele.chapitre].titre}`;
-      placer(exo, x);
-      brancher(exo);
-      exo.querySelector('.autre')!.addEventListener('click', () => { placer(exo, tirer(x.modele, x.d, enonces())); bilan(); });
-      return exo;
-    }));
-    $('serie-tete').hidden = false;
-    $('encore').hidden = false;
-    bilan();
-    if (defiler) { $('serie-tete').scrollIntoView({ block: 'start' }); $('serie-titre').focus({ preventScroll: true }); }
+    ouvrir(serie({ chapitres, types, difficultes }, Number(coches('nombre')[0])), anime);
   }
-  form.addEventListener('submit', (e) => { e.preventDefault(); creer(true); });
-  $('nouvelle').addEventListener('click', () => creer(true));
-  addEventListener('progression', bilan); // un exercice vient d'être réussi
+  form.addEventListener('submit', (e) => { e.preventDefault(); creer(); });
+  $('nouvelle').addEventListener('click', () => creer());
+  $('refaire').addEventListener('click', () => ouvrir(exos.filter((e) => etat(e) !== 'ok').map((e) => tirer(e.x.modele, e.x.d, enonces()))));
+  $('liste').addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>('[data-i]'); if (b && (Number(b.dataset.i) !== ici || cahier.dataset.vue !== 'exos')) aller(Number(b.dataset.i)); });
+  cahier.querySelectorAll('[data-changer]').forEach((b) => b.addEventListener('click', () => { tourner(cahier, () => { cahier.dataset.vue = 'choix'; enHaut(); }, -1); titre.focus({ preventScroll: true }); }));
 
   // Lien depuis un chapitre : ?chapitre=6e-les-angles. Depuis l'accueil : ?niveau=6e&chapitre=…&difficulte=2, et la série est créée tout de suite.
   const adresse = new URLSearchParams(location.search), voulu = cases('chapitre').find((c) => c.value === adresse.get('chapitre'));
@@ -154,7 +259,8 @@ const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, 
     tous.checked = false;
   }
   majChapitres();
-  if (difficulte) creer(true);
+  resumer();
+  if (difficulte) creer(false);
 
   $('imprimer').addEventListener('click', () => {
     const avec = $<HTMLInputElement>('avec-corrige').checked, fermes = [...zone.querySelectorAll<HTMLDetailsElement>('details:not([open])')];

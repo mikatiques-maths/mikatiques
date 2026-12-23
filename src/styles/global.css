@@ -510,25 +510,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .scene-personnage p { margin: .2rem 0; text-align: center; }
 .colonne-aventure .scene-personnage { flex: 0 1 auto; min-height: 15rem; } /* se réduit un peu si l'écran est bas */
 
-/* ---------- Page « S'entraîner » ---------- */
-.filtres { display: grid; gap: 1rem; }
-.filtres fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.filtres legend { font: 700 1.25rem var(--font-hand); color: var(--ink); padding: 0; margin-bottom: .3rem; }
-.filtres .choix { display: flex; flex-wrap: wrap; gap: .5rem; }
-.filtres label { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.6rem; padding: .3rem .8rem; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--paper); cursor: pointer; }
-.filtres label:has(input:checked) { border-color: var(--ink); background: var(--fluo); color: var(--text); }
-.filtres label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
-.filtres label[hidden] { display: none; }
-.filtres input { accent-color: var(--ink); }
-.filtres small { color: inherit; opacity: .85; }
-.serie-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: 1.6rem; }
-.serie-tete[hidden] { display: none; }
-.serie-tete h2 { margin: 0; }
-.serie-tete p { margin: 0; font-weight: 700; }
-#serie .exo { max-width: 50rem; }
-#serie .exo header .muted { font-size: .95rem; }
-@media print { body.sans-corrige #serie details { display: none !important; } #serie .zone-reponse { height: 3.5rem; } }
-
 /* Figures des exercices générés (src/entrainement/figures.ts) */
 .figure-exo { margin: .8rem 0 .2rem; }
 .figure-exo svg { display: block; max-width: 100%; height: auto; }

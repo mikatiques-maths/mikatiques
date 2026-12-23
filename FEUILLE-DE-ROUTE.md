@@ -70,6 +70,10 @@ La roue en haut à droite remplace le soleil, « Aa », « Ma progression » et 
 
 Une galaxie par thème, puis un soleil et une planète par chapitre (une orbite par classe). `src/components/UniversThemes.astro` sert à `/themes/` et à `/themes/geometrie/`… (l'adresse suit les voyages, le bouton retour marche) ; `Planete.astro` ; styles : `src/styles/themes.css` ; réglages : `src/data/galaxies.ts`. Anneau = exercices réussis ; drapeau = chapitre « travaillé ». La fiche d'un chapitre est commune avec la page Niveaux (`src/lib/fiches.ts`, `src/scripts/fiches.ts`). Maquettes : `maquettes/prototype-themes/` (l'arbre et le village peuvent resservir).
 
+## Le cahier d'entraînement (décembre 2026)
+
+La page « S'entraîner » est un cahier ouvert : choix puis liste à gauche, un exercice à la fois à droite, bilan à la fin. Page : `src/pages/entrainement.astro` ; styles : `src/styles/cahier.css` ; page qui tourne : `src/scripts/tourner.ts` (durée : `DUREE`). La correction et l'XP restent dans `src/scripts/exercices.ts`. Les quêtes ne sont plus affichées à côté de cette page (elles comptent toujours).
+
 ## Page Niveaux (décembre 2026)
 
 Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Maquettes des 4 idées : `maquettes/prototype-niveaux/` (la carte au trésor et l'étagère peuvent resservir).

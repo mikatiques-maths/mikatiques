@@ -150,7 +150,7 @@ Le plus simple : dépose le fichier et demande à Claude de faire les étapes 2 
 
 ### La page « S'entraîner »
 
-L'élève choisit sa classe, ses chapitres, le type d'exercice (automatismes, problèmes, problèmes ouverts) et la difficulté. Le navigateur fabrique alors une série, avec de nouveaux nombres à chaque fois. Tu peux aussi l'imprimer, avec ou sans les corrigés.
+L'élève choisit sa classe, ses chapitres, le type d'exercice (automatismes, problèmes, problèmes ouverts) et la difficulté. Le navigateur fabrique alors une série, avec de nouveaux nombres à chaque fois. La page est un cahier : la liste des exercices à gauche, un exercice à la fois à droite. À la fin, un bilan propose de refaire les exercices ratés avec d'autres nombres. Tu peux aussi imprimer la série, avec ou sans les corrigés.
 
 Les exercices de géométrie ont une figure, dessinée avec les nombres de l'énoncé. Les exercices viennent de 173 modèles écrits à l'avance, dans `src/entrainement/` : le site n'invente pas de nouvelles situations tout seul. Pour en ajouter, par exemple pour un nouveau chapitre, demande à Claude. La commande `npm test` recalcule toutes les égalités des corrigés.
 
