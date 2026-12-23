@@ -1,0 +1,198 @@
+---
+// Page Niveaux : choix de la classe, puis un chemin de livres (un par chapitre). Styles : styles/niveaux.css
+import '../styles/niveaux.css';
+import FondMaths from './FondMaths.astro';
+import ImageObjet from './ImageObjet.astro';
+import { COULEURS_LIVRES, COUVERTURES } from '../data/couvertures';
+import { CHAPITRES_PAR_AN, NIVEAUX } from '../data/niveaux';
+import { MODELES } from '../entrainement/modeles';
+import { chapitres, parNiveau, urlChapitre } from '../lib/chapitres';
+import { identifiantsExercices } from '../lib/identifiants';
+import { u } from '../lib/url';
+import { OBJETS, objetDuChapitre } from '../rpg/objets.js';
+
+interface Props { niveau?: string } // classe ouverte ; sans elle, la dernière choisie par l'élève
+const { niveau } = Astro.props;
+const tous = await chapitres();
+const classes = NIVEAUX.map((n, rang) => {
+  const connus = parNiveau(tous, n.id), dernier = Math.max(0, ...connus.map((c) => c.data.numero));
+  const livres = connus.map((c, i) => {
+    const id = objetDuChapitre(c.id), ids = identifiantsExercices(c.data.exercices, c.data.titre), url = urlChapitre(c);
+    return { id: c.id, d: c.data, url, couleur: COULEURS_LIVRES[(i + rang) % COULEURS_LIVRES.length], signe: COUVERTURES[c.id] ?? '∑',
+      piece: id, nomPiece: id && OBJETS[id as keyof typeof OBJETS].nom, exos: ids.map((x) => `${c.id}-exo-${x}`),
+      liens: [
+        { nom: 'Leçon', texte: 'Le cours complet', url },
+        ...(ids.length ? [{ nom: 'Exercices', texte: 'Avec indices et corrections', url: `${url}#exercices` }] : []),
+        ...(c.data.fiche ? [{ nom: 'Fiche de révision', texte: "L'essentiel à retenir", url: `${url}#fiche` }] : []),
+        ...(MODELES.some((m) => m.chapitre === c.id) ? [{ nom: "S'entraîner", texte: 'De nouveaux exercices à volonté', url: `${u('/entrainement/')}?chapitre=${c.id}` }] : []),
+      ] };
+  });
+  const publies = livres.filter((l) => l.d.publie);
+  return { n, livres, publies, futurs: Array.from({ length: Math.max(0, CHAPITRES_PAR_AN - livres.length) }, (_, i) => dernier + 1 + i) };
+});
+const ouvertes = classes.filter((c) => c.publies.length);
+const choisie = niveau ?? ouvertes[0]?.n.id;
+const info = NIVEAUX.find((n) => n.id === niveau);
+---
+<FondMaths />
+<h1>Choisis ta classe</h1>
+<nav class="classes" aria-label="Classes" data-libre={!niveau || undefined}>
+  {classes.map(({ n, publies }) => publies.length
+    ? <a class="classe" style={`--c:${n.couleur}`} href={u(`/niveaux/${n.id}/`)} data-classe={n.id} aria-current={n.id === choisie ? 'true' : undefined}><span class="bulle">{n.court}</span><b>{n.nom}</b><small data-compte>{publies.length} chapitre{publies.length > 1 ? 's' : ''}</small></a>
+    : <span class="classe vide"><span class="bulle">{n.court}</span><small>bientôt</small></span>)}
+</nav>
+{info && !ouvertes.some((c) => c.n.id === niveau) && <p class="bilan" data-vide>Les chapitres de {info.nom.toLowerCase()} arrivent bientôt. En attendant, choisis une autre classe ou <a href={u('/jeux/')}>joue au calcul mental</a>.</p>}
+
+{ouvertes.map(({ n, livres, futurs }) => (
+  <section class="annee" style={`--c:${n.couleur}`} data-annee={n.id} data-total={livres.filter((l) => l.d.publie).length} hidden={n.id !== choisie} aria-labelledby={`annee-${n.id}`}>
+    <h2 id={`annee-${n.id}`}>Ton chemin en {n.nom.toLowerCase()}</h2>
+    <p class="bilan" data-bilan>Commence par le premier, ou va directement où tu veux.</p>
+    <div class="trajet">
+      <svg class="trace" aria-hidden="true"><path class="reste" /><path class="fait" /></svg>
+      <ol class="chemin">
+        {livres.map((l) => l.d.publie
+          ? <li class="etape" data-etape={l.id}><a class="livre" href={l.url} style={`--c:${l.couleur}`} aria-haspopup="dialog"><span class="couv"><span class="num">Chapitre {l.d.numero}</span><span class="signe">{l.signe.startsWith('M') ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.signe} /></svg> : l.signe}</span><b>{l.d.titre}</b><span class="ruban" hidden></span><span class="medaille" aria-hidden="true" hidden>✓</span></span></a><span class="etat">{l.exos.length} exercices</span></li>
+          : <li class="etape a-venir"><span class="livre"><span class="couv"><span class="num">Chapitre {l.d.numero}</span><b>{l.d.titre}</b></span></span><span class="etat">bientôt</span></li>)}
+        {futurs.map((num) => <li class="etape a-venir"><span class="livre"><span class="couv"><span class="num">Chapitre {num}</span><span class="signe" aria-hidden="true">?</span></span></span><span class="etat">bientôt</span></li>)}
+      </ol>
+    </div>
+    {livres.filter((l) => l.d.publie).map((l) => (
+      <dialog class="ouvert" data-fiche={l.id} data-exos={JSON.stringify(l.exos)} data-piece={l.piece} style={`--c:${l.couleur}`} aria-labelledby={`t-${l.id}`}>
+        <div class="pages">
+          <div class="page-livre">
+            <h2 id={`t-${l.id}`} tabindex="-1">{l.d.titre}</h2>
+            {l.d.resume && <p>{l.d.resume}</p>}
+            {l.exos.length > 0 && <><b data-faits>{l.exos.length} exercices</b><div class="barre" aria-hidden="true"><span></span></div></>}
+            {l.piece && <div class="piece-livre"><ImageObjet id={l.piece} /><div><b><span data-piece-titre>À gagner</span> : {l.nomPiece}</b><span data-piece-texte></span></div></div>}
+          </div>
+          <div class="page-livre">
+            <p class="hand">Tu veux…</p>
+            <ul>{l.liens.map((x) => <li><a href={x.url}><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
+          </div>
+          <div class="rabat" aria-hidden="true"></div>
+          <button class="fermer" type="button" aria-label="Fermer">✕</button>
+        </div>
+      </dialog>
+    ))}
+  </section>
+))}
+<span class="perso-livre" aria-hidden="true" hidden><img src={u('/bustes/humain.svg')} alt="" data-sans-personnage /><span data-scene="buste" data-avec-personnage hidden></span></span>
+
+<script>
+  import { lire } from '../scripts/progression';
+  import { exercicesManquants } from '../rpg/objets.js';
+
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const annees = [...document.querySelectorAll<HTMLElement>('[data-annee]')], boutons = [...document.querySelectorAll<HTMLElement>('[data-classe]')];
+  const perso = document.querySelector<HTMLElement>('.perso-livre')!;
+  const visible = () => annees.find((a) => !a.hidden);
+  const s = (n: number) => (n > 1 ? 's' : '');
+
+  /** Écrit la progression de l'élève sur les livres. */
+  function remplir() {
+    const p = lire();
+    for (const annee of annees) {
+      const total = Number(annee.dataset.total), etapes = [...annee.querySelectorAll<HTMLElement>('[data-etape]')];
+      const finis = etapes.filter((e) => p.travailles[e.dataset.etape!]).length, ici = etapes.find((e) => !p.travailles[e.dataset.etape!]);
+      for (const e of etapes) {
+        const id = e.dataset.etape!, fiche = annee.querySelector<HTMLElement>(`[data-fiche="${CSS.escape(id)}"]`)!, exos: string[] = JSON.parse(fiche.dataset.exos!);
+        const faits = exos.filter((x) => p.reussis[x]).length, fini = !!p.travailles[id], part = exos.length ? faits / exos.length : 0;
+        e.classList.toggle('fini', fini);
+        e.classList.toggle('ici', e === ici);
+        e.style.setProperty('--p', String(part));
+        e.querySelector<HTMLElement>('.ruban')!.hidden = !faits;
+        e.querySelector<HTMLElement>('.medaille')!.hidden = !fini;
+        e.querySelector('.etat')!.textContent = (p.favoris.includes(id) ? '♥︎ ' : '') + (fini ? 'travaillé' : faits ? `${faits} exercice${s(faits)} sur\u00a0${exos.length}` : p.vus[id] ? 'déjà ouvert' : `${exos.length} exercice${s(exos.length)}`);
+        const texte = fiche.querySelector('[data-faits]');
+        if (texte) texte.textContent = `${faits} exercice${s(faits)} réussi${s(faits)} sur ${exos.length}`;
+        fiche.style.setProperty('--p', String(part));
+        const piece = fiche.querySelector('[data-piece-texte]');
+        if (piece) {
+          const gagnee = !!p.objets[fiche.dataset.piece!], reste = exercicesManquants(exos, p.reussis);
+          fiche.classList.toggle('piece-gagnee', gagnee);
+          fiche.querySelector('[data-piece-titre]')!.textContent = gagnee ? 'Gagnée' : 'À gagner';
+          piece.textContent = gagnee ? 'Elle est dans ton sac.' : reste ? `Encore ${reste} exercice${s(reste)}${fini ? '' : ', puis marque le chapitre comme travaillé'}.` : fini ? 'Ouvre le chapitre pour la recevoir.' : 'Marque le chapitre comme travaillé pour la gagner.';
+        }
+      }
+      annee.querySelector('[data-bilan]')!.textContent = finis ? `${finis} chapitre${s(finis)} travaillé${s(finis)} sur ${total}. Tu peux aller où tu veux.` : 'Commence par le premier, ou va directement où tu veux.';
+      const compte = document.querySelector(`[data-classe="${annee.dataset.annee}"] [data-compte]`)!;
+      compte.textContent = finis ? `${finis} sur ${total} travaillé${s(finis)}` : `${total} chapitre${s(total)}`;
+    }
+    poser();
+  }
+  /** Pose le personnage sur le livre à continuer. */
+  function poser() {
+    const livre = visible()?.querySelector('.ici .livre');
+    perso.hidden = !livre;
+    livre?.append(perso);
+  }
+
+  /** Range les livres en serpentin, puis trace la courbe qui passe par leurs centres. */
+  function placer(anime = false) {
+    const annee = visible();
+    if (!annee) return;
+    const chemin = annee.querySelector<HTMLElement>('.chemin')!, etapes = [...chemin.children] as HTMLElement[], tel = innerWidth <= 640;
+    const col = Math.min(5, Math.max(2, Math.floor(chemin.clientWidth / (etapes[0].querySelector<HTMLElement>('.livre')!.offsetWidth + 66))));
+    chemin.style.setProperty('--col', String(col));
+    etapes.forEach((e, i) => {
+      const y = Math.floor(i / col), x = i % col;
+      e.style.setProperty('--x', String(y % 2 ? col - x : x + 1));
+      e.style.setProperty('--y', String(y + 1));
+      e.style.setProperty('--bas', i % 2 ? '2.5rem' : '6.5rem');
+    });
+    // offsetLeft et non getBoundingClientRect : ne dépend pas des animations en cours
+    const centres = etapes.map((e) => { const l = e.querySelector<HTMLElement>('.livre')!; return [l.offsetLeft + l.offsetWidth / 2, l.offsetTop + l.offsetHeight / 2]; });
+    const courbe = (n: number) => `M${centres[0]}` + centres.slice(1, n).map(([x, y], i) => {
+      const [a, b] = centres[i];
+      if (tel) return `C${a} ${(b + y) / 2} ${x} ${(b + y) / 2} ${x} ${y}`;
+      if ((i + 1) % col) return `C${(a + x) / 2} ${b} ${(a + x) / 2} ${y} ${x} ${y}`;
+      const dehors = a > chemin.clientWidth / 2 ? 150 : -150; // changement de rangée : la route tourne par l'extérieur
+      return `C${a + dehors} ${b} ${x + dehors} ${y} ${x} ${y}`;
+    }).join('');
+    annee.querySelector('.reste')!.setAttribute('d', courbe(centres.length));
+    const ici = etapes.findIndex((e) => e.classList.contains('ici')), n = ici < 0 ? Number(annee.dataset.total) : ici + 1;
+    const fait = annee.querySelector<SVGPathElement>('.fait')!;
+    fait.setAttribute('d', n > 1 ? courbe(n) : '');
+    if (n > 1 && anime && !calme.matches) { const l = fait.getTotalLength(); fait.animate([{ strokeDasharray: `0 ${l}` }, { strokeDasharray: `${l} 0` }], { duration: 900, easing: 'ease-in-out' }); }
+  }
+
+  function choisir(classe: string) {
+    annees.forEach((a) => { a.hidden = a.dataset.annee !== classe; });
+    boutons.forEach((b) => (b.dataset.classe === classe ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+    document.querySelector<HTMLElement>('[data-vide]')?.toggleAttribute('hidden', true);
+    poser();
+    placer(true);
+  }
+  const simple = (e: MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey; // Ctrl + clic garde le lien normal
+  boutons.forEach((b) => b.addEventListener('click', (e) => {
+    if (!simple(e)) return;
+    e.preventDefault();
+    choisir(b.dataset.classe!);
+    try { localStorage.setItem('mk-classe', b.dataset.classe!); } catch { /* rien */ }
+  }));
+
+  document.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => livre.addEventListener('click', (e) => {
+    if (!simple(e)) return;
+    e.preventDefault();
+    const fiche = document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!;
+    fiche.showModal();
+    fiche.querySelector('h2')!.focus();
+    if (calme.matches) return;
+    const reglage = { duration: 600, easing: 'cubic-bezier(.4,.1,.2,1)' };
+    fiche.querySelector('.rabat')!.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], reglage);
+    if (innerWidth > 640) fiche.querySelector('.pages')!.animate([{ clipPath: 'inset(0 0 0 50%)', transform: 'translateX(-25%) scale(.75)' }, { clipPath: 'inset(0)', transform: 'none' }], reglage);
+  }));
+  document.querySelectorAll<HTMLDialogElement>('dialog.ouvert').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || (e.target as Element).closest('.fermer')) d.close(); }));
+
+  remplir();
+  let memoire: string | null = null;
+  try { memoire = localStorage.getItem('mk-classe'); } catch { /* rien */ }
+  const parDefaut = document.querySelector<HTMLElement>('[data-libre]') && annees.some((a) => a.dataset.annee === memoire) ? memoire : visible()?.dataset.annee;
+  if (parDefaut) choisir(parDefaut);
+  const suivre = new ResizeObserver(() => placer());
+  annees.forEach((a) => suivre.observe(a.querySelector('.chemin')!));
+  const actualiser = () => { remplir(); placer(); };
+  addEventListener('progression', actualiser);
+  addEventListener('storage', actualiser);
+  addEventListener('pageshow', (e) => { if (e.persisted) { document.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close()); actualiser(); } }); // retour en arrière
+</script>

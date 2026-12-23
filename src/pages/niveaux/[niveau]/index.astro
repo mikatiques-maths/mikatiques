@@ -1,29 +1,14 @@
 ---
+// Même page que « Niveaux », avec la classe déjà ouverte.
 import Base from '../../../layouts/Base.astro';
-import ListeChapitres from '../../../components/ListeChapitres.astro';
+import CheminNiveaux from '../../../components/CheminNiveaux.astro';
 import { NIVEAUX } from '../../../data/niveaux';
-import { chapitres, parNiveau } from '../../../lib/chapitres';
-import { u } from '../../../lib/url';
 
 export function getStaticPaths() {
   return NIVEAUX.map((n) => ({ params: { niveau: n.id }, props: { n } }));
 }
 const { n } = Astro.props;
-const liste = parNiveau(await chapitres(), n.id);
-const publies = liste.filter((c) => c.data.publie).length;
 ---
-<Base titre={`Mathématiques en ${n.nom.toLowerCase()}`}>
-  <nav class="crumbs" aria-label="Fil d'Ariane">
-    <ol><li><a href={u('/')}>Accueil</a></li><li><a href={u('/niveaux/')}>Niveaux</a></li><li aria-current="page">{n.nom}</li></ol>
-  </nav>
-  <h1 style={`text-decoration:underline;text-decoration-color:${n.couleur};text-decoration-thickness:8px;text-underline-offset:6px`}>{n.nom}</h1>
-  {liste.length === 0 ? (
-    <p>Les chapitres de {n.nom.toLowerCase()} arrivent bientôt. En attendant, tu peux réviser les niveaux précédents ou <a href={u('/jeux/')}>jouer au calcul mental</a>.</p>
-  ) : (
-    <>
-      <p class="muted">{publies} chapitre{publies > 1 ? 's' : ''} disponible{publies > 1 ? 's' : ''} sur {liste.length}.</p>
-      <ListeChapitres liste={liste} />
-    </>
-  )}
+<Base titre={`Mathématiques en ${n.nom.toLowerCase()}`} large decor>
+  <CheminNiveaux niveau={n.id} />
 </Base>
-<script>import '../../../scripts/etats';</script>

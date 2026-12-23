@@ -12,6 +12,9 @@ export const NIVEAUX = [
   { id: 'tle', nom: 'Terminale', court: 'Tle', couleur: '#C7BFB2', cycle: 'Lycée' },
 ] as const;
 
+/** Nombre de livres montrés par classe sur la page Niveaux : ceux qui manquent sont grisés. */
+export const CHAPITRES_PAR_AN = 15;
+
 export const THEMES = [
   { id: 'nombres-et-calculs', nom: 'Nombres et calculs' },
   { id: 'algebre', nom: 'Algèbre et calcul littéral' },

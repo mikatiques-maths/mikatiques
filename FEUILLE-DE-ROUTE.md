@@ -62,6 +62,10 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 
 Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
 
+## Page Niveaux (décembre 2026)
+
+Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Maquettes des 4 idées : `maquettes/prototype-niveaux/` (la carte au trésor et l'étagère peuvent resservir).
+
 ## Se préparer au prochain contrôle (décembre 2026)
 
 Case de l'accueil sous le personnage, avec un cadenas. Contenu : `src/content/controles/` (un fichier par chapitre, `ouvert: true` ouvre le cadenas) ; règles : `src/lib/controles.ts`. Tout se lit dans la case agrandie, sans page à part : liens vers la leçon, la fiche et les exercices du chapitre, puis sujets en PDF (`public/sujets/`), conseils, pièges et remarques. Aucun contrôle pour le moment : le dossier est vide.

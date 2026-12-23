@@ -72,6 +72,12 @@ Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/co
 
 Ouvre le chapitre « Les angles » dans le back-office pour avoir un modèle complet sous les yeux.
 
+### La page Niveaux
+
+Chaque chapitre est un livre posé sur un chemin. Un chapitre publié apparaît tout seul en couleur ; les autres sont grisés, jusqu'à 15 par classe (nombre `CHAPITRES_PAR_AN` dans `src/data/niveaux.ts`). Pour annoncer le titre d'un futur chapitre, crée-le sans cocher **Publié** : son titre s'écrit sur le livre gris.
+
+Le dessin de la couverture se choisit dans `src/data/couvertures.ts` (ou demande à Claude). Sans dessin, le livre montre « ∑ ».
+
 ### La pièce d'équipement d'un chapitre
 
 Chacun des 10 chapitres offre une pièce unique au personnage de l'élève. Il la gagne quand il a fait la moitié des exercices et qu'il a cliqué sur « Marquer comme travaillé ». Une pièce gagnée reste acquise. Un nouveau chapitre fonctionne sans pièce : demande à Claude d'en dessiner une.

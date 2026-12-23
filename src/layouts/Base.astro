@@ -8,8 +8,8 @@ import PanneauAventure from '../components/PanneauAventure.astro';
 import ScenePersonnage from '../components/ScenePersonnage.astro';
 import { u } from '../lib/url';
 
-interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean }
-const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true, large = false } = Astro.props; // large : page pleine largeur, sans la colonne de droite
+interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean; decor?: boolean }
+const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true, large = false, decor = false } = Astro.props; // large : page pleine largeur, sans la colonne de droite ; decor : sans cahier, avec <FondMaths />
 const titreComplet = titre === 'MikaTiques' ? 'MikaTiques : les maths du cahier à l\'écran' : `${titre} | MikaTiques`;
 const chemin = Astro.url.pathname;
 const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefined);
@@ -33,7 +33,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     })();
   </script>
 </head>
-<body class={chemin === u('/') ? 'page-accueil' : undefined}>
+<body class:list={[{ 'page-accueil': chemin === u('/'), 'page-decor': decor }]}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-head">
     <a class="brand" href={u('/')} aria-label="MikaTiques, accueil">

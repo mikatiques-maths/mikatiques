@@ -3,6 +3,7 @@
 import '../styles/accueil.css';
 import Base from '../layouts/Base.astro';
 import EnigmeSemaine from '../components/EnigmeSemaine.astro';
+import FondMaths from '../components/FondMaths.astro';
 import LiensAventure from '../components/LiensAventure.astro';
 import ListeChapitres from '../components/ListeChapitres.astro';
 import MenuCase from '../components/MenuCase.astro';
@@ -24,19 +25,9 @@ const classesControles = NIVEAUX.filter((n) => controles.some((c) => c.niveau ==
 const exercices = tous.filter((c) => c.data.publie && MODELES.some((m) => m.chapitre === c.id)); // chapitres de la page S'entraîner
 const classesExercices = NIVEAUX.filter((n) => exercices.some((c) => c.data.niveau === n.id));
 const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [c.id, c.data.titre])); // pour dire où gagner une pièce
-const FIGURES = ['M12 3L22 20H2Z', 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', 'M4 4H20V20H4Z', 'M3 20V4L21 20ZM3 15H8V20', 'M12 2L21 7V17L12 22L3 17V7Z'];
-const SIGNES = ['π', '√', '∞', 'Σ', '≠', '+', '×', '÷', '=', '∆', '%', '½', 'x²', '≤', 'β', ...FIGURES];
-// Place, taille, vitesse et départ de chaque symbole : réguliers en coulisses, dispersés à l'œil
-const symboles = Array.from({ length: 30 }, (_, i) => {
-  const duree = 26 + ((i * 7) % 22);
-  return { signe: SIGNES[i % SIGNES.length], style: `left:${(i * 37 + 5) % 100}%;--t:${24 + ((i * 13) % 38)}px;--d:${duree}s;--r:-${((i * 11) % duree) + (i % 3) / 2}s;--b:${(i * 61) % 95}vh` };
-});
 ---
-<Base titre="MikaTiques" large>
-  <div class="fond-maths no-print" aria-hidden="true">
-    {symboles.map(({ signe, style }) => <i style={style}><span>{signe.startsWith('M') ? <svg viewBox="0 0 24 24"><path d={signe} /></svg> : signe}</span></i>)}
-  </div>
-  <button class="tool pause-fond no-print" type="button" aria-pressed="false" title="Arrêter le fond animé"><span aria-hidden="true">⏸</span><span class="sr-only">Arrêter le fond animé</span></button>
+<Base titre="MikaTiques" large decor>
+  <FondMaths />
 
   <h1><span data-sans-personnage>Bienvenue ! Les maths, c'est par ici.</span><span data-avec-personnage hidden>Content de te revoir ! Tu fais quoi aujourd'hui ?</span></h1>
 
@@ -258,14 +249,4 @@ const symboles = Array.from({ length: 30 }, (_, i) => {
   addEventListener('hashchange', parAdresse);
   parAdresse();
   addEventListener('pageshow', (e) => { if (e.persisted) fermer(false); }); // retour en arrière : l'accueil est refermé
-
-  // Bouton qui arrête le fond animé (choix mémorisé)
-  const bouton = document.querySelector<HTMLButtonElement>('.pause-fond')!;
-  const regler = (arret: boolean) => { document.body.classList.toggle('fond-arrete', arret); bouton.setAttribute('aria-pressed', String(arret)); };
-  try { regler(localStorage.getItem('mk-fond') === 'arret'); } catch { /* rien */ }
-  bouton.addEventListener('click', () => {
-    const arret = !document.body.classList.contains('fond-arrete');
-    regler(arret);
-    try { localStorage.setItem('mk-fond', arret ? 'arret' : 'anime'); } catch { /* rien */ }
-  });
 </script>

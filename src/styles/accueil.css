@@ -1,30 +1,10 @@
 /* Accueil : le personnage au centre, les rubriques autour. Couleurs : une par rubrique, en clair puis en sombre. */
-.page-accueil { background-image: none;
-  --case: #FFFAF4; --fond-bord: #EFE2CC; --symbole: rgba(94,113,83,.24); --halo: rgba(240,190,135,.6); --lien: rgba(94,113,83,.55); --piste: #E6D9C0; --rond: #C9D3B8; --rond2: #94A585;
-  --enigme: #8F5F08; --cours: #1C6F69; --entrainer: #48711B; --jeux: #A8412A; --quetes: #7E4887; --controle: #2C5F94; }
-[data-theme='dark'] .page-accueil {
-  --case: #454B3F; --fond-bord: #2C3129; --symbole: rgba(232,212,151,.2); --halo: rgba(240,190,120,.3); --lien: rgba(232,212,151,.5); --piste: rgba(0,0,0,.3); --rond: #6D7A5F; --rond2: #414A39;
-  --enigme: #F2C862; --cours: #86D0C6; --entrainer: #B9DB80; --jeux: #F5A88C; --quetes: #DDB4E4; --controle: #A3C8F0; }
 .page-accueil .page { display: flex; flex-direction: column; justify-content: center; max-width: 1540px; min-height: calc(100vh - 4.7rem); margin-inline: auto; padding: 1rem 1.4rem 1.5rem; }
-.page-accueil .page::before { display: none; } /* pas de marge de cahier ici */
-.page-accueil [hidden] { display: none !important; }
-.page-accueil .site-foot { position: relative; background: var(--paper); }
 .page-accueil h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); text-align: center; margin: 0 0 1rem; position: relative; }
 
 [data-dys='on'] .page-accueil h1 { font-size: 1.5rem; }
-.page-accueil .site-head { padding-left: 1.4rem; }
-@media (min-width: 1200px) and (max-width: 1420px) { .page-accueil .site-head { gap: .7rem 1rem; } .page-accueil .search { width: 130px; } } /* menu sur une seule ligne */
 
-/* ---------- Fond animé ---------- */
-.fond-maths { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 55%, transparent 30%, var(--fond-bord)); }
-.fond-maths i { position: absolute; bottom: -90px; font: italic 700 var(--t)/1 Georgia, 'Times New Roman', serif; color: var(--symbole); animation: monte var(--d) linear var(--r) infinite; }
-.fond-maths span { display: block; animation: berce 7s ease-in-out var(--r) infinite alternate; }
-.fond-maths svg { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
-@keyframes monte { to { transform: translateY(calc(-100vh - 180px)); } }
-@keyframes berce { from { transform: translateX(-26px) rotate(-18deg); } to { transform: translateX(26px) rotate(18deg); } }
-[data-dys='on'] .fond-maths, [data-dys='on'] .pause-fond { display: none; } /* lecture facilitée : rien ne bouge derrière le texte */
-.pause-fond { position: absolute; z-index: 1; right: 1.4rem; top: .8rem; }
-.fond-arrete :is(.fond-maths *, .liens line, .centre::before, .buste) { animation-play-state: paused !important; }
+.fond-arrete :is(.liens line, .centre::before, .buste) { animation-play-state: paused !important; }
 
 /* ---------- Disposition ---------- */
 .constellation { position: relative; display: grid; align-items: center; gap: clamp(.8rem, (100vh - 640px) * .22, 4rem) clamp(1.5rem, 8vw, 8rem);
@@ -184,7 +164,6 @@
   .pastille { width: 3.4rem; height: 3.4rem; } .choix a { padding: .2rem .75rem; } .a-ouvrir-ici { right: .6rem; }
   .rond { width: 210px; } .centre::before { width: 300px; }
   .enigme-accueil { padding: 1rem; } .enigme-accueil .pastille { display: none; }
-  .pause-fond { right: .9rem; top: 7rem; }
   .menu-ouvert .rubrique { display: none; } /* le menu prend la place des cases */
   .menu-case { position: relative; grid-area: 3 / 1 / 6 / 3; width: 100%; max-height: none; padding-inline: 1rem; border-radius: 22px; scroll-margin: .8rem; }
   .menu-case header { margin-inline: -1rem; padding-left: 1rem; }
@@ -194,6 +173,6 @@
   .heros-image { height: 16rem; position: sticky; top: 4.3rem; z-index: 1; border: 2px solid var(--case); } /* reste visible pendant qu'on choisit un objet */ .objets { max-height: 27rem; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-accueil :is(.fond-maths *, .liens line, .buste, .defile img), .centre::before { animation: none !important; }
-  .defile img:first-child { opacity: 1; } .fond-maths i { bottom: var(--b); } .pause-fond { display: none; }
+  .page-accueil :is(.liens line, .buste, .defile img), .centre::before { animation: none !important; }
+  .defile img:first-child { opacity: 1; }
 }

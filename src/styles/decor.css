@@ -1,0 +1,25 @@
+/* Décor des pages sans cahier (accueil, niveaux) : couleurs, fond de symboles animés. Une couleur par rubrique, en clair puis en sombre. */
+.page-decor { background-image: none;
+  --case: #FFFAF4; --fond-bord: #EFE2CC; --symbole: rgba(94,113,83,.24); --halo: rgba(240,190,135,.6); --lien: rgba(94,113,83,.55); --piste: #E6D9C0; --rond: #C9D3B8; --rond2: #94A585;
+  --enigme: #8F5F08; --cours: #1C6F69; --entrainer: #48711B; --jeux: #A8412A; --quetes: #7E4887; --controle: #2C5F94; }
+[data-theme='dark'] .page-decor {
+  --case: #454B3F; --fond-bord: #2C3129; --symbole: rgba(232,212,151,.2); --halo: rgba(240,190,120,.3); --lien: rgba(232,212,151,.5); --piste: rgba(0,0,0,.3); --rond: #6D7A5F; --rond2: #414A39;
+  --enigme: #F2C862; --cours: #86D0C6; --entrainer: #B9DB80; --jeux: #F5A88C; --quetes: #DDB4E4; --controle: #A3C8F0; }
+.page-decor .page::before { display: none; } /* pas de marge de cahier ici */
+.page-decor [hidden] { display: none !important; }
+.page-decor .site-foot { position: relative; background: var(--paper); }
+.page-decor .site-head { padding-left: 1.4rem; }
+@media (min-width: 1200px) and (max-width: 1420px) { .page-decor .site-head { gap: .7rem 1rem; } .page-decor .search { width: 130px; } } /* menu sur une seule ligne */
+
+/* ---------- Fond animé ---------- */
+.fond-maths { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: radial-gradient(circle at 50% 55%, transparent 30%, var(--fond-bord)); }
+.fond-maths i { position: absolute; bottom: -90px; font: italic 700 var(--t)/1 Georgia, 'Times New Roman', serif; color: var(--symbole); animation: monte var(--d) linear var(--r) infinite; }
+.fond-maths span { display: block; animation: berce 7s ease-in-out var(--r) infinite alternate; }
+.fond-maths svg { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
+@keyframes monte { to { transform: translateY(calc(-100vh - 180px)); } }
+@keyframes berce { from { transform: translateX(-26px) rotate(-18deg); } to { transform: translateX(26px) rotate(18deg); } }
+[data-dys='on'] .fond-maths, [data-dys='on'] .pause-fond { display: none; } /* lecture facilitée : rien ne bouge derrière le texte */
+.pause-fond { position: absolute; z-index: 1; right: 1.4rem; top: .8rem; }
+.fond-arrete .fond-maths * { animation-play-state: paused !important; }
+@media (max-width: 900px) { .pause-fond { right: .9rem; top: 7rem; } }
+@media (prefers-reduced-motion: reduce) { .fond-maths * { animation: none !important; } .fond-maths i { bottom: var(--b); } .pause-fond { display: none; } }

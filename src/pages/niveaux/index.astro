@@ -1,23 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
-import ListeChapitres from '../../components/ListeChapitres.astro';
-import { NIVEAUX } from '../../data/niveaux';
-import { chapitres, parNiveau } from '../../lib/chapitres';
-import { u } from '../../lib/url';
-const tous = await chapitres();
+import CheminNiveaux from '../../components/CheminNiveaux.astro';
 ---
-<Base titre="Tous les niveaux">
-  <h1>Tous les niveaux</h1>
-  {['Collège', 'Lycée'].map((cycle) => (
-    <>
-      <h2>{cycle}</h2>
-      {NIVEAUX.filter((n) => n.cycle === cycle).map((n) => (
-        <section style={`border-left:6px solid ${n.couleur};padding-left:1rem;margin:1.2rem 0`}>
-          <h3><a href={u(`/niveaux/${n.id}/`)}>{n.nom}</a></h3>
-          <ListeChapitres liste={parNiveau(tous, n.id)} />
-        </section>
-      ))}
-    </>
-  ))}
+<Base titre="Tous les niveaux" large decor>
+  <CheminNiveaux />
 </Base>
-<script>import '../../scripts/etats';</script>
