@@ -124,13 +124,13 @@ const symboles = Array.from({ length: 30 }, (_, i) => {
       <script is:inline type="application/json" data-inv-chapitres set:html={JSON.stringify(titres)} />
       <div class="inventaire" data-inv-corps>
         <div class="heros">
-          <div class="heros-image" data-inv-perso></div>
+          <div class="heros-image"><div data-inv-perso></div><p class="apercu" data-inv-apercu hidden><b>Aperçu</b><button type="button" data-inv-fin>Enlever</button></p></div>
           <p class="titre-porte" data-titre-porte hidden></p>
           <p><b class="hand">Niveau <span data-xp-niveau>1</span></b> <span data-xp-texte></span></p>
           <a class="btn" href={u('/personnage/')} data-modifier>Modifier mon personnage</a>
         </div>
         <div class="sac">
-          <h3>Mon inventaire</h3>
+          <h3>Mon inventaire <span class="muted" data-inv-nombre></span></h3>
           <p data-inv-message role="status"></p>
           <div class="tri" data-inv-tri role="group" aria-label="Trier les objets"></div>
           <div class="objets" data-inv-sac></div>
