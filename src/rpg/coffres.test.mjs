@@ -40,9 +40,11 @@ test('les réussites d’avant les coffres n’en donnent pas, et un code ne les
 
 test('ouvrir : un objet jamais possédé, rangé dans le sac, jusqu’à la collection complète', () => {
   assert.equal(pr.ouvrirCoffre(), undefined);
-  memoire.set('mikatiques-progression', JSON.stringify({ coffres: { fermes: 100 } }));
   const trouves = new Set();
-  for (let id; (id = pr.ouvrirCoffre());) { assert.ok(OBJETS[id].rarete && !trouves.has(id)); trouves.add(id); }
+  for (let i = 0; i < 2; i++) { // 100 coffres fermés au plus : on remplit deux fois
+    memoire.set('mikatiques-progression', JSON.stringify({ ...pr.lire(), coffres: { fermes: 100 } }));
+    for (let id; (id = pr.ouvrirCoffre());) { assert.ok(OBJETS[id].rarete && !trouves.has(id)); trouves.add(id); }
+  }
   assert.equal(trouves.size, DE_COFFRE.length);
   assert.equal(c().fermes, 0);
   faire(10, 'a'); pr.marquerEnigme('e'); assert.equal(c().fermes, 0); // plus rien à trouver : plus de coffre

@@ -107,7 +107,7 @@ export function mettreEnScene(nom, propre, bras, coupe, rapport = 1) {
   const cuisse = membres.cuisse ?? ((d, o) => piece(d, 'var(--bas)', o));
   return {
     sol: s.sol,
-    couches: ['fond', 'baton', 'dos', 'capeDos', 'siege', 'cheveuxDos', ...(s.sansJambes ? [] : ['jambes', 'bottes']), 'cou', 'tunique', 'baudrier', 'ceintures', 'devant', 'bouclier', 'brasDevant', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux', 'tenu'],
+    couches: ['fond', 'baton', 'dos', 'capeDos', 'siege', 'cheveuxDos', ...(s.sansJambes ? [] : ['jambes', 'bottes']), 'cou', 'tunique', 'baudrier', 'ceintures', 'devant', 'bouclier', 'brasDevant', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire', 'tenu'],
     propre: { ...propre, fond: () => s.fond, dos: () => s.dos ?? '', siege: () => s.siege ?? '', devant: () => s.devant ?? '', brasDevant: () => s.bras(membres), tenu: () => s.tenu?.(membres, rapport) ?? '', baton: poser(propre.baton ?? HEROS.baton, '-225 812 1'), bouclier: poser(propre.bouclier, '-55 832 .8'), ...(s.assis ? { jambes: () => jambesAssises(cuisse), bottes: () => bottesAssises(propre.bottes ?? HEROS.bottes, coupe === 'fille' ? -18 : -30) } : {}) },
   };
 }

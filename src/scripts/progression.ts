@@ -5,7 +5,7 @@ import { corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourL
 import { avancerCoffres, nettoyerCoffres, tirer } from '../rpg/coffres.js';
 import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
 import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
-import { exercicesManquants, nettoyerObjets, objetDuChapitre } from '../rpg/objets.js';
+import { OBJETS, exercicesManquants, nettoyerObjets, objetDuChapitre } from '../rpg/objets.js';
 
 const CLE = 'mikatiques-progression';
 
@@ -64,7 +64,7 @@ export function modifier(f: (p: Progression) => void) {
   const p = lire();
   const avant = totalXp(p.gains), exploits = exploitsReussis(p).map((x) => x.id);
   const exercices = exercicesFaits(p), enigmes = Object.keys(p.enigmes).length, coffres = p.coffres.fermes;
-  const volonte = p.aleatoires.total, dejaReussis = new Set(Object.keys(p.reussis));
+  const volonte = p.aleatoires.total, dejaReussis = new Set(Object.keys(p.reussis)), dejaObjets = { ...p.objets };
   f(p);
   crediter(p, jourLocal());
   avancerCoffres(p, jourLocal(), exercicesFaits(p) - exercices, Object.keys(p.enigmes).length - enigmes);
@@ -76,6 +76,7 @@ export function modifier(f: (p: Progression) => void) {
   const relu = lire(), apres = totalXp(relu.gains); // relu : on n'annonce que ce qui est vraiment enregistré
   if (apres > avant) window.dispatchEvent(new CustomEvent('gain-xp', { detail: { xp: apres - avant, avant: etatNiveau(avant), apres: etatNiveau(apres) } }));
   if (apres > avant) for (const quete of quetes) window.dispatchEvent(new CustomEvent('quete-reussie', { detail: quete }));
+  for (const id of Object.keys(relu.objets)) if ((OBJETS as any)[id].quete && !dejaObjets[id]) window.dispatchEvent(new CustomEvent('objet-gagne', { detail: { id } }));
   if (relu.coffres.fermes > coffres) window.dispatchEvent(new CustomEvent('coffre-gagne'));
   for (const exploit of exploitsReussis(relu)) if (!exploits.includes(exploit.id)) window.dispatchEvent(new CustomEvent('exploit-reussi', { detail: exploit }));
 }

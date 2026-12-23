@@ -3,8 +3,9 @@ import { OBJETS } from '../objets.js';
 import { COUCHE_OBJET } from './base.js';
 import { DESSINS, couchesDe } from './equipements.js';
 import { DESSINS_COFFRES } from './equipements-coffres.js';
+import { DESSINS_MANGAS } from './equipements-mangas.js';
 
-const TOUS = { ...DESSINS, ...DESSINS_COFFRES };
+const TOUS = { ...DESSINS, ...DESSINS_COFFRES, ...DESSINS_MANGAS };
 /**
  * propre : couches du personnage ; ids : objets portés ; coupe : fille ou garcon (aussi portée par les autres espèces).
  * Renvoie ses nouvelles couches et celles d'équipement à montrer (visibles).
@@ -30,4 +31,6 @@ export function habiller(propre, ids, coupe) {
 }
 /** Un objet seul, sans personnage : { couche: dessin }. */
 export const objetSeul = (id, coupe) => couchesDe(TOUS[id].dessin(coupe), OBJETS[id].emplacement, coupe);
+/** L'accessoire porté remplace-t-il les lunettes choisies à la création ? */
+export const cacheYeux = (id) => !!TOUS[id]?.yeux;
 export const estDeBase = (id) => !TOUS[id];

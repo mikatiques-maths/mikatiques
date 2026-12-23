@@ -1,4 +1,5 @@
 // Vérifications des quêtes. Lancer : npm test
+import { OBJETS, pieceDeQuete } from './objets.js';
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
 import { RECOMPENSES, lundi, nettoyerQuetes, quetesDuJour, quetesSemaine, quetesVides } from './quetes.js';
@@ -19,6 +20,12 @@ const xpQuetes = () => totalXp(Object.fromEntries(Object.entries(pr.lire().gains
 const jourAvec = (id) => jours(60).find((j) => quetesDuJour(j).some((q) => q.id === id));
 const semaineAvec = (id) => jours(200).filter((j) => lundi(j) === j).find((j) => quetesSemaine(j).some((q) => q.id === id));
 beforeEach(() => { memoire.clear(); annonces.length = 0; mock.timers.reset(); });
+
+test('les pièces des quêtes se suivent sans trou et ne sortent jamais des coffres', () => {
+  const pieces = Object.values(OBJETS).filter((o) => o.quete);
+  assert.deepEqual(pieces.map((o) => o.quete).sort((a, b) => a - b), pieces.map((_, i) => i + 1));
+  assert.ok(pieces.every((o) => !o.rarete && !o.niveau && !o.exploit && !o.chapitre));
+});
 
 test('trois quêtes différentes par jour et par semaine ; chacune revient', () => {
   const vues = new Set();
@@ -73,6 +80,8 @@ test('les trois quêtes de la semaine donnent un seul coffre en plus', () => {
   assert.deepEqual([...pr.lire().quetes.semaine.payees].sort(), sem.map((q) => q.id).sort());
   const c = pr.lire().coffres.fermes; // 80 exercices en 5 jours : 16 coffres, plus celui de la semaine
   assert.equal(c, 17);
+  assert.deepEqual(Object.keys(pr.lire().objets), ['acc-virgules']); // et la première pièce des quêtes, une seule fois
+  assert.equal(pieceDeQuete(pr.lire().objets), 'm-lune-noire');
 });
 
 test('anciennes réussites, import et code : aucune quête offerte ni doublée', () => {

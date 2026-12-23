@@ -2,9 +2,9 @@
 // Seuls des identifiants et des couleurs sont enregistrés, jamais de dessin.
 import { OBJETS, nettoyerEquipement } from './objets.js';
 import { PALIERS } from './exploits.js';
-import { estDeBase, habiller, objetSeul } from './dessin/tenue.js';
+import { cacheYeux, estDeBase, habiller, objetSeul } from './dessin/tenue.js';
 import { PEINTURE, melanger, nuances } from './couleurs.js';
-import { COUCHE_OBJET, ORDRE_COUCHES, dessinerHeros } from './dessin/base.js';
+import { COUCHE_OBJET, ENCRE, ORDRE_COUCHES, dessinerHeros } from './dessin/base.js';
 import { CHEVELURES, VISAGES, composerTete, sourcil } from './dessin/visages.js';
 import './dessin/chevelures.js'; // ajoute 17 coiffures à CHEVELURES
 import { CORPS } from './dessin/corps.js';
@@ -135,8 +135,9 @@ export function optionsDe(onglet) {
   if (TRAITS[onglet]) return traitsDe(onglet, perso.sexe).map((k) => [k, TRAITS[onglet].options[k].nom]);
   return onglet === 'visage' ? visagesDe(perso.sexe).map((k) => [k, VISAGES[k].nom]) : coiffuresDe(perso.sexe).map((k) => [k, CHEVELURES[k].nom]);
 }
-const PORTRAIT = ['cheveuxDos', 'cou', 'tunique', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux'];
-const GROS = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'cheveux'];
+const PORTRAIT = ['cheveuxDos', 'cou', 'tunique', 'cheveuxDevant', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire'];
+const GROS = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire'];
+const LUNETTES = ['rondes', 'carrees', 'monocle', 'bandeauOeil']; // à la création : jamais deux paires l'une sur l'autre
 const SANS_PORTRAIT = ['capeDos', 'baton', 'bouclier', 'mainG'];
 /** Cadre du buste, avec tout l'équipement (accueil : le cercle coupe le reste). */
 const BUSTE = { humain: '55 -45 490 490', robot: '55 -30 490 490', nain: '55 80 490 490', golem: '40 0 520 520', zombie: '55 -30 490 490' };
@@ -144,7 +145,7 @@ const BUSTE = { humain: '55 -45 490 490', robot: '55 -30 490 490', nain: '55 80 
 export function dessinerPerso({ espece, sexe, visage, traits, coiffure, choix }, prefixe, { equipement = {}, portrait = false, scene = null } = {}) {
   const c = CREATURES[espece], coupe = c ? 'garcon' : sexe;
   const options = c ? { carrure: c.carrure, taille: c.taille, echelle: c.tete, inclinaison: c.inclinaison } : {};
-  const corps = c ? composerCreature(espece, choix) : { ...CORPS[sexe], ...composerTete(composerVisage(visage, traits), coiffure) };
+  const corps = c ? composerCreature(espece, choix) : { ...CORPS[sexe], ...composerTete(composerVisage(visage, cacheYeux(equipement.accessoire) && LUNETTES.includes(traits.accessoire) ? { ...traits, accessoire: 'aucun' } : traits), coiffure) };
   const tenue = habiller(corps, equipement === true ? Object.keys(OBJETS).filter(estDeBase) : Object.values(equipement), coupe);
   if (corps.epauleNue && !tenue.visibles.has('epaule')) { tenue.propre.epaule = corps.epauleNue; tenue.visibles.add('epaule'); }
   if (corps.mainLibre && !tenue.visibles.has('baton')) tenue.propre.mainG = corps.mainLibre;
@@ -170,6 +171,7 @@ export function dessinerObjet(id, prefixe, { espece, sexe } = actuel(), cadre = 
   else {
     const couches = Object.entries(objetSeul(id, coupe));
     options = { propre: Object.fromEntries(couches.map(([c, d]) => [c, () => d])), couches: couches.map(([c]) => c) };
+    if (OBJETS[id].emplacement === 'marque') { const d = options.propre.marque; options.propre.marque = () => `<ellipse cx="300" cy="240" rx="90" ry="92" fill="var(--peau)" stroke="${ENCRE}" stroke-width="4"/>${d()}`; } // une marque seule se comprend mieux sur un visage
   }
   const svg = dessinerHeros('', prefixe, options).replace(/<ellipse cx="312"[^>]*>/, '').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
   return cadre ? svg.replace(/viewBox="[^"]*"/, `viewBox="${cadre}"`) : svg;

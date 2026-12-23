@@ -1,7 +1,7 @@
 // Les objets du sac : nom, emplacement sur le personnage et façon de les gagner.
 // Aucun dessin ici : ce fichier est chargé sur toutes les pages. Les dessins sont dans dessin/equipements.js et dessin/equipements-coffres.js.
 // Ne renomme jamais l'identifiant d'un objet déjà en ligne : les élèves qui le possèdent le perdraient.
-// « niveau », « chapitre », « rarete » (coffres) ou « exploit » : façon de gagner l'objet. « couleurs » : couleurs que l'élève peut changer.
+// « niveau », « chapitre », « rarete » (coffres), « quete » ou « exploit » : façon de gagner l'objet. « couleurs » : couleurs que l'élève peut changer.
 export const OBJETS = {
   // Paliers de niveau
   harnais: { nom: "Harnais d'explorateur", emplacement: 'ceintures', niveau: 2, couleurs: ['cape', 'magie'] },
@@ -94,6 +94,96 @@ export const OBJETS = {
   'arc-en-ciel': { nom: 'Cape arc-en-ciel', emplacement: 'cape', rarete: 'légendaire' },
   aurore: { nom: 'Cape aurore boréale', emplacement: 'cape', rarete: 'légendaire' },
   'epaule-cristal': { nom: 'Épaulières de cristal', emplacement: 'epaule', rarete: 'légendaire' },
+  // Clins d'œil aux mangas (dessin/equipements-mangas.js). « quete » : pièces des quêtes de la semaine, gagnées dans cet ordre
+  'm-paille': { nom: 'Chapeau du futur roi', emplacement: 'tete', rarete: 'légendaire' },
+  'm-renne': { nom: 'Chapeau du docteur renne', emplacement: 'tete', rarete: 'épique' },
+  'm-ninja': { nom: 'Bandeau du village Pi', emplacement: 'tete', rarete: 'rare' },
+  'm-guerrier': { nom: 'Chevelure du super guerrier', emplacement: 'tete', rarete: 'légendaire' },
+  'm-bob': { nom: 'Bob du marchand', emplacement: 'tete', rarete: 'commun' },
+  'm-tiare': { nom: 'Diadème de la lune', emplacement: 'tete', rarete: 'rare' },
+  'm-ombre': { nom: 'Chapeau du chef ninja', emplacement: 'tete', quete: 6 },
+  'm-oreilles': { nom: 'Oreilles de loup blanc', emplacement: 'tete', rarete: 'commun' },
+  'm-samourai': { nom: 'Casque de samouraï', emplacement: 'tete', quete: 9 },
+  'm-aureole': { nom: 'Auréole', emplacement: 'tete', rarete: 'épique' },
+  'm-tachete': { nom: 'Bonnet tacheté du chirurgien', emplacement: 'tete', rarete: 'rare' },
+  'm-capitaine': { nom: 'Haori du capitaine', emplacement: 'cape', rarete: 'légendaire' },
+  'm-damier': { nom: 'Haori à damier', emplacement: 'cape', rarete: 'rare' },
+  'm-eclair': { nom: 'Haori aux triangles', emplacement: 'cape', rarete: 'rare' },
+  'm-flammes': { nom: 'Haori des flammes', emplacement: 'cape', rarete: 'épique' },
+  'm-nuages': { nom: 'Manteau aux nuages rouges', emplacement: 'cape', rarete: 'épique' },
+  'm-alchimiste': { nom: "Manteau de l'alchimiste", emplacement: 'cape', rarete: 'épique' },
+  'm-amiral': { nom: "Manteau de l'amiral", emplacement: 'cape', rarete: 'rare' },
+  'm-eclaireur': { nom: "Cape de l'éclaireur", emplacement: 'cape', rarete: 'rare' },
+  'm-heros': { nom: 'Cape du héros', emplacement: 'cape', rarete: 'commun' },
+  'm-moitie': { nom: 'Haori moitié-moitié', emplacement: 'cape', rarete: 'épique' },
+  'm-chanvre': { nom: 'Haori aux étoiles roses', emplacement: 'cape', rarete: 'rare' },
+  'm-lune-noire': { nom: 'Manteau de la lune noire', emplacement: 'cape', quete: 2 },
+  'm-sabre': { nom: 'Sabre géant', emplacement: 'baton', rarete: 'légendaire' },
+  'm-katana': { nom: "Katana du souffle de l'eau", emplacement: 'baton', rarete: 'épique' },
+  'm-baton': { nom: 'Bâton extensible', emplacement: 'baton', rarete: 'rare' },
+  'm-sceptre': { nom: 'Sceptre de la lune', emplacement: 'baton', rarete: 'épique' },
+  'm-faux': { nom: 'Faux du faucheur', emplacement: 'baton', rarete: 'épique' },
+  'm-canne': { nom: 'Canne à pêche du chasseur', emplacement: 'baton', rarete: 'commun' },
+  'm-eventail': { nom: 'Éventail géant', emplacement: 'baton', rarete: 'rare' },
+  'm-maillet': { nom: 'Maillet de 100 tonnes', emplacement: 'baton', rarete: 'épique' },
+  'm-bokken': { nom: 'Sabre de bois', emplacement: 'baton', rarete: 'commun' },
+  'm-epee-roi': { nom: 'Épée du roi des légendes', emplacement: 'baton', quete: 3 },
+  'm-boule': { nom: 'Boule aux quatre étoiles', emplacement: 'bouclier', rarete: 'légendaire' },
+  'm-grimoire': { nom: 'Grimoire du trèfle', emplacement: 'bouclier', rarete: 'épique' },
+  'm-cahier': { nom: 'Math Note', emplacement: 'bouclier', rarete: 'rare' },
+  'm-sphere': { nom: 'Sphère tourbillon', emplacement: 'bouclier', rarete: 'épique' },
+  'm-shuriken': { nom: 'Shuriken géant', emplacement: 'bouclier', rarete: 'rare' },
+  'm-nuage': { nom: 'Nuage doré', emplacement: 'bouclier', rarete: 'rare' },
+  'm-ramen': { nom: 'Bol de ramen', emplacement: 'bouclier', rarete: 'commun' },
+  'm-onigiri': { nom: 'Onigiri', emplacement: 'bouclier', rarete: 'commun' },
+  'm-foudre': { nom: 'Éclair en main', emplacement: 'bouclier', quete: 8 },
+  'm-armure': { nom: "Épaulières de l'espace", emplacement: 'epaule', rarete: 'rare' },
+  'm-kitsune': { nom: 'Petit renard à neuf queues', emplacement: 'epaule', rarete: 'légendaire' },
+  'm-chat': { nom: 'Petit chat de la lune', emplacement: 'epaule', rarete: 'épique' },
+  'm-dragon': { nom: 'Petit dragon', emplacement: 'epaule', quete: 4 },
+  'm-flamant': { nom: 'Plumes de flamant', emplacement: 'epaule', rarete: 'rare' },
+  'm-sabres': { nom: 'Ceinture aux trois sabres', emplacement: 'ceintures', rarete: 'épique' },
+  'm-parchemins': { nom: 'Ceinture du ninja', emplacement: 'ceintures', rarete: 'commun' },
+  'm-harnais': { nom: "Harnais de l'éclaireur", emplacement: 'ceintures', rarete: 'rare' },
+  'm-tournoi': { nom: 'Ceinture du tournoi', emplacement: 'ceintures', rarete: 'commun' },
+  'm-corde': { nom: 'Cordage violet', emplacement: 'ceintures', quete: 11 },
+  'm-turbine': { nom: 'Ceinture à turbine', emplacement: 'ceintures', rarete: 'rare' },
+  // Marques et accessoires du visage
+  'marque-moustaches': { nom: 'Moustaches de renard', emplacement: 'marque', rarete: 'commun' },
+  'marque-balafre': { nom: "Cicatrice sous l'œil", emplacement: 'marque', rarete: 'commun' },
+  'marque-croix': { nom: 'Cicatrice en croix', emplacement: 'marque', rarete: 'commun' },
+  'marque-crocs': { nom: 'Crocs rouges', emplacement: 'marque', rarete: 'rare' },
+  'marque-clown': { nom: 'Étoile et goutte', emplacement: 'marque', rarete: 'rare' },
+  'marque-coeur': { nom: 'Cœur', emplacement: 'marque', rarete: 'commun' },
+  'marque-chat': { nom: 'Museau de chat', emplacement: 'marque', rarete: 'commun' },
+  'marque-joues': { nom: 'Joues rouges', emplacement: 'marque', rarete: 'commun' },
+  'marque-flamme': { nom: 'Marque de la flamme', emplacement: 'marque', rarete: 'rare' },
+  'marque-virgules': { nom: 'Trois virgules', emplacement: 'marque', rarete: 'épique' },
+  'marque-roi': { nom: 'Marques du roi', emplacement: 'marque', rarete: 'épique' },
+  'marque-larmes': { nom: 'Larmes vertes', emplacement: 'marque', rarete: 'rare' },
+  'marque-signes': { nom: 'Plus et moins', emplacement: 'marque', rarete: 'rare' },
+  'marque-racine': { nom: 'Racine carrée', emplacement: 'marque', rarete: 'rare' },
+  'marque-constellation': { nom: 'Constellation', emplacement: 'marque', quete: 10 },
+  'marque-or': { nom: "Fissures d'or", emplacement: 'marque', quete: 5 },
+  'acc-scouter': { nom: 'Détecteur de puissance', emplacement: 'accessoire', rarete: 'rare' },
+  'acc-os': { nom: "Masque de l'esprit", emplacement: 'accessoire', rarete: 'épique' },
+  'acc-renard': { nom: 'Masque de renard', emplacement: 'accessoire', rarete: 'rare' },
+  'acc-infini': { nom: "Bandeau de l'infini", emplacement: 'accessoire', rarete: 'épique' },
+  'acc-lunettes': { nom: 'Lunettes du petit détective', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-triangles': { nom: 'Lunettes triangles', emplacement: 'accessoire', quete: 12 },
+  'acc-noires': { nom: 'Lunettes noires du maître', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-masque-ninja': { nom: 'Masque de ninja', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-bambou': { nom: 'Bambou à mâchonner', emplacement: 'accessoire', rarete: 'rare' },
+  'acc-cartes': { nom: "Boucles d'oreilles cartes", emplacement: 'accessoire', rarete: 'épique' },
+  'acc-perles': { nom: "Boucles d'oreilles de fusion", emplacement: 'accessoire', rarete: 'rare' },
+  'acc-tartine': { nom: 'Tartine du retard', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-loup': { nom: 'Masque de super-héros', emplacement: 'accessoire', rarete: 'rare' },
+  'acc-virgules': { nom: 'Yeux aux trois virgules', emplacement: 'accessoire', quete: 1 },
+  'acc-oni': { nom: 'Masque de démon', emplacement: 'accessoire', quete: 7 },
+  'acc-nez-rouge': { nom: 'Nez de clown', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-moustache': { nom: 'Barbe du vieux maître', emplacement: 'accessoire', rarete: 'rare' },
+  'acc-goutte': { nom: 'Goutte de gêne', emplacement: 'accessoire', rarete: 'commun' },
+  'acc-colere': { nom: 'Veine de colère', emplacement: 'accessoire', rarete: 'commun' },
   // Exploits (voir exploits.js)
   'marteau-or': { nom: "Marteau de l'infatigable", emplacement: 'baton', exploit: '500 exercices' },
   'cape-millenaire': { nom: 'Cape du millénaire', emplacement: 'cape', exploit: '1 000 exercices' },
@@ -105,11 +195,13 @@ export const OBJETS = {
   toque: { nom: 'Toque du savant', emplacement: 'tete', exploit: '10 chapitres' },
   laurier: { nom: 'Couronne de laurier', emplacement: 'tete', exploit: '30 jours' },
 };
-export const EMPLACEMENTS = { tete: 'Tête', cape: 'Dos', epaule: 'Épaules', baton: 'Main', bouclier: 'Bouclier', ceintures: 'Taille' };
+export const EMPLACEMENTS = { tete: 'Tête', marque: 'Marque', accessoire: 'Accessoire', cape: 'Dos', epaule: 'Épaules', baton: 'Main', bouclier: 'Bouclier', ceintures: 'Taille' };
 
 /** Objets débloqués après le niveau « depuis » et jusqu'au niveau « jusqua ». Comme les niveaux, ils se déduisent de l'XP. */
 export const objetsGagnes = (jusqua, depuis = 0) => Object.keys(OBJETS).filter((id) => OBJETS[id].niveau > depuis && OBJETS[id].niveau <= jusqua);
 export const prochainObjet = (niveau) => Object.values(OBJETS).filter((o) => o.niveau > niveau).sort((a, b) => a.niveau - b.niveau)[0];
+/** La prochaine pièce des quêtes de la semaine que l'élève n'a pas encore. */
+export const pieceDeQuete = (objets) => Object.keys(OBJETS).filter((id) => OBJETS[id].quete && !objets[id]).sort((a, b) => OBJETS[a].quete - OBJETS[b].quete)[0];
 export const objetDuChapitre = (chapitre) => Object.keys(OBJETS).find((id) => OBJETS[id].chapitre === chapitre);
 
 /** Relit les objets enregistrés { objet: date }. Ceux des niveaux et des exploits n'y sont pas : ils se déduisent. */

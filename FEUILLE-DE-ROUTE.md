@@ -65,3 +65,7 @@ Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain,
 ## Nouvel accueil (décembre 2026)
 
 Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur place, Cours, S'entraîner, Jeux, Quêtes et coffres), sur un fond de symboles animés. Page : `src/pages/index.astro` ; styles et couleurs : `src/styles/accueil.css`. Les classes proposées dans « Cours » sont celles qui ont des chapitres : rien à changer en ajoutant un niveau. Un clic sur une case l'agrandit en petit menu (`src/components/MenuCase.astro`) : classe puis chapitre, réglages d'une série d'exercices, jeux et animations disponibles, quêtes et coffres. Le personnage du centre ouvre son inventaire (`src/rpg/interface/inventaire.js`), enregistré à chaque objet ; la page de création ne s'ouvre plus que par « Modifier mon personnage ». En ligne depuis le 23 décembre 2026.
+
+## Objets clins d'œil aux mangas (décembre 2026)
+
+88 objets de plus (`src/rpg/dessin/equipements-mangas.js`), avec deux nouvelles places sur le personnage : marque et accessoire. 76 sortent des coffres ; 12 sont réservés aux quêtes de la semaine (`quete` dans `src/rpg/objets.js`), une par semaine quand les trois sont réussies. Noms et symboles inventés : ne pas reprendre ceux des œuvres. Planche : `maquettes/prototype-manga/`. En ligne depuis le 23 décembre 2026.

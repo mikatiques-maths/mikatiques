@@ -96,10 +96,10 @@ export const HEROS = {
     '<g fill="#fff"><path d="M92 122l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM226 142l2.4 7 7 2.4-7 2.4-2.4 7-2.4-7-7-2.4 7-2.4zM210 96l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" opacity=".95"/></g>'].join(''),
 };
 
-export const ORDRE_COUCHES = ['capeDos', 'cheveuxDos', 'jambes', 'bottes', 'brasD', 'cou', 'tunique', 'baudrier', 'ceintures', 'brasDevant', 'brasG', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux', 'baton', 'mainG', 'bouclier'];
+export const ORDRE_COUCHES = ['capeDos', 'cheveuxDos', 'jambes', 'bottes', 'brasD', 'cou', 'tunique', 'baudrier', 'ceintures', 'brasDevant', 'brasG', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire', 'baton', 'mainG', 'bouclier'];
 const DECOR = ['fond', 'dos', 'siege', 'devant']; // meubles des scènes (scenes.js) : même taille pour toutes les espèces
-const TETE_COUCHES = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'cheveux', 'cheveuxDevant'];
-export const COUCHE_OBJET = { capeDos: 'cape', echarpe: 'cape', epaule: 'epaule', baton: 'baton', baudrier: 'ceintures', ceintures: 'ceintures', bouclier: 'bouclier' };
+const TETE_COUCHES = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire', 'cheveuxDevant'];
+export const COUCHE_OBJET = { capeDos: 'cape', echarpe: 'cape', epaule: 'epaule', baton: 'baton', baudrier: 'ceintures', ceintures: 'ceintures', bouclier: 'bouclier', marque: 'marque', accessoire: 'accessoire' };
 /**
  * « prefixe » évite que deux personnages d'une même page partagent leurs dégradés. « carrure », « taille » : largeur et hauteur du corps, posé sur « sol » ;
  * « echelle » : taille de la tête ; « inclinaison » : tête penchée ; « haut » : place au-dessus de la tête.

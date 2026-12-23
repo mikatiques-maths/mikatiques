@@ -432,6 +432,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .piece-chapitre [hidden] { display: none; }
 .piece-image { flex: none; width: 9rem; height: 9rem; padding: .5rem; border: 3px solid var(--line-strong); border-radius: 16px; background: #efdfb4; }
 .piece-image svg { display: block; width: 100%; height: 100%; }
+.exploits .piece-quete .piece-image { width: 9rem; height: 9rem; }
 .piece-chapitre:not(.gagnee) .piece-image svg { filter: grayscale(1) brightness(.55); opacity: .7; }
 .piece-chapitre.gagnee .piece-image { border-color: var(--margin); }
 @media (max-width: 600px) { .piece-chapitre { flex-direction: column; text-align: center; } }

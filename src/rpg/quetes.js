@@ -1,8 +1,9 @@
 // Quêtes du jour et de la semaine. Elles se déduisent de la date : tous les élèves ont les mêmes.
 // Rien ne se perd si on manque un jour : pas de série à tenir, pas de pénalité.
 import { restants } from './coffres.js';
+import { pieceDeQuete } from './objets.js';
 
-export const RECOMPENSES = { jour: 10, semaine: 40 }; // XP par quête ; finir les trois quêtes de la semaine donne aussi un coffre
+export const RECOMPENSES = { jour: 10, semaine: 40 }; // XP par quête ; finir les trois quêtes de la semaine donne aussi un coffre et une pièce réservée aux quêtes
 const POINTS_PARTIE = 5; // une partie de calcul mental compte à partir de ce score
 
 // Mesures : exercices (tous), volonte (à volonté), calcul (meilleur score), parties, chapitres (différents), jours (différents)
@@ -65,7 +66,11 @@ export function avancerQuetes(p, jour, { exercices, volonte, chapitres }) {
       if (c.payees.includes(quete.id) || avancee(c, quete) < quete.but) continue;
       c.payees.push(quete.id);
       p.gains['quete:' + jour] = { xp: (p.gains['quete:' + jour]?.xp ?? 0) + xp, le: jour }; // une seule ligne par jour
-      if (c === s && s.payees.length === quetes.length && p.coffres.fermes < restants(p.objets).length) p.coffres.fermes++;
+      if (c === s && s.payees.length === quetes.length) {
+        const piece = pieceDeQuete(p.objets);
+        if (piece) p.objets[piece] = jour;
+        if (p.coffres.fermes < restants(p.objets).length) p.coffres.fermes++;
+      }
       finies.push(quete);
     }
   }

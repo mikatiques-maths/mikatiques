@@ -153,7 +153,7 @@ export const DESSINS = {
 /** Couches du personnage remplacées ou complétées par une pièce. */
 export function couchesDe(x, place, coupe) {
   if (place === 'tete') return { chapeau: coupe === 'neutre' ? placer('translate(66 14) scale(.78)', x) : x };
-  if (place === 'baton') return { baton: x };
+  if (place === 'baton' || place === 'marque' || place === 'accessoire') return { [place]: x };
   if (place === 'bouclier') return { bouclier: placer(POSE_BOUCLIER[coupe], x) };
   if (place === 'epaule') return { epaule: placer(POSE_EPAULE[coupe], x[0]) + miroir(placer(POSE_EPAULE[coupe], x[1])) };
   if (place === 'ceintures') return { ceintures: placer(POSE_TAILLE[coupe], x), baudrier: '' };

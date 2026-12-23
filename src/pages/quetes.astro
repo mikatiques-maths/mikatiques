@@ -20,9 +20,37 @@ import { u } from '../lib/url';
     </section>
     <section class="carte" aria-labelledby="t-semaine">
       <h2 id="t-semaine">Quêtes de la semaine</h2>
-      <p class="muted">{RECOMPENSES.semaine} XP chacune, et <b>un coffre</b> pour les trois. Elles changent le lundi.</p>
+      <p class="muted">{RECOMPENSES.semaine} XP chacune, et <b>un coffre</b> plus <b>une pièce introuvable ailleurs</b> pour les trois. Elles changent le lundi.</p>
       <ol data-quetes="semaine"></ol>
+    </section>
+    <section class="carte piece-quete" aria-labelledby="t-piece">
+      <h2 id="t-piece">La prochaine pièce</h2>
+      <div class="piece-image" id="piece-image"></div>
+      <p id="piece-texte"></p>
     </section>
   </div>
   <p><a class="btn" href={u('/niveaux/')}>Choisir un chapitre</a> <a class="btn ghost" href={u('/entrainement/')}>S'entraîner</a> <a class="btn ghost" href={u('/jeux/calcul-mental/')}>Calcul mental</a></p>
 </Base>
+
+<script>
+  import { EMPLACEMENTS, OBJETS, pieceDeQuete } from '../rpg/objets.js';
+  import { lire } from '../scripts/progression';
+  /** Montre la pièce que donneront les trois prochaines quêtes de la semaine réussies. */
+  async function afficher() {
+    const id = pieceDeQuete(lire().objets) as keyof typeof OBJETS | undefined, image = document.getElementById('piece-image')!, texte = document.getElementById('piece-texte')!;
+    if (image.dataset.id === (id ?? '')) return;
+    image.dataset.id = id ?? '';
+    image.hidden = !id;
+    texte.textContent = id ? `${OBJETS[id].nom} (${EMPLACEMENTS[OBJETS[id].emplacement as keyof typeof EMPLACEMENTS].toLowerCase()}). Réussis les trois quêtes de la semaine pour la gagner.` : 'Tu as gagné toutes les pièces des quêtes. Bravo !';
+    if (!id) return;
+    const d = await import('../rpg/personnage.js').catch(() => null);
+    if (!d || image.dataset.id !== id) return;
+    d.charger(lire().personnage);
+    d.peindre(image, d.couleursDe());
+    image.innerHTML = d.dessinerObjet(id, 'piece-');
+    d.cadrerObjet(image.querySelector('svg')!, id);
+  }
+  afficher();
+  addEventListener('progression', afficher);
+  addEventListener('storage', afficher);
+</script>

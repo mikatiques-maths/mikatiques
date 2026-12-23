@@ -4,7 +4,7 @@ import { cadrerObjet, dessinerObjet, perso } from '../personnage.js';
 
 /** Les objets gagnés, qu'on met ou qu'on enlève, puis ceux qui restent à gagner. emplacement : tri (vide : tout) ; chapitres : { identifiant: titre }. */
 export function afficherSac(bloc, emplacement, possedes, chapitres) {
-  const aGagner = (o) => (o.niveau ? `Niveau ${o.niveau}` : chapitres[o.chapitre] ?? o.exploit); // vide pour les coffres : leur contenu reste une surprise
+  const aGagner = (o) => (o.niveau ? `Niveau ${o.niveau}` : chapitres[o.chapitre] ?? o.exploit ?? (o.quete && 'Quêtes de la semaine')); // vide pour les coffres : leur contenu reste une surprise
   const liste = Object.entries(OBJETS).filter(([id, o]) => (!emplacement || o.emplacement === emplacement) && (possedes.includes(id) || aGagner(o)));
   bloc.innerHTML = liste.sort(([a], [b]) => possedes.includes(b) - possedes.includes(a)).map(([id, o]) =>
     `<button type="button" class="vignette objet" data-equiper="${id}"${possedes.includes(id) ? '' : ' disabled'}>${dessinerObjet(id, `s-${id}-`)}<span>${o.nom}${possedes.includes(id) ? '' : `<b>${aGagner(o)}</b>`}</span></button>`).join('');

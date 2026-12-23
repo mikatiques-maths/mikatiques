@@ -167,13 +167,22 @@ test('seuls les objets portés sont dessinés ; une épaulière remplace la mous
   }
 });
 
+test('marque et accessoire se portent avec un chapeau ; des lunettes gagnées remplacent celles de la création', () => {
+  charger({ espece: 'humain', sexe: 'fille', humain: { fille: { visage: 'franche', traits: { accessoire: 'rondes' } } } });
+  const dessin = (equipement) => dessinerPerso(actuel(), 't-', { equipement }), rondes = 'M291 231A29 29';
+  const tout = dessin({ tete: 'm-paille', marque: 'marque-coeur', accessoire: 'acc-noires' });
+  assert.ok(tout.includes('data-couche="marque"') && tout.includes('data-couche="accessoire"'));
+  assert.ok(!dessin({}).includes('data-couche="marque"') && dessin({}).includes(rondes) && !tout.includes(rondes));
+  assert.ok(dessin({ accessoire: 'acc-goutte' }).includes(rondes));
+});
+
 test('tous les objets se dessinent, portés et seuls, dans toutes les coupes', () => {
   for (const [espece, sexe] of [['humain', 'fille'], ['humain', 'garcon'], ['robot'], ['nain'], ['golem'], ['zombie']]) {
     charger({ espece, sexe });
     for (const [id, o] of Object.entries(OBJETS)) {
       const porte = dessinerPerso(actuel(), 't-', { equipement: { [o.emplacement]: id } }), seul = dessinerObjet(id, 't-');
       assert.doesNotMatch(porte + seul, /undefined|NaN|\[object/, `${espece} ${id}`);
-      assert.ok(seul.includes('<path') && porte !== dessinerPerso(actuel(), 't-'), `${espece} ${id}`);
+      assert.ok(/<(path|circle)/.test(seul) && porte !== dessinerPerso(actuel(), 't-'), `${espece} ${id}`);
     }
   }
 });
