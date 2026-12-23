@@ -207,9 +207,35 @@ export const objetDuChapitre = (chapitre) => Object.keys(OBJETS).find((id) => OB
 /** Relit les objets enregistrés { objet: date }. Ceux des niveaux et des exploits n'y sont pas : ils se déduisent. */
 export const nettoyerObjets = (brut) =>
   Object.fromEntries(Object.entries(brut && typeof brut === 'object' ? brut : {}).filter(([id, le]) => Object.hasOwn(OBJETS, id) && !OBJETS[id].niveau && !OBJETS[id].exploit && typeof le === 'string' && /^\d{4}-\d\d-\d\d$/.test(le)));
-/** Relit l'équipement porté { emplacement: objet } : on ne garde que les objets connus, au bon emplacement et, si « ids » est donné, possédés. */
+/** Marques et accessoires : on peut en porter plusieurs, un par endroit du visage. Le premier endroit décide de l'ordre du dessin (ENDROITS, de dessous à dessus). */
+export const PLACES_VISAGE = ['marque', 'accessoire'];
+export const ENDROITS = ['joueG', 'joueD', 'yeux', 'bouche', 'nez', 'oreilles', 'crane', 'tempe'];
+const JOUES = ['joueG', 'joueD'], MASQUE = ['bouche', 'nez', ...JOUES];
+/** Endroits occupés par chaque objet du visage. Des lunettes par-dessus une marque, ou un nez rouge sur une barbe, vont bien ensemble. */
+const OCCUPE = {
+  'marque-croix': ['joueG'], 'marque-flamme': ['joueG'], 'marque-virgules': ['joueG'], 'marque-racine': ['joueG'], 'marque-balafre': ['joueD'], 'marque-coeur': ['joueD'], 'marque-chat': [...JOUES, 'nez'],
+  'acc-scouter': ['yeux'], 'acc-infini': ['yeux'], 'acc-lunettes': ['yeux'], 'acc-triangles': ['yeux'], 'acc-noires': ['yeux'], 'acc-loup': ['yeux'], 'acc-virgules': ['yeux'],
+  'acc-masque-ninja': MASQUE, 'acc-oni': MASQUE, 'acc-os': ['yeux', 'bouche', 'nez', 'joueD'], 'acc-bambou': ['bouche'], 'acc-tartine': ['bouche'], 'acc-moustache': ['bouche'], 'acc-nez-rouge': ['nez'],
+  'acc-cartes': ['oreilles'], 'acc-perles': ['oreilles'], 'acc-renard': ['crane'], 'acc-goutte': ['tempe'], 'acc-colere': ['tempe', 'crane'],
+};
+/** Où va un objet : des endroits du visage, ou sa seule catégorie. */
+export const endroitsDe = (id) => { const place = OBJETS[id].emplacement; return PLACES_VISAGE.includes(place) ? OCCUPE[id] ?? JOUES : [place]; };
+/** Objets portés qui occupent le même endroit que celui-ci. */
+export const genants = (equipement, id) => Object.values(equipement).filter((x) => x !== id && endroitsDe(x).some((e) => endroitsDe(id).includes(e)));
+export const estPorte = (equipement, id) => Object.values(equipement).includes(id);
+/** Le même équipement avec cet objet en plus ; il remplace ceux qui sont au même endroit. Clé : la catégorie, ou l'objet lui-même sur le visage. */
+export function mettre(equipement, id) {
+  const place = OBJETS[id].emplacement, enleves = genants(equipement, id);
+  return { ...Object.fromEntries(Object.entries(equipement).filter(([, x]) => x !== id && !enleves.includes(x))), [PLACES_VISAGE.includes(place) ? id : place]: id };
+}
+export const enlever = (equipement, id) => Object.fromEntries(Object.entries(equipement).filter(([, x]) => x !== id));
+/**
+ * Relit l'équipement porté { catégorie ou objet: objet } : on ne garde que les objets connus, à la bonne place et, si « ids » est donné, possédés.
+ * Avant décembre 2026, une seule marque et un seul accessoire, sous les clés « marque » et « accessoire » : ils sont repris.
+ */
 export const nettoyerEquipement = (brut, ids = null) =>
-  Object.fromEntries(Object.entries(brut && typeof brut === 'object' ? brut : {}).filter(([place, id]) => typeof id === 'string' && Object.hasOwn(OBJETS, id) && OBJETS[id].emplacement === place && (!ids || ids.includes(id))));
+  Object.entries(brut && typeof brut === 'object' ? brut : {}).filter(([cle, id]) => typeof id === 'string' && Object.hasOwn(OBJETS, id) && (OBJETS[id].emplacement === cle || (cle === id && PLACES_VISAGE.includes(OBJETS[id].emplacement))) && (!ids || ids.includes(id)))
+    .reduce((e, [, id]) => mettre(e, id), {});
 
 /** Il faut avoir fait la moitié des exercices d'un chapitre pour gagner sa pièce. Renvoie le nombre d'exercices qui manquent. */
 export const exercicesManquants = (exercices, reussis) => Math.max(0, Math.ceil(exercices.length / 2) - exercices.filter((id) => reussis[id]).length);

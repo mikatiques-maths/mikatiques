@@ -24,8 +24,7 @@
 .ecran .scene[data-zoom=buste] .acteur { transform:translateY(11%) scale(1.42); }
 .ecran .scene[data-zoom=bas] .acteur { transform:translateY(2%) scale(1.5); } /* nain : sa tête est plus basse */
 .ecran .acteur > svg, .ecran #grand, .ecran #grand svg { position:absolute; inset:0; width:100%; height:100%; }
-.ecran .vivant { transform-origin:50% 91%; animation:souffle 3.8s ease-in-out infinite; }
-@keyframes souffle { 50% { transform:scale(1.005,.991); } }
+.ecran .vivant { transform-origin:50% 91%; }
 .ecran .saut { transform-origin:50% 91%; animation:saut .42s ease-out; }
 @keyframes saut { 35% { transform:translateY(-2.5%); } 75% { transform:scale(1.014,.986); } }
 .ecran .titre { position:absolute; left:1.1rem; top:.8rem; max-width:min(24rem,55%); padding:.3rem .9rem .35rem; border-radius:14px; background:var(--verre); }
@@ -160,3 +159,4 @@
 .ecran .objet:disabled svg { filter:grayscale(1) brightness(.35); opacity:.55; }
 .ecran .titre-porte { position:absolute; left:50%; bottom:4.9rem; transform:translateX(-50%); white-space:nowrap; }
 @media (max-width:860px) { .ecran .titre-porte { bottom:3.9rem; font-size:1rem; padding:0 .8rem; } }
+.ecran .aide-sac { grid-column:1/-1; margin:0; font-size:.95rem; line-height:1.35; }

@@ -235,6 +235,60 @@ test('chaque scène se dessine pour toutes les espèces, avec les couches et les
       for (const [, id] of svg.matchAll(/url\(#([^)]+)\)/g)) assert.ok(ids.includes(id), `${id} manque : ${scene}`);
     }
     assert.doesNotMatch(nu, /data-pose/);
-    assert.equal(habille.match(/data-pose/g).length, 2);
+    assert.equal(habille.match(/data-pose/g)?.length ?? 0, SCENES[scene].surLivre ? 0 : 2); // sur un livre, ni arme ni bouclier
   }
+});
+
+test('chaque pose sur un livre a son dessin', async () => {
+  const { POSES, placerSurLivre } = await import('./dessin/surLivre.js');
+  assert.deepEqual(Object.keys(POSES).map((p) => 'livre-' + p).sort(), Object.keys(SCENES).filter((s) => SCENES[s].surLivre).sort());
+  for (const p of Object.values(POSES)) assert.doesNotMatch(placerSurLivre(p), /undefined|NaN/);
+  assert.ok(Object.values(POSES).filter((p) => !p.grand).length >= 2); // sur téléphone aussi, la pose change
+});
+
+test('marques et accessoires : posés d’après le vrai visage, sur toutes les têtes', async () => {
+  const { demiLargeur, sousLeVisage, reperesHumain } = await import('./dessin/reperes.js'), { FORMES } = await import('./dessin/visages.js'), { TRAITS } = await import('./dessin/traits.js'), { CREATURES } = await import('./dessin/creatures.js');
+  assert.deepEqual(Object.keys(FORMES).sort(), Object.keys(TRAITS.forme.options).sort());
+  const tetes = Object.keys(FORMES).map((forme) => ({ espece: 'humain', sexe: TRAITS.forme.options[forme].pour ?? 'fille', forme }));
+  for (const espece of Object.keys(CREATURES)) for (const cle of ['tete', 'forme']) for (const v of Object.keys(CREATURES[espece].listes[cle]?.options ?? {})) tetes.push({ espece, [cle]: v });
+  tetes.push({ espece: 'nain' }, { espece: 'golem' });
+  const objets = Object.keys(OBJETS).filter((id) => ['marque', 'accessoire', 'tete'].includes(OBJETS[id].emplacement));
+  for (const t of tetes) for (const id of objets) {
+    const { espece, sexe = 'fille', ...plus } = t, equipement = { [OBJETS[id].emplacement]: id };
+    charger(espece === 'humain' ? { espece, sexe, humain: { [sexe]: { traits: plus } } } : { espece, creatures: { [espece]: plus } });
+    const svg = dessinerPerso(actuel(), 'x-', { portrait: 'gros', equipement });
+    assert.doesNotMatch(svg, /undefined|NaN|Infinity/, `${id} sur ${JSON.stringify(t)}`);
+    if (t.tete === 'ecran') assert.ok(Number(svg.match(/id="x-coupe3"><rect y="(\d+)"/)?.[1] ?? 0) <= 150, id); // un chapeau n'efface jamais l'écran
+    if (id.startsWith('marque-')) assert.match(svg.split('data-couche="marque"')[1], /^[^>]*><clipPath/, id); // rien ne peut sortir du visage
+  }
+  for (const forme of Object.keys(FORMES)) {
+    const v = reperesHumain({ forme }), joues = demiLargeur(v.contour, 270);
+    assert.ok(joues > 45 && joues < 90, forme); assert.equal(demiLargeur(v.contour, 400), 0);
+    const { large } = sousLeVisage(v, 250, 4);
+    assert.ok(large > demiLargeur(v.contour, 250) && large < demiLargeur(v.contour, 250) + 6, forme); // un masque suit la mâchoire
+  }
+});
+
+test('plusieurs objets du visage à la fois : un par endroit, le nouveau remplace l’ancien', async () => {
+  const { ENDROITS, endroitsDe, enlever, estPorte, mettre, nettoyerEquipement } = await import('./objets.js');
+  const porter = (...ids) => ids.reduce((e, id) => mettre(e, id), {}), noms = (e) => Object.values(e).sort();
+  const trio = porter('acc-colere', 'acc-nez-rouge', 'acc-virgules');
+  assert.deepEqual(noms(trio), ['acc-colere', 'acc-nez-rouge', 'acc-virgules']);
+  assert.deepEqual(noms(mettre(trio, 'acc-lunettes')), ['acc-colere', 'acc-lunettes', 'acc-nez-rouge']); // mêmes yeux
+  assert.deepEqual(noms(enlever(trio, 'acc-colere')), ['acc-nez-rouge', 'acc-virgules']);
+  assert.deepEqual(noms(porter('marque-flamme', 'marque-coeur')), ['marque-coeur', 'marque-flamme']); // une joue chacune
+  assert.deepEqual(noms(porter('marque-flamme', 'marque-coeur', 'marque-crocs')), ['marque-crocs']);
+  assert.deepEqual(noms(porter('marque-coeur', 'acc-nez-rouge', 'acc-perles', 'acc-masque-ninja')), ['acc-masque-ninja', 'acc-perles']);
+  assert.deepEqual(noms(porter('m-paille', 'bonnet', 'acc-goutte')), ['acc-goutte', 'bonnet']); // un seul chapeau
+  // Sauvegardes : l'ancienne forme est reprise, la nouvelle relue à l'identique, le reste écarté
+  assert.deepEqual(nettoyerEquipement({ tete: 'bonnet', marque: 'marque-coeur', accessoire: 'acc-noires' }), { tete: 'bonnet', 'marque-coeur': 'marque-coeur', 'acc-noires': 'acc-noires' });
+  assert.deepEqual(nettoyerEquipement(trio), trio);
+  assert.deepEqual(nettoyerEquipement({ ...trio, bonnet: 'bonnet', 'acc-perles': 'acc-cartes', x: 'y', tete: 'acc-goutte' }), trio);
+  assert.deepEqual(noms(nettoyerEquipement({ ...trio, 'acc-noires': 'acc-noires' })), ['acc-colere', 'acc-nez-rouge', 'acc-noires']);
+  assert.deepEqual(noms(nettoyerEquipement(trio, ['acc-colere'])), ['acc-colere']);
+  for (const [id, o] of Object.entries(OBJETS)) if (['marque', 'accessoire'].includes(o.emplacement)) assert.ok(endroitsDe(id).every((e) => ENDROITS.includes(e)) && estPorte(mettre({}, id), id), id);
+  charger({ espece: 'golem', equipement: trio });
+  const svg = dessinerPerso(actuel(), 'x-', { equipement: perso.equipement });
+  assert.equal(svg.match(/data-couche="accessoire"/g).length, 1);
+  assert.ok(svg.includes('#d9202a') && svg.includes('fill="#e2302f"') && svg.includes('stroke="#e2302f"')); // les yeux, le nez et la veine
 });

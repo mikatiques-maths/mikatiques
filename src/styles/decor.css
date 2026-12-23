@@ -18,7 +18,4 @@
 .fond-maths svg { width: 1em; height: 1em; display: block; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linejoin: round; }
 @keyframes monte { to { transform: translateY(calc(-100vh - 180px)); } }
 @keyframes berce { from { transform: translateX(-26px) rotate(-18deg); } to { transform: translateX(26px) rotate(18deg); } }
-.pause-fond { position: absolute; z-index: 1; right: 1.4rem; top: .8rem; }
-.fond-arrete .fond-maths * { animation-play-state: paused !important; }
-@media (max-width: 900px) { .pause-fond { right: .9rem; top: 7rem; } }
-@media (prefers-reduced-motion: reduce) { .fond-maths * { animation: none !important; } .fond-maths i { bottom: var(--b); } .pause-fond { display: none; } }
+@media (prefers-reduced-motion: reduce) { .fond-maths * { animation: none !important; } .fond-maths i { bottom: var(--b); } }

@@ -2,7 +2,8 @@
 // Seuls des identifiants et des couleurs sont enregistrés, jamais de dessin.
 import { OBJETS, nettoyerEquipement } from './objets.js';
 import { PALIERS } from './exploits.js';
-import { cacheYeux, estDeBase, habiller, objetSeul } from './dessin/tenue.js';
+import { VISAGE_VITRINE, cacheYeux, estDeBase, habiller, objetSeul } from './dessin/tenue.js';
+import { reperesHumain } from './dessin/reperes.js';
 import { PEINTURE, melanger, nuances } from './couleurs.js';
 import { COUCHE_OBJET, ENCRE, ORDRE_COUCHES, dessinerHeros } from './dessin/base.js';
 import { CHEVELURES, VISAGES, composerTete, sourcil } from './dessin/visages.js';
@@ -44,7 +45,7 @@ export const coiffuresDe = (sexe) => Object.keys(CHEVELURES).filter((k) => CHEVE
 /** Un personnage neuf. Il ne retient que ce que l'élève a choisi ; le reste vient du visage ou de l'espèce. */
 const neuf = () => ({
   version: 1, espece: 'humain', sexe: 'fille',
-  equipement: {}, // objets portés, communs à toutes les espèces : { emplacement: objet }
+  equipement: {}, // objets portés, communs à toutes les espèces (rangement : mettre(), dans objets.js)
   titre: '', // titre porté, gagné par un exploit (voir exploits.js)
   humain: { fille: { visage: 'franche', traits: {}, coiffure: null, couleurs: {} }, garcon: { visage: 'determine', traits: {}, coiffure: null, couleurs: {} } },
   creatures: Object.fromEntries(Object.keys(CREATURES).map((k) => [k, { ...choixDuModele(k), couleurs: {} }])),
@@ -141,19 +142,20 @@ const LUNETTES = ['rondes', 'carrees', 'monocle', 'bandeauOeil']; // à la créa
 const SANS_PORTRAIT = ['capeDos', 'baton', 'bouclier', 'mainG'];
 /** Cadre du buste, avec tout l'équipement (accueil : le cercle coupe le reste). */
 const BUSTE = { humain: '55 -45 490 490', robot: '55 -30 490 490', nain: '55 80 490 490', golem: '40 0 520 520', zombie: '55 -30 490 490' };
-/** Dessine un personnage. equipement : objets portés { emplacement: objet }, ou true pour montrer la tenue d'exemple ; portrait : true (tête), 'gros' (traits du visage) 'corps' ou 'buste' pour une vignette ; scene : une clé de SCENES (position et décor). */
+/** Dessine un personnage. equipement : objets portés { clé: objet }, ou true pour montrer la tenue d'exemple ; portrait : true (tête), 'gros' (traits du visage) 'corps' ou 'buste' pour une vignette ; scene : une clé de SCENES (position et décor). */
 export function dessinerPerso({ espece, sexe, visage, traits, coiffure, choix }, prefixe, { equipement = {}, portrait = false, scene = null } = {}) {
   const c = CREATURES[espece], coupe = c ? 'garcon' : sexe;
   const options = c ? { carrure: c.carrure, taille: c.taille, echelle: c.tete, inclinaison: c.inclinaison } : {};
-  const corps = c ? composerCreature(espece, choix) : { ...CORPS[sexe], ...composerTete(composerVisage(visage, cacheYeux(equipement.accessoire) && LUNETTES.includes(traits.accessoire) ? { ...traits, accessoire: 'aucun' } : traits), coiffure) };
-  const tenue = habiller(corps, equipement === true ? Object.keys(OBJETS).filter(estDeBase) : Object.values(equipement), coupe);
+  const v = c ? null : composerVisage(visage, Object.values(equipement).some(cacheYeux) && LUNETTES.includes(traits.accessoire) ? { ...traits, accessoire: 'aucun' } : traits);
+  const corps = c ? composerCreature(espece, choix) : { ...CORPS[sexe], ...composerTete(v, coiffure) };
+  const tenue = habiller(corps, equipement === true ? Object.keys(OBJETS).filter(estDeBase) : Object.values(equipement), coupe, c ? corps.reperes : reperesHumain(v));
   if (corps.epauleNue && !tenue.visibles.has('epaule')) { tenue.propre.epaule = corps.epauleNue; tenue.visibles.add('epaule'); }
   if (corps.mainLibre && !tenue.visibles.has('baton')) tenue.propre.mainG = corps.mainLibre;
   options.propre = tenue.propre;
   const portee = (x) => !COUCHE_OBJET[x] || tenue.visibles.has(x);
   if (scene) {
-    const { propre, couches, sol } = mettreEnScene(scene, tenue.propre, c ? c.membres(choix) : membresHumains(sexe), coupe, (c?.taille ?? 1) / (c?.carrure ?? 1));
-    return dessinerHeros(`Ton personnage ${SCENES[scene].nom}`, prefixe, { ...options, propre, sol, couches: couches.filter(portee) })
+    const { propre, couches, sol, tete } = mettreEnScene(scene, tenue.propre, c ? c.membres(choix) : membresHumains(sexe), coupe, (c?.taille ?? 1) / (c?.carrure ?? 1));
+    return dessinerHeros(`Ton personnage ${SCENES[scene].nom}`, prefixe, { ...options, propre, sol, inclinaison: (options.inclinaison ?? 0) + tete, couches: couches.filter(portee) })
       .replace(/viewBox="[^"]*"/, `viewBox="${CADRE_SCENE}"`).replace(/<ellipse cx="312"[^>]*>/, '');
   }
   const enPied = ORDRE_COUCHES.filter(portee);
@@ -171,7 +173,7 @@ export function dessinerObjet(id, prefixe, { espece, sexe } = actuel(), cadre = 
   else {
     const couches = Object.entries(objetSeul(id, coupe));
     options = { propre: Object.fromEntries(couches.map(([c, d]) => [c, () => d])), couches: couches.map(([c]) => c) };
-    if (OBJETS[id].emplacement === 'marque') { const d = options.propre.marque; options.propre.marque = () => `<ellipse cx="300" cy="240" rx="90" ry="92" fill="var(--peau)" stroke="${ENCRE}" stroke-width="4"/>${d()}`; } // une marque seule se comprend mieux sur un visage
+    if (OBJETS[id].emplacement === 'marque') { const d = options.propre.marque; options.propre.marque = () => `<path d="${VISAGE_VITRINE.contour}" fill="var(--peau)" stroke="${ENCRE}" stroke-width="4"/>${d()}`; } // une marque seule se comprend mieux sur un visage
   }
   const svg = dessinerHeros('', prefixe, options).replace(/<ellipse cx="312"[^>]*>/, '').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
   return cadre ? svg.replace(/viewBox="[^"]*"/, `viewBox="${cadre}"`) : svg;

@@ -2,6 +2,7 @@
 // CREATURES, en bas, décrit chacune : couleurs, modèles, listes de choix. Pour ajouter une option : une entrée dans sa liste.
 import { ENCRE, gemme, membre, piece, rivet, suivant } from './base.js';
 import { CORPS } from './corps.js';
+import { reperes } from './reperes.js';
 import { BOUCHES, CHEVELURES, FORMES, NEZ, PEAU_OMBRE, SUR_YEUX, fin, oeil, sourcil } from './visages.js';
 import './traits.js'; // complète NEZ, BOUCHES et SUR_YEUX
 
@@ -39,6 +40,12 @@ const TETES_ROBOT = {
     + piece('M204 200C250 178 350 178 396 200V220C350 202 250 202 204 220Z', 'var(--cuir)', { s: 5, w: 3.6 }) + phare(258, 232, 29, { cercle: 'url(#or)', haut: 0.22 }) + phare(342, 232, 29, { cercle: 'url(#or)', haut: 0.22 }) + metal('M286 224H314V238H286Z', { s: 3, w: 3 }) + `<path d="M272 288Q300 304 328 288" fill="none" stroke="${ENCRE}" stroke-width="5" stroke-linecap="round"/>` + rivet(236, 278) + rivet(364, 278) },
   ecran: { nom: 'Écran', dessin: () => metal('M196 140C196 120 210 108 230 106H370C390 108 404 120 404 140V280C404 300 390 312 370 314H230C210 312 196 300 196 280Z', { s: 12 }) + `<rect x="216" y="128" width="168" height="164" rx="28" fill="#142a36" stroke="${ENCRE}" stroke-width="4.5"/><path d="M230 158Q234 142 252 140H286L244 200H230Z" fill="#fff" opacity=".12"/>` + lueur('M244 214Q258 190 272 214M328 214Q342 190 356 214', 9) + lueur('M268 246Q300 276 332 246', 8) + rivet(208, 210) + rivet(392, 210) },
 };
+const REPERES_ROBOT = {
+  automate: reperes({ contour: CRANE_ROBOT, coque: 'M206 214C206 134 246 96 300 96C354 96 394 134 394 214C394 256 386 294 344 322H256C214 294 206 256 206 214Z', yeux: { x: 42, y: 228, r: 25 }, nez: { y: 263, r: 15 }, bouche: 298, oreille: [195, 256], joues: 2, menton: false }),
+  chevalier: reperes({ contour: 'M204 220C204 140 244 98 300 88C356 98 396 140 396 220L388 286L340 322H260L212 286Z', yeux: { x: 38, y: 234, r: 17 }, nez: { y: 270, r: 16 }, bouche: 298, oreille: [195, 256], joues: 12, menton: false }),
+  eclaireur: reperes({ contour: CRANE_ROBOT, yeux: { x: 42, y: 232, r: 28 }, nez: { y: 266, r: 15 }, bouche: 294, oreille: [195, 256], joues: 13, menton: false }),
+  ecran: reperes({ contour: 'M216 128H384V292H216Z', coque: 'M196 140C196 120 210 108 230 106H370C390 108 404 120 404 140V280C404 300 390 312 370 314H230C210 312 196 300 196 280Z', yeux: { x: 42, y: 206, r: 19 }, nez: { y: 232, r: 15 }, bouche: 262, oreille: [195, 256], joues: -9, menton: false, sombre: true, carre: true }),
+};
 const ANTENNES = {
   deux: { nom: 'Deux antennes', dessin: () => antenne(216, 176, 96, -14) + antenne(384, 176, 78, 14) },
   longues: { nom: 'Longues', dessin: () => antenne(222, 170, 116, -22) + antenne(378, 170, 116, 22) },
@@ -53,6 +60,7 @@ const EMBLEMES = {
   amour: { nom: 'Cœur', dessin: () => `<path d="M300 432C282 418 278 408 284 401C290 395 298 398 300 406C302 398 310 395 316 401C322 408 318 418 300 432Z" fill="var(--lueur)" stroke="#fff" stroke-width="2"/>` },
 };
 const ROBOT = (o) => ({
+  reperes: REPERES_ROBOT[o.tete],
   cheveuxDos: () => ANTENNES[o.antennes].dessin(),
   oreilles: () => deux(() => metal('M212 190C192 188 182 204 182 224C182 244 192 260 212 258Z') + accent(rond(194, 224, 11))),
   cou: () => anneaux([300, 296], [300, 352], 26, 4),
@@ -103,7 +111,10 @@ const PEINTURES = {
 const BRAS_NAIN = (nus) => (nus ? peau(membre([222, 396], [172, 462], 38, 32), { t: 'M196 412C204 424 204 436 198 446', brut: '<path d="M186 408L206 432M176 424L196 448" stroke="#3f6f9a" stroke-width="6"/>' }) : piece(membre([222, 396], [172, 462], 40, 32), 'var(--chemise)', { s: 10 })) + piece('M136 456C164 436 206 448 220 474C222 496 214 516 206 530L146 524C134 502 130 476 136 456Z', 'var(--cuir)', { s: 9 }) + piece('M150 470L196 480L190 512L150 506Z', 'var(--cuir2)', { s: 5, w: 3.4, brut: '<path d="M172 480V506M162 488L172 498L182 488" stroke="#ffd36b" stroke-width="4" fill="none"/>' })
     + (nus ? '' : piece('M180 410C172 372 204 342 246 348C264 366 258 396 236 412C216 424 196 424 180 410Z', 'var(--cuir2)', { s: 10, brut: '<path d="M186 408C182 376 208 354 244 358" fill="none" stroke="var(--or2)" stroke-width="6"/>' }));
 const MAIN_NAIN = () => piece('M146 516C166 508 200 510 214 522C222 540 216 562 200 572C178 580 152 574 140 560C132 544 134 526 146 516Z', 'var(--gant)', { s: 7, t: 'M140 538H178M142 550H180M150 562H186M178 534C188 532 194 526 196 518' });
+const REPERES_NAIN = reperes({ contour: 'M214 178C210 226 212 264 226 290C242 314 272 326 300 326C328 326 358 314 374 290C388 264 390 226 386 178C380 126 344 98 300 98C256 98 220 126 214 178Z',
+  coque: 'M214 178C210 226 212 268 224 298C238 330 270 350 300 350C330 350 362 330 376 298C388 268 390 226 386 178C380 126 344 98 300 98C256 98 220 126 214 178Z', yeux: { x: 38, y: 227, r: 17 }, nez: { y: 256, r: 27 }, bouche: 304, oreille: [198, 262], joues: -7, menton: false });
 const NAIN = (o) => { const L = COIFFURES_NAIN[o.coiffure], R = REGARDS_NAIN[o.regard], nus = o.manches === 'nus'; return {
+  reperes: REPERES_NAIN,
   cheveuxDos: () => (L.dos ? piece(L.dos, 'var(--ch3)', { s: 9 }) : ''),
   oreilles: () => deux(() => peau('M226 206C206 190 188 200 190 226C192 250 212 266 234 258Z', { s: 6, t: 'M200 214C212 214 220 228 218 246' })) + `<circle cx="198" cy="256" r="8" fill="none" stroke="${ENCRE}" stroke-width="7"/><circle cx="198" cy="256" r="8" fill="none" stroke="url(#or)" stroke-width="3.6"/>`,
   tete: () => peau('M214 178C210 226 212 264 226 290C242 314 272 326 300 326C328 326 358 314 374 290C388 264 390 226 386 178C380 126 344 98 300 98C256 98 220 126 214 178Z', { s: 11, brut: `<ellipse cx="244" cy="262" rx="24" ry="14" fill="url(#rouge)"/><ellipse cx="356" cy="262" rx="24" ry="14" fill="url(#rouge)"/><path d="${L.d}" transform="translate(4 12)" fill="${PEAU_OMBRE}" fill-opacity=".28"/>${PEINTURES[o.peinture].dessin}` })
@@ -153,7 +164,9 @@ const TORSES = {
   fissures: { nom: 'Fissures', dessin: () => lueur(FISSURES, 7) },
   aucun: { nom: 'Rien', dessin: () => '' },
 };
+const REPERES_GOLEM = reperes({ contour: 'M200 206C200 160 220 122 252 104L300 92L350 104C380 122 400 160 400 206L395 266L386 304L350 334L300 344L250 334L214 304L205 266Z', yeux: { x: 44, y: 224, r: 25 }, nez: { y: 258, r: 16 }, bouche: 300, oreille: [204, 256], joues: -3 });
 const GOLEM = (o) => { const fier = o.regard === 'fier', fis = (d) => (o.torse === 'fissures' ? lueur(d, 6) : ''); return {
+  reperes: REPERES_GOLEM,
   cheveuxDos: () => '', cheveuxDevant: () => '', oreilles: () => '',
   cou: () => roc('M256 300H344L352 360H248Z'),
   tete: () => roc('M200 206C200 160 220 122 252 104L300 92L350 104C380 122 400 160 400 206L394 270L360 316L300 330L240 316L206 270Z', { s: 15, t: 'M252 104L270 128L254 150M350 104L336 124M400 206L380 196L374 170M206 252L222 246M394 256L380 244L384 226M300 92L306 112', l: 'M216 186C222 154 238 132 260 122C246 146 238 168 238 192Z' })
@@ -180,6 +193,7 @@ const COIFFURES_ZOMBIE = { ebouriffee: 'Ébouriffée', rebelle: 'Rebelle', heris
 const BOUCHES_ZOMBIE = { rire: ['Grand rire', RIRE], dents: ['Toutes dents', BOUCHES.dents], coin: ['En coin', BOUCHES.coin], croc: ['Petit croc', BOUCHES.malice], langue: ['Langue tirée', BOUCHES.langue] };
 const REGARDS_ZOMBIE = { ouvert: ['Grands ouverts', 0.08], mi: ['Mi-clos', 0.22], endormi: ['Endormis', 0.4] };
 const ZOMBIE = (o) => { const c = CHEVELURES[o.coiffure], haut = REGARDS_ZOMBIE[o.regard][1], capuche = o.accessoire === 'capuche', cache = o.accessoire === 'cache'; return {
+  reperes: reperes({ contour: FORMES[o.forme], yeux: { x: 42, y: 230, r: 21 }, nez: { y: 260, r: 17 }, bouche: 296, oreille: [219, 254], menton: false }),
   cheveuxDos: () => piece(c.dos, 'var(--ch3)', { s: 9 }) + (c.arriere?.() ?? '') + (capuche ? piece('M300 40C214 44 170 120 172 214C174 280 196 330 226 356H374C404 330 426 280 428 214C430 120 386 44 300 40Z', 'var(--cape)', { s: 12 }) : ''),
   cheveuxDevant: () => '',
   oreilles: () => chair('M228 206L182 176C176 206 192 244 232 256Z', { s: 6, t: 'M194 192C206 204 214 220 216 240' }) + chair('M372 206L418 176C424 206 408 244 368 256Z', { s: 6, t: 'M406 192C394 204 386 220 384 240M412 212L402 216' }),

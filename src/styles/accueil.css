@@ -3,7 +3,6 @@
 .page-accueil h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); text-align: center; margin: 0 0 1rem; position: relative; }
 
 
-.fond-arrete :is(.liens line, .centre::before, .buste) { animation-play-state: paused !important; }
 
 /* ---------- Disposition ---------- */
 .constellation { position: relative; display: grid; align-items: center; gap: clamp(.8rem, (100vh - 640px) * .22, 4rem) clamp(1.5rem, 8vw, 8rem);
@@ -129,8 +128,6 @@
 .plein { stroke: url(#degrade-xp); stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1); }
 .photo { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 40% 25%, var(--rond), var(--rond2)); }
 .buste, .buste svg, .defile img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.buste { animation: flotte 4.5s ease-in-out infinite; }
-@keyframes flotte { 50% { transform: translateY(5px); } }
 .defile img { opacity: 0; animation: defile 12.5s infinite; }
 .defile img:nth-child(1) { animation-delay: -.4s; } .defile img:nth-child(2) { animation-delay: 2.1s; } .defile img:nth-child(3) { animation-delay: 4.6s; } .defile img:nth-child(4) { animation-delay: 7.1s; } .defile img:nth-child(5) { animation-delay: 9.6s; }
 @keyframes defile { 0% { opacity: 0; } 3%, 20% { opacity: 1; } 23%, 100% { opacity: 0; } }
@@ -169,6 +166,6 @@
   .heros-image { height: 16rem; position: sticky; top: 4.3rem; z-index: 1; border: 2px solid var(--case); } /* reste visible pendant qu'on choisit un objet */ .objets { max-height: 27rem; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-accueil :is(.liens line, .buste, .defile img), .centre::before { animation: none !important; }
+  .page-accueil :is(.liens line, .defile img), .centre::before { animation: none !important; }
   .defile img:first-child { opacity: 1; }
 }

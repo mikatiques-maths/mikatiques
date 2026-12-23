@@ -96,9 +96,11 @@ Chaque jour, 3 quêtes (10 XP chacune) ; chaque semaine, 3 quêtes (40 XP chacun
 
 ### Les coffres
 
-L'élève gagne un coffre tous les 5 exercices réussis, 5 par jour au plus, et un de plus avec l'énigme de la semaine. Un coffre contient toujours un objet qu'il n'a pas encore : commun (60 chances sur 100), rare (28), épique (10) ou légendaire (2). Ces nombres sont en haut de `src/rpg/coffres.js`.
+L'élève gagne un coffre tous les 5 exercices réussis, 5 par jour au plus, et un de plus avec l'énigme de la semaine. Un coffre contient 2 objets qu'il n'a pas encore. Chacun est tiré au sort : commun (60 chances sur 100), rare (28), épique (10) ou légendaire (2). Ces nombres sont en haut de `src/rpg/coffres.js`.
 
 ### Les exploits et les titres
+
+Sur le visage, on peut porter **plusieurs marques et accessoires à la fois**, un par endroit (yeux, nez, bouche, oreilles, joue gauche, joue droite, tempe) : au même endroit, le nouveau remplace l'ancien. Les endroits de chaque objet sont dans `src/rpg/objets.js` (OCCUPE). Pour les autres catégories (chapeau, dos, main…), un seul objet à la fois.
 
 La page **Exploits** propose de très longues quêtes (500 exercices, 10 énigmes, 30 jours de travail…). Chacune donne un titre à porter sous le personnage, et parfois une pièce exclusive. Pour changer un nombre ou un titre, demande à Claude : la liste est dans `src/rpg/exploits.js`. Attention : le site est en ligne, un changement peut faire perdre un titre déjà gagné.
 

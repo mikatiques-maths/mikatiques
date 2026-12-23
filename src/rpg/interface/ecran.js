@@ -3,7 +3,7 @@ import { CREATURES, choixDuModele, modeleExact } from '../dessin/creatures.js';
 import { VISAGES } from '../dessin/visages.js';
 import { TRAITS, traitsDe, traitsDuModele } from '../dessin/traits.js';
 import { ANCIENNES_ESPECES, BASE, BASE_HUMAIN, ORDRE_ESPECES, actuel, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, couleursDuModele, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones, zoomDe } from '../personnage.js';
-import { afficherSac, basculerObjet, marquerSac } from './sac.js';
+import { afficherSac, aideDuTri, basculerObjet, marquerSac } from './sac.js';
 import { auHasard, couleurAuHasard, creerSelecteur } from './selecteur.js';
 import { possedes as objetsPossedes, titrePorte } from '../exploits.js';
 import { EMPLACEMENTS, nettoyerEquipement } from '../objets.js';
@@ -78,7 +78,7 @@ function feuille() {
   $('p-couleurs').hidden = !couleurs; $('choix').hidden = couleurs; $('defileur').hidden = sansListe();
   const cadre = liste === 'modele' || CREATURES[perso.espece]?.listes[liste]?.corps ? 'corps' : humain() && TRAITS[liste]?.gros ? 'gros' : true;
   $('choix').innerHTML = sansListe() ? '' : optionsDe(liste).map(([id, nom]) => `<button type="button" class="vignette" data-option="${id}">${dessinerPerso(essai(id), `o-${id}-`, { portrait: cadre })}<span>${nom}</span></button>`).join('');
-  if (rubrique === 'sac') afficherSac($('choix'), emplacement, possedes, CHAPITRES);
+  if (rubrique === 'sac') { afficherSac($('choix'), emplacement, possedes, CHAPITRES); if (aideDuTri(emplacement)) $('choix').insertAdjacentHTML('afterbegin', `<p class="aide-sac">${aideDuTri(emplacement)}</p>`); }
   const zs = zones(equipement);
   if (!zs.some((z) => z.id === zone)) zone = zs[0].id;
   $('zones').innerHTML = couleurs ? zs.map((z) => `<button type="button" class="zone" data-zone="${z.id}"><i></i>${z.nom}</button>`).join('') : '';

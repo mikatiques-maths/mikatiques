@@ -57,17 +57,18 @@ const info = NIVEAUX.find((n) => n.id === niveau);
             <p class="hand">Tu veux…</p>
             <ul>{l.liens.map((x) => <li><a href={x.url}><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
           </div>
-          <div class="rabat" aria-hidden="true"></div>
           <button class="fermer" type="button" aria-label="Fermer">✕</button>
         </div>
       </dialog>
     ))}
   </section>
 ))}
-<span class="perso-livre" aria-hidden="true" hidden><img src={u('/bustes/humain.svg')} alt="" data-sans-personnage /><span data-scene="buste" data-avec-personnage hidden></span></span>
+<span class="perso-livre" aria-hidden="true" hidden></span>
 
 <script>
   import { clicSimple, fermetures, remplirChapitre, s } from '../scripts/fiches';
+  import { fermerLivre, ouvrirLivre } from '../scripts/livre';
+  import { POSES } from '../rpg/dessin/surLivre.js';
   import { lire } from '../scripts/progression';
 
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
@@ -93,12 +94,31 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     }
     poser();
   }
-  /** Pose le personnage sur le livre à continuer. */
-  function poser() {
-    const livre = visible()?.querySelector('.ici .livre');
-    perso.hidden = !livre;
-    livre?.append(perso);
+  /** Une pose au hasard, différente de la dernière. Sur téléphone, seulement celles qui tiennent sur le livre. */
+  function tirerPose() {
+    let derniere: string | null = null;
+    try { derniere = sessionStorage.getItem('mk-pose'); } catch { /* rien */ }
+    const libres = Object.entries(POSES).filter(([nom, p]) => nom !== derniere && !(tel.matches && 'grand' in p)).map(([nom]) => nom);
+    pose = libres[Math.floor(Math.random() * libres.length)];
+    try { sessionStorage.setItem('mk-pose', pose); } catch { /* rien */ }
   }
+  const tel = matchMedia('(max-width: 640px)');
+  let pose = '', dessin = '';
+  /** Installe le personnage sur le livre à continuer, et le redessine si lui ou sa pose a changé. */
+  async function poser(changer = false) {
+    if (changer || !pose) tirerPose();
+    const etape = visible()?.querySelector<HTMLElement>('.ici'), { personnage } = lire(), voulu = JSON.stringify([pose, personnage]);
+    perso.hidden = !etape;
+    if (!etape) return;
+    etape.querySelector('.livre')!.append(perso);
+    document.querySelectorAll<HTMLElement>('.etape[data-pose]').forEach((e) => delete e.dataset.pose);
+    etape.dataset.pose = pose;
+    if (dessin === voulu) return;
+    dessin = voulu;
+    const { afficherSurLivre } = await import('../rpg/avatar.js');
+    if (dessin === voulu) afficherSurLivre(perso, personnage, pose); // sinon, il a encore changé entre-temps
+  }
+  tel.addEventListener('change', () => poser(true));
 
   /** Range les livres en serpentin, puis trace la courbe qui passe par leurs centres. */
   function placer(anime = false) {
@@ -133,7 +153,7 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     annees.forEach((a) => { a.hidden = a.dataset.annee !== classe; });
     boutons.forEach((b) => (b.dataset.classe === classe ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     document.querySelector<HTMLElement>('[data-vide]')?.toggleAttribute('hidden', true);
-    poser();
+    poser(true);
     placer(true);
   }
   boutons.forEach((b) => b.addEventListener('click', (e) => {
@@ -146,15 +166,12 @@ const info = NIVEAUX.find((n) => n.id === niveau);
   document.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => livre.addEventListener('click', (e) => {
     if (!clicSimple(e)) return;
     e.preventDefault();
-    const fiche = document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!;
-    fiche.showModal();
-    fiche.querySelector('h2')!.focus();
-    if (calme.matches) return;
-    const reglage = { duration: 600, easing: 'cubic-bezier(.4,.1,.2,1)' };
-    fiche.querySelector('.rabat')!.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], reglage);
-    if (innerWidth > 640) fiche.querySelector('.pages')!.animate([{ clipPath: 'inset(0 0 0 50%)', transform: 'translateX(-25%) scale(.75)' }, { clipPath: 'inset(0)', transform: 'none' }], reglage);
+    ouvrirLivre(document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!, livre);
   }));
-  fermetures(document.querySelectorAll<HTMLDialogElement>('dialog.ouvert'));
+  const fermer = (fiche: HTMLDialogElement) => fermerLivre(fiche, document.querySelector<HTMLElement>(`[data-etape="${CSS.escape(fiche.dataset.fiche!)}"] .livre`)!);
+  const fiches = document.querySelectorAll<HTMLDialogElement>('dialog.ouvert');
+  fiches.forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); fermer(d); })); // touche Échap
+  fermetures(fiches, '', fermer);
 
   remplir();
   let memoire: string | null = null;

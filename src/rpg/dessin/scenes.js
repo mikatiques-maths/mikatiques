@@ -65,6 +65,12 @@ const question = (x, y, k, angle) => `<text transform="translate(${x} ${y}) rota
 const coupeOr = f('M96 176C70 170 58 196 74 216C84 230 100 232 112 228M224 176C250 170 262 196 246 216C236 230 220 232 208 228', 'none', { w: 13 }) + trait('M96 176C70 170 58 196 74 216C84 230 100 232 112 228M224 176C250 170 262 196 246 216C236 230 220 232 208 228', '#d79a34', 6)
   + f('M92 150H228C228 220 206 258 176 266V290H204V312H116V290H144V266C114 258 92 220 92 150Z', 'url(#or)', { l: 'M108 162H124C126 204 134 230 146 246C122 232 110 200 108 162Z' }) + f('M160 178L168 196L188 198L173 211L178 231L160 220L142 231L147 211L132 198L152 196Z', '#fff0c4', { w: 3 });
 
+// ---------- Sur un livre de la page Niveaux : ni décor, ni arme. Au repos, puis quand la souris arrive (styles/niveaux.css) ----------
+const SALUT = [[454, 440], [482, 330]];
+/** Bras droit au repos, puis levé pour saluer. */
+const reagir = (m, repos, geste = SALUT) => `<g class="repos">${m.bras(EPAULE_D, ...repos)}</g><g class="geste">${m.bras(EPAULE_D, ...geste)}</g>`;
+const surLivre = (nom, plus) => ({ nom, fond: '', surLivre: true, ...plus });
+
 // ---------- Scènes ----------
 const ECRAN_FILM = `<circle cx="708" cy="604" r="34" fill="#e8a79a" stroke="${ENCRE}" stroke-width="3.6"/><path d="M752 638L792 560L832 638Z" fill="#f2b84a" stroke="${ENCRE}" stroke-width="3.6" stroke-linejoin="round"/><circle cx="698" cy="600" r="4"/><circle cx="716" cy="600" r="4"/><circle cx="784" cy="614" r="4"/><circle cx="800" cy="614" r="4"/><path d="M698 614q9 9 18 0M784 625q8 7 16 0" fill="none" stroke="${ENCRE}" stroke-width="3.4" stroke-linecap="round"/>`;
 const ECRAN_JEU = `<path d="M654 632H846V652C846 664 838 670 826 670H674C662 670 654 664 654 652Z" fill="#6fae5c"/><path d="M700 590H748V604H700ZM776 552H824V566H776Z" fill="#c98a5a" stroke="${ENCRE}" stroke-width="3"/><path d="M712 560H736V588H712Z" fill="#f08cc0" stroke="${ENCRE}" stroke-width="3"/><circle cx="800" cy="528" r="11" fill="#f2b84a" stroke="${ENCRE}" stroke-width="3"/><path d="M744 548Q760 512 782 530" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round"/>`;
@@ -99,6 +105,11 @@ export const SCENES = {
     bras: (m) => m.bras(EPAULE_D, [428, 480], [392, 520]) + m.bras(EPAULE_G, [172, 480], [208, 520]) + f('M196 446C230 436 272 440 300 458C328 440 370 436 404 446V548C370 538 328 542 300 560C272 542 230 538 196 548Z', '#b8402f', { w: 5 }) + trait('M300 458V558', ENCRE, 4) + trait('M330 482L346 512H314ZM222 500H276M222 516H262', '#ffe9a0', 5) + m.poing([204, 536], -20) + placer('matrix(-1 0 0 1 600 0)', m.poing([204, 536], -20)) },
   trophee: { nom: 'avec sa coupe', fond: `<g fill="#e9b64f" stroke="${ENCRE}" stroke-width="3">${[[-160, 200, 1], [-60, 520, 0.7], [640, 160, 1.1], [760, 420, 0.8], [620, 620, 0.6]].map(([x, y, k]) => `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -44L12 -12L44 0L12 12L0 44L-12 12L-44 0L-12 -12Z"/>`).join('')}</g>` + ombre(300, 852, 190, 24),
     bras: (m) => m.bras(EPAULE_D, [432, 468], [378, 526]) + placer('translate(-88 -10)', coupeOr) + m.bras(EPAULE_G, [144, 430], [88, 340]) },
+  'livre-assis': surLivre('assis sur un livre', { assis: true, sol: 700, bras: (m) => m.bras(EPAULE_G, [180, 478], [176, 590]) + reagir(m, [[420, 478], [424, 590]]) }),
+  'livre-allonge': surLivre('allongé sur un livre', { tete: 65, bras: (m) => m.bras(EPAULE_G, [176, 282], [262, 236]) + reagir(m, [[424, 484], [330, 540]], [[456, 430], [545, 420]]) }),
+  'livre-appuye': surLivre('appuyé contre un livre', { bras: (m) => m.bras(EPAULE_G, [176, 476], [316, 486]) + reagir(m, [[424, 476], [288, 452]]) }),
+  'livre-cache': surLivre('caché derrière un livre', { sol: 470, bras: lesBras([[168, 468], [190, 520]], [[432, 468], [410, 520]]), tenu: (m) => m.poing([176, 440], 90) + placer('matrix(-1 0 0 1 600 0)', m.poing([176, 440], 90)) }),
+  'livre-suspendu': surLivre('suspendu à un livre', { sol: 40, bras: (m) => m.bras(EPAULE_G, [160, 236], [172, 70]) + m.bras(EPAULE_D, [440, 236], [428, 70]) }),
   salut: { nom: 'qui te salue', fond: plante(700, 830) + ombre(300, 852, 190, 24), bras: lesBras([[168, 468], [222, 526]], [[454, 440], [482, 330]]) },
 };
 /** Ordre des couches et dessins propres à une scène. « rapport » : hauteur / largeur du corps, pour qu'un objet rond le reste. */
@@ -107,7 +118,8 @@ export function mettreEnScene(nom, propre, bras, coupe, rapport = 1) {
   const cuisse = membres.cuisse ?? ((d, o) => piece(d, 'var(--bas)', o));
   return {
     sol: s.sol,
-    couches: ['fond', 'baton', 'dos', 'capeDos', 'siege', 'cheveuxDos', ...(s.sansJambes ? [] : ['jambes', 'bottes']), 'cou', 'tunique', 'baudrier', 'ceintures', 'devant', 'bouclier', 'brasDevant', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire', 'tenu'],
+    tete: s.tete ?? 0,
+    couches: ['fond', 'baton', 'dos', 'capeDos', 'siege', 'cheveuxDos', ...(s.sansJambes ? [] : ['jambes', 'bottes']), 'cou', 'tunique', 'baudrier', 'ceintures', 'devant', 'bouclier', 'brasDevant', 'epaule', 'echarpe', 'cheveuxDevant', 'oreilles', 'tete', 'marque', 'cheveux', 'accessoire', 'tenu'].filter((x) => !s.surLivre || !['baton', 'bouclier'].includes(x)),
     propre: { ...propre, fond: () => s.fond, dos: () => s.dos ?? '', siege: () => s.siege ?? '', devant: () => s.devant ?? '', brasDevant: () => s.bras(membres), tenu: () => s.tenu?.(membres, rapport) ?? '', baton: poser(propre.baton ?? HEROS.baton, '-225 812 1'), bouclier: poser(propre.bouclier, '-55 832 .8'), ...(s.assis ? { jambes: () => jambesAssises(cuisse), bottes: () => bottesAssises(propre.bottes ?? HEROS.bottes, coupe === 'fille' ? -18 : -30) } : {}) },
   };
 }

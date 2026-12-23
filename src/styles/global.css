@@ -446,7 +446,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .coffres .carte + .carte { margin-top: 1.2rem; }
 .coffres .barre > span { background: var(--margin); transition: width .6s ease-out; }
 .salle { position: relative; text-align: center; overflow: hidden; }
-.salle p { min-height: 3.2em; margin: .4rem 0; font-weight: 700; font-size: 1.15rem; }
+.salle p { white-space: pre-line; min-height: 3.2em; margin: .4rem 0; font-weight: 700; font-size: 1.15rem; }
 .salle .btn { margin: .2rem; }
 .coffre svg { display: block; width: min(100%, 21rem); margin: auto; overflow: visible; }
 .coffre [data-couche='couvercle'] { transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 300px 420px; }
@@ -454,7 +454,8 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .salle.secoue .coffre { animation: tremble .9s ease-in; transform-origin: 50% 90%; }
 .salle.ouvert [data-couche='couvercle'] { transform: translateY(-74px) scaleY(.62) rotate(-5deg); }
 .salle.ouvert .lueur { opacity: 1; }
-.trouvaille { --r: #a59c8c; position: absolute; left: 50%; top: 1rem; width: 11rem; height: 11rem; margin-left: -5.5rem; padding: .7rem; border: 5px solid var(--r); border-radius: 20px; background: #efdfb4; box-shadow: 0 0 34px 6px var(--r); animation: surgit .6s cubic-bezier(.3, 1.4, .5, 1); }
+.trouvailles { position: absolute; inset: 1rem 1rem auto; display: flex; justify-content: center; gap: 1rem; }
+.trouvaille { --r: #a59c8c; flex: 0 1 11rem; min-width: 0; aspect-ratio: 1; padding: .7rem; border: 5px solid var(--r); border-radius: 20px; background: #efdfb4; box-shadow: 0 0 34px 6px var(--r); animation: surgit .6s cubic-bezier(.3, 1.4, .5, 1); }
 .trouvaille svg { display: block; width: 100%; height: 100%; }
 .trouvaille[data-rarete='rare'] { --r: #4f8fc0; } .trouvaille[data-rarete='épique'] { --r: #9a5ac8; } .trouvaille[data-rarete='légendaire'] { --r: #e0a02c; }
 .collection { list-style: none; margin: 0 0 .6rem; padding: 0; }
@@ -519,3 +520,9 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .figure-exo .ouverture { stroke: var(--box); stroke-width: 6; stroke-linecap: butt; }
 .figure-exo text { fill: var(--text); font: 700 15px var(--font-text); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--box); stroke-width: 4px; stroke-linejoin: round; }
 .figure-exo .cherche { fill: var(--margin); font-size: 19px; }
+
+/* ---------- Arrivée depuis une planète (page Thèmes) : la couleur de la planète s'ouvre sur la page ---------- */
+@property --trou { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+[data-arrivee]::after { content: ''; position: fixed; inset: 0; z-index: 99; pointer-events: none; background: radial-gradient(circle, color-mix(in srgb, var(--arrivee) 45%, white), var(--arrivee) 75%); mask-image: radial-gradient(circle, transparent var(--trou), #000 calc(var(--trou) + 25%)); animation: arrivee .7s ease-in-out .05s both; }
+@keyframes arrivee { 0% { --trou: -25%; opacity: 1; } 70% { opacity: 1; } 100% { --trou: 110%; opacity: 0; visibility: hidden; } }
+@media print { [data-arrivee]::after { display: none; } }

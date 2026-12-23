@@ -1,7 +1,7 @@
 // Vérifications des coffres. Lancer : npm test
 import assert from 'node:assert/strict';
 import { beforeEach, mock, test } from 'node:test';
-import { CHANCES, COFFRES, nettoyerCoffres, restants, tirer } from './coffres.js';
+import { CHANCES, COFFRES, coffresUtiles, nettoyerCoffres, restants, tirer } from './coffres.js';
 import { OBJETS } from './objets.js';
 
 process.env.TZ = 'Europe/Paris';
@@ -38,27 +38,31 @@ test('les réussites d’avant les coffres n’en donnent pas, et un code ne les
   assert.equal(c().fermes, 1);
 });
 
-test('ouvrir : un objet jamais possédé, rangé dans le sac, jusqu’à la collection complète', () => {
-  assert.equal(pr.ouvrirCoffre(), undefined);
+test('ouvrir : 2 objets jamais possédés, rangés dans le sac, jusqu’à la collection complète', () => {
+  assert.deepEqual(pr.ouvrirCoffre(), []);
   const trouves = new Set();
-  for (let i = 0; i < 2; i++) { // 100 coffres fermés au plus : on remplit deux fois
-    memoire.set('mikatiques-progression', JSON.stringify({ ...pr.lire(), coffres: { fermes: 100 } }));
-    for (let id; (id = pr.ouvrirCoffre());) { assert.ok(OBJETS[id].rarete && !trouves.has(id)); trouves.add(id); }
+  memoire.set('mikatiques-progression', JSON.stringify({ coffres: { fermes: 100 } })); // plus de coffres qu'il n'en faut, comme dans une ancienne sauvegarde
+  let ouverts = 0;
+  for (let ids; c().fermes; ouverts++) {
+    ids = pr.ouvrirCoffre();
+    assert.equal(ids.length, Math.min(2, DE_COFFRE.length - trouves.size)); // jamais de coffre vide
+    for (const id of ids) { assert.ok(OBJETS[id].rarete && !trouves.has(id)); trouves.add(id); }
   }
+  assert.equal(ouverts, coffresUtiles({}));
   assert.equal(trouves.size, DE_COFFRE.length);
   assert.equal(c().fermes, 0);
   faire(10, 'a'); pr.marquerEnigme('e'); assert.equal(c().fermes, 0); // plus rien à trouver : plus de coffre
 });
 
-test('jamais plus de coffres que d’objets à trouver', () => {
+test('jamais plus de coffres qu’il n’en faut pour tout trouver', () => {
   memoire.set('mikatiques-progression', JSON.stringify({ objets: Object.fromEntries(DE_COFFRE.slice(1).map((id) => [id, '2026-12-22'])) }));
   faire(20, 'a'); assert.equal(c().fermes, 1);
-  assert.equal(pr.ouvrirCoffre(), DE_COFFRE[0]);
+  assert.deepEqual(pr.ouvrirCoffre(), [DE_COFFRE[0]]);
 });
 
 test('si le navigateur refuse d’enregistrer, le coffre ne se perd pas', () => {
   faire(5, 'a'); plein = true;
-  assert.equal(pr.ouvrirCoffre(), undefined);
+  assert.deepEqual(pr.ouvrirCoffre(), []);
   assert.equal(c().fermes, 1);
 });
 

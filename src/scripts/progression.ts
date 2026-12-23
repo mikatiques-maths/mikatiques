@@ -2,7 +2,7 @@
 // Tout est enregistré dans le navigateur (localStorage) : rien n'est envoyé
 // sur Internet. Effacer les données du navigateur efface la progression.
 import { corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerAides, nettoyerGains, nettoyerRattrapages, noterAide, reussirDefi, totalXp } from '../rpg/experience.js';
-import { avancerCoffres, nettoyerCoffres, tirer } from '../rpg/coffres.js';
+import { avancerCoffres, COFFRES, coffresUtiles, nettoyerCoffres, tirer } from '../rpg/coffres.js';
 import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
 import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
 import { OBJETS, exercicesManquants, nettoyerObjets, objetDuChapitre } from '../rpg/objets.js';
@@ -128,15 +128,16 @@ export function enregistrerPersonnage(personnage: unknown): boolean {
   return JSON.stringify(lire().personnage) === JSON.stringify(personnage);
 }
 
-/** Ouvre un coffre et range l'objet dans le sac. Renvoie l'objet, ou undefined s'il n'y a rien à ouvrir ou si le navigateur refuse d'enregistrer. */
-export function ouvrirCoffre(): string | undefined {
-  let id: string | undefined;
+/** Ouvre un coffre et range ses objets dans le sac. Renvoie ces objets : aucun s'il n'y a rien à ouvrir ou si le navigateur refuse d'enregistrer. */
+export function ouvrirCoffre(): string[] {
+  const ids: string[] = [];
   modifier((p) => {
     if (!p.coffres.fermes) return;
-    id = tirer(p.objets);
-    if (id) { p.objets[id] = jourLocal(); p.coffres.fermes--; } else p.coffres.fermes = 0;
+    for (let id; ids.length < COFFRES.objets && (id = tirer(p.objets)); ids.push(id)) p.objets[id] = jourLocal();
+    p.coffres.fermes = Math.min(p.coffres.fermes - 1, coffresUtiles(p.objets)); // pas de coffre vide à la fin de la collection
   });
-  return id && lire().objets[id] ? id : undefined;
+  const { objets } = lire();
+  return ids.filter((id) => objets[id]);
 }
 
 /** Fait porter un titre gagné au personnage, ou l'enlève s'il le portait déjà. */

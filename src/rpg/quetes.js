@@ -1,6 +1,6 @@
 // Quêtes du jour et de la semaine. Elles se déduisent de la date : tous les élèves ont les mêmes.
 // Rien ne se perd si on manque un jour : pas de série à tenir, pas de pénalité.
-import { restants } from './coffres.js';
+import { coffresUtiles } from './coffres.js';
 import { pieceDeQuete } from './objets.js';
 
 export const RECOMPENSES = { jour: 10, semaine: 40 }; // XP par quête ; finir les trois quêtes de la semaine donne aussi un coffre et une pièce réservée aux quêtes
@@ -69,7 +69,7 @@ export function avancerQuetes(p, jour, { exercices, volonte, chapitres }) {
       if (c === s && s.payees.length === quetes.length) {
         const piece = pieceDeQuete(p.objets);
         if (piece) p.objets[piece] = jour;
-        if (p.coffres.fermes < restants(p.objets).length) p.coffres.fermes++;
+        if (p.coffres.fermes < coffresUtiles(p.objets)) p.coffres.fermes++;
       }
       finies.push(quete);
     }

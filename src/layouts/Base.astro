@@ -32,6 +32,10 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       try { t = localStorage.getItem('mk-theme'); p = localStorage.getItem('mk-palette'); } catch (e) {}
       d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       if (p && p !== 'nature') d.dataset.palette = p;
+      try { // on vient d'atterrir sur une planète (scripts/atterrissage.ts) : la page s'ouvre sous sa couleur
+        var a = sessionStorage.getItem('mk-arrivee'); sessionStorage.removeItem('mk-arrivee');
+        if (/^#[0-9a-f]{3,8}$/i.test(a || '')) { d.dataset.arrivee = ''; d.style.setProperty('--arrivee', a); }
+      } catch (e) {}
       try { if (self !== top && top.location.origin === location.origin) d.dataset.cadre = ''; } catch (e) {} // page affichée dans le menu Paramètres
     })();
   </script>

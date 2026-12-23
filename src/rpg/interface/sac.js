@@ -1,5 +1,5 @@
 // Les vignettes du sac, communes à la page de création (ecran.js) et à l'inventaire de l'accueil (inventaire.js).
-import { OBJETS } from '../objets.js';
+import { OBJETS, PLACES_VISAGE, enlever, estPorte, mettre } from '../objets.js';
 import { cadrerObjet, dessinerObjet, perso } from '../personnage.js';
 
 /** Les dessins sont nombreux : chacun n'est fait que lorsque sa vignette devient visible. */
@@ -20,9 +20,8 @@ export function afficherSac(bloc, emplacement, possedes, chapitres, essai = fals
   bloc.querySelectorAll('button').forEach((b) => vue.observe(b));
 }
 /** Met l'objet, ou l'enlève s'il est déjà porté. */
-export function basculerObjet(id) {
-  const place = OBJETS[id].emplacement;
-  if (perso.equipement[place] === id) delete perso.equipement[place]; else perso.equipement[place] = id;
-}
+export function basculerObjet(id) { perso.equipement = estPorte(perso.equipement, id) ? enlever(perso.equipement, id) : mettre(perso.equipement, id); }
+/** Rappel affiché quand on trie par marques ou par accessoires. */
+export const aideDuTri = (emplacement) => (PLACES_VISAGE.includes(emplacement) ? 'Tu peux porter plusieurs marques et accessoires à la fois. Au même endroit du visage, le nouveau remplace l’ancien.' : '');
 /** Coche les vignettes des objets portés. */
-export const marquerSac = (bloc) => bloc.querySelectorAll('[data-equiper]').forEach((b) => b.setAttribute('aria-pressed', perso.equipement[OBJETS[b.dataset.equiper].emplacement] === b.dataset.equiper));
+export const marquerSac = (bloc) => bloc.querySelectorAll('[data-equiper]').forEach((b) => b.setAttribute('aria-pressed', estPorte(perso.equipement, b.dataset.equiper)));

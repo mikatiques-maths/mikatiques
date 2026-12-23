@@ -24,5 +24,5 @@ export function remplirChapitre(p: Progression, id: string, etape: HTMLElement, 
 }
 /** Ctrl, Maj ou Cmd + clic gardent le lien normal. */
 export const clicSimple = (e: MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey;
-/** Une fiche se ferme par sa croix ou par un clic à côté. */
-export const fermetures = (fiches: Iterable<HTMLDialogElement>, dehors = '') => { for (const d of fiches) d.addEventListener('click', (e) => { const cible = e.target as Element; if (cible === d || cible.closest('.fermer') || (dehors && cible.matches(dehors))) d.close(); }); };
+/** Une fiche se ferme par sa croix ou par un clic à côté. fermer : pour la fermer autrement (animation). */
+export const fermetures = (fiches: Iterable<HTMLDialogElement>, dehors = '', fermer = (d: HTMLDialogElement) => d.close()) => { for (const d of fiches) d.addEventListener('click', (e) => { const cible = e.target as Element; if (cible === d || cible.closest('.fermer') || (dehors && cible.matches(dehors))) fermer(d); }); };

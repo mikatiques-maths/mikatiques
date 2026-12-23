@@ -1,9 +1,9 @@
 // Inventaire de l'accueil : le personnage en entier et son sac. Chaque objet mis ou enlevé est enregistré tout de suite ; un objet pas encore gagné s'essaie, sans être enregistré.
 import { possedes as objetsPossedes } from '../exploits.js';
-import { EMPLACEMENTS, OBJETS, nettoyerEquipement } from '../objets.js';
+import { EMPLACEMENTS, OBJETS, enlever, estPorte, genants, mettre, nettoyerEquipement } from '../objets.js';
 import { actuel, charger, couleursDe, dessinerPerso, peindre, perso } from '../personnage.js';
 import { enregistrerPersonnage, lire } from '../../scripts/progression';
-import { afficherSac, basculerObjet, marquerSac } from './sac.js';
+import { afficherSac, aideDuTri, basculerObjet, marquerSac } from './sac.js';
 
 let emplacement = '';
 export function ouvrirInventaire(menu) {
@@ -11,9 +11,9 @@ export function ouvrirInventaire(menu) {
   charger(lire().personnage);
   const possedes = objetsPossedes(lire());
   perso.equipement = nettoyerEquipement(perso.equipement, possedes);
-  let essais = {}; // objets essayés : { emplacement: objet }
+  let essais = {}; // objets essayés, rangés comme l'équipement
   const dessiner = () => {
-    zone('perso').innerHTML = dessinerPerso(actuel(), 'inv-', { equipement: { ...perso.equipement, ...essais }, portrait: 'corps' }).replace(/viewBox="[^"]*"/, 'viewBox="-90 -80 780 960"');
+    zone('perso').innerHTML = dessinerPerso(actuel(), 'inv-', { equipement: Object.values(essais).reduce(mettre, perso.equipement), portrait: 'corps' }).replace(/viewBox="[^"]*"/, 'viewBox="-90 -80 780 960"');
     marquer();
   };
   const marquer = () => {
@@ -29,32 +29,35 @@ export function ouvrirInventaire(menu) {
   };
   peindre(zone('corps'), couleursDe());
   const consigne = possedes.length ? 'Clique sur un objet pour le mettre ou l’enlever. Tu peux aussi essayer ceux que tu n’as pas encore.' : 'Ton sac est encore vide. Clique sur un objet pour l’essayer, et réussis des exercices pour le gagner !';
-  zone('message').textContent = consigne;
+  const conseiller = () => { zone('message').textContent = aideDuTri(emplacement) || consigne; };
+  conseiller();
   zone('nombre').textContent = `${possedes.length} / ${Object.keys(OBJETS).length}`;
   zone('tri').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
     emplacement = b.dataset.place;
     ranger();
+    conseiller();
     zone('tri').querySelector(`[data-place="${emplacement}"]`).focus({ preventScroll: true });
   };
   zone('sac').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
-    const id = b.dataset.equiper, place = OBJETS[id].emplacement;
+    const id = b.dataset.equiper;
     if (b.classList.contains('a-gagner')) {
-      if (essais[place] === id) delete essais[place]; else essais[place] = id;
-      zone('message').textContent = essais[place] ? `Aperçu : ${OBJETS[id].nom}. Pour le gagner : ${b.querySelector('b').textContent}.` : consigne;
+      essais = estPorte(essais, id) ? enlever(essais, id) : mettre(essais, id);
+      if (estPorte(essais, id)) zone('message').textContent = `Aperçu : ${OBJETS[id].nom}. Pour le gagner : ${b.querySelector('b').textContent}.`; else conseiller();
       dessiner();
       return;
     }
-    if (essais[place]) { delete essais[place]; if (perso.equipement[place] !== id) basculerObjet(id); } // on revient à l'objet gagné, même s'il était déjà porté
+    const enTrop = genants(essais, id);
+    if (enTrop.length) { essais = enTrop.reduce(enlever, essais); if (!estPorte(perso.equipement, id)) basculerObjet(id); } // on revient à l'objet gagné, même s'il était déjà porté
     else basculerObjet(id);
-    zone('message').textContent = consigne;
+    conseiller();
     dessiner();
     if (!enregistrerPersonnage(perso)) zone('message').textContent = "Ton navigateur refuse d'enregistrer. Tu es peut-être en navigation privée, ou sa mémoire est pleine.";
   };
-  zone('fin').onclick = () => { essais = {}; zone('message').textContent = consigne; dessiner(); zone('sac').querySelector('button')?.focus({ preventScroll: true }); };
+  zone('fin').onclick = () => { essais = {}; conseiller(); dessiner(); zone('sac').querySelector('button')?.focus({ preventScroll: true }); };
   ranger();
   dessiner();
 }
