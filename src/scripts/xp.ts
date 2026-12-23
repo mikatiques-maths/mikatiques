@@ -7,8 +7,9 @@ import { lire } from './progression';
 function afficherXp() {
   const p = lire(), e = etatNiveau(totalXp(p.gains));
   document.querySelectorAll('[data-xp-niveau]').forEach((x) => { x.textContent = String(e.niveau); });
+  document.querySelectorAll('[data-xp-texte]').forEach((x) => { x.textContent = e.max ? 'Niveau maximum !' : `${e.dansNiveau} / ${e.pourMonter} XP`; });
+  document.querySelectorAll<SVGElement>('[data-xp-anneau]').forEach((x) => { x.style.strokeDashoffset = String(100 - (100 * e.dansNiveau) / e.pourMonter); x.style.opacity = e.dansNiveau ? '1' : '0'; });
   document.querySelectorAll('[data-xp]').forEach((bloc) => {
-    bloc.querySelector('[data-xp-texte]')!.textContent = e.max ? 'Niveau maximum !' : `${e.dansNiveau} / ${e.pourMonter} XP`;
     const barre = bloc.querySelector('.barre')!;
     barre.setAttribute('aria-valuemax', String(e.pourMonter));
     barre.setAttribute('aria-valuenow', String(e.dansNiveau));

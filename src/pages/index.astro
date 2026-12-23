@@ -1,123 +1,238 @@
 ---
-// Page d'accueil
+// Page d'accueil : le personnage au centre, les rubriques autour, sur un fond de symboles animés. Styles : styles/accueil.css
+import '../styles/accueil.css';
 import Base from '../layouts/Base.astro';
 import EnigmeSemaine from '../components/EnigmeSemaine.astro';
-import ListeChapitres from '../components/ListeChapitres.astro';
 import LiensAventure from '../components/LiensAventure.astro';
+import ListeChapitres from '../components/ListeChapitres.astro';
+import MenuCase from '../components/MenuCase.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
-import ScenePersonnage from '../components/ScenePersonnage.astro';
-import BarreXp from '../components/BarreXp.astro';
-import Logo from '../components/Logo.astro';
-import DatesImportantes from '../components/DatesImportantes.astro';
-import { NIVEAUX, THEMES } from '../data/niveaux';
-import { chapitres, parNiveau, parTheme } from '../lib/chapitres';
+import { ANIMATIONS } from '../data/animations';
+import { JEUX } from '../data/jeux';
+import { NIVEAUX } from '../data/niveaux';
+import { chapitres, parNiveau } from '../lib/chapitres';
 import { u } from '../lib/url';
+import { MODELES } from '../entrainement/modeles';
+import { ORDRE_ESPECES } from '../rpg/personnage.js';
 
 const tous = await chapitres();
-// Premier onglet ouvert : le premier niveau qui a du contenu
-const premier = Math.max(0, NIVEAUX.findIndex((n) => parNiveau(tous, n.id).length > 0));
+const classes = NIVEAUX.filter((n) => parNiveau(tous, n.id).length);
+const exercices = tous.filter((c) => c.data.publie && MODELES.some((m) => m.chapitre === c.id)); // chapitres de la page S'entraîner
+const classesExercices = NIVEAUX.filter((n) => exercices.some((c) => c.data.niveau === n.id));
+const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [c.id, c.data.titre])); // pour dire où gagner une pièce
+const FIGURES = ['M12 3L22 20H2Z', 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', 'M4 4H20V20H4Z', 'M3 20V4L21 20ZM3 15H8V20', 'M12 2L21 7V17L12 22L3 17V7Z'];
+const SIGNES = ['π', '√', '∞', 'Σ', '≠', '+', '×', '÷', '=', '∆', '%', '½', 'x²', '≤', 'β', ...FIGURES];
+// Place, taille, vitesse et départ de chaque symbole : réguliers en coulisses, dispersés à l'œil
+const symboles = Array.from({ length: 30 }, (_, i) => {
+  const duree = 26 + ((i * 7) % 22);
+  return { signe: SIGNES[i % SIGNES.length], style: `left:${(i * 37 + 5) % 100}%;--t:${24 + ((i * 13) % 38)}px;--d:${duree}s;--r:-${((i * 11) % duree) + (i % 3) / 2}s;--b:${(i * 61) % 95}vh` };
+});
 ---
-<Base titre="MikaTiques">
-  <div class="hero">
-    <div>
-      <h1>Ouvre ton cahier de maths.</h1>
-      <p class="lead">Des cours clairs, des méthodes pas à pas, des exercices corrigés et des jeux, de la 6e à la Terminale. Gratuit, sans inscription.</p>
-    </div>
-    <EnigmeSemaine />
+<Base titre="MikaTiques" large>
+  <div class="fond-maths no-print" aria-hidden="true">
+    {symboles.map(({ signe, style }) => <i style={style}><span>{signe.startsWith('M') ? <svg viewBox="0 0 24 24"><path d={signe} /></svg> : signe}</span></i>)}
   </div>
+  <button class="tool pause-fond no-print" type="button" aria-pressed="false" title="Arrêter le fond animé"><span aria-hidden="true">⏸</span><span class="sr-only">Arrêter le fond animé</span></button>
 
-  <section class="carte aventure" aria-labelledby="aventure-titre">
-    <img src={u('/troupe.svg')} alt="Un golem, un robot, une aventurière, un zombie et un nain" width="1810" height="975" loading="lazy" data-sans-personnage />
-    <img data-avatar alt="Ton personnage" width="128" height="128" hidden />
-    <div data-sans-personnage>
-      <h2 id="aventure-titre">Crée ton personnage</h2>
-      <p>Choisis ton espèce, son visage et ses couleurs : ton personnage t'accompagne ensuite sur tout le site. Sans inscription.</p>
-      <BarreXp siGagnee />
-      <a class="btn" href={u('/personnage/')}>Commencer l'aventure</a>
+  <h1><span data-sans-personnage>Bienvenue ! Les maths, c'est par ici.</span><span data-avec-personnage hidden>Content de te revoir ! Tu fais quoi aujourd'hui ?</span></h1>
+
+  <div class="constellation">
+    <svg class="liens no-print" aria-hidden="true"></svg>
+    <EnigmeSemaine />
+
+    <div class="centre">
+      <a class="rond" href={u('/personnage/')} data-ouvre="perso">
+        <span class="sr-only">Mon personnage</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <defs><linearGradient id="degrade-xp"><stop offset="0" stop-color="var(--entrainer)" /><stop offset=".5" stop-color="var(--cours)" /><stop offset="1" stop-color="var(--enigme)" /></linearGradient></defs>
+          <circle class="piste" cx="50" cy="50" r="46.5" /><circle class="plein" cx="50" cy="50" r="46.5" pathLength="100" data-xp-anneau />
+        </svg>
+        <span class="photo">
+          <span class="buste" data-scene="buste" data-avec-personnage hidden></span>
+          <span class="defile" data-sans-personnage>{ORDRE_ESPECES.map((e: string) => <img src={u(`/bustes/${e}.svg`)} alt="" width="320" height="320" loading="lazy" />)}</span>
+        </span>
+        <span class="modifier"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3A9 9 0 1 0 12 21C14 21 14 19.5 13.5 18.5C13 17 14 16 15.5 16H18C20 16 21 14.5 21 12C21 7 17 3 12 3ZM7.5 11V11.1M10 7.5V7.6M14.5 7.5V7.6M17 11V11.1" /></svg></span>
+      </a>
+      <a class="etiquette creer" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span data-avec-xp hidden>Niveau <span data-xp-niveau>1</span></span></a>
+      <div class="etiquette" data-avec-personnage hidden><b>Niveau <span data-xp-niveau>1</span></b><span data-titre-porte hidden></span><span data-xp-texte></span></div>
+      <a class="etiquette creer" href={u('/personnage/')} data-ancienne-espece hidden>De nouvelles espèces sont arrivées ! <b>Choisis la tienne</b></a>
     </div>
-    <div data-avec-personnage hidden>
-      <h2>Content de te revoir !</h2>
-      <p class="titre-porte" data-titre-porte hidden></p>
-      <p>Ton personnage est prêt. Tu peux changer son apparence quand tu veux.</p>
-      <BarreXp />
-      <a class="btn" href={u('/personnage/')}>Mon personnage</a>
+
+    <article class="case rubrique cours">
+      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5V18C7 18 10 18.5 12 20C14 18.5 17 18 21 18V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20" /></svg></span>
+      <h2><a href={u('/niveaux/')} data-ouvre="cours">Cours</a></h2>
+      <p>Choisis ta classe</p>
+      <div class="choix">{classes.map((n) => <a href={u(`/niveaux/${n.id}/`)} data-ouvre="cours" data-pour={n.id}>{n.court}</a>)}</div>
+    </article>
+    <article class="case rubrique entrainer">
+      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" /></svg></span>
+      <h2><a href={u('/entrainement/')} data-ouvre="entrainer">S'entraîner</a></h2>
+      <p>Des exercices à volonté</p>
+    </article>
+    <article class="case rubrique jeux">
+      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7H16.5C19.5 7 21 10 21.5 14C22 18 18.5 19 16.5 15.5H7.5C5.5 19 2 18 2.5 14C3 10 4.5 7 7.5 7ZM8 9.5V13.5M6 11.5H10M15.5 10.5V10.6M17.5 12.5V12.6" /></svg></span>
+      <h2><a href={u('/jeux/')} data-ouvre="jeux">Jeux</a></h2>
+      <p>Jouer et manipuler</p>
+    </article>
+    <article class="case rubrique quetes-accueil" data-quetes-resume>
+      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11V9C3.5 6.5 5 5 7.5 5H16.5C19 5 20.5 6.5 20.5 9V11ZM3.5 11V19H20.5V11M10 11V14.5H14V11" /></svg></span>
+      <h2><a href={u('/quetes/')} data-ouvre="quetes">Quêtes et coffres</a></h2>
+      <p>3 petites quêtes chaque jour</p>
+      <div class="jauge" aria-hidden="true"><span></span></div>
+      <a class="a-ouvrir-ici" href={u('/coffres/')} data-ouvre="quetes" data-coffres hidden>Coffres à ouvrir : <span data-coffres-nb>0</span></a>
+    </article>
+
+    <MenuCase id="cours" titre="Cours">
+      <fieldset class="options"><legend>Ta classe</legend>
+        {classes.map((n) => <label><input type="radio" name="classe-cours" value={n.id} data-choix-classe /> {n.court}</label>)}
+      </fieldset>
+      {classes.map((n) => <div data-classe={n.id} hidden><h3>Les chapitres</h3><ListeChapitres liste={parNiveau(tous, n.id)} /></div>)}
+      <p class="vers-page"><a href={u('/niveaux/')}>Voir toutes les classes</a></p>
+    </MenuCase>
+
+    <MenuCase id="entrainer" titre="S'entraîner">
+      <form action={u('/entrainement/')}>
+        <fieldset class="options"><legend>Ta classe</legend>
+          {classesExercices.map((n) => <label><input type="radio" name="niveau" value={n.id} data-choix-classe required /> {n.court}</label>)}
+        </fieldset>
+        <div data-apres-classe hidden>
+          <fieldset class="options"><legend>Le chapitre</legend>
+            <label><input type="radio" name="chapitre" value="" checked /> Tous</label>
+            {exercices.map((c) => <label data-classe={c.data.niveau} hidden><input type="radio" name="chapitre" value={c.id} /> {c.data.titre}</label>)}
+          </fieldset>
+          <fieldset class="options"><legend>La difficulté</legend>
+            {['Facile', 'Moyen', 'Difficile'].map((nom, i) => <label><input type="radio" name="difficulte" value={i + 1} checked={i === 0} /> {nom} <span class="stars" aria-hidden="true">{'★'.repeat(i + 1)}</span></label>)}
+          </fieldset>
+          <button class="btn">C'est parti !</button>
+        </div>
+      </form>
+    </MenuCase>
+
+    <MenuCase id="jeux" titre="Jeux">
+      <h3>Jouer</h3>
+      <ul class="entrees">{JEUX.filter((j) => j.disponible).map((j) => <li><a href={u(`/jeux/${j.id}/`)}><b>{j.titre}</b><span>{j.texte}</span><span data-record={j.id} hidden></span></a></li>)}</ul>
+      <h3>Manipuler</h3>
+      <ul class="entrees">{ANIMATIONS.map((a) => <li><a href={u(`/animations/${a.id}/`)}><b>{a.titre}</b><span>{a.niveau} · {a.chapitre.titre}</span></a></li>)}</ul>
+    </MenuCase>
+
+    <MenuCase id="quetes" titre="Quêtes et coffres">
+      <PanneauAventure nom="menu" />
       <LiensAventure />
-    </div>
-  </section>
+    </MenuCase>
 
-  <div class="panneau-accueil"><PanneauAventure nom="accueil" /><ScenePersonnage /></div>
-
-  <section class="binder" id="niveaux" aria-labelledby="niv-titre">
-    <h2 id="niv-titre">Choisis ton niveau</h2>
-    <div class="tabs" role="tablist" aria-label="Niveaux">
-      {NIVEAUX.map((n, i) => {
-        const nb = parNiveau(tous, n.id).length;
-        return (
-          <button class={`tab ${nb ? '' : 'bientot'}`} role="tab" id={`tab-${n.id}`} aria-controls={`panneau-${n.id}`}
-            aria-selected={i === premier ? 'true' : 'false'} tabindex={i === premier ? 0 : -1} style={`--c:${n.couleur}`} data-couleur={n.couleur}>
-            {n.court}<small>{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</small>
-          </button>
-        );
-      })}
-    </div>
-    {NIVEAUX.map((n, i) => (
-      <div class="sheet" role="tabpanel" id={`panneau-${n.id}`} aria-labelledby={`tab-${n.id}`} hidden={i !== premier} style={`--sel:${n.couleur}`}>
-        {parNiveau(tous, n.id).length ? (
-          <ListeChapitres liste={parNiveau(tous, n.id)} />
-        ) : (
-          <>
-            <p class="hand" style="font-size:1.4rem;margin:.2rem 0">Les chapitres de {n.court} arrivent bientôt.</p>
-            <p style="margin-bottom:0">En attendant, révise les niveaux précédents ou <a href={u('/jeux/calcul-mental/')}>joue au calcul mental</a>.</p>
-          </>
-        )}
+    <MenuCase id="perso" titre="Mon personnage">
+      <script is:inline type="application/json" data-inv-chapitres set:html={JSON.stringify(titres)} />
+      <div class="inventaire" data-inv-corps>
+        <div class="heros">
+          <div class="heros-image" data-inv-perso></div>
+          <p class="titre-porte" data-titre-porte hidden></p>
+          <p><b class="hand">Niveau <span data-xp-niveau>1</span></b> <span data-xp-texte></span></p>
+          <a class="btn" href={u('/personnage/')} data-modifier>Modifier mon personnage</a>
+        </div>
+        <div class="sac">
+          <h3>Mon inventaire</h3>
+          <p data-inv-message role="status"></p>
+          <div class="tri" data-inv-tri role="group" aria-label="Trier les objets"></div>
+          <div class="objets" data-inv-sac></div>
+        </div>
       </div>
-    ))}
-  </section>
-
-  <section aria-labelledby="th-titre">
-    <h2 id="th-titre">Par thème</h2>
-    <ul class="toc toc-large">
-      {THEMES.map((t) => {
-        const nb = parTheme(tous, t.id).length;
-        return <li><a href={u(`/themes/${t.id}/`)}>{t.nom}</a><span class="nb">{nb ? `${nb} chapitre${nb > 1 ? 's' : ''}` : 'bientôt'}</span></li>;
-      })}
-    </ul>
-  </section>
-
-  <section class="carte-jeu" aria-labelledby="jeu-titre">
-    <Logo taille={110} />
-    <div>
-      <h2 id="jeu-titre">Calcul mental chrono</h2>
-      <p>Une minute, un maximum de calculs. Choisis ton niveau et bats ton record : il reste enregistré sur ton appareil.</p>
-      <a class="btn" href={u('/jeux/calcul-mental/')}>Jouer</a>
-      <a href={u('/jeux/')} style="margin-left:1rem">Voir tous les jeux</a>
-    </div>
-  </section>
-
-  <section class="dates-accueil" aria-labelledby="dates-titre">
-    <h2 id="dates-titre">Dates importantes</h2>
-    <DatesImportantes limite={6} />
-    <p><a href={u('/calendrier/')}>Voir tout le calendrier de l'année</a></p>
-  </section>
+    </MenuCase>
+  </div>
 </Base>
 
 <script>
   import '../scripts/etats';
-  // Onglets des niveaux (intercalaires), utilisables au clavier avec les flèches
-  const onglets = [...document.querySelectorAll<HTMLButtonElement>('.tabs [role=tab]')];
-  function choisir(i: number, focus = false) {
-    onglets.forEach((o, j) => {
-      o.setAttribute('aria-selected', String(i === j));
-      o.tabIndex = i === j ? 0 : -1;
-      document.getElementById(o.getAttribute('aria-controls')!)!.hidden = i !== j;
-    });
-    if (focus) onglets[i].focus();
+  import { aUnPersonnage } from '../scripts/avatar';
+  import { lire } from '../scripts/progression';
+
+  // Traits entre le personnage et les cases
+  const zone = document.querySelector<HTMLElement>('.constellation')!, liens = zone.querySelector('.liens')!;
+  const relier = () => {
+    const cadre = zone.getBoundingClientRect();
+    const milieu = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2 - cadre.x, b.y + b.height / 2 - cadre.y]; };
+    const [x, y] = milieu(zone.querySelector('.rond')!);
+    liens.innerHTML = [...zone.querySelectorAll('.case:not(.menu-case)')].map((e) => { const [a, b] = milieu(e); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`; }).join('');
+  };
+  const taille = new ResizeObserver(relier);
+  [zone, ...zone.querySelectorAll('.case:not(.menu-case)')].forEach((e) => taille.observe(e));
+
+  // Petits menus : la case cliquée s'agrandit. Sans JavaScript, ou avec Ctrl + clic, le lien mène à la page.
+  const calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const declencheurs = [...zone.querySelectorAll<HTMLAnchorElement>('[data-ouvre]')];
+  let ouvert: { menu: HTMLElement; lien: HTMLElement } | null = null;
+  /** Fait passer le menu de la taille de la case à la sienne, ou l'inverse. */
+  const grandir = (menu: HTMLElement, depart: DOMRect, sens: PlaybackDirection) => {
+    const m = menu.getBoundingClientRect(), bord = (...b: number[]) => `inset(${b.map((x) => `${Math.max(0, x)}px`).join(' ')} round 28px)`;
+    return menu.animate([
+      { clipPath: bord(depart.top - m.top, m.right - depart.right, m.bottom - depart.bottom, depart.left - m.left), opacity: .3 },
+      { clipPath: bord(0, 0, 0, 0), opacity: 1 },
+    ], { duration: calme.matches ? 0 : 260, easing: 'ease-out', direction: sens });
+  };
+  function fermer(rendreFocus = true) {
+    if (!ouvert) return;
+    const { menu, lien } = ouvert;
+    ouvert = null;
+    zone.classList.remove('menu-ouvert');
+    if (location.hash === '#personnage') history.replaceState(null, '', location.pathname);
+    declencheurs.forEach((d) => d.setAttribute('aria-expanded', 'false'));
+    const fini = () => { if (ouvert?.menu !== menu) menu.hidden = true; };
+    const place = lien.closest('.case, .rond')!.getBoundingClientRect();
+    if (place.width && getComputedStyle(menu).position === 'absolute') grandir(menu, place, 'reverse').onfinish = fini; else fini(); // sur téléphone, le menu prend la place des cases
+    if (rendreFocus) lien.focus({ preventScroll: true });
   }
-  onglets.forEach((o, i) => {
-    o.addEventListener('click', () => choisir(i));
-    o.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') choisir((i + 1) % onglets.length, true);
-      if (e.key === 'ArrowLeft') choisir((i - 1 + onglets.length) % onglets.length, true);
+  function choisirClasse(menu: HTMLElement, classe: string) {
+    menu.querySelectorAll<HTMLInputElement>('[data-choix-classe]').forEach((c) => { c.checked = c.value === classe; });
+    menu.querySelectorAll<HTMLElement>('[data-classe]').forEach((e) => { e.hidden = e.dataset.classe !== classe; });
+    menu.querySelectorAll<HTMLElement>('[data-apres-classe]').forEach((e) => { e.hidden = false; });
+    const tousChapitres = menu.querySelector<HTMLInputElement>('[name=chapitre][value=""]');
+    if (tousChapitres) tousChapitres.checked = true;
+    try { localStorage.setItem('mk-classe', classe); } catch { /* rien */ }
+  }
+  function ouvrir(lien: HTMLAnchorElement) {
+    const menu = document.getElementById(`menu-${lien.dataset.ouvre}`)!, depart = lien.closest('.case, .rond')!.getBoundingClientRect();
+    fermer(false);
+    if (lien.dataset.ouvre === 'perso') import('../rpg/interface/inventaire.js').then((m) => m.ouvrirInventaire(menu)); // les dessins ne sont chargés qu'ici
+    let classe = lien.dataset.pour;
+    if (!classe) try { classe = localStorage.getItem('mk-classe') ?? undefined; } catch { /* rien */ }
+    if (classe && menu.querySelector(`[data-choix-classe][value="${CSS.escape(classe)}"]`)) choisirClasse(menu, classe); // la dernière classe choisie
+    menu.querySelectorAll<HTMLElement>('[data-record]').forEach((x) => {
+      const record = Math.max(0, ...Object.entries(lire().records).filter(([jeu]) => jeu.startsWith(x.dataset.record!)).map(([, r]) => r));
+      x.hidden = !record;
+      x.textContent = `Ton record : ${record} point${record > 1 ? 's' : ''}`;
     });
+    menu.hidden = false;
+    menu.scrollTop = 0;
+    zone.classList.add('menu-ouvert');
+    ouvert = { menu, lien };
+    declencheurs.forEach((d) => d.setAttribute('aria-expanded', String(d.dataset.ouvre === lien.dataset.ouvre)));
+    grandir(menu, depart, 'normal');
+    menu.querySelector('h2')!.focus({ preventScroll: true });
+    menu.scrollIntoView({ block: 'nearest' });
+  }
+  declencheurs.forEach((d) => {
+    d.setAttribute('role', 'button');
+    d.setAttribute('aria-expanded', 'false');
+    d.addEventListener('click', (e) => { if (d.dataset.ouvre === 'perso' && !aUnPersonnage()) return; if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); ouvrir(d); });
+    d.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); d.click(); } });
+  });
+  zone.querySelectorAll<HTMLElement>('.menu-case').forEach((menu) => {
+    menu.querySelector('.fermer')!.addEventListener('click', () => fermer());
+    menu.querySelectorAll<HTMLInputElement>('[data-choix-classe]').forEach((c) => c.addEventListener('change', () => choisirClasse(menu, c.value)));
+  });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape') fermer(); });
+  document.addEventListener('click', (e) => { if (ouvert && !e.composedPath().some((x) => x instanceof Element && x.matches('.menu-case, [data-ouvre]'))) fermer(false); }); // composedPath : le bouton cliqué a pu être redessiné entre-temps
+  const parAdresse = () => { if (location.hash === '#personnage' && aUnPersonnage()) ouvrir(zone.querySelector<HTMLAnchorElement>('.rond')!); }; // lien « Mon personnage » du menu
+  addEventListener('hashchange', parAdresse);
+  parAdresse();
+  addEventListener('pageshow', (e) => { if (e.persisted) fermer(false); }); // retour en arrière : l'accueil est refermé
+
+  // Bouton qui arrête le fond animé (choix mémorisé)
+  const bouton = document.querySelector<HTMLButtonElement>('.pause-fond')!;
+  const regler = (arret: boolean) => { document.body.classList.toggle('fond-arrete', arret); bouton.setAttribute('aria-pressed', String(arret)); };
+  try { regler(localStorage.getItem('mk-fond') === 'arret'); } catch { /* rien */ }
+  bouton.addEventListener('click', () => {
+    const arret = !document.body.classList.contains('fond-arrete');
+    regler(arret);
+    try { localStorage.setItem('mk-fond', arret ? 'arret' : 'anime'); } catch { /* rien */ }
   });
 </script>

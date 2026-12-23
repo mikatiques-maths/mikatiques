@@ -3,7 +3,7 @@
 import { u } from '../lib/url';
 
 const chemin = Astro.url.pathname, debut = (...pages: string[]) => pages.some((p) => chemin.startsWith(u(p)));
-const scene = chemin === u('/') ? 'tele'
+const scene = debut('/calendrier/') ? 'tele'
   : debut('/entrainement/') ? 'sport'
   : debut('/jeux/') ? 'jeux'
   : debut('/enigme/', '/recherche/') ? 'enigme'

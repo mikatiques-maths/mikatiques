@@ -16,13 +16,17 @@ async function image(personnage: unknown): Promise<string | null> {
   return nouvelle;
 }
 
+const ANCIENNES = ['lapin', 'chat', 'renard', 'dragon'];
+/** L'élève a-t-il un personnage d'une espèce toujours sur le site ? */
+export const aUnPersonnage = () => { const espece = (lire().personnage as { espece?: string } | undefined)?.espece; return !!espece && !ANCIENNES.includes(espece); };
+
 /** Met à jour les avatars ; data-sans et data-avec montrent un bloc selon qu'un personnage existe ou non. */
 export async function afficherAvatar() {
   const { personnage } = lire();
   // toggleAttribute et non « hidden = » : la silhouette est un dessin SVG, qui n'a pas cette propriété
   document.querySelectorAll('[data-sans-personnage]').forEach((e) => e.toggleAttribute('hidden', !!personnage));
   document.querySelectorAll('[data-avec-personnage]').forEach((e) => e.toggleAttribute('hidden', !personnage));
-  document.querySelectorAll('[data-ancienne-espece]').forEach((e) => e.toggleAttribute('hidden', !['lapin', 'chat', 'renard', 'dragon'].includes((personnage as { espece?: string })?.espece ?? '')));
+  document.querySelectorAll('[data-ancienne-espece]').forEach((e) => e.toggleAttribute('hidden', !ANCIENNES.includes((personnage as { espece?: string })?.espece ?? '')));
   const src = personnage ? await image(personnage) : null;
   document.querySelectorAll<HTMLImageElement>('img[data-avatar]').forEach((i) => { i.hidden = !src; if (src) i.src = src; });
   if (!personnage) try { localStorage.removeItem(CLE); } catch { /* rien */ }
@@ -30,3 +34,8 @@ export async function afficherAvatar() {
 afficherAvatar();
 addEventListener('progression', afficherAvatar);
 addEventListener('storage', afficherAvatar); // changement fait dans un autre onglet
+// Une fois le personnage créé, les liens vers lui ouvrent son inventaire, sur l'accueil. Seuls les liens « data-modifier » mènent à la création.
+document.addEventListener('click', (e) => {
+  const lien = (e.target as Element).closest<HTMLAnchorElement>('a[href*="/personnage/"]:not([data-modifier])');
+  if (lien && aUnPersonnage()) lien.href = document.querySelector<HTMLAnchorElement>('.brand')!.href + '#personnage';
+}, true);

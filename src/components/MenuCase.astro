@@ -1,0 +1,9 @@
+---
+// Petit menu d'une rubrique de l'accueil : la case s'agrandit pour le montrer (ouverture : pages/index.astro ; styles : styles/accueil.css).
+interface Props { id: string; titre: string } // id : la classe CSS de la case
+const { id, titre } = Astro.props;
+---
+<section class={`case menu-case menu-${id}`} id={`menu-${id}`} data-menu={id} role="dialog" aria-labelledby={`titre-menu-${id}`} hidden>
+  <header><h2 id={`titre-menu-${id}`} tabindex="-1">{titre}</h2><button class="fermer" type="button" aria-label="Fermer">✕</button></header>
+  <slot />
+</section>

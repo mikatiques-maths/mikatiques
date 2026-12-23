@@ -233,33 +233,18 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .fiche { background: var(--box); border: 2px solid var(--line-strong); border-radius: 12px; padding: 1rem 1.4rem; }
 .print-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin: .8rem 0; }
 
-/* ---------- Accueil ---------- */
-.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .95fr); gap: 2.5rem; align-items: start; margin-top: .5rem; }
-.hero .lead { font-size: 1.2rem; max-width: 34em; }
-.binder { margin-top: 3rem; }
-.tabs { display: flex; gap: .35rem; align-items: flex-end; overflow-x: auto; overflow-y: hidden; padding: 0 .2rem; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab { --c: #ccc; border: 0; cursor: pointer; background: var(--c); color: #36312B; padding: .55rem 1.1rem .4rem; min-width: 78px;
-  border-radius: 14px 14px 0 0; font-family: var(--font-hand); font-weight: 700; font-size: 1.5rem; line-height: 1.1; text-align: left;
-  transform: translateY(8px); transition: transform .15s; text-shadow: none; text-decoration: none; display: block; }
-.tab small { display: block; font-family: var(--font-text); font-size: .75rem; font-weight: 400; }
-.tab[aria-selected='true'] { transform: translateY(0); padding-bottom: .8rem; }
-.tab.bientot { opacity: .6; }
-.sheet { background: var(--box); border: 3px solid var(--sel, #ccc); border-radius: 0 14px 14px 14px; padding: 1.3rem 1.6rem; position: relative; z-index: 1; }
+/* ---------- Listes de chapitres et de thèmes ---------- */
 .chap-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .3rem 1.6rem; }
 .chap-list li > * { display: flex; justify-content: space-between; gap: 1rem; padding: .45rem 0; border-bottom: 1px dashed var(--line-strong); text-decoration: none; color: var(--text); }
 .chap-list a:hover b { text-decoration: underline; color: var(--ink); }
 .chap-list .etat { color: var(--muted); font-size: .85rem; white-space: nowrap; }
 .chap-list .etat.vu { color: var(--ok); }
 .chap-list .a-venir { color: var(--muted); }
-.toc-large { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); column-gap: 3rem; }
 .toc { list-style: none; padding: 0; margin: 0; }
 .toc li { display: flex; align-items: baseline; gap: .4rem; padding: .3rem 0; }
 .toc li::after { content: ''; order: 2; flex: 1; border-bottom: 2px dotted var(--line-strong); }
 .toc a, .toc .nom { order: 1; font-weight: 700; }
 .toc span.nb { order: 3; color: var(--muted); font-size: .95rem; }
-.carte-jeu { display: flex; gap: 1.4rem; align-items: center; margin-top: 2rem; padding: 1.4rem; border: 3px dashed var(--ink); border-radius: 18px; background: var(--box); }
-.carte-jeu h2, .carte-jeu h3 { margin: 0 0 .3rem; }
 .grille-cartes { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
 .carte { background: var(--box); border: 2px solid var(--line-strong); border-radius: 14px; padding: 1.1rem 1.2rem; }
 .carte h3 { margin-top: 0; }
@@ -288,7 +273,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 /* ---------- Téléphone ---------- */
 @media (max-width: 860px) {
   :root { --mx: 18px; }
-  .hero, .chapitre { grid-template-columns: minmax(0, 1fr); }
+  .chapitre { grid-template-columns: minmax(0, 1fr); }
   .enigme .btn { padding-inline: .8rem; }
   .postit { margin-inline: 0; }
   .side-toc, .marge-toc { order: -1; }
@@ -299,13 +284,11 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
   .head-tools { margin-left: 0; width: 100%; }
   .head-tools form { flex: 1 1 9rem; } /* passe à la ligne plutôt que de devenir minuscule */
   .head-tools form, .search { min-width: 0; } .search { flex: 1; width: auto; }
-  .carte-jeu { flex-direction: column; text-align: center; }
   .page::before { opacity: .5; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
 
 /* ---------- Calendrier (dates importantes) ---------- */
-.dates-accueil { margin-top: 2.5rem; }
 .agenda { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .8rem; }
 .agenda li { display: grid; grid-template-columns: 6.2rem 1fr; gap: .8rem; align-items: start; background: var(--box); border: 2px solid var(--line-strong); border-left: 6px solid var(--c, var(--ink)); border-radius: 12px; padding: .7rem .9rem; }
 .agenda li[hidden] { display: none; }
@@ -317,7 +300,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .agenda-note { font-size: .88rem; margin-top: .25rem; }
 .agenda-estime { display: inline-block; margin-left: .4rem; padding: 0 .5rem; border: 1.5px dashed var(--margin); border-radius: 999px; font-size: .78rem; color: var(--margin); white-space: nowrap; }
 
-/* Colonne de droite (grands écrans) : quêtes et coffres. Sur les autres écrans, ils sont dans l'accueil. */
+/* Colonne de droite (grands écrans) : quêtes et coffres. Sur les autres écrans, ils ont leur page. */
 .colonne-aventure { display: none; }
 @media (min-width: 1500px) {
   .colonne-aventure { display: flex; flex-direction: column; position: fixed; top: 5.5rem; bottom: 1rem; right: 1.5rem; left: calc(1180px + 1rem); max-width: 420px; margin-left: auto; overflow-y: auto; scrollbar-width: thin; }
@@ -519,8 +502,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 [data-dys='on'] .quetes li > b { grid-column: 2; }
 
 /* ---------- Panneau quêtes et coffres ---------- */
-.panneau-accueil { display: grid; gap: 1.2rem; margin-top: 1.2rem; }
-.panneau-accueil .panneau-quetes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.8rem; }
 .panneau-coffre { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .9rem; align-items: center; }
 .panneau-coffre svg { display: block; width: 100%; }
 .panneau-coffre.a-ouvrir { border-color: var(--margin); }
@@ -547,8 +528,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .scene-personnage svg { display: block; width: 100%; height: 100%; }
 .scene-personnage p { margin: .2rem 0; text-align: center; }
 .colonne-aventure .scene-personnage { flex: 0 1 auto; min-height: 15rem; } /* se réduit un peu si l'écran est bas */
-@media (max-width: 860px) { .panneau-accueil .panneau-quetes { grid-template-columns: minmax(0, 1fr); } }
-@media (min-width: 1500px) { .panneau-accueil { display: none; } }
 
 /* ---------- Page « S'entraîner » ---------- */
 .filtres { display: grid; gap: 1rem; }

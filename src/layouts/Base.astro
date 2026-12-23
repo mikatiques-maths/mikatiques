@@ -33,7 +33,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     })();
   </script>
 </head>
-<body>
+<body class={chemin === u('/') ? 'page-accueil' : undefined}>
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-head">
     <a class="brand" href={u('/')} aria-label="MikaTiques, accueil">

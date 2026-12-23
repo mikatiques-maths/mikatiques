@@ -19,7 +19,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
 
   <section class="carte aventure etroit" aria-label="Mon personnage">
     <img data-avatar alt="Ton personnage" width="128" height="128" hidden />
-    <div data-avec-personnage hidden><h2>Mon personnage</h2><p class="titre-porte" data-titre-porte hidden></p><a class="btn" href={u('/personnage/')}>Changer son apparence</a></div>
+    <div data-avec-personnage hidden><h2>Mon personnage</h2><p class="titre-porte" data-titre-porte hidden></p><a class="btn" href={u('/personnage/')} data-modifier>Modifier mon personnage</a></div>
     <div data-sans-personnage><h2>Mon personnage</h2><p>Tu n'as pas encore de personnage.</p><a class="btn" href={u('/personnage/')}>Commencer l'aventure</a></div>
   </section>
 

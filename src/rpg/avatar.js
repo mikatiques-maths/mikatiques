@@ -10,9 +10,9 @@ function dessiner(personnage, prefixe, options) {
   Object.assign(perso, enCours);
   return dessin;
 }
-/** Affiche le personnage dans une scène (voir dessin/scenes.js). */
+/** Affiche le personnage dans une scène (voir dessin/scenes.js), ou seulement son buste. */
 export function afficherScene(bloc, personnage, scene) {
-  const { svg, style } = dessiner(personnage, 'sc-', { scene });
+  const { svg, style } = dessiner(personnage, 'sc-', scene === 'buste' ? { portrait: 'buste' } : { scene });
   bloc.style.cssText = style;
   bloc.innerHTML = svg;
   rangerObjets(bloc);

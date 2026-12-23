@@ -15,6 +15,11 @@ function afficher() {
         <b>${fait ? 'Réussie' : `${n} / ${q.but}`}</b></li>`;
     }).join('');
   });
+  const duJour = quetesDuJour(jour), reussies = duJour.filter((q) => (c.jour.payees as string[]).includes(q.id)).length;
+  document.querySelectorAll('[data-quetes-resume]').forEach((bloc) => {
+    bloc.querySelector('p')!.textContent = reussies === duJour.length ? "Quêtes du jour réussies !" : `${reussies} quête${reussies > 1 ? 's' : ''} sur ${duJour.length} aujourd'hui`;
+    bloc.querySelector<HTMLElement>('.jauge span')!.style.width = `${(100 * reussies) / duJour.length}%`;
+  });
   document.querySelectorAll('[data-coffre-etat]').forEach((bloc) => {
     bloc.classList.toggle('a-ouvrir', fermes > 0);
     bloc.querySelector('[data-coffre-texte]')!.textContent = fermes ? `${fermes} coffre${fermes > 1 ? 's' : ''} à ouvrir !`

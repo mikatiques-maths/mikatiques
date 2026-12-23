@@ -138,7 +138,9 @@ export function optionsDe(onglet) {
 const PORTRAIT = ['cheveuxDos', 'cou', 'tunique', 'cheveuxDevant', 'oreilles', 'tete', 'cheveux'];
 const GROS = ['cheveuxDos', 'cou', 'oreilles', 'tete', 'cheveux'];
 const SANS_PORTRAIT = ['capeDos', 'baton', 'bouclier', 'mainG'];
-/** Dessine un personnage. equipement : objets portés { emplacement: objet }, ou true pour montrer la tenue d'exemple ; portrait : true (tête), 'gros' (traits du visage) ou 'corps' pour une vignette ; scene : une clé de SCENES (position et décor). */
+/** Cadre du buste, avec tout l'équipement (accueil : le cercle coupe le reste). */
+const BUSTE = { humain: '55 -45 490 490', robot: '55 -30 490 490', nain: '55 80 490 490', golem: '40 0 520 520', zombie: '55 -30 490 490' };
+/** Dessine un personnage. equipement : objets portés { emplacement: objet }, ou true pour montrer la tenue d'exemple ; portrait : true (tête), 'gros' (traits du visage) 'corps' ou 'buste' pour une vignette ; scene : une clé de SCENES (position et décor). */
 export function dessinerPerso({ espece, sexe, visage, traits, coiffure, choix }, prefixe, { equipement = {}, portrait = false, scene = null } = {}) {
   const c = CREATURES[espece], coupe = c ? 'garcon' : sexe;
   const options = c ? { carrure: c.carrure, taille: c.taille, echelle: c.tete, inclinaison: c.inclinaison } : {};
@@ -154,10 +156,10 @@ export function dessinerPerso({ espece, sexe, visage, traits, coiffure, choix },
       .replace(/viewBox="[^"]*"/, `viewBox="${CADRE_SCENE}"`).replace(/<ellipse cx="312"[^>]*>/, '');
   }
   const enPied = ORDRE_COUCHES.filter(portee);
-  const couches = !portrait || portrait === 'corps' ? enPied : c ? enPied.filter((x) => !SANS_PORTRAIT.includes(x)) : portrait === 'gros' ? GROS : PORTRAIT;
+  const couches = !portrait || portrait === 'corps' || portrait === 'buste' ? enPied : c ? enPied.filter((x) => !SANS_PORTRAIT.includes(x)) : portrait === 'gros' ? GROS : PORTRAIT;
   const svg = dessinerHeros(c?.nom ?? 'Ton personnage', prefixe, { ...options, couches, haut: -75 });
   if (!portrait) return svg;
-  const cadre = portrait === 'corps' ? '-190 -80 980 980' : c?.portrait ?? (portrait === 'gros' ? '196 158 208 172' : '110 -26 380 400');
+  const cadre = portrait === 'buste' ? BUSTE[espece] : portrait === 'corps' ? '-190 -80 980 980' : c?.portrait ?? (portrait === 'gros' ? '196 158 208 172' : '110 -26 380 400');
   return svg.replace(/viewBox="[^"]*"/, `viewBox="${cadre}"`).replace(/<ellipse cx="312"[^>]*>/, '').replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"');
 }
 /** Dessine un objet seul, pour sa vignette, dans la coupe du personnage. « cadre » : viewBox, si la page ne peut pas la calculer. */

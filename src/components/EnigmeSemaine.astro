@@ -9,8 +9,9 @@ const { complet = false } = Astro.props;
 // On n'envoie jamais les réponses : seulement leurs empreintes.
 const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) => e);
 ---
-<section class={`enigme ${complet ? 'bloc bloc-retenir' : 'postit'}`} aria-labelledby="enigme-titre" data-enigme>
-  <span class="qui" data-date>L'énigme de la semaine</span>
+<section class={complet ? 'enigme bloc bloc-retenir' : 'case enigme-accueil'} aria-labelledby="enigme-titre" data-enigme>
+  {complet ? <span class="qui" data-date>L'énigme de la semaine</span> : <span class="qui">Énigme de la semaine<span data-gain></span></span>}
+  {!complet && <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5C14.7 15.2 14.5 15.7 14.5 16.5H9.5C9.5 15.7 9.3 15.2 8.5 14.5Z" /></svg></span>}
   <h2 id="enigme-titre" data-titre>L'énigme de la semaine</h2>
   <div data-enonce><p>Chargement de l'énigme…</p></div>
   <form class="reponse-ligne" data-form novalidate>
@@ -20,7 +21,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
   </form>
   <p class="feedback" aria-live="polite" data-fb></p>
   <div data-indices></div>
-  {!complet && <p style="margin:.6rem 0 0"><a href={u('/enigme/')}>Voir les énigmes passées et leurs solutions</a></p>}
+  {!complet && <p class="passees"><a href={u('/enigme/')}>Voir les énigmes passées et leurs solutions</a></p>}
   <script type="application/json" data-liste set:html={JSON.stringify(donnees)} />
 </section>
 
@@ -48,7 +49,8 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
       form.hidden = true;
       return;
     }
-    bloc.querySelector('[data-date]')!.textContent = `Semaine du ${dateFr(e.date)}`;
+    const date = bloc.querySelector('[data-date]'), gain = bloc.querySelector('[data-gain]');
+    if (date) date.textContent = `Semaine du ${dateFr(e.date)}`;
     bloc.querySelector('[data-titre]')!.textContent = e.titre;
     bloc.querySelector('[data-enonce]')!.innerHTML = e.enonce;
     const champ = form.querySelector('input')!;
@@ -64,6 +66,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
       const cout = lire().enigmes[e.id] ? 0 : xpAvecAides(BAREME.enigme, montres) - xpAvecAides(BAREME.enigme, montres + 1);
       btnIndice.textContent = (montres === 0 ? 'Voir un indice' : 'Voir un autre indice') + (cout ? ` (−${cout} XP)` : '');
       btnIndice.hidden = montres >= e.indices.length;
+      if (gain) gain.textContent = lire().enigmes[e.id] ? '' : ` · ${xpAvecAides(BAREME.enigme, montres)} XP à gagner`;
     };
     const montrer = () => {
       const d = document.createElement('div');
@@ -78,6 +81,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
     majIndice();
 
     const bravo = () => {
+      bloc.classList.add('validee'); // sur l'accueil, l'énoncé laisse la place au message
       fb.className = 'feedback ok';
       fb.textContent = 'Bravo, tu as trouvé ! La solution détaillée sera publiée lundi prochain avec les énigmes passées.';
     };
@@ -98,6 +102,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
         bravo();
         marquerEnigme(e.id);
         majIndice();
+        if (!form.offsetParent) { fb.tabIndex = -1; fb.focus(); } // le champ vient de disparaître
       } else {
         fb.className = 'feedback bad';
         fb.textContent = montres < e.indices.length ? "Ce n'est pas ça. Réessaie, ou regarde un indice !" : "Ce n'est pas ça. Relis bien l'énoncé et réessaie !";

@@ -2,10 +2,11 @@
 import { CREATURES, choixDuModele, modeleExact } from '../dessin/creatures.js';
 import { VISAGES } from '../dessin/visages.js';
 import { TRAITS, traitsDe, traitsDuModele } from '../dessin/traits.js';
-import { ANCIENNES_ESPECES, BASE, BASE_HUMAIN, ORDRE_ESPECES, actuel, cadrerObjet, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, couleursDuModele, dessinerObjet, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones, zoomDe } from '../personnage.js';
+import { ANCIENNES_ESPECES, BASE, BASE_HUMAIN, ORDRE_ESPECES, actuel, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, couleursDuModele, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones, zoomDe } from '../personnage.js';
+import { afficherSac, basculerObjet, marquerSac } from './sac.js';
 import { auHasard, couleurAuHasard, creerSelecteur } from './selecteur.js';
 import { possedes as objetsPossedes, titrePorte } from '../exploits.js';
-import { EMPLACEMENTS, OBJETS, nettoyerEquipement } from '../objets.js';
+import { EMPLACEMENTS, nettoyerEquipement } from '../objets.js';
 import { enregistrerPersonnage, lire } from '../../scripts/progression';
 
 const $ = (id) => document.getElementById(id);
@@ -76,26 +77,16 @@ function feuille() {
   $('puces').innerHTML = rubrique === 'sac' ? Object.entries({ '': 'Tout', ...EMPLACEMENTS }).map(([k, nom]) => `<button type="button" data-place="${k}" aria-pressed="${k === emplacement}">${nom}</button>`).join('') : r.listes.map((l) => `<button type="button" data-liste="${l}" aria-pressed="${l === liste}">${nomListe(l)}</button>`).join('');
   $('p-couleurs').hidden = !couleurs; $('choix').hidden = couleurs; $('defileur').hidden = sansListe();
   const cadre = liste === 'modele' || CREATURES[perso.espece]?.listes[liste]?.corps ? 'corps' : humain() && TRAITS[liste]?.gros ? 'gros' : true;
-  $('choix').innerHTML = couleurs ? '' : rubrique === 'sac' ? sac() : optionsDe(liste).map(([id, nom]) => `<button type="button" class="vignette" data-option="${id}">${dessinerPerso(essai(id), `o-${id}-`, { portrait: cadre })}<span>${nom}</span></button>`).join('');
-  if (rubrique === 'sac') $('choix').querySelectorAll('svg').forEach((s) => cadrerObjet(s, s.closest('button').dataset.equiper));
+  $('choix').innerHTML = sansListe() ? '' : optionsDe(liste).map(([id, nom]) => `<button type="button" class="vignette" data-option="${id}">${dessinerPerso(essai(id), `o-${id}-`, { portrait: cadre })}<span>${nom}</span></button>`).join('');
+  if (rubrique === 'sac') afficherSac($('choix'), emplacement, possedes, CHAPITRES);
   const zs = zones(equipement);
   if (!zs.some((z) => z.id === zone)) zone = zs[0].id;
   $('zones').innerHTML = couleurs ? zs.map((z) => `<button type="button" class="zone" data-zone="${z.id}"><i></i>${z.nom}</button>`).join('') : '';
   selecteur.ouvrir(zs.find((z) => z.id === zone));
 }
-/** Le sac : les objets gagnés, qu'on met ou qu'on enlève, et ceux qui restent à gagner. */
-function sac() {
-  const aGagner = (o) => (o.niveau ? `Niveau ${o.niveau}` : CHAPITRES[o.chapitre] ?? o.exploit); // vide pour les coffres : leur contenu reste une surprise
-  const liste = Object.entries(OBJETS).filter(([id, o]) => (!emplacement || o.emplacement === emplacement) && (possedes.includes(id) || aGagner(o)));
-  return liste.sort(([a], [b]) => possedes.includes(b) - possedes.includes(a)).map(([id, o]) => {
-    const dessin = dessinerObjet(id, `s-${id}-`);
-    return `<button type="button" class="vignette objet" data-equiper="${id}"${possedes.includes(id) ? '' : ' disabled'}>${dessin}<span>${o.nom}${possedes.includes(id) ? '' : `<b>${aGagner(o)}</b>`}</span></button>`;
-  }).join('');
-}
 function equiper(id) {
   retenir();
-  const place = OBJETS[id].emplacement;
-  if (perso.equipement[place] === id) delete perso.equipement[place]; else perso.equipement[place] = id;
+  basculerObjet(id);
   equipement = false; // on quitte l'aperçu « équipement à gagner » pour voir ce qu'on porte vraiment
   dessiner(); colorier(); marquer(); sauter();
 }
@@ -108,7 +99,7 @@ function marquer() {
   const etat = (s, attribut, v) => document.querySelectorAll(s).forEach((b) => b.setAttribute('aria-pressed', b.dataset[attribut] === v));
   const o = optionActuelle();
   etat('[data-espece]', 'espece', perso.espece); etat('[data-sexe]', 'sexe', perso.sexe); etat('[data-option]', 'option', o);
-  document.querySelectorAll('[data-equiper]').forEach((b) => b.setAttribute('aria-pressed', perso.equipement[OBJETS[b.dataset.equiper].emplacement] === b.dataset.equiper));
+  marquerSac($('choix'));
   $('sexes').hidden = !humain();
   $('devise').textContent = devise();
   const titre = titrePorte(lire(), perso);
@@ -178,7 +169,7 @@ $('commencer').addEventListener('click', () => {
   }
   existe = true; modifie = false;
   boutonEnregistrer(); sauter();
-  m.innerHTML = nouveau ? `Ton personnage est prêt ! <a href="${adresse('/niveaux/')}">Choisir un chapitre</a>` : 'C’est enregistré !';
+  m.innerHTML = nouveau ? `Ton personnage est prêt ! <a href="${adresse('/niveaux/')}">Choisir un chapitre</a>` : `C’est enregistré ! <a href="${adresse('/#personnage')}">Voir mon personnage</a>`;
 });
 // Quitter la page avec des changements non enregistrés : le navigateur demande confirmation
 addEventListener('beforeunload', (e) => { if (existe && modifie) e.preventDefault(); });

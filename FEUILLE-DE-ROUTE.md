@@ -56,8 +56,12 @@ Pour ajouter un jeu : créer sa page dans `src/pages/jeux/` (en copiant `calcul-
 
 ## Personnage en situation (décembre 2026)
 
-Le personnage de l'élève apparaît en entier dans la colonne de droite, dans une position qui dépend de la page. Positions et décors : `src/rpg/dessin/scenes.js`. Choix de la scène selon la page : `src/components/ScenePersonnage.astro`. Sur les écrans de moins de 1500 px, il n'est visible que dans l'accueil. En ligne depuis le 23 décembre 2026.
+Le personnage de l'élève apparaît en entier dans la colonne de droite, dans une position qui dépend de la page. Positions et décors : `src/rpg/dessin/scenes.js`. Choix de la scène selon la page : `src/components/ScenePersonnage.astro`. Il n'est visible que sur les écrans d'au moins 1500 px. En ligne depuis le 23 décembre 2026.
 
 ## Nouvelles espèces (décembre 2026)
 
 Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
+
+## Nouvel accueil (décembre 2026)
+
+Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur place, Cours, S'entraîner, Jeux, Quêtes et coffres), sur un fond de symboles animés. Page : `src/pages/index.astro` ; styles et couleurs : `src/styles/accueil.css`. Les classes proposées dans « Cours » sont celles qui ont des chapitres : rien à changer en ajoutant un niveau. Un clic sur une case l'agrandit en petit menu (`src/components/MenuCase.astro`) : classe puis chapitre, réglages d'une série d'exercices, jeux et animations disponibles, quêtes et coffres. Le personnage du centre ouvre son inventaire (`src/rpg/interface/inventaire.js`), enregistré à chaque objet ; la page de création ne s'ouvre plus que par « Modifier mon personnage ». En ligne depuis le 23 décembre 2026.

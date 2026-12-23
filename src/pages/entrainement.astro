@@ -142,8 +142,11 @@ const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, 
   $('nouvelle').addEventListener('click', () => creer(true));
   addEventListener('progression', bilan); // un exercice vient d'être réussi
 
-  // Lien depuis un chapitre : ?chapitre=6e-les-angles
-  const voulu = cases('chapitre').find((c) => c.value === new URLSearchParams(location.search).get('chapitre'));
+  // Lien depuis un chapitre : ?chapitre=6e-les-angles. Depuis l'accueil : ?niveau=6e&chapitre=…&difficulte=2, et la série est créée tout de suite.
+  const adresse = new URLSearchParams(location.search), voulu = cases('chapitre').find((c) => c.value === adresse.get('chapitre'));
+  const classe = cases('niveau').find((c) => c.value === adresse.get('niveau')), difficulte = cases('difficulte').find((c) => c.value === adresse.get('difficulte'));
+  if (classe) classe.checked = true;
+  if (difficulte) cases('difficulte').forEach((c) => { c.checked = c === difficulte; });
   if (voulu) {
     const n = voulu.closest<HTMLElement>('label')!.dataset.niveauChapitre;
     cases('niveau').forEach((c) => { c.checked = c.value === n; });
@@ -151,6 +154,7 @@ const cours = Object.fromEntries(liste.map((c) => [c.id, { titre: c.data.titre, 
     tous.checked = false;
   }
   majChapitres();
+  if (difficulte) creer(true);
 
   $('imprimer').addEventListener('click', () => {
     const avec = $<HTMLInputElement>('avec-corrige').checked, fermes = [...zone.querySelectorAll<HTMLDetailsElement>('details:not([open])')];
