@@ -71,6 +71,18 @@ const enigmes = defineCollection({
   }),
 });
 
+// La minute culture (page Défis) : un texte par semaine, dans l'ordre des numéros ; après le dernier, on reprend au premier.
+const culture = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/culture' }),
+  schema: z.object({
+    titre: z.string(),
+    numero: z.coerce.number().int().min(1),
+    genre: z.enum(['Le mot', 'Le portrait', 'Le symbole', "L'histoire"]),
+    savais: z.string(), // « Le savais-tu ? »
+    sources: z.array(z.string()).nullish(), // pour le professeur : non affichées
+  }),
+});
+
 // Préparation d'un contrôle : la leçon, la fiche et les exercices viennent du chapitre. « ouvert » ouvre le cadenas de l'accueil.
 const controles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/controles' }),
@@ -91,4 +103,4 @@ const pages = defineCollection({
   schema: z.object({ titre: z.string(), description: texte }),
 });
 
-export const collections = { chapitres, controles, enigmes, pages };
+export const collections = { chapitres, controles, culture, enigmes, pages };

@@ -6,6 +6,7 @@
 - Navigation par niveau (intercalaires) et par thème, recherche, fil d'Ariane, chapitres précédent et suivant.
 - Chapitre complet d'exemple : 6e, Les angles. 15 figures redessinées, 7 exercices (QCM, numériques, vrai/faux, à rédiger), 3 exercices générés au hasard, fiche de révision imprimable.
 - 9 chapitres prêts à remplir (6e et 4e).
+- Page « Défis » (23/12/2026) : défi du jour (15 XP), énigme de la semaine et minute culture (12 textes), semaine par semaine. Page : `src/pages/enigme/index.astro` ; choix du défi : `src/entrainement/defi.ts` ; textes : `src/content/culture/`.
 - Énigme de la semaine qui change seule chaque lundi, réponse cachée par empreinte, indices, archive des solutions. 12 énigmes écrites jusqu'au 15 février 2027.
 - Jeu de calcul mental chronométré, 3 niveaux, record enregistré.
 - Suivi de progression sans compte : chapitres, exercices, favoris, tampons, code de sauvegarde.

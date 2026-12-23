@@ -1,5 +1,5 @@
 // Expérience (XP) et niveaux : le barème et les règles, sans affichage.
-// Chaque gain porte un identifiant unique (« exo:… », « enigme:… ») : il ne peut être compté qu'une fois.
+// Chaque gain porte un identifiant unique (« exo:… », « enigme:… », « defi:… ») : il ne peut être compté qu'une fois.
 // Le total et le niveau ne sont jamais enregistrés, ils se déduisent des gains.
 // Tout se passe dans le navigateur : un élève qui sait modifier sa sauvegarde peut tricher.
 
@@ -8,6 +8,7 @@ export const BAREME = {
   exercice: 25,         // exercice corrigé par le site
   exerciceLibre: 12,    // exercice que l'élève déclare avoir fait et comparé au corrigé
   enigme: 60,           // énigme de la semaine
+  defi: 15,             // défi du jour, le jour même : une fois par jour, quelle que soit la classe choisie
   aleatoire: 3,         // exercice généré au hasard…
   aleatoireParJour: 24, // …jusqu'à ce total d'XP par jour
   calculMental: 12,     // chaque palier de points atteint, une fois par palier et par niveau du jeu
@@ -39,19 +40,19 @@ const estJour = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
 export function nettoyerGains(brut) {
   if (!brut || typeof brut !== 'object') return {};
   return Object.fromEntries(Object.entries(brut)
-    .filter(([id, g]) => /^(exo|enigme|calcul|alea|quete):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
+    .filter(([id, g]) => /^(exo|enigme|defi|calcul|alea|quete):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
     .map(([id, { xp, le }]) => [id, { xp, le }]));
 }
 
-/** Relit les aides enregistrées : { 'exo:…' ou 'enigme:…' : nombre d'indices, ou AIDES.correction }. */
+/** Relit les aides enregistrées : { 'exo:…', 'enigme:…' ou 'defi:…' : nombre d'indices, ou AIDES.correction }. */
 export function nettoyerAides(brut) {
   if (!brut || typeof brut !== 'object') return {};
-  return Object.fromEntries(Object.entries(brut).filter(([id, n]) => /^(exo|enigme):./.test(id) && id.length <= 200 && Number.isInteger(n) && n > 0 && n <= AIDES.correction));
+  return Object.fromEntries(Object.entries(brut).filter(([id, n]) => /^(exo|enigme|defi):./.test(id) && id.length <= 200 && Number.isInteger(n) && n > 0 && n <= AIDES.correction));
 }
 /** Retient l'aide ouverte. Une fois l'activité réussie, relire un indice ou la correction ne change plus rien. */
 export function noterAide(p, cle, aides) {
   const id = cle.slice(cle.indexOf(':') + 1);
-  if (!p.reussis[id] && !p.enigmes[id]) p.aides[cle] = Math.max(p.aides[cle] ?? 0, aides);
+  if (!p.reussis[id] && !p.enigmes[id] && !p.rattrapages[cle]) p.aides[cle] = Math.max(p.aides[cle] ?? 0, aides);
 }
 export const corrigeVu = (p, id) => p.aides['exo:' + id] === AIDES.correction;
 
@@ -85,6 +86,16 @@ export function declarerFait(p, id, jour) {
   if (p.reussis[id]) return;
   p.reussis[id] = jour;
   p.gains['exo:' + id] ??= { xp: xpAvecAides(BAREME.exerciceLibre, p.aides['exo:' + id]), le: jour }; // ici, lire la correction est normal : elle n'est pas notée
+}
+/** Relit les défis réussis et les énigmes trouvées après leur semaine : { 'defi:AAAA-MM-JJ:6e' ou 'enigme:…' : date }. */
+export const nettoyerRattrapages = (brut) => Object.fromEntries(Object.entries(brut ?? {}).filter(([id, le]) => /^(defi|enigme):./.test(id) && id.length <= 200 && estJour(le)));
+/** Défi réussi (cle : « defi:AAAA-MM-JJ:6e »). L'XP n'est donnée que le jour même. Renvoie false si ce défi l'était déjà. */
+export function reussirDefi(p, cle, jour) {
+  if (p.rattrapages[cle]) return false;
+  p.rattrapages[cle] = jour;
+  const date = cle.split(':')[1], xp = xpAvecAides(BAREME.defi, p.aides[cle]);
+  if (date === jour && xp) p.gains['defi:' + jour] ??= { xp, le: jour };
+  return true;
 }
 /** Exercice au hasard réussi : une seule ligne par jour, plafonnée. Renvoie false si le plafond du jour est déjà atteint. */
 export function crediterAleatoire(p, jour) {

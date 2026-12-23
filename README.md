@@ -170,6 +170,14 @@ Le plus simple : dis à Claude « prochain contrôle sur les fractions en 4e, le
 
 **N'écris jamais le vrai sujet ici**, même cadenas fermé : les fichiers du site sont publics.
 
+### La page Défis
+
+Elle réunit trois rubriques, semaine par semaine :
+
+- **Le défi du jour** se choisit tout seul, parmi les problèmes des chapitres publiés (6e et 4e). Toute la classe a le même, avec les mêmes nombres. Il donne 15 XP le jour même ; un défi rattrapé plus tard n'en donne pas, mais compte pour les quêtes et les coffres.
+- **L'énigme de la semaine** (voir plus bas).
+- **La minute culture** : un texte par semaine, dans `src/content/culture/` (« Minute culture » dans le back-office). Ils passent dans l'ordre des numéros. Après le dernier, on reprend au premier. Pour en ajouter un, donne-lui le numéro suivant.
+
 ### Ajouter une énigme
 
 Les énigmes changent toutes seules chaque lundi. La banque contient déjà 12 énigmes, jusqu'au 15 février 2027.

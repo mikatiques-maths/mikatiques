@@ -1,17 +1,15 @@
 ---
-// L'énigme de la semaine. Le navigateur choisit lui-même l'énigme selon la date
+// L'énigme de la semaine, sur l'accueil. Le navigateur choisit lui-même l'énigme selon la date
 // du jour : elle change chaque lundi, même si le site n'est pas reconstruit.
 import { toutesLesEnigmes } from '../lib/enigmes';
 import { u } from '../lib/url';
 
-interface Props { complet?: boolean }
-const { complet = false } = Astro.props;
 // On n'envoie jamais les réponses : seulement leurs empreintes.
 const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) => e);
 ---
-<section class={complet ? 'enigme bloc bloc-retenir' : 'case enigme-accueil'} aria-labelledby="enigme-titre" data-enigme>
-  {complet ? <span class="qui" data-date>L'énigme de la semaine</span> : <span class="qui">Énigme de la semaine<span data-gain></span></span>}
-  {!complet && <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5C14.7 15.2 14.5 15.7 14.5 16.5H9.5C9.5 15.7 9.3 15.2 8.5 14.5Z" /></svg></span>}
+<section class="case enigme-accueil" aria-labelledby="enigme-titre" data-enigme>
+  <span class="qui">Énigme de la semaine<span data-gain></span></span>
+  <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5C14.7 15.2 14.5 15.7 14.5 16.5H9.5C9.5 15.7 9.3 15.2 8.5 14.5Z" /></svg></span>
   <h2 id="enigme-titre" data-titre>L'énigme de la semaine</h2>
   <div data-enonce><p>Chargement de l'énigme…</p></div>
   <form class="reponse-ligne" data-form novalidate>
@@ -21,92 +19,18 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
   </form>
   <p class="feedback" aria-live="polite" data-fb></p>
   <div data-indices></div>
-  {!complet && <p class="passees"><a href={u('/enigme/')}>Voir les énigmes passées et leurs solutions</a></p>}
+  <p class="passees"><a href={u('/enigme/')}>Voir le défi du jour et les énigmes passées</a></p>
   <script type="application/json" data-liste set:html={JSON.stringify(donnees)} />
 </section>
 
 <script>
-  import { canonique } from '../lib/reponses';
-  import { BAREME, xpAvecAides } from '../rpg/experience.js';
-  import { lire, marquerAide, marquerEnigme } from '../scripts/progression';
-
-  type E = { id: string; titre: string; date: string; niveau: string; format: string; enonce: string; indices: string[]; empreintes: string[] };
-
-  async function sha256(texte: string) {
-    const octets = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texte));
-    return [...new Uint8Array(octets)].map((b) => b.toString(16).padStart(2, '0')).join('');
-  }
-  const dateFr = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+  import { jourLocal } from '../rpg/experience.js';
+  import { enigmeDu, poserEnigme } from '../scripts/enigme';
 
   document.querySelectorAll<HTMLElement>('[data-enigme]').forEach((bloc) => {
-    const liste: E[] = JSON.parse(bloc.querySelector('[data-liste]')!.textContent || '[]');
-    const auj = new Date().toLocaleDateString('sv-SE'); // AAAA-MM-JJ, date locale
-    const e = liste.filter((x) => x.date <= auj).pop();
-    const form = bloc.querySelector<HTMLFormElement>('[data-form]')!;
-    const fb = bloc.querySelector<HTMLElement>('[data-fb]')!;
-    if (!e) {
-      bloc.querySelector('[data-enonce]')!.innerHTML = '<p>La prochaine énigme arrive lundi. Reviens vite !</p>';
-      form.hidden = true;
-      return;
-    }
-    const date = bloc.querySelector('[data-date]'), gain = bloc.querySelector('[data-gain]');
-    if (date) date.textContent = `Semaine du ${dateFr(e.date)}`;
-    bloc.querySelector('[data-titre]')!.textContent = e.titre;
-    bloc.querySelector('[data-enonce]')!.innerHTML = e.enonce;
-    const champ = form.querySelector('input')!;
-    if (e.format === 'nombre') champ.inputMode = 'decimal';
-
-    // Indices à débloquer un par un
-    const zoneIndices = bloc.querySelector<HTMLElement>('[data-indices]')!;
-    let montres = 0;
-    const btnIndice = document.createElement('button');
-    btnIndice.type = 'button';
-    btnIndice.className = 'btn ghost petit';
-    const majIndice = () => {
-      const cout = lire().enigmes[e.id] ? 0 : xpAvecAides(BAREME.enigme, montres) - xpAvecAides(BAREME.enigme, montres + 1);
-      btnIndice.textContent = (montres === 0 ? 'Voir un indice' : 'Voir un autre indice') + (cout ? ` (−${cout} XP)` : '');
-      btnIndice.hidden = montres >= e.indices.length;
-      if (gain) gain.textContent = lire().enigmes[e.id] ? '' : ` · ${xpAvecAides(BAREME.enigme, montres)} XP à gagner`;
-    };
-    const montrer = () => {
-      const d = document.createElement('div');
-      d.className = 'depliable';
-      d.innerHTML = `<p style="margin:.6rem 0 .2rem"><b>Indice ${montres + 1}</b></p>${e.indices[montres]}`;
-      zoneIndices.insertBefore(d, btnIndice);
-      montres++;
-    };
-    btnIndice.addEventListener('click', () => { montrer(); marquerAide('enigme:' + e.id, montres); majIndice(); });
-    zoneIndices.append(btnIndice);
-    while (montres < Math.min(lire().aides['enigme:' + e.id] ?? 0, e.indices.length)) montrer(); // indices déjà ouverts : on les garde sous les yeux
-    majIndice();
-
-    const bravo = () => {
-      bloc.classList.add('validee'); // sur l'accueil, l'énoncé laisse la place au message
-      fb.className = 'feedback ok';
-      fb.textContent = 'Bravo, tu as trouvé ! La solution détaillée sera publiée lundi prochain avec les énigmes passées.';
-    };
-    if (lire().enigmes[e.id]) {
-      bravo();
-      fb.textContent = 'Tu as déjà résolu cette énigme. Rendez-vous lundi pour la suivante !';
-    }
-
-    form.addEventListener('submit', async (ev) => {
-      ev.preventDefault();
-      if (!champ.value.trim()) {
-        fb.className = 'feedback bad';
-        fb.textContent = 'Écris ta réponse dans la case.';
-        return;
-      }
-      const h = await sha256(`mikatiques:${e.id}:${canonique(champ.value)}`);
-      if (e.empreintes.includes(h)) {
-        bravo();
-        marquerEnigme(e.id);
-        majIndice();
-        if (!form.offsetParent) { fb.tabIndex = -1; fb.focus(); } // le champ vient de disparaître
-      } else {
-        fb.className = 'feedback bad';
-        fb.textContent = montres < e.indices.length ? "Ce n'est pas ça. Réessaie, ou regarde un indice !" : "Ce n'est pas ça. Relis bien l'énoncé et réessaie !";
-      }
-    });
+    const e = enigmeDu(JSON.parse(bloc.querySelector('[data-liste]')!.textContent || '[]'), jourLocal());
+    if (e) return poserEnigme(bloc, e);
+    bloc.querySelector('[data-enonce]')!.innerHTML = '<p>La prochaine énigme arrive lundi. Reviens vite !</p>';
+    bloc.querySelector<HTMLElement>('[data-form]')!.hidden = true;
   });
 </script>

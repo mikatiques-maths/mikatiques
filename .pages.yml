@@ -170,6 +170,44 @@ content:
         options: { format: markdown }
 
   # ------------------------------------------------------------------
+  - name: culture
+    label: Minute culture
+    type: collection
+    path: src/content/culture
+    filename: '{primary}.md'
+    view:
+      fields: [titre, numero, genre]
+      primary: titre
+      default: { sort: numero, order: asc }
+    fields:
+      - name: titre
+        label: Titre
+        type: string
+        required: true
+      - name: numero
+        label: Numéro
+        description: Un texte par semaine, dans l'ordre des numéros. Après le dernier, le site reprend au premier.
+        type: number
+        required: true
+      - name: genre
+        label: Rubrique
+        type: select
+        required: true
+        options: { values: [Le mot, Le portrait, Le symbole, "L'histoire"] }
+      - name: body
+        label: Texte (deux courts paragraphes)
+        type: code
+        options: { format: markdown }
+      - name: savais
+        label: Le savais-tu ?
+        type: string
+        required: true
+      - name: sources
+        label: Sources (pour toi, non affichées)
+        type: string
+        list: true
+
+  # ------------------------------------------------------------------
   - name: enigmes
     label: Énigmes de la semaine
     type: collection

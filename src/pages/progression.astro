@@ -31,6 +31,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
       <li>Un exercice corrigé par le site : {BAREME.exercice} XP.</li>
       <li>Un exercice que tu fais sur ton cahier et que tu compares avec le corrigé : {BAREME.exerciceLibre} XP.</li>
       <li>L'énigme de la semaine : {BAREME.enigme} XP.</li>
+      <li>Le défi du jour, si tu le réussis le jour même : {BAREME.defi} XP.</li>
       <li>Le calcul mental : {BAREME.calculMental} XP à chaque nouveau palier de points.</li>
       <li>Une quête du jour : {RECOMPENSES.jour} XP ; une quête de la semaine : {RECOMPENSES.semaine} XP.</li>
       <li>Un exercice « à volonté » : {BAREME.aleatoire} XP, jusqu'à {BAREME.aleatoireParJour} XP par jour.</li>
@@ -85,6 +86,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
   function nomGain(id: string): string {
     const [type, a, b] = id.split(':');
     if (type === 'enigme') return 'Énigme de la semaine';
+    if (type === 'defi') return 'Défi du jour';
     if (type === 'quete') return 'Quêtes';
     if (type === 'alea') return "Exercices à volonté";
     if (type === 'calcul') return `Calcul mental, niveau ${a} : ${b} points`;

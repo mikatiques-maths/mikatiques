@@ -1,26 +1,195 @@
 ---
+// Page « Défis » : la semaine de l'élève. En haut un défi par jour, en dessous l'énigme de la semaine et la minute culture.
+// Le navigateur choisit tout selon la date : rien à reconstruire d'un jour à l'autre. (L'adresse reste /enigme/ : les anciens liens marchent.)
+import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import EnigmeSemaine from '../../components/EnigmeSemaine.astro';
-import { toutesLesEnigmes, dateFr } from '../../lib/enigmes';
-const passees = (await toutesLesEnigmes()).filter((e) => e.terminee).reverse();
----
-<Base titre="L'énigme de la semaine">
-  <h1>L'énigme de la semaine</h1>
-  <p class="muted etroit">Une nouvelle énigme chaque lundi. Essaie autant de fois que tu veux : les indices sont là si tu bloques.</p>
-  <div class="etroit"><EnigmeSemaine complet /></div>
+import FondMaths from '../../components/FondMaths.astro';
+import ScenePersonnage from '../../components/ScenePersonnage.astro';
+import '../../styles/decor.css';
+import '../../styles/defis.css';
+import { DESSINS } from '../../data/dessins';
+import { NIVEAUX } from '../../data/niveaux';
+import { MODELES } from '../../entrainement/modeles';
+import { chapitres, urlChapitre } from '../../lib/chapitres';
+import { dateFr, toutesLesEnigmes } from '../../lib/enigmes';
 
-  <h2 id="archives">Les énigmes passées</h2>
-  {passees.length === 0 ? (
-    <p class="muted">Les premières solutions seront publiées ici à la fin de la semaine.</p>
-  ) : (
-    <div class="etroit" data-pagefind-body>
-      {passees.map((e) => (
-        <article class="exo">
-          <header><h3>{e.titre}</h3><span class="muted">Semaine du {dateFr(e.date)}</span></header>
-          <div set:html={e.enonce} />
-          <details><summary>Voir la solution</summary><div set:html={e.solution} /></details>
-        </article>
-      ))}
+const enigmes = await toutesLesEnigmes(), passees = enigmes.filter((e) => e.terminee).reverse();
+// Ni les réponses ni la solution d'une énigme en cours ne sont dans la page
+const liste = enigmes.map(({ terminee, ...e }) => ({ ...e, dessin: DESSINS[e.id] ?? '' }));
+const culture = await Promise.all((await getCollection('culture')).sort((a, b) => a.data.numero - b.data.numero).map(async (c) => ({ ...c, Texte: (await render(c)).Content })));
+const cours = (await chapitres()).filter((c) => c.data.publie && MODELES.some((m) => m.type === 'probleme' && m.chapitre === c.id)).map((c) => ({ id: c.id, niveau: c.data.niveau, titre: c.data.titre, url: urlChapitre(c) }));
+const niveaux = NIVEAUX.filter((n) => cours.some((c) => c.niveau === n.id));
+---
+<Base titre="Défis" description="Un défi de maths par jour, une énigme par semaine et une minute de culture mathématique." large decor>
+  <FondMaths />
+  <div class="defis">
+    <div class="semaine-titre">
+      <button class="fleche" type="button" data-pas="-1" aria-label="Semaine précédente">←</button>
+      <h1 id="semaine" aria-live="polite">Ma semaine</h1>
+      <button class="fleche" type="button" data-pas="1" aria-label="Semaine suivante">→</button>
     </div>
-  )}
+    <noscript><p class="bloc bloc-def">Cette page a besoin de JavaScript pour choisir le défi et l'énigme du jour.</p></noscript>
+
+    <div class="jours" id="jours" role="group" aria-label="Le défi de chaque jour"></div>
+    <section class="zone" aria-labelledby="defi-titre">
+      <div class="rubrique">
+        <h2 id="defi-titre">Le défi du jour</h2>
+        <fieldset class="ma-classe"><legend class="sr-only">Ma classe</legend>{niveaux.map((n, i) => <label><input type="radio" name="classe" value={n.id} checked={i === 0} /> {n.nom}</label>)}</fieldset>
+      </div>
+      <div id="defi"></div>
+    </section>
+
+    <div class="deux">
+      <section class="volet" id="enigme" aria-labelledby="enigme-titre">
+        <p class="qui"><span data-date>L'énigme de la semaine</span><span data-gain></span></p>
+        <h2 id="enigme-titre" data-titre>L'énigme de la semaine</h2>
+        <div class="corps"><div data-enonce></div><div class="illu" data-dessin></div></div>
+        <form class="reponse-ligne" data-form novalidate>
+          <label class="sr-only" for="enigme-rep">Ta réponse</label>
+          <input class="champ" id="enigme-rep" autocomplete="off" placeholder="Ta réponse" />
+          <button class="btn">Vérifier</button>
+        </form>
+        <p class="feedback" aria-live="polite" data-fb></p>
+        <div data-indices></div>
+        <div data-solution hidden></div>
+      </section>
+      <div class="cote">
+        <section class="volet culture" aria-labelledby="culture-titre">
+          <h2 class="nom" id="culture-titre">La minute culture</h2>
+          {culture.map((c) => (
+            <article hidden>
+              <p class="qui">{c.data.genre} de la semaine</p>
+              <h3>{c.data.titre}</h3>
+              <div class="corps"><div class="illu" set:html={DESSINS[c.id] ?? ''} /><div><c.Texte /></div></div>
+              <p class="savais"><b>Le savais-tu ?</b> {c.data.savais}</p>
+            </article>
+          ))}
+        </section>
+        <ScenePersonnage />
+      </div>
+    </div>
+
+    {passees.length > 0 && (
+      <details class="volet archives" id="archives">
+        <summary>Toutes les énigmes passées et leurs solutions</summary>
+        <div data-pagefind-body>
+          <span hidden data-pagefind-meta="title">Les énigmes passées</span>
+          {passees.map((e) => (
+            <article class="exo">
+              <header><h3>{e.titre}</h3><span class="muted">Semaine du {dateFr(e.date)}</span></header>
+              <div set:html={e.enonce} />
+              <details><summary>Voir la solution</summary><div set:html={e.solution} /></details>
+            </article>
+          ))}
+        </div>
+      </details>
+    )}
+  </div>
+
+  <template id="modele-defi">
+    <article class="exo">
+      <header><h3></h3><span class="muted"></span></header>
+      <div class="enonce"></div>
+      <form class="verif" novalidate>
+        <div class="zone-reponse"></div>
+        <button class="btn verifier">Vérifier</button>
+        <p class="feedback" aria-live="polite"></p>
+      </form>
+      <details class="correction"><summary>Correction</summary><div></div></details>
+      <p class="aides"><a data-cours>Revoir le cours</a> <a data-suite>M'entraîner sur ce chapitre</a></p>
+    </article>
+  </template>
+  <script type="application/json" id="donnees" set:html={JSON.stringify({ liste, cours })} />
 </Base>
+
+<script>
+  import { defiDuJour } from '../../entrainement/defi';
+  import { u } from '../../lib/url';
+  import { AIDES, BAREME, jourLocal } from '../../rpg/experience.js';
+  import { lundi } from '../../rpg/quetes.js';
+  import { dateFr, enigmeDu, poserEnigme, type Enigme } from '../../scripts/enigme';
+  import { brancher, remplir } from '../../scripts/exercices';
+  import { lire } from '../../scripts/progression';
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const { liste, cours } = JSON.parse($('donnees').textContent!) as { liste: (Enigme & { dessin: string })[]; cours: { id: string; niveau: string; titre: string; url: string }[] };
+  const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+  const plus = (jour: string, n: number) => new Date(Date.parse(jour + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
+  const ecart = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 6048e5); // en semaines
+
+  // La première semaine est celle de la première énigme
+  const auj = jourLocal(), cetteSemaine = lundi(auj), debut = [lundi(liste[0]?.date ?? auj), cetteSemaine].sort()[0];
+  let semaine = cetteSemaine, choisi = auj;
+
+  // ---------- La classe, partagée avec les autres pages ----------
+  const classes = [...document.querySelectorAll<HTMLInputElement>('input[name=classe]')];
+  try { const c = classes.find((x) => x.value === localStorage.getItem('mk-classe')); if (c) c.checked = true; } catch { /* rien */ }
+  const classe = () => classes.find((c) => c.checked)!.value;
+  classes.forEach((c) => c.addEventListener('change', () => { try { localStorage.setItem('mk-classe', c.value); } catch { /* rien */ } montrerDefi(); }));
+
+  // ---------- Les défis ----------
+  const cle = (jour: string) => `defi:${jour}:${classe()}`;
+  function etat(jour: string) {
+    const p = lire();
+    if (jour > auj) return { nom: 'avenir', long: '', court: '' };
+    if (p.rattrapages[cle(jour)]) return { nom: 'reussi', long: '✔ réussi', court: '✔' };
+    if (p.aides[cle(jour)] === AIDES.correction) return { nom: 'revoir', long: '↻ à revoir', court: '↻' };
+    return jour === auj ? { nom: 'jour', long: "aujourd'hui", court: '●' } : { nom: 'afaire', long: 'à faire', court: '○' };
+  }
+  function montrerJours() {
+    $('jours').innerHTML = JOURS.map((nom, i) => {
+      const jour = plus(semaine, i), e = etat(jour);
+      return `<button type="button" data-jour="${jour}" data-etat="${e.nom}" aria-pressed="${jour === choisi}" aria-label="${nom} ${dateFr(jour)}${e.long ? ` : ${e.long.replace(/^[✔↻] /, '')}` : ', pas encore ouvert'}" ${e.nom === 'avenir' ? 'disabled' : ''}>
+        <span class="long">${nom}</span><span class="court">${nom.slice(0, 3)}</span><b>${Number(jour.slice(8))}</b><small><span class="long">${e.long}</span><span class="court">${e.court}</span></small></button>`;
+    }).join('');
+  }
+  function montrerDefi() {
+    const x = defiDuJour(classe(), choisi, cours.filter((c) => c.niveau === classe()).map((c) => c.id)), chapitre = cours.find((c) => c.id === x.modele.chapitre)!;
+    const exo = $<HTMLTemplateElement>('modele-defi').content.firstElementChild!.cloneNode(true) as HTMLElement, e = etat(choisi).nom;
+    $('defi-titre').textContent = choisi === auj ? 'Le défi du jour' : `Le défi du ${JOURS[(new Date(choisi + 'T12:00:00').getDay() + 6) % 7].toLowerCase()} ${dateFr(choisi)}`;
+    exo.dataset.defi = cle(choisi);
+    exo.dataset.chapitre = chapitre.id;
+    if (choisi !== auj) exo.dataset.sansXp = '1';
+    exo.querySelector('h3')!.textContent = x.modele.titre;
+    const suivre = () => { montrerJours(); exo.querySelector('header .muted')!.textContent = chapitre.titre + (etat(choisi).nom === 'jour' && !lire().gains['defi:' + auj] ? ` · ${BAREME.defi} XP à gagner aujourd'hui` : ''); };
+    suivre();
+    exo.querySelector<HTMLAnchorElement>('[data-cours]')!.href = chapitre.url;
+    exo.querySelector<HTMLAnchorElement>('[data-suite]')!.href = u(`/entrainement/?chapitre=${chapitre.id}`);
+    remplir(exo, x.question);
+    if (e === 'reussi') exo.classList.add('reussi');
+    if (e === 'revoir') exo.dataset.corrige = '1';
+    brancher(exo);
+    if (e === 'reussi') { const fb = exo.querySelector('.feedback')!; fb.className = 'feedback ok'; fb.textContent = 'Tu as réussi ce défi.'; }
+    exo.querySelector('form')!.addEventListener('submit', suivre); // après brancher() : l'état est à jour
+    exo.querySelector('.correction summary')!.addEventListener('click', suivre);
+    $('defi').replaceChildren(exo);
+  }
+  $('jours').addEventListener('click', (ev) => {
+    const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-jour]');
+    if (!b) return;
+    choisi = b.dataset.jour!;
+    montrerDefi();
+    document.querySelector<HTMLElement>(`[data-jour="${choisi}"]`)!.focus({ preventScroll: true });
+  });
+
+  // ---------- La semaine ----------
+  const textes = [...document.querySelectorAll<HTMLElement>('.culture article')];
+  function montrerSemaine() {
+    $('semaine').textContent = `Semaine du ${dateFr(semaine)}`;
+    document.querySelectorAll<HTMLButtonElement>('[data-pas]').forEach((b) => { b.disabled = b.dataset.pas === '1' ? semaine >= cetteSemaine : semaine <= debut; });
+    montrerDefi();
+    textes.forEach((t, i) => { t.hidden = i !== ecart(debut, semaine) % textes.length; });
+    const bloc = $('enigme'), e = enigmeDu(liste, plus(semaine, 6)) as (typeof liste)[number] | undefined, enCours = enigmeDu(liste, auj);
+    bloc.hidden = !e;
+    if (!e) return;
+    bloc.querySelector('[data-date]')!.textContent = e === enCours ? "L'énigme de la semaine" : `L'énigme du ${dateFr(e.date)}`;
+    bloc.querySelector('[data-dessin]')!.innerHTML = e.dessin;
+    poserEnigme(bloc, e, e !== enCours);
+  }
+  document.querySelectorAll<HTMLButtonElement>('[data-pas]').forEach((b) => b.addEventListener('click', () => {
+    semaine = plus(semaine, 7 * Number(b.dataset.pas));
+    choisi = semaine === cetteSemaine ? auj : semaine;
+    montrerSemaine();
+  }));
+  montrerSemaine();
+</script>

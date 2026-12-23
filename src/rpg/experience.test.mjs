@@ -92,7 +92,7 @@ test('une sauvegarde abîmée ou trafiquée est nettoyée sans bloquer le site',
   assert.deepEqual(nettoyerGains({ 'exo:a': g(20), 'exo:b': g(-5), 'exo:c': g('20'), 'exo:d': g(1e9), 'exo:e': g(1.5), 'exo:f': g(20, '<img>'), 'x:g': g(20), 'exo:h': null }), { 'exo:a': g(20) });
   assert.deepEqual(nettoyerGains('x'), {});
   memoire.set(CLE, JSON.stringify({ reussis: null, favoris: {}, gains: [], enigmes: 'x', records: 3, vus: { a: '2026-12-22' } }));
-  assert.deepEqual(pr.lire(), { vus: { a: '2026-12-22' }, travailles: {}, reussis: {}, favoris: [], enigmes: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
+  assert.deepEqual(pr.lire(), { vus: { a: '2026-12-22' }, travailles: {}, reussis: {}, favoris: [], enigmes: {}, rattrapages: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
   assert.equal(pr.importer(btoa('[]')), false);
 });
 

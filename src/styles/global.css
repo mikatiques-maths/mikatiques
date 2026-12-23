@@ -239,11 +239,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .carte { background: var(--box); border: 2px solid var(--line-strong); border-radius: 14px; padding: 1.1rem 1.2rem; }
 .carte h3 { margin-top: 0; }
 
-/* ---------- Énigme ---------- */
-.enigme .qui { font-family: var(--font-hand); color: var(--muted); font-size: 1.05rem; }
-.enigme h2 { margin: .1em 0 .4em; font-size: 1.7rem; }
-.enigme .reponse-ligne .champ { flex: 1; }
-
 /* ---------- Jeu de calcul mental ---------- */
 .jeu { background: var(--box); border: 3px solid var(--ink); border-radius: 18px; padding: 1.4rem; max-width: 36rem; text-align: center; }
 .jeu .calcul { font-family: var(--font-hand); font-size: clamp(2.4rem, 8vw, 3.6rem); color: var(--ink); margin: .6rem 0; }
@@ -264,7 +259,6 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 @media (max-width: 860px) {
   :root { --mx: 18px; }
   .chapitre { grid-template-columns: minmax(0, 1fr); }
-  .enigme .btn { padding-inline: .8rem; }
   .postit { margin-inline: 0; }
   .side-toc, .marge-toc { order: -1; }
   .marge-toc ol { display: none; }

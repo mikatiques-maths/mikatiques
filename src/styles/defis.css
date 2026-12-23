@@ -1,0 +1,98 @@
+/* Page « Défis » : la semaine de l'élève. Couleurs des rubriques : decor.css */
+.page:has(> .defis) { max-width: none; padding: 1.4rem 1.4rem 2.4rem; }
+.defis { position: relative; z-index: 1; width: min(82rem, 100%); margin: auto; }
+.defis :is(.zone, .volet) { background: var(--case); border-radius: 26px; padding: 1.4rem 1.8rem; box-shadow: 0 10px 30px rgba(40,30,10,.14); }
+.defis h2 { margin: 0; }
+.defis :is(.zone, .volet) > :last-child { margin-bottom: 0; }
+.defis .btn:not(.ghost) { background: var(--entrainer); border-color: var(--entrainer); color: var(--case); }
+.defis .champ { min-height: 3rem; font-size: 1.15rem; font-weight: 700; background: var(--paper); }
+
+/* La semaine et ses jours */
+.semaine-titre { display: flex; align-items: center; justify-content: center; gap: 1.2rem; }
+.semaine-titre h1 { font-size: clamp(1.5rem, 3vw, 2.3rem); margin: 0; min-width: min(23rem, 58vw); text-align: center; }
+.fleche { flex: none; width: 3rem; height: 3rem; border-radius: 50%; border: 2px solid var(--muted); background: var(--case); color: var(--ink); font-size: 1.4rem; font-weight: 700; cursor: pointer; }
+.fleche:hover:not(:disabled) { border-color: var(--ink); }
+.fleche:disabled { opacity: .35; cursor: not-allowed; }
+.jours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .7rem; margin-top: 1rem; }
+.jours button { position: relative; border: 3px solid var(--line-strong); border-bottom: 0; border-radius: 18px 18px 0 0; background: var(--paper); color: var(--text); padding: .6rem .3rem .9rem; font-weight: 700; line-height: 1.2; cursor: pointer; }
+.jours b { display: block; font: 700 2.1rem/1.1 var(--font-hand); color: var(--ink); }
+.jours small { display: block; min-height: 1.3em; font-size: .92rem; font-weight: 400; }
+.jours button:hover:not(:disabled) { border-color: var(--ink); }
+.jours button:disabled { color: var(--muted); cursor: not-allowed; }
+.jours button:disabled b { color: inherit; font-weight: 400; }
+.jours [data-etat='reussi'] small { color: var(--ok); font-weight: 700; }
+.jours :is([data-etat='jour'], [data-etat='revoir']) small { color: var(--enigme); font-weight: 700; }
+.jours [aria-pressed='true'], .jours [aria-pressed='true']:hover:not(:disabled) { z-index: 2; margin-bottom: -4px; background: var(--case); border-color: var(--entrainer); }
+.defis .zone { border: 3px solid var(--entrainer); border-radius: 0 0 26px 26px; }
+.defis .court { display: none; }
+
+/* Le défi */
+.rubrique { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; margin-bottom: .6rem; }
+.rubrique h2 { font-size: 1.6rem; color: var(--entrainer); }
+.ma-classe { display: inline-flex; margin: 0; padding: 0; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; }
+.ma-classe label { position: relative; padding: .25rem .9rem; font-weight: 700; cursor: pointer; }
+.ma-classe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ma-classe label:has(:checked) { background: var(--ink); color: var(--paper); }
+.ma-classe:has(:focus-visible) { outline: 3px solid var(--margin); outline-offset: 3px; }
+#defi .exo { border: 0; background: none; padding: 0; margin: 0; }
+#defi header { flex-direction: column-reverse; align-items: flex-start; gap: .1rem; }
+#defi h3 { font-size: 1.4rem; }
+#defi .enonce { font-size: 1.12rem; }
+#defi .verif { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin-top: .6rem; }
+#defi .verif :is(.reponse-ligne, .qcm) { margin: 0; }
+#defi .verif .feedback { flex: 0 0 100%; margin: 0; }
+#defi .exo.reussi .verifier { display: none; }
+#defi .aides { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; margin: .8rem 0 0; font-weight: 700; }
+@media (min-width: 900px) {
+  #defi .exo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 0 2.4rem; align-items: start; }
+  #defi .exo > * { grid-column: 1; }
+  #defi .exo > .verif { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  #defi .exo > :is(.avis-correction, .correction, .aides) { grid-column: 1 / -1; }
+}
+
+/* L'énigme et la minute culture */
+.deux { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1.4rem; margin-top: 1.4rem; align-items: start; }
+.deux > :only-child, .deux > [hidden] + .cote { grid-column: 1 / -1; }
+.defis .qui { margin: 0; color: var(--muted); font-weight: 700; font-size: .97rem; }
+#enigme { border-top: 8px solid var(--enigme); }
+#enigme h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin: .1rem 0 .5rem; }
+#enigme .corps { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: center; font-size: 1.12rem; }
+#enigme .corps p:first-child { margin-top: 0; }
+#enigme [data-solution] { margin-top: .8rem; }
+#enigme [data-solution] details > div { padding-left: 1rem; border-left: 4px solid var(--enigme); }
+.defis .culture { border-top: 8px solid var(--jeux); }
+.culture .nom { font-size: 1.6rem; color: var(--jeux); }
+.culture h3 { font-size: 1.5rem; margin: .1rem 0 .4rem; }
+.culture .corps { display: flex; gap: 1.2rem; align-items: center; }
+.culture .corps p { margin: 0 0 .5rem; }
+.culture .illu { flex: none; }
+.culture .illu svg { width: 140px; }
+.savais { margin: .5rem 0 0; padding: .5rem .9rem; border-left: 5px solid var(--jeux); border-radius: 4px 12px 12px 4px; background: var(--paper); }
+.cote .scene-personnage { display: block; max-width: 21rem; margin: 1rem auto 0; background: none; border-color: transparent; }
+.cote .scene-personnage:hover { border-color: var(--margin); }
+.illu:empty { display: none; }
+.illu svg { display: block; height: auto; max-width: 100%; }
+.illu * { stroke-linecap: round; stroke-linejoin: round; }
+.illu :is(.t, .c, .o) { fill: none; stroke: var(--text); stroke-width: 3; }
+.illu .c { fill: var(--fluo); }
+.illu .o { stroke: var(--enigme); stroke-width: 4; }
+.illu text { font: 700 28px var(--font-hand); fill: var(--text); text-anchor: middle; dominant-baseline: central; }
+
+.defis .archives { margin-top: 1.4rem; }
+.archives > summary { cursor: pointer; font: 700 1.3rem var(--font-hand); color: var(--ink); }
+
+@media (max-width: 900px) { .deux { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+  .page:has(> .defis) { padding: 1rem .7rem 2rem; }
+  .semaine-titre { gap: .5rem; }
+  .jours { gap: .2rem; }
+  .jours button { border-width: 2px; border-bottom: 0; border-radius: 12px 12px 0 0; padding: .35rem 0 .6rem; font-size: .85rem; }
+  .jours b { font-size: 1.35rem; }
+  .defis .long { display: none; }
+  .defis .court { display: inline; }
+  .defis :is(.zone, .volet) { padding: 1rem; border-radius: 18px; }
+  .defis .zone { border-radius: 0 0 18px 18px; }
+  #enigme .corps { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .culture .corps { flex-direction: column; align-items: flex-start; gap: .4rem; }
+}
+@media print { .semaine-titre button, .jours, .cote .scene-personnage { display: none; } }
