@@ -85,14 +85,14 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
   import { lire } from '../scripts/progression';
 
   const cosmos = document.querySelector<HTMLElement>('.cosmos')!, calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const tranquille = () => calme.matches || document.documentElement.dataset.dys === 'on' || document.body.classList.contains('fond-arrete');
+  const tranquille = () => calme.matches || document.body.classList.contains('fond-arrete');
   const vues = [...cosmos.querySelectorAll<HTMLElement>('[data-vue]')], univers = vues[0], casque = cosmos.querySelector<HTMLElement>('.casque')!;
   const visible = () => vues.find((v) => !v.hidden)!;
   const titreUnivers = 'Tous les thèmes | MikaTiques';
 
   // ---------- Dessins du ciel ----------
   /** La spirale est dessinée une fois ; c'est ensuite la feuille de style qui la fait tourner. */
-  function spirale(toile: HTMLCanvasElement, graine: number, clair: boolean) {
+  function spirale(toile: HTMLCanvasElement, graine: number) {
     const { bras, couleur, signes } = toile.dataset, nb = Number(bras), liste: string[] = JSON.parse(signes!), T = 720, x = toile.getContext('2d')!, r = hasard(graine * 7919 + 11);
     toile.width = toile.height = T;
     x.translate(T / 2, T / 2);
@@ -101,8 +101,8 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
     const angle = (i: number, d: number, large: number) => (i % nb) / nb * 2 * Math.PI + d * 4.6 + (r() - .5) * large;
     for (let i = 0; i < 3200; i++) { // poussière
       const d = r() ** .75, a = angle(i, d, 1.5 - d * .6), R = d * T * .48;
-      x.globalAlpha = (1 - d * .6) * (clair ? .75 : .95) * r();
-      x.fillStyle = i % 5 ? couleur! : clair ? '#7A5A2A' : '#fff';
+      x.globalAlpha = (1 - d * .6) * .95 * r();
+      x.fillStyle = i % 5 ? couleur! : '#fff';
       x.beginPath(); x.arc(Math.cos(a) * R, Math.sin(a) * R, 1 + r() * r() * 4.4, 0, 7); x.fill();
     }
     for (let i = 0; i < 84; i++) { // signes du thème
@@ -111,7 +111,7 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
       x.translate(Math.cos(a) * R, Math.sin(a) * R); x.rotate(r() * 6.28); x.scale(1, 1.5);
       x.globalAlpha = .45 + (1 - d) * .55;
       x.fillStyle = couleur!;
-      x.fillStyle = clair ? `color-mix(in srgb, ${couleur} 55%, #3A2A10)` : i % 4 ? `color-mix(in srgb, ${couleur} 70%, white)` : '#fff'; // vieux navigateur : garde la couleur du thème
+      x.fillStyle = i % 4 ? `color-mix(in srgb, ${couleur} 70%, white)` : '#fff'; // vieux navigateur : garde la couleur du thème
       x.font = `700 ${24 + r() * 26}px Kalam, "Segoe UI Symbol", serif`;
       x.fillText(liste[i % liste.length], 0, 0);
       x.restore();
@@ -125,12 +125,10 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
     for (let i = 0; i < ciel.width * ciel.height / 4200; i++) { x.globalAlpha = .15 + r() * .7; x.beginPath(); x.arc(r() * ciel.width, r() * ciel.height, .4 + r() * r() * 1.9, 0, 7); x.fill(); }
   }
   function dessinerCiel() {
-    const clair = document.documentElement.dataset.theme !== 'dark';
     etoiles();
-    univers.querySelectorAll('canvas').forEach((t, i) => spirale(t, i + 1, clair));
+    univers.querySelectorAll('canvas').forEach((t, i) => spirale(t, i + 1));
   }
   document.fonts.load('700 20px Kalam').then(dessinerCiel, dessinerCiel);
-  new MutationObserver(dessinerCiel).observe(document.documentElement, { attributeFilter: ['data-theme'] });
   addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !tranquille()) ciel.style.translate = `${(.5 - e.clientX / innerWidth) * 40}px ${(.5 - e.clientY / innerHeight) * 40}px`; }); // léger effet de profondeur
 
   // ---------- Progression ----------
@@ -158,7 +156,7 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
     const vue = visible();
     if (vue === univers || innerWidth <= 760) return; // téléphone : simple liste, rangée par la feuille de style
     const orbites = [...vue.querySelectorAll<HTMLElement>('.orbite:not([hidden])')], L = vue.clientWidth, H = vue.clientHeight, cy = H * .47, K = orbites.length;
-    const rayon = vue.querySelector<HTMLElement>('.planete')!.offsetWidth / 2, libre = H - cy - rayon - (document.documentElement.dataset.dys === 'on' ? 100 : 66);
+    const rayon = vue.querySelector<HTMLElement>('.planete')!.offsetWidth / 2, libre = H - cy - rayon - 66;
     const places: number[][] = [], traces: [string, number, number][] = [];
     vue.style.setProperty('--cy', `${cy}px`);
     orbites.forEach((o, k) => {
@@ -240,7 +238,6 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
   preparer();
   let largeur = innerWidth;
   addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; etoiles(); } placer(); });
-  new MutationObserver(placer).observe(document.documentElement, { attributeFilter: ['data-dys'] });
   addEventListener('progression', remplir);
   addEventListener('storage', remplir);
   addEventListener('pageshow', (e) => { if (e.persisted) { cosmos.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close()); remplir(); } }); // retour en arrière

@@ -2,7 +2,7 @@
 
 ## Version 1 (faite)
 
-- Site en esprit « cahier » : palette « Stylo bleu », logo « les deux copains », mode tableau noir, mode lecture facilitée (police OpenDyslexic).
+- Site en esprit « cahier » : palette « Stylo bleu », logo « les deux copains », mode tableau noir. Le mode lecture facilitée (« Aa », police OpenDyslexic) a été retiré en décembre 2026 à la demande de l'auteur.
 - Navigation par niveau (intercalaires) et par thème, recherche, fil d'Ariane, chapitres précédent et suivant.
 - Chapitre complet d'exemple : 6e, Les angles. 15 figures redessinées, 7 exercices (QCM, numériques, vrai/faux, à rédiger), 3 exercices générés au hasard, fiche de révision imprimable.
 - 9 chapitres prêts à remplir (6e et 4e).
@@ -61,6 +61,10 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 ## Nouvelles espèces (décembre 2026)
 
 Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
+
+## Menu Paramètres et palettes (décembre 2026)
+
+La roue en haut à droite remplace le soleil, « Aa », « Ma progression » et le bonhomme. Fenêtre `src/components/Parametres.astro` : catégories à gauche, contenu à droite. « Couleurs du site » : jour, nuit et 21 palettes (« Nature » par défaut). Les autres catégories sont les vraies pages du site, affichées sans leur menu (`data-cadre`, posé dans `Base.astro`). Palettes : `src/data/palettes.json`, relevées dans le PDF de l'auteur par `maquettes/parametres-outils/relever.py` ; elles deviennent `/palettes.css` (`src/pages/palettes.css.ts`). La page Thèmes reste toujours la nuit étoilée.
 
 ## Page Thèmes (décembre 2026)
 

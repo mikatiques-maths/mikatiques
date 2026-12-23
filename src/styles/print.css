@@ -6,6 +6,7 @@
 @media print {
   @page { size: A4; margin: 15mm 14mm; }
   :root, [data-theme='dark'] {
+    color-scheme: light; /* sinon, la nuit, les marges sortent en noir */
     --paper: #fff; --box: #fff; --text: #000; --ink: #46573C; --muted: #444; --line-strong: #bbb;
     --fluo: #F7DCC0; --margin: #9C5F24; --postit: #F2E4B8; --postit-rose: #F7DCC0;
   }

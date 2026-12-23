@@ -174,7 +174,7 @@ $('commencer').addEventListener('click', () => {
 // Quitter la page avec des changements non enregistrés : le navigateur demande confirmation
 addEventListener('beforeunload', (e) => { if (existe && modifie) e.preventDefault(); });
 
-// L'écran occupe la hauteur restante sous le menu, qui passe sur deux lignes en lecture facilitée ou sur petit écran
+// L'écran occupe la hauteur restante sous le menu, qui passe sur deux lignes sur petit écran
 const entete = document.querySelector('.site-head');
 new ResizeObserver(() => $('ecran').style.setProperty('--entete', entete.offsetHeight + 'px')).observe(entete);
 

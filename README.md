@@ -78,6 +78,10 @@ Chaque chapitre est un livre posé sur un chemin. Un chapitre publié apparaît 
 
 Le dessin de la couverture se choisit dans `src/data/couvertures.ts` (ou demande à Claude). Sans dessin, le livre montre « ∑ ».
 
+### Le menu Paramètres
+
+La roue en haut à droite ouvre une fenêtre : couleurs du site, Ma progression, Mes succès, Dates importantes, Éditeur de formules, Contact. Chaque élève choisit sa palette, elle est gardée sur son appareil. Pour ajouter ou corriger une palette, demande à Claude (`src/data/palettes.json`).
+
 ### La page Thèmes
 
 Chaque thème est une galaxie, chaque chapitre publié une planète, sur l'orbite de sa classe. Tout se met à jour tout seul quand tu publies un chapitre : il suffit de choisir son **Thème**. Au-delà de 10 planètes, la page montre une classe à la fois. Couleurs, places et signes des galaxies : `src/data/galaxies.ts`.

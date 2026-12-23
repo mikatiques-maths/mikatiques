@@ -46,7 +46,6 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
           <span class="buste" data-scene="buste" data-avec-personnage hidden></span>
           <span class="defile" data-sans-personnage>{ORDRE_ESPECES.map((e: string) => <img src={u(`/bustes/${e}.svg`)} alt="" width="320" height="320" loading="lazy" />)}</span>
         </span>
-        <span class="modifier"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3A9 9 0 1 0 12 21C14 21 14 19.5 13.5 18.5C13 17 14 16 15.5 16H18C20 16 21 14.5 21 12C21 7 17 3 12 3ZM7.5 11V11.1M10 7.5V7.6M14.5 7.5V7.6M17 11V11.1" /></svg></span>
       </a>
       <a class="etiquette creer" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span data-avec-xp hidden>Niveau <span data-xp-niveau>1</span></span></a>
       <div class="etiquette" data-avec-personnage hidden><b>Niveau <span data-xp-niveau>1</span></b><span data-titre-porte hidden></span><span data-xp-texte></span></div>

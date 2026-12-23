@@ -1,0 +1,119 @@
+---
+// Menu Paramètres (roue du menu du haut) : catégories à gauche, contenu à droite. Styles : styles/parametres.css ; palettes : data/palettes.json
+// Les autres catégories sont les vraies pages du site, affichées dans la fenêtre sans leur menu (data-cadre, posé dans layouts/Base.astro).
+import '../styles/parametres.css';
+import { NATURE, PALETTES } from '../data/palettes';
+import { u } from '../lib/url';
+const CATEGORIES = [
+  { id: 'couleurs', nom: 'Couleurs du site', texte: `Jour, nuit et ${PALETTES.length + 1} palettes`, icone: 'M12 3A9 9 0 1 0 12 21C14 21 14 19.5 13.5 18.5C13 17 14 16 15.5 16H18C20 16 21 14.5 21 12C21 7 17 3 12 3ZM7.5 11V11.1M10 7.5V7.6M14.5 7.5V7.6M17 11V11.1' },
+  { id: 'progression', nom: 'Ma progression', texte: 'Niveau, XP et sauvegarde', icone: 'M4 20V10M10 20V4M16 20V13M22 20H2' },
+  { id: 'exploits', nom: 'Mes succès', texte: 'Exploits et titres à porter', icone: 'M7 4H17V10A5 5 0 0 1 7 10ZM7 6H3Q3 11 7.4 11M17 6H21Q21 11 16.6 11M12 15V20M8 20H16' },
+  { id: 'calendrier', nom: 'Dates importantes', texte: 'Vacances, brevet, bac', icone: 'M4 6H20V20H4ZM4 10H20M8 3V7M16 3V7' },
+  { id: 'formules', nom: 'Éditeur de formules', texte: 'Écrire et copier une formule', icone: 'M18 5H7L13 12L7 19H18' },
+  { id: 'contact', nom: 'Contact', texte: 'Une question, une erreur ?', icone: 'M3 6H21V18H3ZM3 7L12 13L21 7' },
+  { id: 'mentions-legales', nom: 'Mentions légales' },
+  { id: 'licence', nom: 'Licence' },
+];
+---
+<dialog class="param no-print" id="parametres" aria-labelledby="param-t">
+  <header>
+    <button class="revenir" type="button">← Menu</button>
+    <h2 id="param-t">Paramètres</h2>
+    <button class="fermer" type="button" aria-label="Fermer">✕</button>
+  </header>
+  <div class="categories" role="tablist" aria-orientation="vertical" aria-label="Catégories">
+    {CATEGORIES.map((c) => (
+      <a role="tab" id={`cat-${c.id}`} aria-controls={`vue-${c.id}`} aria-selected={c.id === 'couleurs' ? 'true' : 'false'} href={c.id === 'couleurs' ? '#' : u(`/${c.id}/`)} data-cat={c.id} data-nom={c.nom} class:list={{ petit: !c.icone, premier: c.id === 'mentions-legales' }}>
+        {c.icone ? <><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d={c.icone} /></svg><span><b>{c.nom}</b><span>{c.texte}</span></span></> : c.nom}
+      </a>
+    ))}
+  </div>
+  <div class="contenu">
+    <section class="couleurs" id="vue-couleurs" role="tabpanel" aria-labelledby="cat-couleurs">
+      <h3>Couleurs du site</h3>
+      <div class="moment" role="group" aria-label="Jour ou nuit">
+        <button type="button" data-moment="light"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8A4 4 0 1 0 12 16A4 4 0 1 0 12 8M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.4 6.4M17.6 17.6L19 19M19 5L17.6 6.4M6.4 17.6L5 19" /></svg>Jour</button>
+        <button type="button" data-moment="dark"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4A7 7 0 0 0 20 14.5Z" /></svg>Nuit</button>
+      </div>
+      <div class="palettes" role="group" aria-label="Palettes">
+        {[NATURE, ...PALETTES].map((p) => <button type="button" data-choix={p.id}><span class={`vue vue-${p.id}`} aria-hidden="true"><i></i><i></i><i></i></span>{p.nom}</button>)}
+      </div>
+    </section>
+  </div>
+</dialog>
+
+<script>
+  const racine = document.documentElement, menu = document.querySelector<HTMLDialogElement>('#parametres')!, bouton = document.querySelector<HTMLElement>('.btn-param')!;
+  const contenu = menu.querySelector<HTMLElement>('.contenu')!, titre = menu.querySelector('h2')!, onglets = [...menu.querySelectorAll<HTMLAnchorElement>('[data-cat]')], telephone = matchMedia('(max-width: 760px)');
+  const garder = (cle: string, valeur: string) => { try { localStorage.setItem(cle, valeur); } catch { /* rien */ } };
+  const onglet = (id: string) => onglets.find((o) => o.dataset.cat === id)!;
+
+  /** Donne à une page affichée dans la fenêtre les couleurs du site. */
+  function accorder(cadre: HTMLIFrameElement) {
+    const page = cadre.contentDocument?.documentElement;
+    if (!page) return;
+    page.dataset.theme = racine.dataset.theme;
+    if (racine.dataset.palette) page.dataset.palette = racine.dataset.palette; else delete page.dataset.palette;
+  }
+  function colorer(theme = racine.dataset.theme!, palette = racine.dataset.palette ?? 'nature') {
+    racine.dataset.theme = theme;
+    if (palette === 'nature') delete racine.dataset.palette; else racine.dataset.palette = palette;
+    menu.querySelectorAll<HTMLElement>('[data-moment]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.moment === theme)));
+    menu.querySelectorAll<HTMLElement>('[data-choix]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.choix === palette)));
+    contenu.querySelectorAll('iframe').forEach(accorder);
+  }
+  /** Charge une page dans la fenêtre, au premier clic seulement. */
+  function charger(o: HTMLAnchorElement) {
+    const cadre = Object.assign(document.createElement('iframe'), { id: `vue-${o.dataset.cat}`, src: o.href, title: o.dataset.nom! });
+    cadre.addEventListener('load', () => {
+      const page = cadre.contentDocument!;
+      accorder(cadre);
+      cadre.classList.add('pret');
+      page.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !e.defaultPrevented) menu.close(); });
+      page.addEventListener('click', (e) => { // un lien vers une catégorie reste dans la fenêtre ; les autres quittent les paramètres
+        const lien = (e.target as Element).closest<HTMLAnchorElement>('a[href]');
+        if (!lien || lien.target || lien.getAttribute('href')!.startsWith('#') || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        const cat = onglets.find((x) => x.dataset.cat !== 'couleurs' && x.pathname === lien.pathname && lien.origin === location.origin);
+        if (cat) montrer(cat.dataset.cat!); else if (lien.origin === location.origin) location.href = lien.href; else open(lien.href, '_blank', 'noopener');
+      });
+    });
+    contenu.append(cadre);
+    return cadre;
+  }
+  /** Affiche une catégorie à droite ; sur téléphone, à la place de la liste. */
+  function montrer(id: string, entrer = true) {
+    onglets.forEach((o) => { const choisi = o.dataset.cat === id; o.setAttribute('aria-selected', String(choisi)); o.tabIndex = choisi ? 0 : -1; });
+    const vue = menu.querySelector(`#vue-${id}`) ?? charger(onglet(id));
+    for (const v of contenu.children) (v as HTMLElement).hidden = v !== vue;
+    menu.classList.toggle('dedans', entrer);
+    titre.textContent = telephone.matches && entrer ? onglet(id).dataset.nom! : 'Paramètres';
+    if (telephone.matches && entrer) menu.querySelector<HTMLElement>('.revenir')!.focus();
+  }
+
+  menu.addEventListener('click', (e) => {
+    const cible = e.target as Element, o = cible.closest<HTMLElement>('[data-cat]'), moment = cible.closest<HTMLElement>('[data-moment]'), choix = cible.closest<HTMLElement>('[data-choix]'), b = menu.getBoundingClientRect();
+    if (o) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); montrer(o.dataset.cat!); }
+    else if (moment) { colorer(moment.dataset.moment); garder('mk-theme', moment.dataset.moment!); }
+    else if (choix) { colorer(undefined, choix.dataset.choix); garder('mk-palette', choix.dataset.choix!); }
+    else if (cible.closest('.revenir')) { menu.classList.remove('dedans'); titre.textContent = 'Paramètres'; menu.querySelector<HTMLElement>('[aria-selected="true"]')!.focus(); }
+    else if (cible.closest('.fermer') || (cible === menu && (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom))) menu.close();
+  });
+  menu.querySelector('.categories')!.addEventListener('keydown', (ev) => { // flèches : change de catégorie
+    const e = ev as KeyboardEvent, i = onglets.indexOf(document.activeElement as HTMLAnchorElement), suivant = ({ ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: onglets.length - 1, ' ': i } as Record<string, number>)[e.key];
+    if (suivant === undefined) return;
+    e.preventDefault();
+    const o = onglets[(suivant + onglets.length) % onglets.length];
+    if (e.key === ' ' || !telephone.matches) montrer(o.dataset.cat!);
+    if (e.key !== ' ') o.focus();
+  });
+  bouton.addEventListener('click', () => {
+    montrer('couleurs', false);
+    menu.showModal();
+    onglet('couleurs').focus();
+    bouton.setAttribute('aria-expanded', 'true');
+  });
+  menu.addEventListener('close', () => bouton.setAttribute('aria-expanded', 'false'));
+  addEventListener('storage', (e) => { if (e.key === 'mk-theme' && e.newValue) colorer(e.newValue); if (e.key === 'mk-palette' && e.newValue) colorer(undefined, e.newValue); }); // choix fait dans un autre onglet
+  colorer();
+</script>

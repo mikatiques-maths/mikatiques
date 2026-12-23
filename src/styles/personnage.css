@@ -55,11 +55,6 @@
 .ecran .defileur small { display:block; color:var(--muted); line-height:1; font-size:.82rem; }
 .ecran .defileur b { display:block; font:700 1.2rem/1.15 var(--font-hand); color:var(--ink); }
 
-[data-dys='on'] .ecran .rubriques button { font-size:clamp(.55rem,2.1vw,.66rem); word-spacing:0; padding-inline:0; }
-[data-dys='on'] .ecran .titre { max-width:49%; word-spacing:0; line-height:1.4; }
-[data-dys='on'] .ecran .titre h1 { font-size:1.2rem; }
-[data-dys='on'] .ecran .titre :is(p, .xp-ligne, .xp-ligne .hand) { font-size:.8rem; }
-[data-dys='on'] .ecran .commencer { font-size:1.15rem; }
 
 /* ---------- Carnet ---------- */
 .ecran .carnet { display:grid; grid-template-rows:auto minmax(0,1fr) auto; min-height:0; }
@@ -163,7 +158,5 @@
 .ecran .objet span b { display:block; color:var(--margin); }
 .ecran .objet:disabled { cursor:default; transform:none; border-color:var(--line-strong); box-shadow:none; }
 .ecran .objet:disabled svg { filter:grayscale(1) brightness(.35); opacity:.55; }
-[data-dys='on'] .ecran .objet span { font-size:.72rem; word-spacing:0; overflow-wrap:anywhere; }
 .ecran .titre-porte { position:absolute; left:50%; bottom:4.9rem; transform:translateX(-50%); white-space:nowrap; }
-[data-dys='on'] .ecran .titre-porte { font-size:.9rem; }
 @media (max-width:860px) { .ecran .titre-porte { bottom:3.9rem; font-size:1rem; padding:0 .8rem; } }

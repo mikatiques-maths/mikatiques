@@ -29,7 +29,7 @@ const zone = document.getElementById('annonces-xp')!;
 function annoncer(titre: string, detail = '', liens: [string, string][] = [], grand = false) {
   const boite = document.createElement('div');
   boite.className = 'annonce-xp' + (grand ? ' monte' : '') + (liens.length ? ' invite' : '');
-  const avatar = document.querySelector<HTMLImageElement>('.lien-avatar img');
+  const avatar = document.querySelector<HTMLImageElement>('img[data-avatar]');
   if (grand && avatar?.src) {
     const image = new Image(72, 72);
     image.src = avatar.src; image.alt = '';
