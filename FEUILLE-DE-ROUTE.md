@@ -62,6 +62,10 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 
 Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
 
+## Page Thèmes (décembre 2026)
+
+Une galaxie par thème, puis un soleil et une planète par chapitre (une orbite par classe). `src/components/UniversThemes.astro` sert à `/themes/` et à `/themes/geometrie/`… (l'adresse suit les voyages, le bouton retour marche) ; `Planete.astro` ; styles : `src/styles/themes.css` ; réglages : `src/data/galaxies.ts`. Anneau = exercices réussis ; drapeau = chapitre « travaillé ». La fiche d'un chapitre est commune avec la page Niveaux (`src/lib/fiches.ts`, `src/scripts/fiches.ts`). Maquettes : `maquettes/prototype-themes/` (l'arbre et le village peuvent resservir).
+
 ## Page Niveaux (décembre 2026)
 
 Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Maquettes des 4 idées : `maquettes/prototype-niveaux/` (la carte au trésor et l'étagère peuvent resservir).

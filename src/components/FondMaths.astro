@@ -1,6 +1,8 @@
 ---
 // Fond de symboles animés, avec son bouton pause (choix mémorisé). Page à appeler avec <Base decor>. Styles : styles/decor.css
 import '../styles/decor.css';
+interface Props { symboles?: boolean } // faux : le bouton pause seul (la page a son propre décor)
+const { symboles: avecSymboles = true } = Astro.props;
 const FIGURES = ['M12 3L22 20H2Z', 'M3 12a9 9 0 1 0 18 0a9 9 0 1 0-18 0', 'M4 4H20V20H4Z', 'M3 20V4L21 20ZM3 15H8V20', 'M12 2L21 7V17L12 22L3 17V7Z'];
 const SIGNES = ['π', '√', '∞', 'Σ', '≠', '+', '×', '÷', '=', '∆', '%', '½', 'x²', '≤', 'β', ...FIGURES];
 // Place, taille, vitesse et départ de chaque symbole : réguliers en coulisses, dispersés à l'œil
@@ -9,9 +11,9 @@ const symboles = Array.from({ length: 30 }, (_, i) => {
   return { signe: SIGNES[i % SIGNES.length], style: `left:${(i * 37 + 5) % 100}%;--t:${24 + ((i * 13) % 38)}px;--d:${duree}s;--r:-${((i * 11) % duree) + (i % 3) / 2}s;--b:${(i * 61) % 95}vh` };
 });
 ---
-<div class="fond-maths no-print" aria-hidden="true">
+{avecSymboles && <div class="fond-maths no-print" aria-hidden="true">
   {symboles.map(({ signe, style }) => <i style={style}><span>{signe.startsWith('M') ? <svg viewBox="0 0 24 24"><path d={signe} /></svg> : signe}</span></i>)}
-</div>
+</div>}
 <button class="tool pause-fond no-print" type="button" aria-pressed="false" title="Arrêter le fond animé"><span aria-hidden="true">⏸</span><span class="sr-only">Arrêter le fond animé</span></button>
 
 <script>

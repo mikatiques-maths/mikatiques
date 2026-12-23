@@ -3,30 +3,18 @@
 import '../styles/niveaux.css';
 import FondMaths from './FondMaths.astro';
 import ImageObjet from './ImageObjet.astro';
-import { COULEURS_LIVRES, COUVERTURES } from '../data/couvertures';
+import { COULEURS_LIVRES } from '../data/couvertures';
 import { CHAPITRES_PAR_AN, NIVEAUX } from '../data/niveaux';
-import { MODELES } from '../entrainement/modeles';
-import { chapitres, parNiveau, urlChapitre } from '../lib/chapitres';
-import { identifiantsExercices } from '../lib/identifiants';
+import { chapitres, parNiveau } from '../lib/chapitres';
+import { ficheChapitre } from '../lib/fiches';
 import { u } from '../lib/url';
-import { OBJETS, objetDuChapitre } from '../rpg/objets.js';
 
 interface Props { niveau?: string } // classe ouverte ; sans elle, la dernière choisie par l'élève
 const { niveau } = Astro.props;
 const tous = await chapitres();
 const classes = NIVEAUX.map((n, rang) => {
   const connus = parNiveau(tous, n.id), dernier = Math.max(0, ...connus.map((c) => c.data.numero));
-  const livres = connus.map((c, i) => {
-    const id = objetDuChapitre(c.id), ids = identifiantsExercices(c.data.exercices, c.data.titre), url = urlChapitre(c);
-    return { id: c.id, d: c.data, url, couleur: COULEURS_LIVRES[(i + rang) % COULEURS_LIVRES.length], signe: COUVERTURES[c.id] ?? '∑',
-      piece: id, nomPiece: id && OBJETS[id as keyof typeof OBJETS].nom, exos: ids.map((x) => `${c.id}-exo-${x}`),
-      liens: [
-        { nom: 'Leçon', texte: 'Le cours complet', url },
-        ...(ids.length ? [{ nom: 'Exercices', texte: 'Avec indices et corrections', url: `${url}#exercices` }] : []),
-        ...(c.data.fiche ? [{ nom: 'Fiche de révision', texte: "L'essentiel à retenir", url: `${url}#fiche` }] : []),
-        ...(MODELES.some((m) => m.chapitre === c.id) ? [{ nom: "S'entraîner", texte: 'De nouveaux exercices à volonté', url: `${u('/entrainement/')}?chapitre=${c.id}` }] : []),
-      ] };
-  });
+  const livres = connus.map((c, i) => ({ ...ficheChapitre(c), couleur: COULEURS_LIVRES[(i + rang) % COULEURS_LIVRES.length] }));
   const publies = livres.filter((l) => l.d.publie);
   return { n, livres, publies, futurs: Array.from({ length: Math.max(0, CHAPITRES_PAR_AN - livres.length) }, (_, i) => dernier + 1 + i) };
 });
@@ -79,14 +67,13 @@ const info = NIVEAUX.find((n) => n.id === niveau);
 <span class="perso-livre" aria-hidden="true" hidden><img src={u('/bustes/humain.svg')} alt="" data-sans-personnage /><span data-scene="buste" data-avec-personnage hidden></span></span>
 
 <script>
+  import { clicSimple, fermetures, remplirChapitre, s } from '../scripts/fiches';
   import { lire } from '../scripts/progression';
-  import { exercicesManquants } from '../rpg/objets.js';
 
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const annees = [...document.querySelectorAll<HTMLElement>('[data-annee]')], boutons = [...document.querySelectorAll<HTMLElement>('[data-classe]')];
   const perso = document.querySelector<HTMLElement>('.perso-livre')!;
   const visible = () => annees.find((a) => !a.hidden);
-  const s = (n: number) => (n > 1 ? 's' : '');
 
   /** Écrit la progression de l'élève sur les livres. */
   function remplir() {
@@ -95,24 +82,10 @@ const info = NIVEAUX.find((n) => n.id === niveau);
       const total = Number(annee.dataset.total), etapes = [...annee.querySelectorAll<HTMLElement>('[data-etape]')];
       const finis = etapes.filter((e) => p.travailles[e.dataset.etape!]).length, ici = etapes.find((e) => !p.travailles[e.dataset.etape!]);
       for (const e of etapes) {
-        const id = e.dataset.etape!, fiche = annee.querySelector<HTMLElement>(`[data-fiche="${CSS.escape(id)}"]`)!, exos: string[] = JSON.parse(fiche.dataset.exos!);
-        const faits = exos.filter((x) => p.reussis[x]).length, fini = !!p.travailles[id], part = exos.length ? faits / exos.length : 0;
-        e.classList.toggle('fini', fini);
+        const id = e.dataset.etape!, { faits, fini } = remplirChapitre(p, id, e, annee.querySelector(`[data-fiche="${CSS.escape(id)}"]`)!);
         e.classList.toggle('ici', e === ici);
-        e.style.setProperty('--p', String(part));
         e.querySelector<HTMLElement>('.ruban')!.hidden = !faits;
         e.querySelector<HTMLElement>('.medaille')!.hidden = !fini;
-        e.querySelector('.etat')!.textContent = (p.favoris.includes(id) ? '♥︎ ' : '') + (fini ? 'travaillé' : faits ? `${faits} exercice${s(faits)} sur\u00a0${exos.length}` : p.vus[id] ? 'déjà ouvert' : `${exos.length} exercice${s(exos.length)}`);
-        const texte = fiche.querySelector('[data-faits]');
-        if (texte) texte.textContent = `${faits} exercice${s(faits)} réussi${s(faits)} sur ${exos.length}`;
-        fiche.style.setProperty('--p', String(part));
-        const piece = fiche.querySelector('[data-piece-texte]');
-        if (piece) {
-          const gagnee = !!p.objets[fiche.dataset.piece!], reste = exercicesManquants(exos, p.reussis);
-          fiche.classList.toggle('piece-gagnee', gagnee);
-          fiche.querySelector('[data-piece-titre]')!.textContent = gagnee ? 'Gagnée' : 'À gagner';
-          piece.textContent = gagnee ? 'Elle est dans ton sac.' : reste ? `Encore ${reste} exercice${s(reste)}${fini ? '' : ', puis marque le chapitre comme travaillé'}.` : fini ? 'Ouvre le chapitre pour la recevoir.' : 'Marque le chapitre comme travaillé pour la gagner.';
-        }
       }
       annee.querySelector('[data-bilan]')!.textContent = finis ? `${finis} chapitre${s(finis)} travaillé${s(finis)} sur ${total}. Tu peux aller où tu veux.` : 'Commence par le premier, ou va directement où tu veux.';
       const compte = document.querySelector(`[data-classe="${annee.dataset.annee}"] [data-compte]`)!;
@@ -163,16 +136,15 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     poser();
     placer(true);
   }
-  const simple = (e: MouseEvent) => !e.ctrlKey && !e.metaKey && !e.shiftKey; // Ctrl + clic garde le lien normal
   boutons.forEach((b) => b.addEventListener('click', (e) => {
-    if (!simple(e)) return;
+    if (!clicSimple(e)) return;
     e.preventDefault();
     choisir(b.dataset.classe!);
     try { localStorage.setItem('mk-classe', b.dataset.classe!); } catch { /* rien */ }
   }));
 
   document.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => livre.addEventListener('click', (e) => {
-    if (!simple(e)) return;
+    if (!clicSimple(e)) return;
     e.preventDefault();
     const fiche = document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!;
     fiche.showModal();
@@ -182,7 +154,7 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     fiche.querySelector('.rabat')!.animate([{ transform: 'rotateY(0)' }, { transform: 'rotateY(-180deg)' }], reglage);
     if (innerWidth > 640) fiche.querySelector('.pages')!.animate([{ clipPath: 'inset(0 0 0 50%)', transform: 'translateX(-25%) scale(.75)' }, { clipPath: 'inset(0)', transform: 'none' }], reglage);
   }));
-  document.querySelectorAll<HTMLDialogElement>('dialog.ouvert').forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || (e.target as Element).closest('.fermer')) d.close(); }));
+  fermetures(document.querySelectorAll<HTMLDialogElement>('dialog.ouvert'));
 
   remplir();
   let memoire: string | null = null;

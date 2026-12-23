@@ -1,0 +1,247 @@
+---
+// Page Thèmes : une galaxie par thème, puis un soleil et une planète par chapitre. Styles : styles/themes.css
+import '../styles/themes.css';
+import FondMaths from './FondMaths.astro';
+import ImageObjet from './ImageObjet.astro';
+import Planete from './Planete.astro';
+import { COULEURS_PLANETES, GALAXIES } from '../data/galaxies';
+import { NIVEAUX, THEMES } from '../data/niveaux';
+import { chapitres, parTheme } from '../lib/chapitres';
+import { ficheChapitre } from '../lib/fiches';
+import { u } from '../lib/url';
+
+interface Props { theme?: string } // galaxie ouverte à l'arrivée
+const { theme } = Astro.props;
+const publies = (await chapitres()).filter((c) => c.data.publie);
+const galaxies = THEMES.map((t) => {
+  const planetes = parTheme(publies, t.id).map((c, i) => ({ ...ficheChapitre(c), i, couleur: COULEURS_PLANETES[i % COULEURS_PLANETES.length] }));
+  return { t, g: GALAXIES[t.id], planetes, classes: NIVEAUX.filter((n) => planetes.some((p) => p.d.niveau === n.id)) };
+});
+const ouverte = galaxies.find((x) => x.t.id === theme && x.planetes.length);
+const fermee = THEMES.find((t) => t.id === theme && !ouverte); // thème encore sans chapitre
+const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
+---
+<div class="cosmos" data-accueil={u('/themes/')}>
+  <div class="ciel no-print" aria-hidden="true"><canvas></canvas><i class="filante"></i></div>
+  <FondMaths symboles={false} />
+
+  <section class="univers" data-vue="" hidden={!!ouverte} aria-labelledby="titre-univers">
+    <h1 id="titre-univers" tabindex="-1">Choisis une galaxie</h1>
+    <p>{fermee ? `La galaxie « ${fermee.nom} » n'est pas encore découverte : ses chapitres arrivent bientôt.` : 'Chaque galaxie est un grand thème. Ses planètes sont les chapitres.'}</p>
+    <div class="galaxies">
+      {galaxies.map(({ t, g, planetes: l }, i) => {
+        const style = `--c:${g.couleur};--x:${g.x}%;--y:${g.y}%;--t:${l.length ? g.taille : Math.round(g.taille * .76)}px;--pente:${g.pente}deg;--duree:${90 + i * 14}s`;
+        const dessin = { 'data-bras': g.bras, 'data-couleur': g.couleur, 'data-signes': JSON.stringify(g.signes) };
+        return l.length
+          ? <a class="galaxie" href={u(`/themes/${t.id}/`)} data-galaxie={t.id} style={style}><span class="disque" aria-hidden="true"><i><canvas {...dessin}></canvas></i></span><b>{t.nom}</b><small data-compte>{planetes(l.length)}</small></a>
+          : <div class="galaxie vide" style={style}><span class="disque" aria-hidden="true"><i><canvas {...dessin}></canvas></i></span><b>{t.nom}</b><small>pas encore découverte</small></div>;
+      })}
+    </div>
+  </section>
+
+  {galaxies.filter((x) => x.planetes.length).map(({ t, g, planetes: l, classes }) => (
+    <section class="systeme" data-vue={t.id} data-titre={t.nom} style={`--c:${g.couleur}`} hidden={ouverte?.t.id !== t.id} aria-labelledby={`soleil-${t.id}`}>
+      <div class="commandes">
+        <a class="retour" href={u('/themes/')} data-retour>← Toutes les galaxies</a>
+        {classes.length > 1 && <div class="filtre" role="group" aria-label="Classe">
+          {l.length <= 10 && <button type="button" data-filtre="" aria-pressed="true">Toutes</button>}
+          {classes.map((n) => <button type="button" data-filtre={n.id} aria-pressed="false">{n.court}</button>)}
+        </div>}
+      </div>
+      <svg class="orbites" aria-hidden="true"></svg>
+      <h1 class="soleil" id={`soleil-${t.id}`} tabindex="-1">{t.nom}</h1>
+      {classes.map((n) => <div class="orbite" data-orbite={n.id} data-nom={n.court}>
+        <h2>Orbite des {n.court}</h2>
+        <ul>{l.filter((p) => p.d.niveau === n.id).map((p) => (
+          <li class="astre" data-astre={p.id} style={`--retard:-${p.i * 1.3}s`}><a href={p.url} aria-haspopup="dialog"><Planete couleur={p.couleur} signe={p.signe} numero={p.i} /><b>{p.d.titre}</b><span class="etat">{p.exos.length} exercices</span></a></li>
+        ))}</ul>
+      </div>)}
+      {l.map((p) => (
+        <dialog class="atterrissage" data-fiche={p.id} data-exos={JSON.stringify(p.exos)} data-piece={p.piece} style={`--c:${p.couleur}`} aria-labelledby={`p-${p.id}`}>
+          <div class="fiche-planete">
+            <Planete couleur={p.couleur} signe={p.signe} numero={p.i} />
+            <div class="carte-planete">
+              <header><h2 id={`p-${p.id}`} tabindex="-1">{p.d.titre}</h2><button class="fermer" type="button" aria-label="Fermer">✕</button></header>
+              <p><b>{NIVEAUX.find((n) => n.id === p.d.niveau)!.court}</b>{p.d.resume && ` · ${p.d.resume}`}</p>
+              {p.exos.length > 0 && <><b data-faits>{p.exos.length} exercices</b><div class="barre-planete" aria-hidden="true"><span></span></div></>}
+              <ul>{p.liens.map((x) => <li><a href={x.url}><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
+              {p.piece && <div class="piece-planete"><ImageObjet id={p.piece} /><div><b><span data-piece-titre>À gagner</span> : {p.nomPiece}</b><span data-piece-texte></span></div></div>}
+            </div>
+          </div>
+        </dialog>
+      ))}
+    </section>
+  ))}
+  <span class="casque" aria-hidden="true" hidden>
+    <svg viewBox="0 0 100 112"><path d="M22 78Q50 96 78 78L86 108H14Z" fill="#E9E4D6" stroke="#2C3129" stroke-width="3" /><circle cx="50" cy="98" r="6" fill="#D9774F" stroke="#2C3129" stroke-width="2.5" /><circle cx="50" cy="46" r="42" fill="#33506B" stroke="#E9E4D6" stroke-width="7" /></svg>
+    <span class="visage"><img src={u('/bustes/humain.svg')} alt="" data-sans-personnage /><span data-scene="buste" data-avec-personnage hidden></span></span>
+    <svg viewBox="0 0 100 112"><path d="M24 32Q32 16 48 14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".75" /></svg>
+  </span>
+</div>
+
+<script>
+  import { hasard } from '../lib/hasard';
+  import { clicSimple, fermetures, remplirChapitre, s } from '../scripts/fiches';
+  import { lire } from '../scripts/progression';
+
+  const cosmos = document.querySelector<HTMLElement>('.cosmos')!, calme = matchMedia('(prefers-reduced-motion: reduce)');
+  const tranquille = () => calme.matches || document.documentElement.dataset.dys === 'on' || document.body.classList.contains('fond-arrete');
+  const vues = [...cosmos.querySelectorAll<HTMLElement>('[data-vue]')], univers = vues[0], casque = cosmos.querySelector<HTMLElement>('.casque')!;
+  const visible = () => vues.find((v) => !v.hidden)!;
+  const titreUnivers = 'Tous les thèmes | MikaTiques';
+
+  // ---------- Dessins du ciel ----------
+  /** La spirale est dessinée une fois ; c'est ensuite la feuille de style qui la fait tourner. */
+  function spirale(toile: HTMLCanvasElement, graine: number, clair: boolean) {
+    const { bras, couleur, signes } = toile.dataset, nb = Number(bras), liste: string[] = JSON.parse(signes!), T = 720, x = toile.getContext('2d')!, r = hasard(graine * 7919 + 11);
+    toile.width = toile.height = T;
+    x.translate(T / 2, T / 2);
+    x.textAlign = 'center';
+    x.textBaseline = 'middle';
+    const angle = (i: number, d: number, large: number) => (i % nb) / nb * 2 * Math.PI + d * 4.6 + (r() - .5) * large;
+    for (let i = 0; i < 3200; i++) { // poussière
+      const d = r() ** .75, a = angle(i, d, 1.5 - d * .6), R = d * T * .48;
+      x.globalAlpha = (1 - d * .6) * (clair ? .75 : .95) * r();
+      x.fillStyle = i % 5 ? couleur! : clair ? '#7A5A2A' : '#fff';
+      x.beginPath(); x.arc(Math.cos(a) * R, Math.sin(a) * R, 1 + r() * r() * 4.4, 0, 7); x.fill();
+    }
+    for (let i = 0; i < 84; i++) { // signes du thème
+      const d = .14 + r() ** .8 * .84, a = angle(i, d, .7), R = d * T * .46;
+      x.save();
+      x.translate(Math.cos(a) * R, Math.sin(a) * R); x.rotate(r() * 6.28); x.scale(1, 1.5);
+      x.globalAlpha = .45 + (1 - d) * .55;
+      x.fillStyle = couleur!;
+      x.fillStyle = clair ? `color-mix(in srgb, ${couleur} 55%, #3A2A10)` : i % 4 ? `color-mix(in srgb, ${couleur} 70%, white)` : '#fff'; // vieux navigateur : garde la couleur du thème
+      x.font = `700 ${24 + r() * 26}px Kalam, "Segoe UI Symbol", serif`;
+      x.fillText(liste[i % liste.length], 0, 0);
+      x.restore();
+    }
+  }
+  const ciel = cosmos.querySelector<HTMLCanvasElement>('.ciel canvas')!;
+  function etoiles() {
+    const x = ciel.getContext('2d')!, r = hasard(42);
+    ciel.width = innerWidth + 80; ciel.height = innerHeight + 80;
+    x.fillStyle = getComputedStyle(cosmos).getPropertyValue('--etoile');
+    for (let i = 0; i < ciel.width * ciel.height / 4200; i++) { x.globalAlpha = .15 + r() * .7; x.beginPath(); x.arc(r() * ciel.width, r() * ciel.height, .4 + r() * r() * 1.9, 0, 7); x.fill(); }
+  }
+  function dessinerCiel() {
+    const clair = document.documentElement.dataset.theme !== 'dark';
+    etoiles();
+    univers.querySelectorAll('canvas').forEach((t, i) => spirale(t, i + 1, clair));
+  }
+  document.fonts.load('700 20px Kalam').then(dessinerCiel, dessinerCiel);
+  new MutationObserver(dessinerCiel).observe(document.documentElement, { attributeFilter: ['data-theme'] });
+  addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' && !tranquille()) ciel.style.translate = `${(.5 - e.clientX / innerWidth) * 40}px ${(.5 - e.clientY / innerHeight) * 40}px`; }); // léger effet de profondeur
+
+  // ---------- Progression ----------
+  function remplir() {
+    const p = lire();
+    for (const vue of vues.slice(1)) {
+      const astres = [...vue.querySelectorAll<HTMLElement>('[data-astre]')];
+      const finis = astres.filter((a) => remplirChapitre(p, a.dataset.astre!, a, vue.querySelector(`[data-fiche="${CSS.escape(a.dataset.astre!)}"]`)!).fini).length;
+      for (const f of vue.querySelectorAll<HTMLElement>('[data-fiche]')) f.classList.toggle('fini', !!p.travailles[f.dataset.fiche!]);
+      univers.querySelector(`[data-galaxie="${vue.dataset.vue}"] [data-compte]`)!.textContent = `${astres.length} planète${s(astres.length)}${finis ? `, ${finis} explorée${s(finis)}` : ''}`;
+    }
+    poser();
+  }
+  /** Le personnage flotte près du premier chapitre commencé, sinon du premier à faire. */
+  function poser() {
+    const reste = [...visible().querySelectorAll<HTMLElement>('.orbite:not([hidden]) .astre:not(.fini)')];
+    const planete = (reste.find((a) => Number(a.style.getPropertyValue('--p')) > 0) ?? reste[0])?.querySelector('.planete');
+    casque.hidden = !planete;
+    planete?.append(casque);
+  }
+
+  // ---------- Orbites ----------
+  /** Une orbite par classe ; on cherche pour chacune le décalage qui éloigne le plus les planètes les unes des autres. */
+  function placer() {
+    const vue = visible();
+    if (vue === univers || innerWidth <= 760) return; // téléphone : simple liste, rangée par la feuille de style
+    const orbites = [...vue.querySelectorAll<HTMLElement>('.orbite:not([hidden])')], L = vue.clientWidth, H = vue.clientHeight, cy = H * .47, K = orbites.length;
+    const rayon = vue.querySelector<HTMLElement>('.planete')!.offsetWidth / 2, libre = H - cy - rayon - (document.documentElement.dataset.dys === 'on' ? 100 : 66);
+    const places: number[][] = [], traces: [string, number, number][] = [];
+    vue.style.setProperty('--cy', `${cy}px`);
+    orbites.forEach((o, k) => {
+      const astres = [...o.querySelectorAll<HTMLElement>('.astre')], nb = astres.length, part = K === 1 ? .8 : .5 + .5 * k / (K - 1);
+      const rx = Math.min(L * .43, 780) * part, ry = libre * (K === 1 ? .84 : Math.max(part, .52));
+      let mieux = { d: -1, points: [] as number[][] };
+      for (let i = 0; i < 72; i++) {
+        const points = astres.map((_, j) => { const a = (i / 72 / nb + j / nb) * 2 * Math.PI; return [L / 2 + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+        const d = Math.min(...points.flatMap(([x, y], j) => [...places, ...points.slice(0, j), [L / 2, cy], [90, 30]].map(([a, b]) => Math.hypot((x - a) * .92, y - b))));
+        if (d > mieux.d) mieux = { d, points };
+      }
+      mieux.points.forEach(([x, y], j) => { astres[j].style.setProperty('--x', `${x}px`); astres[j].style.setProperty('--y', `${y}px`); });
+      places.push(...mieux.points);
+      traces.push([o.dataset.nom!, rx, ry]);
+    });
+    vue.querySelector('.orbites')!.innerHTML = traces.map(([nom, rx, ry]) => { // le nom de la classe va à l'endroit le plus libre de son orbite
+      const [x, y] = Array.from({ length: 60 }, (_, i) => [L / 2 + rx * Math.cos(i / 60 * 2 * Math.PI), cy + ry * Math.sin(i / 60 * 2 * Math.PI)])
+        .map(([a, b]) => [a, b, Math.min(...places.map(([c, d]) => Math.hypot(a - c, (b - d - 25) * 1.1)))]).sort((a, b) => b[2] - a[2])[0];
+      return `<ellipse cx="${L / 2}" cy="${cy}" rx="${rx}" ry="${ry}"/><text x="${x}" y="${y + 6}">${nom}</text>`;
+    }).join('');
+  }
+  function filtrer(vue: HTMLElement, classe: string) {
+    vue.querySelectorAll<HTMLElement>('[data-filtre]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === classe)));
+    vue.querySelectorAll<HTMLElement>('[data-orbite]').forEach((o) => { o.hidden = !!classe && o.dataset.orbite !== classe; });
+    poser();
+    placer();
+  }
+
+  // ---------- Voyages ----------
+  let enRoute = false;
+  async function voyager(id: string, { adresse = true, focus = true } = {}) {
+    const avant = visible(), apres = vues.find((v) => v.dataset.vue === id) ?? univers;
+    if (avant === apres || enRoute) return;
+    enRoute = true;
+    const anime = !tranquille(), galaxie = (v: HTMLElement) => univers.querySelector<HTMLElement>(`[data-galaxie="${v.dataset.vue}"]`);
+    if (anime && avant === univers) { // on plonge dans la galaxie choisie
+      const g = galaxie(apres)!.getBoundingClientRect(), b = univers.getBoundingClientRect();
+      univers.style.transformOrigin = `${g.x + g.width / 2 - b.x}px ${g.y + g.height * .4 - b.y}px`;
+      await univers.animate([{ transform: 'none', opacity: 1 }, { transform: 'scale(5)', opacity: 0 }], { duration: 600, easing: 'cubic-bezier(.6,0,.8,.4)' }).finished.catch(() => {});
+    }
+    avant.hidden = true;
+    apres.hidden = false;
+    if (adresse) history.pushState(null, '', apres === univers ? cosmos.dataset.accueil! : galaxie(apres)!.getAttribute('href')!);
+    document.title = apres === univers ? titreUnivers : `${apres.dataset.titre} | MikaTiques`;
+    preparer();
+    scrollTo({ top: 0, behavior: 'instant' });
+    if (anime) apres.animate([{ transform: apres === univers ? 'scale(2.2)' : 'scale(.25)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: apres === univers ? 450 : 600, easing: 'cubic-bezier(.1,.8,.3,1)' });
+    if (focus) (apres === univers ? galaxie(avant)! : apres.querySelector<HTMLElement>('.soleil')!).focus({ preventScroll: true });
+    enRoute = false;
+  }
+  /** Prépare la galaxie affichée. Trop de planètes d'un coup : une classe à la fois, en commençant par celle de l'élève. */
+  function preparer() {
+    const vue = visible(), choix = [...vue.querySelectorAll<HTMLElement>('[data-filtre]')].map((b) => b.dataset.filtre!);
+    let classe: string | null = null;
+    try { classe = localStorage.getItem('mk-classe'); } catch { /* rien */ }
+    if (choix.length) filtrer(vue, choix.includes('') ? '' : choix.includes(classe!) ? classe! : choix[0]); else { poser(); placer(); }
+  }
+  const parAdresse = () => voyager(vues.find((v) => v.dataset.vue && location.pathname.endsWith(`/${v.dataset.vue}/`))?.dataset.vue ?? '', { adresse: false });
+
+  cosmos.addEventListener('click', (e) => {
+    const cible = e.target as Element, galaxie = cible.closest<HTMLElement>('[data-galaxie]'), astre = cible.closest<HTMLElement>('[data-astre]'), filtre = cible.closest<HTMLElement>('[data-filtre]');
+    if (filtre) return filtrer(visible(), filtre.dataset.filtre!);
+    if (!clicSimple(e) || !(galaxie || astre || cible.closest('[data-retour]'))) return;
+    e.preventDefault();
+    if (galaxie) return void voyager(galaxie.dataset.galaxie!);
+    if (!astre) return void voyager('');
+    const fiche = visible().querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(astre.dataset.astre!)}"]`)!;
+    fiche.showModal();
+    fiche.querySelector('h2')!.focus();
+    if (tranquille()) return;
+    fiche.querySelector('.planete')!.animate([{ transform: 'scale(.35) translateX(60%)' }, { transform: 'none' }], { duration: 450, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+    fiche.querySelector('.carte-planete')!.animate([{ transform: 'translateX(-50px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 350, delay: 120, fill: 'backwards', easing: 'ease-out' });
+  });
+  fermetures(cosmos.querySelectorAll('dialog'), '.fiche-planete');
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && visible() !== univers && !cosmos.querySelector('dialog[open]')) voyager(''); });
+  addEventListener('popstate', () => { cosmos.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close()); parAdresse(); });
+
+  remplir();
+  preparer();
+  let largeur = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; etoiles(); } placer(); });
+  new MutationObserver(placer).observe(document.documentElement, { attributeFilter: ['data-dys'] });
+  addEventListener('progression', remplir);
+  addEventListener('storage', remplir);
+  addEventListener('pageshow', (e) => { if (e.persisted) { cosmos.querySelectorAll<HTMLDialogElement>('dialog[open]').forEach((d) => d.close()); remplir(); } }); // retour en arrière
+</script>

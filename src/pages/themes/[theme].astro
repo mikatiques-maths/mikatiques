@@ -1,21 +1,14 @@
 ---
+// Même page que « Thèmes », avec la galaxie déjà ouverte.
 import Base from '../../layouts/Base.astro';
-import ListeChapitres from '../../components/ListeChapitres.astro';
+import UniversThemes from '../../components/UniversThemes.astro';
 import { THEMES } from '../../data/niveaux';
-import { chapitres, parTheme } from '../../lib/chapitres';
-import { u } from '../../lib/url';
 
 export function getStaticPaths() {
   return THEMES.map((t) => ({ params: { theme: t.id }, props: { t } }));
 }
 const { t } = Astro.props;
-const liste = parTheme(await chapitres(), t.id);
 ---
-<Base titre={t.nom}>
-  <nav class="crumbs" aria-label="Fil d'Ariane">
-    <ol><li><a href={u('/')}>Accueil</a></li><li><a href={u('/themes/')}>Thèmes</a></li><li aria-current="page">{t.nom}</li></ol>
-  </nav>
-  <h1>{t.nom}</h1>
-  <ListeChapitres liste={liste} avecNiveau />
+<Base titre={t.nom} large decor>
+  <UniversThemes theme={t.id} />
 </Base>
-<script>import '../../scripts/etats';</script>

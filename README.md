@@ -78,6 +78,10 @@ Chaque chapitre est un livre posé sur un chemin. Un chapitre publié apparaît 
 
 Le dessin de la couverture se choisit dans `src/data/couvertures.ts` (ou demande à Claude). Sans dessin, le livre montre « ∑ ».
 
+### La page Thèmes
+
+Chaque thème est une galaxie, chaque chapitre publié une planète, sur l'orbite de sa classe. Tout se met à jour tout seul quand tu publies un chapitre : il suffit de choisir son **Thème**. Au-delà de 10 planètes, la page montre une classe à la fois. Couleurs, places et signes des galaxies : `src/data/galaxies.ts`.
+
 ### La pièce d'équipement d'un chapitre
 
 Chacun des 10 chapitres offre une pièce unique au personnage de l'élève. Il la gagne quand il a fait la moitié des exercices et qu'il a cliqué sur « Marquer comme travaillé ». Une pièce gagnée reste acquise. Un nouveau chapitre fonctionne sans pièce : demande à Claude d'en dessiner une.

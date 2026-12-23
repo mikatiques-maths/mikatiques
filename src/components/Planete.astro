@@ -1,0 +1,21 @@
+---
+// Une planète : sol qui défile, signe du chapitre, anneau rempli par les exercices réussis (--p, de 0 à 1). Styles : styles/themes.css
+import { hasard } from '../lib/hasard';
+interface Props { couleur: string; signe: string; numero: number }
+const { couleur, signe, numero } = Astro.props;
+// Sol dessiné par le code : bandes, continents ou cratères ; il se répète bord à bord pour pouvoir tourner
+const r = hasard(numero * 131 + 7), genre = numero % 3, n = (x: number) => x.toFixed(1);
+const formes = Array.from({ length: genre ? 9 : 6 }, (_, k) => {
+  const f = k % 2 ? '#fff' : '#000', o = (0.1 + r() * 0.16).toFixed(2), y = 8 + r() * 84, x = r() * 100;
+  if (!genre) return `<path d='M0 ${n(y)}q25 ${n(r() * 10 - 5)} 50 0t50 0v${n(4 + r() * 9)}q-25 ${n(r() * 10 - 5)} -50 0t-50 0z' fill='${f}' opacity='${o}'/>`;
+  return [-100, 0, 100].map((dx) => (genre === 1 ? `<ellipse cx='${n(x + dx)}' cy='${n(y)}' rx='${n(9 + k * 1.6)}' ry='${5 + k}' fill='${f}' opacity='${o}'/>` : `<circle cx='${n(x + dx)}' cy='${n(y)}' r='${3 + k}' opacity='${o}'/><circle cx='${n(x + dx + 1.4)}' cy='${n(y + 1.4)}' r='${n(2.2 + k * 0.8)}' fill='#fff' opacity='.1'/>`)).join('');
+}).join('');
+const sol = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'>${formes}</svg>`)}")`;
+---
+<span class="planete" style={`--c:${couleur};--sol:${sol}`}>
+  <svg class="drapeau" viewBox="0 0 40 44" aria-hidden="true"><path d="M6 44V4" stroke="#E9E4D6" stroke-width="4" stroke-linecap="round" /><path d="M8 5H38L30 14L38 24H8Z" fill="#F2C862" stroke="#2C3129" stroke-width="2" /><path d="M15 14L19 18L26 10" stroke="#2C3129" stroke-width="3" fill="none" stroke-linecap="round" /></svg>
+  <svg class="anneau" viewBox="0 0 176 176" aria-hidden="true"><path d="M168 88A80 22 0 0 0 8 88" /><path class="derriere" d="M168 88A80 22 0 0 0 8 88" pathLength="100" /></svg>
+  <span class="globe"><i></i></span>
+  <span class="signe">{signe.startsWith('M') ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={signe} /></svg> : signe}</span>
+  <svg class="anneau" viewBox="0 0 176 176" aria-hidden="true"><path d="M8 88A80 22 0 0 0 168 88" /><path class="devant" d="M8 88A80 22 0 0 0 168 88" pathLength="100" /></svg>
+</span>
