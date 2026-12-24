@@ -6,17 +6,21 @@ import { MAINS_COUVERTES } from './tenue.js';
 
 const ens = (texte) => new Set(texte.split(' '));
 /** Chapeaux qui couvrent le crâne : on prend les cheveux tassés (« sous-… »). */
-const COUVRE = ens('chapeau-aventurier casque-aile chapeau-puissances beret casque-chevalier bonnet paille bandana tricorne champignon haut-de-forme cornes turban m-paille m-renne m-bob m-ombre m-samourai m-tachete detective toque cone de');
-/** Ceux-ci se posent sur les cheveux : une version plus large (« -gros ») existe pour les boucles. */
+const COUVRE = ens('chapeau-aventurier casque-aile chapeau-puissances beret casque-chevalier bonnet paille bandana tricorne champignon haut-de-forme cornes turban m-paille m-renne m-bob m-ombre m-samourai m-tachete detective toque cone de i-dresseur i-lutin i-plume i-cowboy');
+/** Ceux-ci se posent sur les cheveux. Une version plus large (« -gros ») existe : LARGE dit quelles coupes, trop amples, la demandent. */
 const POSE = ens('couronne-chiffres lunettes-explorateur couronne-flammes fleurs audio diademe m-ninja m-tiare m-oreilles m-aureole laurier rapporteur lunettes');
+const LARGE = {
+  boucles: POSE, herisson: POSE, banane: POSE, ondule: ens('audio'), ondes: ens('audio diademe'), couronne: ens('diademe'),
+  balayee: ens('diademe lunettes-explorateur lunettes'), nounours: ens('m-aureole m-oreilles equerres'), chignons: ens('equerres'), rideau: ens('lunettes'), locks: ens('lunettes'),
+};
 /** Celui-ci remplace les cheveux. */
 const PERRUQUE = ens('m-guerrier');
 /** Casques à protège-nuque, voile ou bord rentrant : cheveux plaqués (« cache-… »). */
 const GARDE = ens('casque-chevalier m-samourai turban m-ombre');
 /** Moulés sur chaque forme de visage. */
-const MOULES = ens('acc-masque-ninja acc-oni acc-os acc-bambou acc-tartine acc-moustache');
+const MOULES = ens('acc-masque-ninja acc-oni acc-os acc-bambou acc-tartine acc-moustache acc-gaulois');
 /** Compagnons posés à côté du personnage. */
-const COMPAGNONS = ens('m-kitsune m-chat m-dragon');
+const COMPAGNONS = ens('m-kitsune m-chat m-dragon i-chien i-chouette i-robot');
 /** Ceux-ci cachent le nez. */
 export const SANS_NEZ = ens('acc-masque-ninja acc-oni acc-nez-rouge');
 /** Parties transparentes et leur opacité. */
@@ -25,7 +29,7 @@ export const HABITS = ['haut', 'bas', 'pieds', 'gants', 'ceinture', 'cou'];
 const rien = (x) => /^aucun/.test(x);
 
 /** Fille et garçon n'ont aucune coupe en commun : pour un même choix, celle-ci remplace l'autre. */
-const AUTRE_COUPE = { fille: { pics: 'mutine', crete: 'chignons' }, garcon: { queue: 'catogan', carre: 'rideau', couettes: 'degrade', nattes: 'locks', cascade: 'criniere', boucles: 'frise' } };
+const AUTRE_COUPE = { fille: { pics: 'mutine', crete: 'chignons' }, garcon: { queue: 'catogan', carre: 'rideau', couettes: 'degrade', nattes: 'locks', cascade: 'criniere', boucles: 'frise', cote: 'mulet', ondule: 'bol', couronne: 'balayee', ondes: 'banane', nounours: 'herisson', plongeant: 'buzz' } };
 
 function debout(e) {
   const { sexe: s } = e, coupe = AUTRE_COUPE[s][e.cheveux] ?? e.cheveux, L = [`peau-${s}`], porte = e.porte.filter((k) => k.startsWith('acc-') && k !== 'acc-virgules');
@@ -38,7 +42,7 @@ function debout(e) {
   }
   if (!rien(e.accessoire) && !porte.some((k) => endroitsDe(k).includes('yeux'))) L.push(`acc-${e.accessoire}`); // jamais deux paires de lunettes
   if (!PERRUQUE.has(e.coiffe)) L.push(`${GARDE.has(e.coiffe) ? 'cache' : COUVRE.has(e.coiffe) ? 'sous' : 'cheveux'}-${coupe}`);
-  if (!rien(e.coiffe)) L.push(`coiffe-${e.coiffe}${(coupe === 'boucles' && POSE.has(e.coiffe)) || (e.coiffe === 'lunettes' && ['rideau', 'locks'].includes(coupe)) ? '-gros' : ''}`);
+  if (!rien(e.coiffe)) L.push(`coiffe-${e.coiffe}${LARGE[coupe]?.has(e.coiffe) ? '-gros' : ''}`);
   for (const [k, nom] of [['cape', 'dos'], ['epaule', 'epaule'], ['bouclier', 'bouclier'], ['arme', 'main']]) if (!rien(e[k])) L.push(`${nom}-${e[k]}-${s}`);
   return L;
 }

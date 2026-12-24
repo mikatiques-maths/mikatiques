@@ -184,6 +184,72 @@ export const OBJETS = {
   'acc-moustache': { nom: 'Barbe du vieux maître', emplacement: 'accessoire', rarete: 'rare' },
   'acc-goutte': { nom: 'Goutte de gêne', emplacement: 'accessoire', rarete: 'commun' },
   'acc-colere': { nom: 'Veine de colère', emplacement: 'accessoire', rarete: 'commun' },
+  // Hauts, pantalons et chaussures : ils remplacent l'habit choisi à la création
+  'h-tournoi': { nom: "Keikogi du grand tournoi", emplacement: 'haut', rarete: 'épique' },
+  'h-marin': { nom: "Marinière de la guerrière de lune", emplacement: 'haut', rarete: 'rare' },
+  'h-pourfendeur': { nom: "Uniforme du pourfendeur", emplacement: 'haut', rarete: 'rare' },
+  'h-gilet-roi': { nom: "Gilet du futur roi", emplacement: 'haut', rarete: 'commun' },
+  'h-maitre-ninja': { nom: "Gilet du maître ninja", emplacement: 'haut', rarete: 'rare' },
+  'h-futur-heros': { nom: "Combinaison du futur héros", emplacement: 'haut', rarete: 'rare' },
+  'h-reporter': { nom: "Pull du jeune reporter", emplacement: 'haut', rarete: 'commun' },
+  'h-super': { nom: "Costume du super-matheux", emplacement: 'haut', rarete: 'légendaire' },
+  'h-voyageur': { nom: "Pull du voyageur caché", emplacement: 'haut', rarete: 'commun' },
+  'h-sorcier': { nom: "Robe de l’école des sorciers", emplacement: 'haut', rarete: 'épique' },
+  'h-temps': { nom: "Doudoune du voyageur du temps", emplacement: 'haut', rarete: 'épique' },
+  'h-gardien': { nom: "Tunique du gardien des étoiles", emplacement: 'haut', rarete: 'rare' },
+  'h-espace': { nom: "Combinaison spatiale", emplacement: 'haut', rarete: 'légendaire' },
+  'h-dix': { nom: "Maillot n° 10", emplacement: 'haut', rarete: 'commun' },
+  'h-pythagore': { nom: "Sweat Pythagore", emplacement: 'haut', rarete: 'épique' },
+  'p-tournoi': { nom: "Pantalon du grand tournoi", emplacement: 'bas', rarete: 'rare' },
+  'p-marin': { nom: "Bas de la guerrière de lune", emplacement: 'bas', rarete: 'commun' },
+  'p-hakama': { nom: "Hakama du faucheur", emplacement: 'bas', rarete: 'épique' },
+  'p-ninja': { nom: "Pantalon du ninja", emplacement: 'bas', rarete: 'commun' },
+  'p-roi': { nom: "Short du futur roi", emplacement: 'bas', rarete: 'rare' },
+  'p-menhir': { nom: "Braies du livreur de menhirs", emplacement: 'bas', rarete: 'épique' },
+  'p-golf': { nom: "Culotte de golf du reporter", emplacement: 'bas', rarete: 'commun' },
+  'p-cowboy': { nom: "Jambières de cow-boy", emplacement: 'bas', rarete: 'rare' },
+  'p-colosse': { nom: "Short déchiré du colosse", emplacement: 'bas', rarete: 'commun' },
+  'p-collant': { nom: "Collant de super-héros", emplacement: 'bas', rarete: 'rare' },
+  'p-sarouel': { nom: "Sarouel du prince des voleurs", emplacement: 'bas', rarete: 'épique' },
+  'p-contrebandier': { nom: "Pantalon du contrebandier", emplacement: 'bas', rarete: 'rare' },
+  'p-quadrille': { nom: "Pantalon aux courbes", emplacement: 'bas', rarete: 'rare' },
+  'p-pyjama': { nom: "Bas de pyjama étoilé", emplacement: 'bas', rarete: 'commun' },
+  'c-ninja': { nom: "Sandales de ninja", emplacement: 'pieds', rarete: 'commun' },
+  'c-geta': { nom: "Geta en bois", emplacement: 'pieds', rarete: 'rare' },
+  'c-lune': { nom: "Bottes de la guerrière de lune", emplacement: 'pieds', rarete: 'rare' },
+  'c-tournoi': { nom: "Bottes du grand tournoi", emplacement: 'pieds', rarete: 'rare' },
+  'c-fusee': { nom: "Bottes-fusées", emplacement: 'pieds', rarete: 'légendaire' },
+  'c-chat': { nom: "Bottes du chat", emplacement: 'pieds', rarete: 'épique' },
+  'c-cowboy': { nom: "Santiags à éperons", emplacement: 'pieds', rarete: 'commun' },
+  'c-futur': { nom: "Baskets du futur", emplacement: 'pieds', rarete: 'épique' },
+  'c-rubis': { nom: "Souliers de rubis", emplacement: 'pieds', rarete: 'épique' },
+  'c-ailees': { nom: "Sandales ailées", emplacement: 'pieds', rarete: 'légendaire' },
+  'c-rollers': { nom: "Rollers", emplacement: 'pieds', rarete: 'rare' },
+  'c-lapin': { nom: "Chaussons lapins", emplacement: 'pieds', rarete: 'commun' },
+  'c-palmes': { nom: "Palmes", emplacement: 'pieds', rarete: 'commun' },
+  // Clins d'œil aux films, séries, BD et mangas
+  'i-dresseur': { nom: "Casquette du dresseur", emplacement: 'tete', rarete: 'commun' },
+  'i-lutin': { nom: "Bonnet du lutin bleu", emplacement: 'tete', rarete: 'commun' },
+  'i-plume': { nom: "Chapeau de l’archer des bois", emplacement: 'tete', rarete: 'rare' },
+  'i-cowboy': { nom: "Chapeau du cow-boy solitaire", emplacement: 'tete', rarete: 'rare' },
+  'i-lumiere': { nom: "Sabre de lumière", emplacement: 'baton', rarete: 'légendaire' },
+  'i-baguette': { nom: "Baguette de l’apprenti sorcier", emplacement: 'baton', rarete: 'épique' },
+  'i-tonnerre': { nom: "Marteau du tonnerre", emplacement: 'baton', rarete: 'légendaire' },
+  'i-parapluie': { nom: "Parapluie de la gouvernante", emplacement: 'baton', rarete: 'rare' },
+  'i-balai': { nom: "Balai de course", emplacement: 'baton', rarete: 'épique' },
+  'i-invisible': { nom: "Cape d’invisibilité", emplacement: 'cape', rarete: 'légendaire' },
+  'i-chauve-souris': { nom: "Cape de la chauve-souris", emplacement: 'cape', rarete: 'épique' },
+  'i-reacteur': { nom: "Réacteur dorsal", emplacement: 'cape', rarete: 'épique' },
+  'i-menhir': { nom: "Menhir de poche", emplacement: 'bouclier', rarete: 'commun' },
+  'i-ballon': { nom: "Ballon du capitaine", emplacement: 'bouclier', rarete: 'commun' },
+  'i-capsule': { nom: "Capsule du dresseur", emplacement: 'bouclier', rarete: 'rare' },
+  'i-chien': { nom: "Petit chien du reporter", emplacement: 'epaule', rarete: 'épique' },
+  'i-chouette': { nom: "Chouette messagère", emplacement: 'epaule', rarete: 'rare' },
+  'i-robot': { nom: "Petit robot", emplacement: 'epaule', rarete: 'rare' },
+  'i-justicier': { nom: "Ceinture du justicier", emplacement: 'ceintures', rarete: 'rare' },
+  'acc-sorcier': { nom: "Lunettes du sorcier", emplacement: 'accessoire', rarete: 'commun' },
+  'acc-gaulois': { nom: "Moustache du Gaulois", emplacement: 'accessoire', rarete: 'rare' },
+  'marque-eclair': { nom: "Cicatrice en éclair", emplacement: 'marque', rarete: 'commun' },
   // Exploits (voir exploits.js)
   'marteau-or': { nom: "Marteau de l'infatigable", emplacement: 'baton', exploit: '500 exercices' },
   'cape-millenaire': { nom: 'Cape du millénaire', emplacement: 'cape', exploit: '1 000 exercices' },
@@ -195,7 +261,7 @@ export const OBJETS = {
   toque: { nom: 'Toque du savant', emplacement: 'tete', exploit: '10 chapitres' },
   laurier: { nom: 'Couronne de laurier', emplacement: 'tete', exploit: '30 jours' },
 };
-export const EMPLACEMENTS = { tete: 'Tête', marque: 'Marque', accessoire: 'Accessoire', cape: 'Dos', epaule: 'Épaules', baton: 'Main', bouclier: 'Bouclier', ceintures: 'Taille' };
+export const EMPLACEMENTS = { tete: 'Tête', marque: 'Marque', accessoire: 'Accessoire', cape: 'Dos', epaule: 'Épaules', baton: 'Main', bouclier: 'Bouclier', haut: 'Haut', ceintures: 'Taille', bas: 'Pantalon', pieds: 'Chaussures' };
 
 /** Objets débloqués après le niveau « depuis » et jusqu'au niveau « jusqua ». Comme les niveaux, ils se déduisent de l'XP. */
 export const objetsGagnes = (jusqua, depuis = 0) => Object.keys(OBJETS).filter((id) => OBJETS[id].niveau > depuis && OBJETS[id].niveau <= jusqua);
@@ -209,13 +275,14 @@ export const nettoyerObjets = (brut) =>
   Object.fromEntries(Object.entries(brut && typeof brut === 'object' ? brut : {}).filter(([id, le]) => Object.hasOwn(OBJETS, id) && !OBJETS[id].niveau && !OBJETS[id].exploit && typeof le === 'string' && /^\d{4}-\d\d-\d\d$/.test(le)));
 /** Marques et accessoires : on peut en porter plusieurs, un par endroit du visage. Le premier endroit décide de l'ordre du dessin (ENDROITS, de dessous à dessus). */
 export const PLACES_VISAGE = ['marque', 'accessoire'];
-export const ENDROITS = ['joueG', 'joueD', 'yeux', 'bouche', 'nez', 'oreilles', 'crane', 'tempe'];
+export const ENDROITS = ['joueG', 'joueD', 'front', 'yeux', 'bouche', 'nez', 'oreilles', 'crane', 'tempe'];
 const JOUES = ['joueG', 'joueD'], MASQUE = ['bouche', 'nez', ...JOUES];
 /** Endroits occupés par chaque objet du visage. Des lunettes par-dessus une marque, ou un nez rouge sur une barbe, vont bien ensemble. */
 const OCCUPE = {
   'marque-croix': ['joueG'], 'marque-flamme': ['joueG'], 'marque-virgules': ['joueG'], 'marque-racine': ['joueG'], 'marque-balafre': ['joueD'], 'marque-coeur': ['joueD'], 'marque-chat': [...JOUES, 'nez'],
   'acc-scouter': ['yeux'], 'acc-infini': ['yeux'], 'acc-lunettes': ['yeux'], 'acc-triangles': ['yeux'], 'acc-noires': ['yeux'], 'acc-loup': ['yeux'], 'acc-virgules': ['yeux'],
   'acc-masque-ninja': MASQUE, 'acc-oni': MASQUE, 'acc-os': ['yeux', 'bouche', 'nez', 'joueD'], 'acc-bambou': ['bouche'], 'acc-tartine': ['bouche'], 'acc-moustache': ['bouche'], 'acc-nez-rouge': ['nez'],
+  'acc-sorcier': ['yeux'], 'acc-gaulois': ['bouche'], 'marque-eclair': ['front'],
   'acc-cartes': ['oreilles'], 'acc-perles': ['oreilles'], 'acc-renard': ['crane'], 'acc-goutte': ['tempe'], 'acc-colere': ['tempe', 'crane'],
 };
 /** Où va un objet : des endroits du visage, ou sa seule catégorie. */

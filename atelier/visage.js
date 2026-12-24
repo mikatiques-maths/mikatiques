@@ -63,6 +63,7 @@ const G = (d) => [-1, 1].map((k) => `<g transform="scale(${k} 1)">${d}</g>`).joi
 const VIRG = 'M0 -.6A.62 .62 0 1 0 .56 .28C.7 -.5 .5 -1.1 -.3 -1.5C.1 -1.1 .2 -.8 0 -.6Z';
 /** Marques à gagner (identifiants du site) : on peut en cumuler. */
 export const MARQUES_PORTEES = {
+  'marque-eclair': li('M1.3 -106.2L-1.1 -103.2L.9 -102.8L-.7 -99.8', 1.3, 'none', '#f7d9c4') + li('M1.3 -106.2L-1.1 -103.2L.9 -102.8L-.7 -99.8', .6, 'none', '#a83a34'),
   'marque-moustaches': G(li('M5.4 -94.6L10 -95.6M5.6 -93.2L10.200 -93.2M5.4 -91.9L9.4 -90.9'.replace('10.200', '10.2'), .5)), 'marque-balafre': li('M4.4 -93.6C6 -92.8 7.6 -93 9.2 -94', .62, 'none', '#f7d9c4') + li('M4.4 -93.6C6 -92.8 7.600 -93 9.2 -94M5.6 -94.3L5.8 -92.2M7 -94.2L7.1 -92M8.3 -94.7L8.6 -92.6'.replace('7.600', '7.6'), .34, 'none', '#8a3f34'),
   'marque-croix': li('M-9 -95.6L-5.2 -91.4M-5.2 -95.6L-9 -91.4', .8, 'none', '#f7d9c4') + li('M-9 -95.6L-5.2 -91.4M-5.2 -95.6L-9 -91.4', .42, 'none', '#9a3a34'), 'marque-crocs': G(li('M5.6 -95.4L9 -95.8L7 -90.4Z', .3, '#d0342c')),
   'marque-clown': en(-7.2, -93.4, 2, `<path d="${ET5}" fill="#f07aa8" stroke="${E}" stroke-width=".16"/>`) + en(7.2, -93, 1.5, `<path d="M0 -2C.9 -.7 1.2 -.1 1.2 .5A1.2 1.2 0 0 1 -1.2 .5C-1.2 -.1 -.9 -.7 0 -2Z" fill="#4fa8e8" stroke="${E}" stroke-width=".2"/>`), 'marque-coeur': en(7.2, -93.4, 1.7, `<path d="M0 .9C-1.3 -.1 -1 -1 -.45 -.95C-.15 -.92 0 -.7 0 -.5C0 -.7 .15 -.92 .45 -.95C1 -1 1.3 -.1 0 .9Z" fill="#e8457a" stroke="${E}" stroke-width=".18" stroke-linejoin="round"/>`),

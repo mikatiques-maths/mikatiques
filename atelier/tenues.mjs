@@ -161,3 +161,4 @@ version(COUS, 'collier', { fille: (K) => { const y = 74.6, f = gonfle(K.tun(), 1
 export const PIECES = { haut: HAUTS, bas: BAS, pieds: PIEDS, gants: GANTS, ceinture: CEINTURES, cou: COUS };
 /** Couleurs réglables de chaque pièce. */
 export const ZONES_TENUE = { haut: ['tissu1', 'tissu2'], bas: ['bas', 'tissu2', 'cuir'], pieds: ['cuir', 'tissu1', 'tissu2'], gants: ['cuir', 'tissu2', 'peau'], ceinture: ['cuir', 'tissu2'], cou: ['tissu2'] };
+export const outils = { mod, dent, membre, decol, bord, manche, manches, surManche, pi, jambieres, jt, mollets, jupeAssise, ASSIS, TOUT, TRONC, TAILLE, chaussure, paire, lacets, bracelet, bande, devant, boucle, bourse, fronce, ballon, version, med }; // pour les autres fichiers d'habits

@@ -3,7 +3,7 @@
 import { POSES } from '../rpg/dessin/poses.js';
 import { lire } from './progression';
 
-const MEMOIRE = 'mk-scenes', VERSION = 5; // augmenter ce numéro quand les dessins changent
+const MEMOIRE = 'mk-scenes', VERSION = 6; // augmenter ce numéro quand les dessins changent
 
 async function image(personnage: unknown, scene: string, marque: string): Promise<Blob | null> {
   const cle = `/scene-${scene}`, memoire = await globalThis.caches?.open(MEMOIRE).catch(() => null), signe = encodeURIComponent(VERSION + marque); // pas de mémoire en navigation privée stricte

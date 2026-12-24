@@ -41,7 +41,7 @@ test('les réussites d’avant les coffres n’en donnent pas, et un code ne les
 test('ouvrir : 2 objets jamais possédés, rangés dans le sac, jusqu’à la collection complète', () => {
   assert.deepEqual(pr.ouvrirCoffre(), []);
   const trouves = new Set();
-  memoire.set('mikatiques-progression', JSON.stringify({ coffres: { fermes: 100 } })); // plus de coffres qu'il n'en faut, comme dans une ancienne sauvegarde
+  memoire.set('mikatiques-progression', JSON.stringify({ coffres: { fermes: 200 } })); // plus de coffres qu'il n'en faut, comme dans une ancienne sauvegarde
   let ouverts = 0;
   for (let ids; c().fermes; ouverts++) {
     ids = pr.ouvrirCoffre();
@@ -78,6 +78,6 @@ test('les raretés sortent selon leurs chances', () => {
 });
 
 test('coffres trafiqués : bornés ou ignorés', () => {
-  assert.deepEqual(nettoyerCoffres({ fermes: 1e9, avance: 99, jour: '<b>', n: -4 }), { fermes: 100, avance: 4, jour: '', n: 0 });
+  assert.deepEqual(nettoyerCoffres({ fermes: 1e9, avance: 99, jour: '<b>', n: -4 }), { fermes: 200, avance: 4, jour: '', n: 0 });
   assert.deepEqual(nettoyerCoffres('x'), { fermes: 0, avance: 0, jour: '', n: 0 });
 });

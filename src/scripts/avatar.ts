@@ -5,7 +5,7 @@ import { lire } from './progression';
 const CLE = 'mk-avatar';
 
 async function image(personnage: unknown): Promise<string | null> {
-  const marque = `6${JSON.stringify(personnage)}`; // augmenter ce numéro quand les dessins changent
+  const marque = `7${JSON.stringify(personnage)}`; // augmenter ce numéro quand les dessins changent
   try {
     const garde = JSON.parse(localStorage.getItem(CLE) || 'null');
     if (garde?.marque === marque && String(garde.image).startsWith('data:image/')) return garde.image;

@@ -35,7 +35,7 @@ export const OREILLES = { pointues: pointe(9.6, 3.4, 20, 1.6), petites: oreille(
 /** Tête nue ; nez et oreilles facultatifs (pour mesurer ce qu'ils changent). */
 const taille = (f, k) => (x, y, z) => f(x / k, (y - 95) / k + 95, (z - 11.4) / k + 11.4) * k, KN = { garcon: 1.14, fille: .72 };
 export const crane = (s, forme, nez, oreilles) => { let f = FORMES[s][forme]; if (nez) f = fondu(1.3, f, taille(NEZ[nez], KN[s])); return oreilles ? fondu(.7, f, OREILLES[oreilles]) : f; };
-export const tete = (...o) => poser([{ f: crane(...o), b: [[-27, 82, -15], [27, 120, 20]], h: .36, id: 1, mat: uniC('$peau'), ombre: b.SKIN.ombre, arete: -1, saut: 1.6 }]);
+export const tete = (...o) => poser([{ f: crane(...o), b: [[-27, 82, -15], [27, 120, 20]], h: .36, id: 1, mat: uniC('$peau'), ombre: b.SKIN.ombre, arete: -1, saut: 1.6, recoit: 0, seuil: +(process.env.SEUIL ?? -.12) }]); // recoit : 0, aucune ombre portée sur le visage (elle ne suivait pas la coupe choisie)
 export const versTete = (p) => { const a = inv(p); return [a[0], a[1] + 88, a[2]]; };
 // ---- Sur les yeux
 const zl = (x, y = 98) => 14.6 - x * x * .04 - max(0, abs(x) - 6) * .12, anneau = (d2, e = .5) => (x, y, z) => hypot(d2(x, y), z - zl(x)) * .9 - e;
@@ -50,12 +50,15 @@ export const ACCESSOIRES = {
 
 // ---- Coiffures
 const reflet = (haut = 110.6, larg = 2.5, lim = -30) => (p) => { const a = atan2(p[0], p[2] + 1.5) * larg, i = floor(a), f = a - i, d = 1 - abs(f - .5) * 2, y = p[1] - haut + p[0] * p[0] * .012, c = C('$cheveux'); return y < 1 && y > -.6 - 3.3 * d * (.5 + .5 * abs(sin(i * 7.3))) && hypot(p[0], p[2] + 1) > 10 && p[2] > lim ? mel(c, [1, 1, .9], .42) : c; };
-const cal = (bas = 94, l = 9.4) => moins(ell([0, 105, -1.6], [13.8, 13.8, 14]), (x, y, z) => max(-(z - 2 - max(0, abs(x) - l) * .9), y - 108.6, abs(x) - 30), (x, y) => y - bas, (x, y, z) => max(abs(abs(x) - 14.6) - 3.2, abs(y - 98.6) - 3.6, abs(z + .6) - 3));
+/** Le crâne, un peu plus gros : la calotte passe partout au-dessus de la peau, qui sinon affleure en hachures (raie, tempes). */
+const casque = b.profil([[88, 11, 11.6, 0], [94, 13.2, 13, 0], [98, 13.7, 13.4, 0], [103, 13.6, 13.5, 0], [109, 13, 13.4, -.6], [114, 10.2, 10.8, -.8], [117, 5.8, 6.2, -.8], [119, 1, 1.2, -.8]]);
+const cal = (bas = 94, l = 9.4) => moins(uni(ell([0, 105, -1.6], [13.8, 13.8, 14]), (x, y, z) => max(casque(x, y, z), 103 - y)), (x, y, z) => max(-(z - 2 - max(0, abs(x) - l) * .9), y - 108.6, abs(x) - 30), (x, y) => y - bas, (x, y, z) => max(abs(abs(x) - 12.8) - 5, abs(y - 98.6) - 3.6, abs(z + .6) - 3));
 const T = (L, plat = .7, k = .8, n = 9) => L.map(([a, c, d, r]) => pic(a, c, d, r, { plat, n, o: [0, 103, -1] }));
 const piece = (F, bo, k = .8, mat = reflet(), id = 2) => ({ f: fondu(k, ...F), b: bo, h: .42, id, arete: .3, saut: 1, ombre: [.62, .54, .6], mat });
 const frange = { droite: [[[-6, 114, 4], [-11, 111.6, 11], [-11.4, 101, 12], 4.5], [[-3, 115, 5], [-5.4, 113.4, 14.8], [-6, 101.4, 15], 4.6], [[0, 115, 5], [.4, 113.4, 15.6], [0, 101, 15.8], 4.6], [[3, 115, 5], [6, 113.4, 14.6], [6, 101.6, 15], 4.6], [[6, 114, 4], [11.4, 111.6, 11], [11.4, 101, 12], 4.5]], cote: [[[-6, 114, 4], [-11.6, 111, 10], [-13, 99, 9.6], 4.8], [[-5, 115.4, 5], [0, 115, 15.4], [4, 103, 16], 5.2], [[-5, 115.4, 5], [4, 114.6, 14.8], [9.4, 101.6, 13.8], 5.4], [[-4, 115.4, 4], [8.6, 113.6, 11.4], [13.4, 98.6, 8.6], 5]] };
 const cotes = [[[-8, 112, 2], [-14.6, 106, 7.4], [-13.2, 90, 8], 4.2], [[8, 112, 2], [14.8, 106, 7], [13.6, 89.6, 7.6], 4.2]];
 const tour = (n, y0, y1, R, r, a0 = 1.3) => Array.from({ length: n }, (_, i) => { const a = a0 + (2 * PI - 2 * a0) * i / (n - 1), s = sin(a), c = cos(a), h = y0 + (i % 2) * (y1 - y0); return [[s * 7, 110, c * 7 - 1], [s * (R + 1.6), 103, c * (R + 1) - 1.6], [s * R, h, c * R - 1.8], r]; });
+export const outils = { cal, T, piece, reflet, frange, tour }; // pour les coupes à l'essai (maquettes)
 export const COIFFURES = {
   pics: { nom: 'En bataille' }, queue: { nom: 'Queue de cheval' },
   carre: { nom: 'Carré', f: () => [piece([cal(92), ...T([...frange.droite, ...cotes, ...tour(11, 86.6, 88.4, 14.6, 5)])], [[-21, 82, -21], [21, 121, 19]])] },

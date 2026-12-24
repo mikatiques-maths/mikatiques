@@ -64,3 +64,4 @@ export const CAPES = {
 };
 /** Celles-ci laissent voir la couleur de cape choisie. */
 export const TEINTES = new Set(['cape', 'echarpe-rayee', ...Object.keys(DOS).filter((k) => !['cape-feuilles', 'plumes', 'arc-en-ciel'].includes(k))]);
+export const outils = { toile, tex, tissu, BD, P, en, E4, semis, col }; // pour les autres fichiers d'objets

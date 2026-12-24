@@ -51,11 +51,13 @@ function retenir(groupe) {
   $('annuler').disabled = false;
   aEnregistrer();
 }
-/** Change l'apparence. Une coiffe, une ceinture ou des lunettes choisies ici remplacent l'objet du sac qui les cacherait. */
+/** Où un objet du sac cache ce qu'on choisit ici. */
+const RECOUVRE = { coiffe: 'tete', ceinture: 'ceintures', haut: 'haut', bas: 'bas', pieds: 'pieds' };
+/** Change l'apparence. Une coiffe, un habit, une ceinture ou des lunettes choisis ici remplacent l'objet du sac qui les cacherait. */
 function changer(x) {
   retenir();
   Object.assign(perso.apparence, x);
-  const caches = Object.entries(perso.equipement).filter(([cle, id]) => ('coiffe' in x && cle === 'tete') || ('ceinture' in x && cle === 'ceintures') || ('accessoire' in x && x.accessoire !== 'aucun' && endroitsDe(id).includes('yeux')));
+  const caches = Object.entries(perso.equipement).filter(([cle, id]) => Object.entries(RECOUVRE).some(([k, place]) => k in x && cle === place) || ('accessoire' in x && x.accessoire !== 'aucun' && endroitsDe(id).includes('yeux')));
   for (const [, id] of caches) perso.equipement = enlever(perso.equipement, id);
   apercu = false;
   rafraichir();
@@ -109,7 +111,7 @@ function grille(liste, options) {
   return g;
 }
 const egal = (x) => Object.entries(x).every(([k, v]) => perso.apparence[k] === v);
-const grilleListe = (liste) => grille(liste, Object.entries(LISTES[liste]).map(([id, nom]) => ({ id, nom: nomDe(nom, perso.sexe), x: () => ({ [liste]: id }), mis: () => egal({ [liste]: id }) && !(liste === 'coiffe' && perso.equipement.tete) && !(liste === 'ceinture' && perso.equipement.ceintures) })));
+const grilleListe = (liste) => grille(liste, Object.entries(LISTES[liste]).map(([id, nom]) => ({ id, nom: nomDe(nom, perso.sexe), x: () => ({ [liste]: id }), mis: () => egal({ [liste]: id }) && !perso.equipement[RECOUVRE[liste]] })));
 /** Couleurs proposées pour une zone, directement dans la partie concernée. La rubrique Couleurs permet d'aller plus loin. */
 function pastilles(z) {
   const d = el('div', { className: 'pastilles', role: 'group' }), { nom, choix: C } = COULEURS[z];

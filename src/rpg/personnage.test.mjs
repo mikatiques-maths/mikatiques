@@ -11,7 +11,7 @@ import { POSES } from './dessin/poses.js';
 import { CADRE, POINTS, placerSurLivre } from './dessin/surLivre.js';
 import { ENSEMBLES } from './dessin/tenue.js';
 import { modele, traits } from './dessin/visage.js';
-import { OBJETS, exercicesManquants, nettoyerEquipement, nettoyerObjets, objetDuChapitre, objetsGagnes, prochainObjet } from './objets.js';
+import { OBJETS, enlever, exercicesManquants, mettre, nettoyerEquipement, nettoyerObjets, objetDuChapitre, objetsGagnes, prochainObjet } from './objets.js';
 import { possedes } from './exploits.js';
 
 // Un navigateur minuscule, juste assez pour progression.ts
@@ -258,7 +258,7 @@ test('chaque scène du site a sa pose, avec tous ses calques', () => {
 
 test('fille et garçon n’ont aucune coupe de cheveux en commun', () => {
   const coupes = personnages().map((p) => Object.keys(LISTES.cheveux).map((cheveux) => pieces({ ...aspect(p, {}), cheveux, coiffe: 'aucune' }).find((x) => x.startsWith('cheveux-'))));
-  assert.equal(new Set(coupes.flat()).size, 16);
+  assert.equal(new Set(coupes.flat()).size, 2 * Object.keys(LISTES.cheveux).length);
 });
 
 test('sans arme, le bras pend le long du corps ; avec une arme, il se tend', () => {
@@ -298,4 +298,14 @@ test('plusieurs objets du visage à la fois : un par endroit, le nouveau remplac
   const e = aspect(), [visage] = traits(e, e.couleurs);
   assert.deepEqual(e.porte.toSorted(), ['acc-colere', 'acc-nez-rouge', 'acc-virgules']);
   assert.ok(pieces(e).includes('port-acc-colere') && pieces(e).includes('port-acc-nez-rouge') && visage.includes('#e0302a')); // la veine, le nez et les yeux rouges
+});
+
+test('un haut, un pantalon ou des chaussures gagnés remplacent l’habit choisi, qui revient quand on les enlève', () => {
+  for (const p of personnages()) for (const [place, id] of [['haut', 'h-dix'], ['bas', 'p-golf'], ['pieds', 'c-rollers']]) {
+    const e = mettre({}, id);
+    assert.equal(aspect(p, e)[place], id);
+    assert.equal(aspect(p, enlever(e, id))[place], p.apparence[place]);
+    assert.deepEqual(nettoyer({ ...p, equipement: e }).equipement, e);
+    assert.equal(nettoyer({ ...p, apparence: { ...p.apparence, [place]: id } }).apparence[place], p.apparence[place]); // un code trafiqué ne donne pas l'objet
+  }
 });

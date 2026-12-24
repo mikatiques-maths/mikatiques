@@ -17,7 +17,8 @@ const sans = (o, k) => Object.fromEntries(Object.entries(o).filter(([x]) => x !=
 /** Toutes les listes : { liste: { option: nom } }. Un nom double [garçon, fille] : même habit, deux coupes. */
 export const LISTES = {
   ...Object.fromEntries(Object.entries(TRAITS).map(([k, [, options]]) => [k, options])),
-  cheveux: { pics: ['En bataille', 'Coupe mutine'], queue: ['Catogan', 'Queue de cheval'], carre: ['Mèches rideau', 'Carré'], couettes: ['Dégradé', 'Couettes'], nattes: ['Locks', 'Nattes'], cascade: ['Crinière', 'Cascade'], boucles: ['Frisé court', 'Boucles'], crete: ['Crête', 'Macarons'] },
+  cheveux: { pics: ['En bataille', 'Coupe mutine'], queue: ['Catogan', 'Queue de cheval'], carre: ['Mèches rideau', 'Carré'], couettes: ['Dégradé', 'Couettes'], nattes: ['Locks', 'Nattes'], cascade: ['Crinière', 'Cascade'], boucles: ['Frisé court', 'Boucles'], crete: ['Crête', 'Macarons'],
+    cote: ['Mulet', 'Queue sur l’épaule'], ondule: ['Coupe au bol', 'Carré ondulé'], couronne: ['Mèche balayée', 'Couronne tressée'], ondes: ['Banane', 'Grandes ondes'], nounours: ['Hérisson', 'Nounours'], plongeant: ['Boule à zéro', 'Carré plongeant'] },
   coiffe: { aucune: 'Rien', rapporteur: 'Rapporteur', equerres: 'Équerres', lunettes: 'Lunettes d’atelier', cone: 'Chapeau cône', de: 'Dé géant' },
   ...TENUE, ceinture: sans(TENUE.ceinture, 'corde'), // la corde est un objet à gagner
 };
@@ -81,8 +82,8 @@ export function changerSexe(p, sexe) {
 // ---------- Pour le dessin ----------
 /** Un personnage prêt à dessiner : son apparence, où chaque objet porté prend la place de ce qu'il recouvre. */
 export function aspect(p = perso, equipement = p.equipement) {
-  const { tete, ceintures, cape = 'aucune', epaule = 'aucune', bouclier = 'aucun', baton: arme = 'aucune' } = equipement, a = p.apparence;
-  return { ...a, sexe: p.sexe, coiffe: tete ?? a.coiffe, ceinture: ceintures ?? a.ceinture, cape, epaule, bouclier, arme, porte: Object.values(equipement).filter((id) => PLACES_VISAGE.includes(OBJETS[id].emplacement)) };
+  const { tete, ceintures, haut, bas, pieds, cape = 'aucune', epaule = 'aucune', bouclier = 'aucun', baton: arme = 'aucune' } = equipement, a = p.apparence;
+  return { ...a, sexe: p.sexe, coiffe: tete ?? a.coiffe, ceinture: ceintures ?? a.ceinture, haut: haut ?? a.haut, bas: bas ?? a.bas, pieds: pieds ?? a.pieds, cape, epaule, bouclier, arme, porte: Object.values(equipement).filter((id) => PLACES_VISAGE.includes(OBJETS[id].emplacement)) };
 }
 /** Les zones à colorer. La cape et la magie n'y sont que si un objet porté les utilise. */
 export function zones(p = perso, equipement = p.equipement) {

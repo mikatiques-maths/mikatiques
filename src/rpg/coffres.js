@@ -14,7 +14,7 @@ export const coffresUtiles = (objets) => Math.ceil(restants(objets).length / COF
 /** Relit l'état des coffres. fermes : à ouvrir ; avance : exercices faits vers le prochain ; jour et n : coffres gagnés ce jour-là. */
 export function nettoyerCoffres(brut) {
   const n = (v, max) => (Number.isInteger(v) && v > 0 ? Math.min(v, max) : 0);
-  return { fermes: n(brut?.fermes, 100), avance: n(brut?.avance, COFFRES.exercices - 1), jour: /^\d{4}-\d\d-\d\d$/.test(brut?.jour) ? brut.jour : '', n: n(brut?.n, COFFRES.parJour) };
+  return { fermes: n(brut?.fermes, 200), avance: n(brut?.avance, COFFRES.exercices - 1), jour: /^\d{4}-\d\d-\d\d$/.test(brut?.jour) ? brut.jour : '', n: n(brut?.n, COFFRES.parJour) };
 }
 /** Coffres d'exercices encore possibles aujourd'hui. */
 export const coffresDuJour = (c, jour) => COFFRES.parJour - (c.jour === jour ? c.n : 0);

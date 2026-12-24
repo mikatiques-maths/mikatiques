@@ -61,7 +61,7 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 
 ## Nouveau style des personnages (décembre 2026)
 
-Humains seulement, une vraie version fille et une vraie version garçon de chaque visage, coupe de cheveux et habit. Les images sont des calques (`public/perso/`) assemblés dans le navigateur : `src/rpg/dessin/assembler.js` et `pieces.js`. Elles sont fabriquées par l'atelier `maquettes/creation-wakfu/`, hors du dépôt, dont une copie est dans `atelier/` (voir son `LISEZ-MOI.md`). Un humain d'avant est converti (`src/rpg/conversion.js`) ; un élève qui avait un robot, un nain, un golem, un zombie ou un animal garde son XP, ses objets et son titre, et crée un nouveau personnage. Page Niveaux : le personnage saute de livre en livre (`src/scripts/sauteur.ts`).
+Humains seulement, une vraie version fille et une vraie version garçon de chaque visage, coupe de cheveux et habit. 14 coupes par sexe (la troisième série est dans `atelier/coupes.mjs`). 249 objets à gagner, dont des hauts (`h-…`), des pantalons (`p-…`) et des chaussures (`c-…`) qui remplacent l'habit choisi à la création (`atelier/objets-habits.mjs`), et des clins d'œil aux films, séries, BD et mangas (`atelier/objets-clins.mjs`). Les images sont des calques (`public/perso/`) assemblés dans le navigateur : `src/rpg/dessin/assembler.js` et `pieces.js`. Elles sont fabriquées par l'atelier `maquettes/creation-wakfu/`, hors du dépôt, dont une copie est dans `atelier/` (voir son `LISEZ-MOI.md`). Un humain d'avant est converti (`src/rpg/conversion.js`) ; un élève qui avait un robot, un nain, un golem, un zombie ou un animal garde son XP, ses objets et son titre, et crée un nouveau personnage. Page Niveaux : le personnage saute de livre en livre (`src/scripts/sauteur.ts`).
 
 ## Menu Paramètres et palettes (décembre 2026)
 
@@ -77,7 +77,7 @@ La page « S'entraîner » est un cahier ouvert : choix puis liste à gauche, un
 
 ## Page Niveaux (décembre 2026)
 
-Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Idées non retenues : une carte au trésor, une étagère.
+Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Du livre à la page choisie (`src/scripts/entrer.ts`) : « Leçon », « Exercices » et « Fiche » agrandissent la page jusqu'à devenir la feuille du cours ; « S'entraîner » tourne la page et le livre devient le cahier (styles partagés : `bureau.css`). Idées non retenues : une carte au trésor, une étagère.
 
 ## Se préparer au prochain contrôle (décembre 2026)
 

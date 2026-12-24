@@ -32,3 +32,4 @@ export const PORTES = {
   'acc-goutte': { f: () => J([{ f: ((g) => (x, y, z) => g(x, y, z))(fondu(.8, ell([15.4, 105, 10.6], [2.6, 2.8, 2.4]), pic([15.4, 105.6, 10.6], [15.4, 109, 10.6], [15.2, 112.6, 10.4], 2.3, { plat: 1 }))), b: [[11, 100, 7], [19, 115, 15]], h: .26, reflet: .74, ombre: [.7, .84, .96], mat: uniC('#8fdcf7') }]) },
   'acc-colere': { f: () => { const I = { p: [8, 115.6, 17.6], rx: -14, ry: 22 }; return J([{ f: place(uni(...[0, 1, 2, 3].map((i) => { const a = i * PI / 2 + .2, r = (x, y) => [x * cos(a) - y * sin(a), x * sin(a) + y * cos(a), 0]; return chaine([r(1, 4.4), r(1.2, 2.2), r(2.2, 1.2), r(4.4, 1)], [.75, .8, .8, .75], .3); })), I), b: [[1, 108, 11], [15, 123, 24]], h: .24, mat: uniC('#e0302a') }]); } },
 };
+export const outils = { J, boule, branche, pont, cadre, verre, rondL, reflets, LB, TB, zl }; // pour les autres fichiers d'objets
