@@ -1,5 +1,7 @@
 // Page Thèmes : on a choisi « Leçon », « Exercices » ou « Fiche ». Le vaisseau plonge vers la planète, qui grandit jusqu'à remplir l'écran, puis la page s'ouvre.
 // La page qui arrive finit le mouvement : elle apparaît sous la même couleur, qui s'ouvre (script du début de Base.astro, styles « Arrivée » de global.css).
+import { partirApres } from './depart';
+
 const DUREE = 850;
 
 export function plonger(fiche: HTMLDialogElement, adresse: string, vaisseau: HTMLElement) {
@@ -25,21 +27,5 @@ export function plonger(fiche: HTMLDialogElement, adresse: string, vaisseau: HTM
     pilote.animate([{ transform: place(sx, sy, 1, 0), easing: 'cubic-bezier(.4,0,.6,1)' }, { transform: place(sx + (cx - sx) * 0.35, sy + (cy - sy) * 0.35 - 40, 1.35, penche), offset: 0.28, easing: 'cubic-bezier(.4,0,.7,.7)' }, { transform: place(cx, cy, 0.08, penche), opacity: 1, offset: 0.62 }, { transform: place(cx, cy, 0.02, penche), opacity: 0 }], reglage),
     voile.animate([{ opacity: 0 }, { opacity: 0, offset: 0.6 }, { opacity: 1, offset: 0.97 }, { opacity: 1 }], reglage),
   ];
-  let annule = false;
-  fiche.addEventListener('close', () => { // touche Échap, ou retour en arrière du navigateur
-    annule = true;
-    anims.forEach((a) => a.cancel());
-    voile.remove(); pilote.remove();
-    fiche.classList.remove('plonge');
-    vaisseau.style.visibility = '';
-  }, { once: true });
-  let parti = false;
-  const partir = () => {
-    if (annule || parti) return;
-    parti = true;
-    try { sessionStorage.setItem('mk-arrivee', couleur); } catch { /* rien */ }
-    location.href = adresse;
-  };
-  anims[0].onfinish = partir;
-  setTimeout(partir, DUREE + 400); // onglet en arrière-plan
+  partirApres(fiche, anims, couleur, adresse, () => { voile.remove(); pilote.remove(); fiche.classList.remove('plonge'); vaisseau.style.visibility = ''; });
 }

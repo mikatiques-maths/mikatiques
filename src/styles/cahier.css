@@ -1,19 +1,6 @@
-/* Page « S'entraîner » : un cahier ouvert sur un bureau. À gauche les choix puis la liste des exercices, à droite l'exercice.
+/* Page « S'entraîner » : un cahier ouvert sur un bureau. À gauche les choix puis la liste des exercices, à droite l'exercice. Le bureau et les feuilles : bureau.css
    data-vue sur .cahier : choix, exos ou bilan. */
 @media screen {
-  .page:has(> .cahier) { --bois: #C79A6B; --bois2: #A97B4D; --lampe: rgba(255,244,205,.75); max-width: none; padding: 1.4rem 1.2rem 1.8rem; display: grid; place-items: center; overflow: clip;
-    background: radial-gradient(ellipse at 50% 20%, var(--lampe), transparent 60%), repeating-linear-gradient(92deg, transparent 0 150px, rgba(0,0,0,.12) 150px 153px), linear-gradient(var(--bois), var(--bois2)); }
-  [data-theme='dark'] .page:has(> .cahier) { --bois: #4A3727; --bois2: #2E2218; --lampe: rgba(255,214,140,.2); }
-
-  .cahier { --couverture: color-mix(in srgb, var(--quetes) 50%, #2a2430); position: relative; width: min(92rem, 100%); min-height: min(800px, calc(100vh - 9rem)); display: grid; grid-template-columns: 1fr 1fr;
-    border-radius: 14px; background: var(--case); box-shadow: 0 22px 50px rgba(0,0,0,.42), 0 0 0 9px var(--couverture); perspective: 2600px; perspective-origin: 50% 40%; }
-  .feuille { position: relative; min-width: 0; padding: 1.5rem 1.8rem 1.4rem; background: repeating-linear-gradient(var(--line-strong) 0 1px, transparent 1px 32px), repeating-linear-gradient(var(--line) 0 1px, transparent 1px 8px), var(--case); }
-  .feuille.gauche { border-radius: 14px 0 0 14px; box-shadow: inset -26px 0 26px -22px rgba(0,0,0,.4); }
-  .feuille.droite { padding-left: 4.6rem; border-radius: 0 14px 14px 0; box-shadow: inset 26px 0 26px -22px rgba(0,0,0,.4); }
-  .feuille.droite::before { content: ''; position: absolute; top: 0; bottom: 0; left: 3.4rem; width: 2px; background: var(--margin); opacity: .75; }
-  .spirale { position: absolute; z-index: 4; top: 18px; bottom: 18px; left: calc(50% - 15px); width: 30px; pointer-events: none;
-    background: radial-gradient(circle at 5px 50%, #2c2620 0 4px, transparent 5px) 0 0 / 30px 34px, radial-gradient(circle at 25px 50%, #2c2620 0 4px, transparent 5px) 0 0 / 30px 34px; }
-  .spirale::before { content: ''; position: absolute; inset: 0 4px; background: linear-gradient(transparent 12px, #D9DEE2 12px 15px, #7f898f 15px 18px, transparent 18px) 0 0 / 100% 34px; }
 
   /* Ce qui se voit à chaque étape. « > .feuille:not(.copie) » : l'ancienne page garde son contenu pendant qu'elle tourne */
   .cahier:not([data-vue='choix']) > .feuille:not(.copie) > :is(#filtres, .resume), .cahier[data-vue='choix'] > .feuille:not(.copie) > .suivi, .cahier:not([data-vue='exos']) > .feuille:not(.copie) > #serie, .cahier:not([data-vue='bilan']) > .feuille:not(.copie) > .bilan, #serie .exo:not(.ici), .titre-papier { display: none; }
@@ -85,25 +72,7 @@
   .bilan li::before { content: '↻'; margin-right: .6rem; font-weight: 700; color: var(--margin); }
   .bilan div { display: flex; flex-wrap: wrap; gap: .6rem; }
 
-  /* La feuille qui tourne (scripts/tourner.ts) */
-  .cahier > .copie { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; pointer-events: none; }
-  .cahier > .copie.gauche { left: 0; }
-  .cahier > .copie.droite { right: 0; }
-  .volante { position: absolute; z-index: 3; inset: 0 0 0 50%; transform-origin: 0 50%; transform-style: preserve-3d; pointer-events: none; }
-  .volante > div { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; background: var(--case); border-radius: 0 14px 14px 0; }
-  .volante > .verso { transform: rotateY(180deg); border-radius: 14px 0 0 14px; }
-  .volante .copie { position: absolute; inset: 0; }
-  .volante .voile { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.5), rgba(0,0,0,.12) 45%, rgba(255,255,255,.18) 78%, rgba(0,0,0,.25)); }
-  .volante .verso .voile { transform: scaleX(-1); }
-  .balaye { position: absolute; z-index: 2; inset: 0 0 0 50%; pointer-events: none; background: #000; border-radius: 0 14px 14px 0; }
-
   @media (max-width: 860px) {
-    .page:has(> .cahier) { padding: .8rem .7rem 1.2rem; align-items: start; }
-    .cahier { grid-template-columns: minmax(0, 1fr); box-shadow: 0 10px 26px rgba(0,0,0,.4), 0 0 0 5px var(--couverture); }
-    .spirale { display: none; }
-    .feuille, .feuille.gauche { padding: 1rem; border-radius: 14px; box-shadow: none; }
-    .feuille.droite { padding: 1rem 1rem 1rem 1.5rem; border-radius: 14px; box-shadow: none; }
-    .feuille.droite::before { left: .7rem; }
     .cahier:not([data-vue='choix']) > .gauche { order: 2; border-top: 3px dashed var(--line-strong); }
     #filtres .classe { display: block; }
     #filtres .classe legend { float: none; margin: 0 0 .35rem; }

@@ -66,6 +66,14 @@ a.livre.porte:is(:hover, :focus-visible), a.livre.porte:is(:hover, :focus-visibl
 .ombre { position: absolute; inset: 0; opacity: 0; background: linear-gradient(90deg, rgba(0,0,0,.45), rgba(0,0,0,.1) 60%, rgba(0,0,0,.3)); } .verso > .ombre { transform: scaleX(-1); }
 .seul :is(.fond-livre, .volet) { left: 0; } .seul .fond-livre { padding: 7px; align-content: start; } .seul .feuille-livre { inset: 7px 7px 7px 0; } .seul .tranche { left: 2%; right: -6px; } .film.seul .fond-livre .page-livre:last-child { border-radius: 0 0 8px 8px; box-shadow: none; }
 
+/* ---------- Du livre à la page choisie (scripts/entrer.ts) ---------- */
+.page-livre li a.choisi { background: var(--c); border-color: var(--c); translate: none; } .page-livre li a.choisi * { color: #FFF6E6; } .ouvert:has(.choisi) li a:not(.choisi) { background: none; border-color: var(--line-strong); } .ouvert:has(.choisi) li a:not(.choisi) b { color: var(--text); }
+.ouvert.part.part { overflow: visible; } .part > .pages { transform-origin: 0 0; pointer-events: none; } .cachee > .pages { visibility: hidden; } .cachee::backdrop { opacity: 0; transition: opacity .7s; }
+.papier { position: fixed; inset: 0; } .papier::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--mx); width: 2px; background: var(--margin); opacity: .75; } /* la feuille du cours, avec sa marge */
+.sol { position: fixed; inset: 0; overflow: hidden; background: var(--paper); } .ouvert > .bureau { position: fixed; left: 0; right: 0; background: none; overflow: visible; }
+@media (max-width: 860px) { .ouvert .feuille.droite::before { display: none; } }
+.feuille.posee { padding: 0; } .pose { display: grid; transform-origin: 0 0; background: var(--case); }
+
 /* ---------- Autres écrans ---------- */
 @media (min-width: 641px) and (max-height: 800px) { /* portables : le chemin se voit sans descendre */
   .page:has(> .classes) { padding-top: .5rem; } .page:has(> .classes) h1 { font-size: 1.7rem; }

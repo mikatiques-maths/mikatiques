@@ -11,7 +11,7 @@ function copier(x: Element) {
   return c;
 }
 /** Enlève les copies et rend le livre du chemin. */
-function ranger(fiche: HTMLElement, livre: HTMLElement) {
+export function ranger(fiche: HTMLElement, livre: HTMLElement) {
   films.delete(fiche);
   fiche.querySelector('.film')?.remove();
   fiche.classList.remove('en-film');

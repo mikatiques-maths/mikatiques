@@ -1,5 +1,6 @@
 ---
 // Page Niveaux : choix de la classe, puis un chemin de livres (un par chapitre). Styles : styles/niveaux.css
+import '../styles/bureau.css';
 import '../styles/niveaux.css';
 import FondMaths from './FondMaths.astro';
 import ImageObjet from './ImageObjet.astro';
@@ -66,8 +67,9 @@ const info = NIVEAUX.find((n) => n.id === niveau);
 <span class="perso-livre" aria-hidden="true" hidden></span>
 
 <script>
+  import { entrer } from '../scripts/entrer';
   import { clicSimple, fermetures, remplirChapitre, s } from '../scripts/fiches';
-  import { fermerLivre, ouvrirLivre } from '../scripts/livre';
+  import { fermerLivre, ouvrirLivre, ranger } from '../scripts/livre';
   import { lire } from '../scripts/progression';
   import { creerSauteur } from '../scripts/sauteur';
 
@@ -161,10 +163,18 @@ const info = NIVEAUX.find((n) => n.id === niveau);
       if (!document.querySelector('dialog[open]')) ouvrirLivre(fiche, livre);
     });
   });
-  const fermer = (fiche: HTMLDialogElement) => fermerLivre(fiche, document.querySelector<HTMLElement>(`[data-etape="${CSS.escape(fiche.dataset.fiche!)}"] .livre`)!);
+  const livreDe = (fiche: HTMLElement) => document.querySelector<HTMLElement>(`[data-etape="${CSS.escape(fiche.dataset.fiche!)}"] .livre`)!;
+  const fermer = (fiche: HTMLDialogElement) => (fiche.classList.contains('part') ? fiche.close() : fermerLivre(fiche, livreDe(fiche)));
   const fiches = document.querySelectorAll<HTMLDialogElement>('dialog.ouvert');
   fiches.forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); fermer(d); })); // touche Échap
   fermetures(fiches, '', fermer);
+  fiches.forEach((d) => d.addEventListener('click', (e) => {
+    const lien = (e.target as Element).closest('a');
+    if (!lien || !clicSimple(e) || calme.matches) return;
+    e.preventDefault();
+    ranger(d, livreDe(d)); // le livre n'avait peut-être pas fini de s'ouvrir
+    entrer(d, lien);
+  }));
 
   remplir();
   let memoire: string | null = null;

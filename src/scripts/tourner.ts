@@ -1,5 +1,5 @@
 // La page du cahier qui tourne : une feuille à deux faces (copies des pages) pivote autour de la spirale.
-const DUREE = 950;
+export const DUREE = 950;
 const calme = matchMedia('(prefers-reduced-motion: reduce)'), etroit = matchMedia('(max-width: 860px)'); // étroit : une seule page à la fois
 
 function copier(page: HTMLElement) {
