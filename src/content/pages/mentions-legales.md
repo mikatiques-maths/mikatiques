@@ -17,9 +17,21 @@ https://github.com
 
 ## Données personnelles
 
-- MikaTiques ne collecte **aucune donnée personnelle** : pas de compte, pas de formulaire, pas de statistiques de visite, pas de publicité, **aucun cookie**.
+- MikaTiques n'enregistre **ni ton nom, ni tes résultats, ni rien qui permette de te reconnaître** : pas de compte, pas de formulaire, pas de publicité, **aucun cookie**.
 - La progression, l'expérience (XP), le personnage et ses objets, les favoris, les records et les réglages d'affichage sont enregistrés **uniquement dans ton navigateur** (stockage local). Ils ne quittent jamais ton appareil. Tu peux les effacer à tout moment depuis la page « Ma progression ».
 - Les figures GeoGebra et les vidéos YouTube ne sont chargées **que si tu cliques** pour les afficher. Elles sont alors fournies par ces services, selon leurs propres règles de confidentialité (les vidéos utilisent le mode « sans cookies » de YouTube).
+
+## Statistiques de visite
+
+Pour savoir quelles pages sont utiles, le site compte ses visites avec [GoatCounter](https://www.goatcounter.com/), un service géré depuis l'Irlande, dont les données sont hébergées en Allemagne et en Finlande.
+
+- **Ce qui est envoyé à chaque page ouverte :** l'adresse et le titre de la page, le nom du site d'où tu viens et la largeur de ton écran. Comme pour toute visite sur Internet, ton navigateur transmet aussi son adresse IP, son nom, son système et sa langue.
+- **Ce qui est gardé :** seulement des totaux (par exemple : 12 visites sur « Les angles » mardi). GoatCounter indique ne jamais enregistrer l'adresse IP : elle sert à ne pas compter deux fois la même visite, puis elle est oubliée au bout de 8 heures.
+- **Ce qui n'est jamais envoyé :** tes réponses, ta progression, ton personnage et les mots que tu cherches.
+
+Ces chiffres servent uniquement à améliorer MikaTiques. Tu peux refuser d'être compté sur cet appareil :
+
+<p><button class="btn ghost" type="button" data-sans-stats>Ne plus compter mes visites</button> <span role="status"></span></p>
 
 ## Propriété intellectuelle
 

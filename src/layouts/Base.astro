@@ -103,7 +103,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
   <button class="haut no-print" type="button" id="btn-haut" aria-label="Remonter en haut de la page" title="Remonter en haut" hidden>↑</button>
 
   <footer class="site-foot">
-    <div>MikaTiques, par M.K. Contenus sous licence <a href={u('/licence/')}>Creative Commons BY-NC-SA 4.0</a>. Aucun cookie, aucune statistique.</div>
+    <div>MikaTiques, par M.K. Contenus sous licence <a href={u('/licence/')}>Creative Commons BY-NC-SA 4.0</a>. Aucun cookie, statistiques anonymes.</div>
     <nav aria-label="Liens utiles">
       <a href={u('/mentions-legales/')}>Mentions légales</a>
       <a href={u('/licence/')}>Licence</a>
@@ -118,6 +118,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     import '../scripts/scene';
     import '../scripts/xp';
     import '../scripts/quetes';
+    import '../scripts/compteur';
   </script>
 
   <script>
