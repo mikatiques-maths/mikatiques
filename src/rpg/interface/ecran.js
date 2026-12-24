@@ -246,8 +246,9 @@ $('commencer').addEventListener('click', () => {
   if (!enregistrerPersonnage(perso)) return dire("Ton navigateur refuse d'enregistrer. Tu es peut-être en navigation privée, ou sa mémoire est pleine.");
   existe = true; modifie = false;
   boutonEnregistrer(); sauter();
+  if (nouveau) return setTimeout(() => { location.href = adresse('/'); }, 450); // le temps du saut de joie, puis l'accueil
   dire('');
-  $('message').innerHTML = nouveau ? `Ton personnage est prêt ! <a href="${adresse('/niveaux/')}">Choisir un chapitre</a>` : `C’est enregistré ! <a href="${adresse('/#personnage')}">Voir mon personnage</a>`;
+  $('message').innerHTML = `C’est enregistré ! <a href="${adresse('/#personnage')}">Voir mon personnage</a>`;
 });
 // Quitter la page avec des changements non enregistrés : le navigateur demande confirmation
 addEventListener('beforeunload', (e) => { if (existe && modifie) e.preventDefault(); });

@@ -1,0 +1,8 @@
+---
+// Un livre fermé : la couverture d'un chapitre publié. Pages Niveaux et accueil (petit). Styles : niveaux.css
+import type { LivreChapitre } from '../lib/fiches';
+
+interface Props { l: LivreChapitre; petit?: boolean }
+const { l, petit = false } = Astro.props;
+---
+<a class="livre" href={l.url} style={`--c:${l.couleur}`} aria-haspopup="dialog"><span class:list={['couv', { petite: petit }]}><span class="num">Chapitre {l.d.numero}</span><span class="signe">{l.signe.startsWith('M') ? <svg viewBox="0 0 24 24" aria-hidden="true"><path d={l.signe} /></svg> : l.signe}</span><b>{l.d.titre}</b><span class="ruban" hidden></span><span class="medaille" aria-hidden="true" hidden>✓</span></span></a>

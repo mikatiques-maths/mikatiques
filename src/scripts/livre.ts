@@ -1,5 +1,9 @@
-// Page Niveaux : le livre cliqué quitte le chemin, va au centre en grandissant, et s'ouvre pendant le trajet (couverture, puis deux feuilles). À la fermeture, le film passe à l'envers.
+// Pages Niveaux et accueil : le livre cliqué quitte sa place, va au centre en grandissant, et s'ouvre pendant le trajet (couverture, puis deux feuilles). À la fermeture, le film passe à l'envers.
 // Le film se joue avec des copies posées sur la fiche ; la vraie fiche apparaît à la fin, exactement au même endroit. Styles : fin de styles/niveaux.css
+import { entrer } from './entrer';
+import { clicSimple, fermetures, remplirChapitre } from './fiches';
+import type { Progression } from './progression';
+
 const OUVRIR = 1050, FERMER = 750;
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
 const films = new WeakMap<HTMLElement, Animation[]>();
@@ -72,4 +76,35 @@ export function fermerLivre(fiche: HTMLDialogElement, livre: HTMLElement) {
   if (anims[0].effect!.getTiming().direction === 'normal') anims.forEach((a) => { a.updatePlaybackRate(-OUVRIR / FERMER); });
   anims[0].onfinish = () => fiche.close();
   fiche.addEventListener('close', () => fiche.classList.remove('ferme-livre'), { once: true });
+}
+
+// ---------- Les livres d'une page (Niveaux, accueil) : chaque [data-etape] contient un livre, et a sa fiche [data-fiche] ----------
+export const ficheDe = (livre: HTMLElement) => document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!;
+const livreDe = (fiche: HTMLElement) => document.querySelector<HTMLElement>(`[data-etape="${CSS.escape(fiche.dataset.fiche!)}"] .livre`)!;
+
+/** Écrit la progression de l'élève sur les livres d'une classe. Renvoie le nombre de chapitres travaillés. */
+export function remplirLivres(p: Progression, classe: HTMLElement) {
+  const etapes = [...classe.querySelectorAll<HTMLElement>('[data-etape]')], ici = etapes.find((e) => !p.travailles[e.dataset.etape!]);
+  for (const e of etapes) {
+    const { faits, fini } = remplirChapitre(p, e.dataset.etape!, e, ficheDe(e));
+    e.classList.toggle('ici', e === ici);
+    e.querySelector<HTMLElement>('.ruban')!.hidden = !faits;
+    e.querySelector<HTMLElement>('.medaille')!.hidden = !fini;
+  }
+  return etapes.filter((e) => p.travailles[e.dataset.etape!]).length;
+}
+/** Fermeture des livres ouverts, et passage animé vers la page choisie. */
+export function brancherFiches() {
+  const fermer = (fiche: HTMLDialogElement) => (fiche.classList.contains('part') ? fiche.close() : fermerLivre(fiche, livreDe(fiche)));
+  const fiches = document.querySelectorAll<HTMLDialogElement>('dialog.ouvert');
+  fiches.forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); fermer(d); })); // touche Échap
+  fermetures(fiches, '', fermer);
+  fiches.forEach((d) => d.addEventListener('click', (e) => {
+    const lien = (e.target as Element).closest('a');
+    if (!lien || !clicSimple(e) || calme.matches) return;
+    e.preventDefault();
+    ranger(d, livreDe(d)); // le livre n'avait peut-être pas fini de s'ouvrir
+    entrer(d, lien);
+  }));
+  addEventListener('pageshow', (e) => { if (e.persisted) fiches.forEach((d) => { if (d.open) d.close(); }); }); // retour en arrière
 }

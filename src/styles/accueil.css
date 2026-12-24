@@ -10,12 +10,17 @@
 .liens { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .liens line { stroke: var(--lien); stroke-width: 2.5; stroke-dasharray: 7 9; animation: avance 1.6s linear infinite; }
 @keyframes avance { to { stroke-dashoffset: -16; } }
-.case { position: relative; background: var(--case); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 28px; box-shadow: 0 8px 26px rgba(0,0,0,.16); transition: transform .2s, box-shadow .2s, border-color .2s; }
+.case { position: relative; background: var(--case); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 28px; box-shadow: 0 8px 26px rgba(0,0,0,.16); transition: transform .28s cubic-bezier(.3,1.5,.5,1), box-shadow .2s, border-color .2s; }
 .icone { width: 1.9em; height: 1.9em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- Rubriques ---------- */
 .rubrique { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; padding: 1.2rem 1rem; width: min(300px, 100%); }
-.rubrique:hover, .rubrique:focus-within { transform: translateY(-5px); border-color: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 35%, transparent); }
+.rubrique:is(:hover, :has(:focus-visible)) { border-color: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 35%, transparent); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { /* la case, ou le personnage, grandit sous la souris */
+  .rubrique:is(:hover, :has(:focus-visible)) { transform: scale(1.08); }
+  .enigme-accueil:hover { transform: scale(1.025); } /* bien plus large : grandit moins */
+  .rond:is(:hover, :focus-visible) { transform: scale(1.06); } /* surtout vers le haut : l'étiquette est juste dessous */
+}
 .rubrique h2 { font-size: 1.55rem; line-height: 1.2; margin: .45rem 0 0; }
 .rubrique h2 a { color: var(--text); text-decoration: none; }
 .rubrique h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 26px; } /* toute la case est cliquable */
@@ -59,8 +64,13 @@
 .options label:has(:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
 .options input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .menu-case form .btn { width: 100%; justify-content: center; background: var(--c); border-color: var(--c); color: var(--paper); }
-.menu-case .chap-list { grid-template-columns: minmax(0, 1fr); gap: 0; }
-.menu-case .chap-list a:hover b { color: var(--c); }
+/* Les livres du menu « Cours » (styles des livres : niveaux.css) */
+.etagere { list-style: none; margin: 0; padding: .5rem 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem .4rem; }
+.menu-case .etagere .etape { grid-area: auto; flex-direction: column; gap: 0; padding: 0; text-align: center; } .menu-case .etagere .etat { margin-top: .5rem; max-width: none; font-size: .85rem; line-height: 1.25; background: none; }
+.menu-case .livre { --l: 104px; }
+.menu-cours .options { align-items: center; margin-bottom: .2rem; } .menu-cours .options legend { float: left; margin: 0 .5rem 0 0; } /* sur une ligne : plus de place pour les livres */
+@media (max-height: 800px) and (min-width: 901px), (max-width: 640px) { .menu-case .livre { --l: 92px; } .couv.petite { padding: .35rem .2rem .3rem .55rem; } .petite b { font-size: .78rem; } .etagere { gap: .6rem .4rem; } .menu-case .etagere .etat { margin-top: .3rem; } .menu-cours .vers-page { margin-top: .4rem; } }
+.couv.petite { padding: .5rem .3rem .45rem .7rem; } .petite .num { font-size: .72rem; } .petite b { font-size: .84rem; } .petite .signe { font-size: 1.8rem; } .petite .signe svg { width: 2.4rem; height: 2.4rem; }
 .vers-page { margin: .8rem 0 0; }
 .entrees { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
 .entrees a { display: grid; padding: .5rem .9rem; border: 2px solid var(--line-strong); border-radius: 14px; color: var(--text); text-decoration: none; line-height: 1.35; }
@@ -121,7 +131,7 @@
 .centre { grid-area: centre; display: flex; flex-direction: column; align-items: center; position: relative; }
 .centre::before { content: ''; position: absolute; width: 440px; max-width: 120%; aspect-ratio: 1; top: -60px; background: radial-gradient(circle, var(--halo), transparent 68%); animation: respire 5s ease-in-out infinite; }
 @keyframes respire { 50% { transform: scale(1.1); opacity: .7; } }
-.rond { position: relative; width: min(320px, 74vw); aspect-ratio: 1; display: block; border-radius: 50%; background: var(--paper); }
+.rond { position: relative; width: min(320px, 74vw); aspect-ratio: 1; display: block; border-radius: 50%; background: var(--paper); transform-origin: 50% 70%; transition: transform .28s cubic-bezier(.3,1.5,.5,1); }
 .rond:focus-visible { border-radius: 50%; }
 .rond > svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 5; stroke-linecap: round; }
 .piste { stroke: var(--piste); }

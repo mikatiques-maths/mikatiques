@@ -1,8 +1,9 @@
 // Ce que montre la fiche d'un chapitre (livre de la page Niveaux, planète de la page Thèmes).
-import { COUVERTURES } from '../data/couvertures';
+import { COULEURS_LIVRES, COUVERTURES } from '../data/couvertures';
 import { MODELES } from '../entrainement/modeles';
 import { OBJETS, objetDuChapitre } from '../rpg/objets.js';
-import { urlChapitre, type Chapitre } from './chapitres';
+import { NIVEAUX } from '../data/niveaux';
+import { parNiveau, urlChapitre, type Chapitre } from './chapitres';
 import { identifiantsExercices } from './identifiants';
 import { u } from './url';
 
@@ -20,3 +21,7 @@ export function ficheChapitre(c: Chapitre) {
     ],
   };
 }
+
+/** Les livres d'une classe, chacun avec sa couleur. */
+export const livresDe = (tous: Chapitre[], niveau: string) => parNiveau(tous, niveau).map((c, i) => ({ ...ficheChapitre(c), couleur: COULEURS_LIVRES[(i + NIVEAUX.findIndex((n) => n.id === niveau)) % COULEURS_LIVRES.length] }));
+export type LivreChapitre = ReturnType<typeof livresDe>[number];

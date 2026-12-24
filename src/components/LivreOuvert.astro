@@ -1,0 +1,23 @@
+---
+// Le livre ouvert d'un chapitre : son résumé à gauche, « Leçon », « Exercices »… à droite. Pages Niveaux et accueil ; ouverture : scripts/livre.ts, styles : niveaux.css
+import ImageObjet from './ImageObjet.astro';
+import type { LivreChapitre } from '../lib/fiches';
+
+interface Props { l: LivreChapitre }
+const { l } = Astro.props;
+---
+<dialog class="ouvert" data-fiche={l.id} data-exos={JSON.stringify(l.exos)} data-piece={l.piece} style={`--c:${l.couleur}`} aria-labelledby={`t-${l.id}`}>
+  <div class="pages">
+    <div class="page-livre">
+      <h2 id={`t-${l.id}`} tabindex="-1">{l.d.titre}</h2>
+      {l.d.resume && <p>{l.d.resume}</p>}
+      {l.exos.length > 0 && <><b data-faits>{l.exos.length} exercices</b><div class="barre" aria-hidden="true"><span></span></div></>}
+      {l.piece && <div class="piece-livre"><ImageObjet id={l.piece} /><div><b><span data-piece-titre>À gagner</span> : {l.nomPiece}</b><span data-piece-texte></span></div></div>}
+    </div>
+    <div class="page-livre">
+      <p class="hand">Tu veux…</p>
+      <ul>{l.liens.map((x) => <li><a href={x.url}><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
+    </div>
+    <button class="fermer" type="button" aria-label="Fermer">✕</button>
+  </div>
+</dialog>
