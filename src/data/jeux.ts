@@ -3,11 +3,11 @@
 // 3. ajoute une ligne ici, et compte les stands dans src/fete/plan.js (NB_STANDS). disponible: false montre le stand fermé, avec « Bientôt ».
 export const GENRES = { maths: 'Jeu de maths', detente: 'Détente', papier: 'À imprimer' };
 export const JEUX = [
-  { id: 'calcul-mental', titre: 'Calcul mental chrono', court: 'Calcul mental', genre: 'maths', quoi: '3 niveaux', couleur: '#b8402a', disponible: true, texte: 'Une minute, un maximum de calculs. Chaque bonne réponse fait grimper le palet : fais sonner la cloche !' },
-  { id: 'multiples', titre: 'Saute-multiples', court: 'Saute-multiples', genre: 'maths', quoi: 'Multiples et diviseurs', couleur: '#2f6672', disponible: true, texte: 'Cours sur les livres et saute pour attraper les multiples du nombre annoncé. Trois erreurs, et la partie est finie.' },
-  { id: 'ballons', titre: 'Ballons de fractions', court: 'Ballons', genre: 'maths', quoi: 'Fractions égales', couleur: '#7a4a86', disponible: true, texte: 'Saute pour éclater tous les ballons égaux à la fraction affichée. Trois erreurs, et la partie est finie.' },
-  { id: 'memory', titre: 'Le memory du sac', court: 'Memory', genre: 'detente', quoi: 'Mémoire', couleur: '#4a7043', disponible: true, texte: 'Retrouve les paires. Les cartes sont les objets de ton sac, et ceux qui te restent à gagner.' },
-  { id: 'pixel-art', titre: 'Pixel art', court: 'Pixel art', genre: 'papier', quoi: 'Feuille A4', couleur: '#8a5519', disponible: false, texte: 'Chaque case cache un calcul, le résultat donne la couleur. Une feuille à imprimer, avec son corrigé.' },
+  { id: 'calcul-mental', titre: 'Calcul mental chrono', court: 'Calcul mental', genre: 'maths', quoi: '3 niveaux', couleur: '#b8402a', disponible: true, texte: 'Une minute, un maximum de calculs. Fais sonner la cloche !' },
+  { id: 'multiples', titre: 'Saute-multiples', court: 'Saute-multiples', genre: 'maths', quoi: 'Multiples et diviseurs', couleur: '#2f6672', disponible: true, texte: 'Saute pour attraper les multiples du nombre annoncé.' },
+  { id: 'ballons', titre: 'Ballons de fractions', court: 'Ballons', genre: 'maths', quoi: 'Fractions égales', couleur: '#7a4a86', disponible: true, texte: 'Éclate tous les ballons égaux à la fraction affichée.' },
+  { id: 'memory', titre: 'Le memory du sac', court: 'Memory', genre: 'detente', quoi: 'Mémoire', couleur: '#4a7043', disponible: true, texte: 'Retrouve les paires cachées parmi les objets de ton sac.' },
+  { id: 'pixel-art', titre: 'Pixel art', court: 'Pixel art', genre: 'papier', quoi: 'Feuille A4', couleur: '#8a5519', disponible: false, texte: 'Un calcul par case, une couleur par résultat. À imprimer !' },
 ] as const;
 /** Les affiches de la palissade « Bientôt à la fête ». Leur dessin : ICONES, dans src/fete/dessins.js. */
 export const PROJETS = [

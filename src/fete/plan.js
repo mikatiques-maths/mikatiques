@@ -1,5 +1,5 @@
-// Où sont les choses à la fête, en pixels d'un dessin de 640 de haut (la page l'agrandit ensuite). Partagé par la page et par son script.
-export const NB_STANDS = 5, SOL = 140, PAS = 400; // SOL : hauteur du chemin ; PAS : d'un stand au suivant
+// Où sont les choses à la fête, en pixels du dessin de base (la page l'ajuste ensuite à l'écran, voir mesurer() dans fete.js). Partagé par la page et par son script.
+export const NB_STANDS = 5, SOL = 170, PAS = 400; // SOL : hauteur du chemin ; PAS : d'un stand au suivant
 const PREMIER = 470;
 export const MUR = PREMIER + PAS * NB_STANDS - 60, LARGEUR = MUR + 760; // MUR : début de la palissade « Bientôt »
 export const milieu = (i) => (i < NB_STANDS ? PREMIER + i * PAS : MUR + 280);

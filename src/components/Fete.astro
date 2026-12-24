@@ -8,6 +8,11 @@ import { u } from '../lib/url';
 import { BAREME } from '../rpg/experience.js';
 
 const etapes = [...JEUX.map((j) => ({ id: j.id as string, court: j.court as string })), { id: 'chantier', court: 'Bientôt' }];
+const tickets = [
+  ...JEUX.map((j) => ({ ...j, jouable: j.disponible as boolean, detail: `${GENRES[j.genre]} · ${BAREME.jeuxAvecXp.includes(j.id) ? `${BAREME.jeu * BAREME.paliersJeu.length} XP à gagner` : j.quoi}` })),
+  { id: 'chantier', titre: 'Bientôt à la fête', texte: 'Touche une affiche pour découvrir les prochaines attractions.', couleur: '#8a5519', jouable: false, detail: `${PROJETS.length} attractions en préparation` },
+  ...PROJETS.map((p) => ({ ...p, couleur: '#8a5519', jouable: false, detail: `${GENRES[p.genre]} · ${p.quoi}` })),
+];
 const icone = (id: string) => `<svg viewBox="0 0 80 80" aria-hidden="true">${(ICONES as Record<string, string>)[id]}</svg>`;
 ---
 <div class="fete" data-images={u('/fete/')}>
@@ -34,15 +39,12 @@ const icone = (id: string) => `<svg viewBox="0 0 80 80" aria-hidden="true">${(IC
     </div>
     <h1 class="sr-only">Jeux mathématiques</h1>
     <section class="pancarte" aria-live="polite">
-      {JEUX.map((j) => (
-        <div data-annonce={j.id} hidden>
-          <div><h2>{j.titre}</h2><p>{j.texte}</p><p class="quoi"><span class={`genre ${j.genre}`}>{GENRES[j.genre]}</span> {j.quoi}{BAREME.jeuxAvecXp.includes(j.id) && `, ${BAREME.jeu * BAREME.paliersJeu.length} XP à gagner`} <b data-record hidden></b></p></div>
-          {j.disponible ? <button type="button" class="jouer" data-jouer={j.id}>Jouer</button> : <p class="bientot">Bientôt</p>}
+      {tickets.map((t) => (
+        <div data-annonce={t.id} style={`--c:${t.couleur}`} hidden>
+          <Fragment set:html={icone(t.id)} />
+          <div><small>{t.detail}</small><h2>{t.titre}</h2><p>{t.texte}</p><p class="record" data-record hidden></p></div>
+          {t.jouable ? <button type="button" class="jouer" data-jouer={t.id}>Jouer</button> : <span class="bientot">Bientôt</span>}
         </div>
-      ))}
-      <div data-annonce="chantier" hidden><div><h2>Bientôt à la fête</h2><p>D'autres attractions se préparent. Touche une affiche pour voir laquelle.</p></div></div>
-      {PROJETS.map((p) => (
-        <div data-annonce={p.id} hidden><div><h2>{p.titre}</h2><p>{p.texte}</p><p class="quoi"><span class={`genre ${p.genre}`}>{GENRES[p.genre]}</span> {p.quoi}</p></div><p class="bientot">Bientôt</p></div>
       ))}
     </section>
     <a class="inviter" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span> : c'est lui qui se promènera ici.</span></a>

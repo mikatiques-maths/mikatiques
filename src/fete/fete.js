@@ -8,13 +8,13 @@ const JEUX = import.meta.glob('./jeux/*.js'); // un jeu n'est chargé que si on 
 const fete = document.querySelector('.fete'), $ = (s, dans = fete) => dans.querySelector(s), $$ = (s) => [...fete.querySelectorAll(s)];
 const foire = $('.foire'), monde = $('.monde'), pancarte = $('.pancarte'), ecran = $('.jeu-fete'), boutons = $$('.barre-fete button'), stands = $$('.stand'), affiches = $$('.affiche');
 const DERNIER = NB_STANDS, FIN = MUR - 130; // DERNIER : la palissade ; FIN : les visiteurs ne vont pas plus loin, ils cacheraient les affiches
-let K = 1, H = 640;
+let K = 1, H = 850;
 
-// ---------- La taille : tout est dessiné sur 640 de haut, puis agrandi ----------
+// ---------- La taille : tout est dessiné sur 850 de haut (470 de large au moins), puis ajusté à l'écran, sans jamais devenir géant ----------
 const entete = document.querySelector('.site-head');
 function mesurer() {
   fete.style.setProperty('--entete', `${entete.offsetHeight}px`);
-  K = Math.min(foire.clientHeight / 640, foire.clientWidth / 400); H = foire.clientHeight / K;
+  K = Math.max(.72, foire.clientWidth / LARGEUR, Math.min(1.15, foire.clientHeight / 850, foire.clientWidth / 470)); H = foire.clientHeight / K;
   fete.style.setProperty('--k', K);
   $('.piste').style.width = `${LARGEUR * K}px`;
   monde.style.height = `${H}px`;
@@ -117,7 +117,7 @@ class Visiteur {
     this.el.insertAdjacentHTML('beforeend', `<span class="bulle" style="--cote:${cote}%">${MOTS[hasard(0, MOTS.length - 1)]}</span>`);
     await pause(2000);
     this.el.lastElementChild.remove(); this.montrer('face'); this.salue = false;
-    if (marchait) { this.el.classList.add('marche'); marchait.play(); } else this.occupe = false;
+    if (!marchait) this.occupe = false; else if (this.trajet === marchait) { this.el.classList.add('marche'); marchait.play(); }
   }
   async vivre() {
     this.montrer(Math.random() < .4 ? 'dos' : 'face');
@@ -173,7 +173,8 @@ perso.poser(parAdresse() > 0 ? place(parAdresse()) - 260 : 156, ySol());
 cam = Math.max(perso.x, foire.clientWidth / K / 2); cadrer();
 visiteurs = melanger(Array.from({ length: 40 }, (_, i) => i)).slice(0, 12).map((numero, i, t) => new Visiteur(numero, aCote(260 + (i + .15 + Math.random() * .7) * (FIN - 280) / t.length)));
 visiteurs.forEach((v) => v.vivre());
-new ResizeObserver(() => { mesurer(); perso.poser(perso.x, ySol()); suivre(); visiteurs.forEach((v) => { if (!v.trajet) v.poser(v.x); }); }).observe(foire);
+new ResizeObserver(() => { mesurer(); perso.poser(perso.x, ySol()); suivre(); visiteurs.forEach((v) => (v.trajet ? v.trajet.finish() : v.poser(v.x))); // la hauteur du sol a changé
+}).observe(foire);
 new ResizeObserver(mesurer).observe(entete);
 addEventListener('hashchange', () => { if (parAdresse() >= 0) { if (!ecran.hidden) quitter(); aller(parAdresse()); } });
 addEventListener('progression', () => { if (ecran.hidden && !enRoute && cible !== DERNIER) annoncer(boutons[cible].dataset.id); });
