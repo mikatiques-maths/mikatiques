@@ -1,0 +1,7 @@
+// node verifier-livres.mjs sortie.png sexe:haut:gants:bas[:objet,objet] … : le personnage dans les 8 images de la page Niveaux, une tenue par ligne ; le trait est le bord du livre.
+import { sharp } from './navigateur.mjs';
+const S = '../../mikatiques/src/rpg/', { mettre } = await import(S + 'objets.js'), P = await import(S + 'personnage.js'), { assembler } = await import(S + 'dessin/assembler.js'), { CADRE, POINTS } = await import(S + 'dessin/surLivre.js');
+const [, , out, ...L] = process.argv, k = .36, [x0, y0, l, h] = CADRE, W = Math.round(l * k), H = Math.round(h * k), N = Object.keys(POINTS);
+const img = await Promise.all(L.flatMap((t, r) => N.map(async (pose, i) => { const [sexe, haut, gants, bas, objets] = t.split(':'), p = P.nettoyer({ version: 2, espece: 'humain', sexe }); Object.assign(p.apparence, { haut, gants, bas }); const im = await assembler(P.aspect(p, (objets?.split(',') ?? []).reduce((e, id) => mettre(e, id), {})), { pose, cadre: CADRE });
+  return [{ input: await sharp({ create: { width: W - 20, height: 1, channels: 3, background: '#b8433a' } }).png().toBuffer(), left: i * W + 10, top: r * H + Math.round((POINTS[pose][1] - y0) * k) }, { input: await sharp(Buffer.from(im.data.buffer), { raw: { width: l, height: h, channels: 4 } }).resize(W, H).png().toBuffer(), left: i * W, top: r * H }]; })));
+await sharp({ create: { width: W * N.length, height: H * L.length, channels: 3, background: '#a9b88f' } }).composite(img.flat()).png().toFile(out);
