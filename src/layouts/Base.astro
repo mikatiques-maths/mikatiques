@@ -42,6 +42,18 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
         addEventListener('load', function () { setTimeout(function () { d.style.scrollBehavior = ''; }, 600); });
       }
       try { if (self !== top && top.location.origin === location.origin) d.dataset.cadre = ''; } catch (e) {} // page affichée dans le menu Paramètres
+      // Après une mise en ligne, le navigateur garde l'ancienne page 10 minutes, mais ses fichiers n'existent plus : on recharge, une fois par minute au plus
+      function rafraichir(cacher) {
+        try {
+          if (Date.now() - sessionStorage.getItem('mk-recharge') < 60000) return;
+          sessionStorage.setItem('mk-recharge', Date.now());
+        } catch (e) { return; }
+        var montrer = function () { d.style.visibility = ''; };
+        if (cacher) { d.style.visibility = 'hidden'; setTimeout(montrer, 4000); }
+        fetch(location.href, { cache: 'reload' }).then(function (r) { if (r.ok) location.reload(); else montrer(); }, montrer); // sans connexion : on reste sur la page
+      }
+      addEventListener('error', function (e) { if (/\/_astro\//.test(e.target.href || e.target.src || '')) rafraichir(true); }, true); // mise en forme ou programme de la page
+      addEventListener('vite:preloadError', function () { rafraichir(false); }); // morceau chargé plus tard (inventaire, défi du jour…)
     })();
   </script>
 </head>
