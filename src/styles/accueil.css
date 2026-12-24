@@ -126,6 +126,24 @@
 .enigme-accueil.validee { --c: var(--entrainer); }
 .enigme-accueil.validee :is(form, [data-indices], [data-enonce]) { display: none; }
 .enigme-accueil.validee .passees { display: block; }
+.enigme-accueil[hidden] { display: none; }
+.bascule { position: absolute; z-index: 1; bottom: -.95rem; right: 1.4rem; flex: none !important; border: 2px solid var(--c); border-radius: 99px; background: var(--case); color: var(--c); font-weight: 700; font-size: .95rem; line-height: 1.3; padding: .15rem .9rem; cursor: pointer; }
+.bascule::after { content: ''; position: absolute; inset: -.5rem; } /* plus facile à toucher du doigt */
+.bascule:hover { background: var(--c); color: var(--paper); }
+
+/* Le défi du jour prend la place de l'énigme trouvée : ses morceaux se rangent à la suite dans la même case */
+.defi-accueil { --c: var(--entrainer); }
+.defi-accueil :is([data-defi], .exo, header, .verif, .aides) { display: contents; }
+.defi-accueil h3 { order: -1; flex: 0 0 100%; margin: 0; font-size: 1.35rem; } .defi-accueil .exo.reussi h3::after { content: none; }
+.defi-accueil h2.qui { order: -3; flex: 0 1 auto; font-family: inherit; font-size: .95rem; color: var(--c); }
+.defi-accueil .ma-classe { order: -2; flex: none; margin-left: auto; font-size: .9rem; } .defi-accueil .ma-classe label { padding: 0 .7rem; }
+.defi-accueil :is(header .muted, [data-suite]) { display: none; }
+.defi-accueil .enonce { flex: 0 0 100%; min-width: 0; display: flow-root; } .defi-accueil .enonce > .figure-exo:first-child { float: right; margin: 0 0 0 1.2rem; } .defi-accueil .enonce > .figure-exo:first-child svg { max-height: 8.5rem; width: auto; } .defi-accueil .enonce > :first-child { margin-top: 0; }
+.defi-accueil .reponse-ligne { margin: 0; } .defi-accueil .champ { width: 8.5rem; }
+.defi-accueil .exo.reussi :is(.zone-reponse, .verifier) { display: none; }
+.defi-accueil .correction[open] { flex: 0 0 100%; order: 3; } .defi-accueil .avis-correction { flex: 0 0 100%; order: 2; margin: 0; } .defi-accueil .avis-correction:empty { display: none; }
+.defi-accueil .passees { display: block; flex: 0 0 auto; order: 0; }
+.defi-accueil .feedback { flex: 0 0 100%; } .defi-accueil .feedback:empty { display: none; } .defi-accueil .exo.reussi .feedback::before { content: '✔ '; }
 
 /* ---------- Personnage ---------- */
 .centre { grid-area: centre; display: flex; flex-direction: column; align-items: center; position: relative; }
@@ -153,6 +171,7 @@
   .page-accueil h1 { font-size: 1.6rem; margin-bottom: .5rem; }
   .enigme-accueil { padding: .6rem 1.4rem .6rem 6rem; gap: .2rem .6rem; }
   .enigme-accueil h2 { font-size: 1.2rem; } .enigme-accueil :is(.qui, h2) { flex: 0 0 auto; } .enigme-accueil h2 { order: -1; } /* titre et gain sur la même ligne */
+  .defi-accueil h2.qui { font-size: .95rem; } .defi-accueil h3 { order: -4; flex: 0 0 auto; font-size: 1.2rem; }
   .rubrique { padding: .7rem .8rem; } .rubrique h2 { font-size: 1.35rem; margin-top: .25rem; }
   .pastille { width: 3.2rem; height: 3.2rem; border-radius: 16px; }
   .choix { margin-top: .3rem; } .choix a { padding: .05rem .9rem; }
@@ -166,7 +185,7 @@
   .rubrique { width: 100%; padding: 1rem .5rem; border-radius: 22px; } .rubrique h2 { font-size: 1.25rem; } .rubrique p { font-size: .95rem; line-height: 1.35; }
   .pastille { width: 3.4rem; height: 3.4rem; } .choix a { padding: .2rem .75rem; } .a-ouvrir-ici { right: .6rem; }
   .rond { width: 210px; } .centre::before { width: 300px; }
-  .enigme-accueil { padding: 1rem; } .enigme-accueil .pastille { display: none; }
+  .enigme-accueil { padding: 1rem 1rem 1.7rem; } .enigme-accueil .pastille { display: none; }
   .menu-ouvert .rubrique { display: none; } /* le menu prend la place des cases */
   .menu-case { position: relative; grid-area: 3 / 1 / 6 / 3; width: 100%; max-height: none; padding-inline: 1rem; border-radius: 22px; scroll-margin: .8rem; }
   .menu-case header { margin-inline: -1rem; padding-left: 1rem; }

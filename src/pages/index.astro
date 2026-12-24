@@ -184,7 +184,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     const cadre = zone.getBoundingClientRect();
     const milieu = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2 - cadre.x, b.y + b.height / 2 - cadre.y]; };
     const [x, y] = milieu(zone.querySelector('.rond')!);
-    liens.innerHTML = [...zone.querySelectorAll('.case:not(.menu-case)')].map((e) => { const [a, b] = milieu(e); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`; }).join('');
+    liens.innerHTML = [...zone.querySelectorAll('.case:not(.menu-case, [hidden])')].map((e) => { const [a, b] = milieu(e); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`; }).join('');
   };
   const taille = new ResizeObserver(relier);
   [zone, ...zone.querySelectorAll('.case:not(.menu-case)')].forEach((e) => taille.observe(e));
@@ -220,6 +220,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     const tousChapitres = menu.querySelector<HTMLInputElement>('[name=chapitre][value=""]');
     if (tousChapitres) tousChapitres.checked = true;
     try { localStorage.setItem('mk-classe', classe); } catch { /* rien */ }
+    dispatchEvent(new Event('mk-classe')); // le défi du jour suit
   }
   function ouvrir(lien: HTMLAnchorElement) {
     const menu = document.getElementById(`menu-${lien.dataset.ouvre}`)!, depart = lien.closest('.case, .rond')!.getBoundingClientRect();

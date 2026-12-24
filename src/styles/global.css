@@ -215,6 +215,12 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .qcm label { display: inline-flex; align-items: center; gap: .4rem; border: 2px solid var(--line-strong); border-radius: 10px; padding: .35rem .75rem; cursor: pointer; background: var(--paper); }
 .qcm label:has(input:checked) { border-color: var(--ink); background: var(--fluo); color: var(--text); }
 .qcm input { accent-color: var(--ink); }
+/* Choix de la classe du défi du jour */
+.ma-classe { display: inline-flex; margin: 0; padding: 0; border: 2px solid var(--muted); border-radius: 12px; overflow: hidden; }
+.ma-classe label { position: relative; padding: .25rem .9rem; font-weight: 700; cursor: pointer; }
+.ma-classe input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ma-classe label:has(:checked) { background: var(--ink); color: var(--paper); }
+.ma-classe:has(:focus-visible) { outline: 3px solid var(--margin); outline-offset: 3px; }
 .exo details { margin-top: .6rem; }
 .exo .cout { font-weight: 400; font-size: .92em; color: var(--muted); }
 .avis-correction { margin: .6rem 0 0; padding: .5rem .8rem; border-left: 4px solid var(--margin); background: var(--box); }

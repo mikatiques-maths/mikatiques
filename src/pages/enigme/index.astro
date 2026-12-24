@@ -4,21 +4,17 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FondMaths from '../../components/FondMaths.astro';
+import ModeleDefi from '../../components/ModeleDefi.astro';
 import ScenePersonnage from '../../components/ScenePersonnage.astro';
 import '../../styles/decor.css';
 import '../../styles/defis.css';
 import { DESSINS } from '../../data/dessins';
-import { NIVEAUX } from '../../data/niveaux';
-import { MODELES } from '../../entrainement/modeles';
-import { chapitres, urlChapitre } from '../../lib/chapitres';
 import { dateFr, toutesLesEnigmes } from '../../lib/enigmes';
 
 const enigmes = await toutesLesEnigmes(), passees = enigmes.filter((e) => e.terminee).reverse();
 // Ni les réponses ni la solution d'une énigme en cours ne sont dans la page
 const liste = enigmes.map(({ terminee, ...e }) => ({ ...e, dessin: DESSINS[e.id] ?? '' }));
 const culture = await Promise.all((await getCollection('culture')).sort((a, b) => a.data.numero - b.data.numero).map(async (c) => ({ ...c, Texte: (await render(c)).Content })));
-const cours = (await chapitres()).filter((c) => c.data.publie && MODELES.some((m) => m.type === 'probleme' && m.chapitre === c.id)).map((c) => ({ id: c.id, niveau: c.data.niveau, titre: c.data.titre, url: urlChapitre(c) }));
-const niveaux = NIVEAUX.filter((n) => cours.some((c) => c.niveau === n.id));
 ---
 <Base titre="Défis" description="Un défi de maths par jour, une énigme par semaine et une minute de culture mathématique." large decor>
   <FondMaths />
@@ -34,7 +30,7 @@ const niveaux = NIVEAUX.filter((n) => cours.some((c) => c.niveau === n.id));
     <section class="zone" aria-labelledby="defi-titre">
       <div class="rubrique">
         <h2 id="defi-titre">Le défi du jour</h2>
-        <fieldset class="ma-classe"><legend class="sr-only">Ma classe</legend>{niveaux.map((n, i) => <label><input type="radio" name="classe" value={n.id} checked={i === 0} /> {n.nom}</label>)}</fieldset>
+        <ModeleDefi />
       </div>
       <div id="defi"></div>
     </section>
@@ -86,33 +82,18 @@ const niveaux = NIVEAUX.filter((n) => cours.some((c) => c.niveau === n.id));
     )}
   </div>
 
-  <template id="modele-defi">
-    <article class="exo">
-      <header><h3></h3><span class="muted"></span></header>
-      <div class="enonce"></div>
-      <form class="verif" novalidate>
-        <div class="zone-reponse"></div>
-        <button class="btn verifier">Vérifier</button>
-        <p class="feedback" aria-live="polite"></p>
-      </form>
-      <details class="correction"><summary>Correction</summary><div></div></details>
-      <p class="aides"><a data-cours>Revoir le cours</a> <a data-suite>M'entraîner sur ce chapitre</a></p>
-    </article>
-  </template>
-  <script type="application/json" id="donnees" set:html={JSON.stringify({ liste, cours })} />
+  <script type="application/json" id="donnees" set:html={JSON.stringify(liste)} />
 </Base>
 
 <script>
-  import { defiDuJour } from '../../entrainement/defi';
-  import { u } from '../../lib/url';
-  import { AIDES, BAREME, jourLocal } from '../../rpg/experience.js';
+  import { jourLocal } from '../../rpg/experience.js';
   import { lundi } from '../../rpg/quetes.js';
+  import { suivreClasse } from '../../scripts/classe-defi';
+  import { creerDefi, etatDefi } from '../../scripts/defi';
   import { dateFr, enigmeDu, poserEnigme, type Enigme } from '../../scripts/enigme';
-  import { brancher, remplir } from '../../scripts/exercices';
-  import { lire } from '../../scripts/progression';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-  const { liste, cours } = JSON.parse($('donnees').textContent!) as { liste: (Enigme & { dessin: string })[]; cours: { id: string; niveau: string; titre: string; url: string }[] };
+  const liste = JSON.parse($('donnees').textContent!) as (Enigme & { dessin: string })[];
   const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
   const plus = (jour: string, n: number) => new Date(Date.parse(jour + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10);
   const ecart = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 6048e5); // en semaines
@@ -121,49 +102,23 @@ const niveaux = NIVEAUX.filter((n) => cours.some((c) => c.niveau === n.id));
   const auj = jourLocal(), cetteSemaine = lundi(auj), debut = [lundi(liste[0]?.date ?? auj), cetteSemaine].sort()[0];
   let semaine = cetteSemaine, choisi = auj;
 
-  // ---------- La classe, partagée avec les autres pages ----------
-  const classes = [...document.querySelectorAll<HTMLInputElement>('input[name=classe]')];
-  try { const c = classes.find((x) => x.value === localStorage.getItem('mk-classe')); if (c) c.checked = true; } catch { /* rien */ }
-  const classe = () => classes.find((c) => c.checked)!.value;
-  classes.forEach((c) => c.addEventListener('change', () => { try { localStorage.setItem('mk-classe', c.value); } catch { /* rien */ } montrerDefi(); }));
-
   // ---------- Les défis ----------
-  const cle = (jour: string) => `defi:${jour}:${classe()}`;
-  function etat(jour: string) {
-    const p = lire();
-    if (jour > auj) return { nom: 'avenir', long: '', court: '' };
-    if (p.rattrapages[cle(jour)]) return { nom: 'reussi', long: '✔ réussi', court: '✔' };
-    if (p.aides[cle(jour)] === AIDES.correction) return { nom: 'revoir', long: '↻ à revoir', court: '↻' };
-    return jour === auj ? { nom: 'jour', long: "aujourd'hui", court: '●' } : { nom: 'afaire', long: 'à faire', court: '○' };
-  }
+  const ETATS: Record<string, { long: string; court: string }> = {
+    avenir: { long: '', court: '' }, reussi: { long: '✔ réussi', court: '✔' }, revoir: { long: '↻ à revoir', court: '↻' },
+    jour: { long: "aujourd'hui", court: '●' }, afaire: { long: 'à faire', court: '○' },
+  };
   function montrerJours() {
     $('jours').innerHTML = JOURS.map((nom, i) => {
-      const jour = plus(semaine, i), e = etat(jour);
-      return `<button type="button" data-jour="${jour}" data-etat="${e.nom}" aria-pressed="${jour === choisi}" aria-label="${nom} ${dateFr(jour)}${e.long ? ` : ${e.long.replace(/^[✔↻] /, '')}` : ', pas encore ouvert'}" ${e.nom === 'avenir' ? 'disabled' : ''}>
+      const jour = plus(semaine, i), nomEtat = etatDefi(jour), e = ETATS[nomEtat];
+      return `<button type="button" data-jour="${jour}" data-etat="${nomEtat}" aria-pressed="${jour === choisi}" aria-label="${nom} ${dateFr(jour)}${e.long ? ` : ${e.long.replace(/^[✔↻] /, '')}` : ', pas encore ouvert'}" ${nomEtat === 'avenir' ? 'disabled' : ''}>
         <span class="long">${nom}</span><span class="court">${nom.slice(0, 3)}</span><b>${Number(jour.slice(8))}</b><small><span class="long">${e.long}</span><span class="court">${e.court}</span></small></button>`;
     }).join('');
   }
   function montrerDefi() {
-    const x = defiDuJour(classe(), choisi, cours.filter((c) => c.niveau === classe()).map((c) => c.id)), chapitre = cours.find((c) => c.id === x.modele.chapitre)!;
-    const exo = $<HTMLTemplateElement>('modele-defi').content.firstElementChild!.cloneNode(true) as HTMLElement, e = etat(choisi).nom;
     $('defi-titre').textContent = choisi === auj ? 'Le défi du jour' : `Le défi du ${JOURS[(new Date(choisi + 'T12:00:00').getDay() + 6) % 7].toLowerCase()} ${dateFr(choisi)}`;
-    exo.dataset.defi = cle(choisi);
-    exo.dataset.chapitre = chapitre.id;
-    if (choisi !== auj) exo.dataset.sansXp = '1';
-    exo.querySelector('h3')!.textContent = x.modele.titre;
-    const suivre = () => { montrerJours(); exo.querySelector('header .muted')!.textContent = chapitre.titre + (etat(choisi).nom === 'jour' && !lire().gains['defi:' + auj] ? ` · ${BAREME.defi} XP à gagner aujourd'hui` : ''); };
-    suivre();
-    exo.querySelector<HTMLAnchorElement>('[data-cours]')!.href = chapitre.url;
-    exo.querySelector<HTMLAnchorElement>('[data-suite]')!.href = u(`/entrainement/?chapitre=${chapitre.id}`);
-    remplir(exo, x.question);
-    if (e === 'reussi') exo.classList.add('reussi');
-    if (e === 'revoir') exo.dataset.corrige = '1';
-    brancher(exo);
-    if (e === 'reussi') { const fb = exo.querySelector('.feedback')!; fb.className = 'feedback ok'; fb.textContent = 'Tu as réussi ce défi.'; }
-    exo.querySelector('form')!.addEventListener('submit', suivre); // après brancher() : l'état est à jour
-    exo.querySelector('.correction summary')!.addEventListener('click', suivre);
-    $('defi').replaceChildren(exo);
+    $('defi').replaceChildren(creerDefi(choisi, montrerJours));
   }
+  suivreClasse(montrerDefi);
   $('jours').addEventListener('click', (ev) => {
     const b = (ev.target as HTMLElement).closest<HTMLElement>('[data-jour]');
     if (!b) return;
