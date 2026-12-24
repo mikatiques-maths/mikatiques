@@ -119,7 +119,7 @@ function ecrireAvecFormules(el: HTMLElement, texte: string) {
     .map((morceau) =>
       morceau.startsWith('$')
         ? katex.renderToString(morceau.slice(1, -1), { throwOnError: false })
-        : morceau.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>'),
+        : morceau.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>').replace(/ ([?!])/g, '\u00a0$1'),
     )
     .join('');
 }
