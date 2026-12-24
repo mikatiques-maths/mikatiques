@@ -1,0 +1,13 @@
+// node foule.mjs i/n : les 40 visiteurs de la fête foraine (page Jeux), tirés au hasard mais toujours les mêmes → public/fete/<n>.webp. Une bande de 11 images : de face, de dos, il salue, puis les 8 images de la marche.
+import { sharp, PUBLIC } from './navigateur.mjs'; import fs from 'node:fs'; import { CREUX } from './poses.js';
+const S = '../../mikatiques/src/rpg/', P = await import(S + 'personnage.js'), O = await import(S + 'objets.js'), { modele } = await import(S + 'dessin/visage.js'), { ENSEMBLES } = await import(S + 'dessin/tenue.js'), { assembler } = await import(S + 'dessin/assembler.js');
+let g = 2027; const r = () => { g = (g * 1664525 + 1013904223) >>> 0; return g / 2 ** 32; }, un = (l) => l[Math.floor(r() * l.length)], T = {};
+for (let n = 0; n < 40; n++) { const sexe = n % 2 ? 'garcon' : 'fille', vis = un(P.VISAGES(sexe)), t = ENSEMBLES[un(Object.keys(ENSEMBLES))][sexe], C = { ...t.couleurs };
+  for (const k of ['peau', 'cheveux', 'iris', 'tissu1', 'bas', 'tissu2']) if (['peau', 'cheveux', 'iris'].includes(k) || r() < .5) C[k] = un(P.COULEURS[k].choix);
+  let eq = {}; for (const [e, p] of [['tete', .5], ['cape', .3], ['haut', .35], ['bas', .3], ['pieds', .3], ['accessoire', .2]]) if (r() < p) eq = O.mettre(eq, un(Object.keys(O.OBJETS).filter((i) => O.OBJETS[i].emplacement === e)));
+  T[n] = P.nettoyer({ version: 2, espece: 'humain', sexe, equipement: eq, apparence: { ...modele(vis), ...t.pieces, cheveux: un(Object.keys(P.LISTES.cheveux)), coiffe: un(['aucune', 'aucune', 'lunettes', 'cone', 'de']), couleurs: C } }); }
+await import(S + 'dessin/calques-marche.js'); fs.mkdirSync(`${PUBLIC}/fete`, { recursive: true });
+const [i0, n0] = process.argv[2].split('/').map(Number), l = 228, h = 240, cadre = [-120, -10, 760, 800], VUES = [{ angle: 7 }, { angle: 3 }, { pose: 'salut', garde: (k) => k !== 'decor' }, ...CREUX.marcheD.map((c, i) => ({ pose: 'marcheD' + i, cadre: [-120, -10 - Math.round(c * 4.7 * .91), 760, 800] }))];
+for (const [k, p] of Object.entries(T).filter((_, i) => i % n0 === i0)) { const e = { ...P.aspect(p), arme: 'aucune', bouclier: 'aucun' };
+  const R = await Promise.all(VUES.map(async (o, i) => { const im = await assembler(i === 2 ? { ...e, yeux: 'rieurs', bouche: 'joie' } : e, { cadre, ...o }); return { input: await sharp(Buffer.from(im.data.buffer), { raw: { width: 760, height: 800, channels: 4 } }).resize(l, h, { kernel: 'lanczos3' }).png().toBuffer(), left: i * l, top: 0 }; }));
+  await sharp({ create: { width: l * VUES.length, height: h, channels: 4, background: '#0000' } }).composite(R).webp({ quality: 82 }).toFile(`${PUBLIC}/fete/${k}.webp`); }

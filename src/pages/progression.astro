@@ -8,6 +8,7 @@ import { RECOMPENSES } from '../rpg/quetes.js';
 import { identifiantsExercices } from '../lib/identifiants';
 import { chapitres, urlChapitre } from '../lib/chapitres';
 import { NIVEAUX } from '../data/niveaux';
+import { JEUX } from '../data/jeux';
 import { u } from '../lib/url';
 const publies = (await chapitres()).filter((c) => c.data.publie);
 const liste = publies.map((c) => ({ id: c.id, titre: c.data.titre, niveau: c.data.niveau, url: urlChapitre(c), exos: identifiantsExercices(c.data.exercices, c.data.titre).map((x) => `${c.id}-exo-${x}`) }));
@@ -33,6 +34,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
       <li>L'énigme de la semaine : {BAREME.enigme} XP.</li>
       <li>Le défi du jour, si tu le réussis le jour même : {BAREME.defi} XP.</li>
       <li>Le calcul mental : {BAREME.calculMental} XP à chaque nouveau palier de points.</li>
+      <li>{JEUX.filter((j) => BAREME.jeuxAvecXp.includes(j.id)).map((j) => j.titre).join(' et ')} : {BAREME.jeu} XP la première fois que tu atteins {new Intl.ListFormat('fr').format(BAREME.paliersJeu.map(String))} points.</li>
       <li>Une quête du jour : {RECOMPENSES.jour} XP ; une quête de la semaine : {RECOMPENSES.semaine} XP.</li>
       <li>Un exercice « à volonté » : {BAREME.aleatoire} XP, jusqu'à {BAREME.aleatoireParJour} XP par jour.</li>
     </ul>
@@ -77,6 +79,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
 
   import { etatNiveau, totalXp } from '../rpg/experience.js';
   import { prochainObjet } from '../rpg/objets.js';
+  import { JEUX } from '../data/jeux';
 
   const { liste, niveaux } = JSON.parse(document.getElementById('donnees')!.textContent!);
   const $ = (id: string) => document.getElementById(id)!;
@@ -90,6 +93,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
     if (type === 'quete') return 'Quêtes';
     if (type === 'alea') return "Exercices à volonté";
     if (type === 'calcul') return `Calcul mental, niveau ${a} : ${b} points`;
+    if (type === 'jeu') return `${JEUX.find((j) => j.id === a)?.titre ?? 'Jeu'} : ${b} points`;
     const c = liste.find((x: any) => x.exos.includes(a));
     return c ? `${c.titre}, exercice ${c.exos.indexOf(a) + 1}` : 'Exercice';
   }

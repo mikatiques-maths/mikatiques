@@ -8,3 +8,6 @@ export const POSES = {
   bord1: { j: 7, couches: { ...assis('bord2'), peau: 'bord1', bas: 'bord1', pieds: 'bord1' }, assis: true }, bord2: { j: 7, couches: assis('bord2'), assis: true }, bord3: { j: 7, couches: { ...assis('bord2'), peau: 'bord3', bas: 'bord3', pieds: 'bord3' }, assis: true }, bord4: { j: 7, couches: { ...assis('bord4'), epaule: 'bord4' }, assis: true },
   plieD: { j: 6, couches: entier('plieD', DEBOUT) }, sautD: { j: 6, couches: entier('sautD', LEVES) }, plieG: { j: 0, couches: entier('plieG', DEBOUT) }, sautG: { j: 0, couches: entier('sautG', LEVES) },
 };
+/** Marche et course, 8 images par cycle, vers la droite. CREUX : de combien le sol monte sous les pieds à chaque image (l'image est redescendue d'autant). */
+export const CREUX = { marcheD: [2.2, 1.1, 0, 1.1, 2.2, 1.1, 0, 1.1], courseD: [-2.29, 2.77, 2.29, -2.77, -2.29, 2.77, 2.29, -2.77] };
+for (const allure of Object.keys(CREUX)) for (let i = 0; i < 8; i++) POSES[allure + i] = { j: 6, couches: entier(allure + i, DEBOUT) };

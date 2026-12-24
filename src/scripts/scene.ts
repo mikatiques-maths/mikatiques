@@ -14,6 +14,8 @@ async function image(personnage: unknown, scene: string, marque: string): Promis
   if (nouvelle && personnage) await memoire?.put(cle, new Response(nouvelle, { headers: { 'x-personnage': signe } })).catch(() => {});
   return nouvelle;
 }
+/** Les images du personnage enregistré, pour une page qui les affiche elle-même (la fête foraine). */
+export const imageScene = (scene: string) => { const { personnage } = lire(); return image(personnage, scene, JSON.stringify(personnage ?? null)); };
 async function dessiner(bloc: HTMLElement) {
   const { personnage } = lire(), marque = JSON.stringify(personnage ?? null), scene = bloc.dataset.scene!;
   if (bloc.dataset.marque === marque) return;

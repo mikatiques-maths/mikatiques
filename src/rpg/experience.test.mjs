@@ -61,6 +61,18 @@ test('calcul mental : chaque palier paie une fois, par niveau ; un score plus ba
   pr.enregistrerRecord('calcul-mental-3', 5); assert.equal(xp(), 4 * BAREME.calculMental);
 });
 
+test('jeux de la fête : chaque palier rapporte une seule fois, et ne compte ni comme calcul mental ni pour ses quêtes', () => {
+  memoire.clear();
+  const xp = () => totalXp(pr.lire().gains);
+  pr.enregistrerRecord('multiples', 4); assert.equal(xp(), 0);
+  pr.enregistrerRecord('multiples', 12); assert.equal(xp(), 2 * BAREME.jeu);
+  pr.enregistrerRecord('multiples', 12); pr.enregistrerRecord('multiples', 3); assert.equal(xp(), 2 * BAREME.jeu);
+  pr.enregistrerRecord('multiples', 99); pr.enregistrerRecord('ballons', 99); assert.equal(xp(), 2 * BAREME.paliersJeu.length * BAREME.jeu);
+  pr.enregistrerRecord('memory', 100); assert.equal(xp(), 2 * BAREME.paliersJeu.length * BAREME.jeu);
+  assert.equal(pr.lire().quetes.jour.calcul, 0);
+  const code = pr.exporter(); memoire.clear(); pr.importer(code); assert.equal(xp(), 2 * BAREME.paliersJeu.length * BAREME.jeu);
+});
+
 test('ancienne sauvegarde : rien de perdu, XP donnée une seule fois, exercices au hasard sortis du compteur', () => {
   memoire.set(CLE, JSON.stringify(ANCIENNE));
   assert.equal(xp(), XP_ANCIENNE);

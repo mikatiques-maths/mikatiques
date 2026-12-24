@@ -15,4 +15,5 @@ Ces programmes sculptent les personnages, les coupes de cheveux, les habits et l
 1. `node rendre.mjs 0/1 cheveux-frise` : dessine les pièces dont le nom commence ainsi (`0/4`, `1/4`… pour partager le travail).
 2. `node rendre.mjs fin` : note la place de chaque image.
 3. `node exporter.mjs`, puis `node exporter-images.mjs` : installe dans le site.
-4. `node verifier.mjs` : cherche les pièces qui se traversent.
+4. `node foule.mjs 0/1` : refait les 40 visiteurs de la page Jeux, si les dessins ont changé.
+5. `node verifier.mjs` : cherche les pièces qui se traversent. `node planche-marche.mjs` et `node gros-plan.mjs` montrent la marche et la course.

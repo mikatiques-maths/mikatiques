@@ -13,6 +13,9 @@ export const BAREME = {
   aleatoireParJour: 24, // …jusqu'à ce total d'XP par jour
   calculMental: 12,     // chaque palier de points atteint, une fois par palier et par niveau du jeu
   paliersCalculMental: [5, 10, 15, 20, 25, 30],
+  jeu: 10,              // autres jeux de maths de la fête foraine : chaque palier de points, une fois par palier et par jeu
+  paliersJeu: [5, 10, 15, 20],
+  jeuxAvecXp: ['multiples', 'ballons'],
 };
 /** Aides ouvertes avant de réussir : chaque indice retire une part de l'XP, jusqu'à un minimum ; après la correction, l'exercice ne rapporte plus d'XP. */
 export const AIDES = { indice: 0.2, minimum: 0.4, correction: 100 };
@@ -40,7 +43,7 @@ const estJour = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
 export function nettoyerGains(brut) {
   if (!brut || typeof brut !== 'object') return {};
   return Object.fromEntries(Object.entries(brut)
-    .filter(([id, g]) => /^(exo|enigme|defi|calcul|alea|quete):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
+    .filter(([id, g]) => /^(exo|enigme|defi|calcul|jeu|alea|quete):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
     .map(([id, { xp, le }]) => [id, { xp, le }]));
 }
 
@@ -78,6 +81,7 @@ export function crediter(p, jour) {
   for (const [jeu, record] of Object.entries(p.records)) {
     const niveau = jeu.match(/^calcul-mental-(\d)$/)?.[1];
     if (niveau) for (const points of BAREME.paliersCalculMental) if (record >= points) donner(`calcul:${niveau}:${points}`, BAREME.calculMental, jour);
+    if (BAREME.jeuxAvecXp.includes(jeu)) for (const points of BAREME.paliersJeu) if (record >= points) donner(`jeu:${jeu}:${points}`, BAREME.jeu, jour);
   }
 }
 

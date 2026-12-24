@@ -1,5 +1,5 @@
 // Hauts (h-), pantalons (p-) et chaussures (c-) à gagner : mêmes règles que tenues.mjs, mais chaque objet a ses propres couleurs. Une version garçon et une version fille.
-import * as b from './base.mjs'; import { outils as o, HAUTS as H0, BAS as B0, PIEDS as P0 } from './tenues.mjs';
+import * as b from './base.mjs'; import { posePied, outils as o, HAUTS as H0, BAS as B0, PIEDS as P0 } from './tenues.mjs';
 const { cone, ell, boite, uni, fondu, moins, inter, gonfle, miroir, place, chaine, pic, lerp, borne, mel, fois, C, uniC, trait, profil, surf, boiteDe, abs, max, min, hypot, sin, cos, PI, floor, atan2 } = b;
 const { mod, dent, decol, bord, surManche, pi, jambieres, jt, mollets, TOUT, TRONC, TAILLE, chaussure, lacets, fronce, ballon, jupeAssise, ASSIS } = o;
 const OR = '#f0b429', BO = '#f3ead6', MET = { reflet: .86, ombre: [.66, .66, .74] }, DOR = { reflet: .85, ombre: [.76, .58, .4] };
@@ -68,7 +68,7 @@ export const BAS = {
 };
 
 /** Chaussures : options de « chaussure » et pièces en plus, placées dans le repère du pied. */
-const paire = (K, op, plus) => [0, 1].flatMap((i) => { const j = K.jambes[i], p = j.P[2], y0 = p[1] - 7, T = { p: [p[0], y0, p[2]], ry: K.J[i ? 'yD' : 'yG'], k: K.G ? 1 : .9 }, iv = b.inverse(T), D = b.directe(T), s = i ? 1 : -1, R = chaussure(K, i, typeof op === 'function' ? op(s) : op); return [...R, ...(plus?.(s) ?? []).map((q, n) => ({ h: .3, arete: .2, id: 33 + i * 6 + (n % 3), ...q, f: place(q.f, T), mat: (v, m) => q.mat(iv(v), m), b: boiteDe([0, 1, 2, 3, 4, 5, 6, 7].map((k) => D([q.b[k & 1][0], q.b[(k >> 1) & 1][1], q.b[k >> 2][2]])), .8) }))]; });
+const paire = (K, op, plus) => [0, 1].flatMap((i) => { const j = K.jambes[i], T = posePied(K, i), iv = b.inverse(T), D = b.directe(T), s = i ? 1 : -1, R = chaussure(K, i, typeof op === 'function' ? op(s) : op); return [...R, ...(plus?.(s) ?? []).map((q, n) => ({ h: .3, arete: .2, id: 33 + i * 6 + (n % 3), ...q, f: place(q.f, T), mat: (v, m) => q.mat(iv(v), m), b: boiteDe([0, 1, 2, 3, 4, 5, 6, 7].map((k) => D([q.b[k & 1][0], q.b[(k >> 1) & 1][1], q.b[k >> 2][2]])), .8) }))]; });
 const orteils = ([x, y, z]) => (z > 9 && y < 6 ? trait(C('$peau'), mod(x + 1.1, 2.2) - 1.1, z > 11.4 ? .2 : 0, .6) : C('$peau')), roueP = (x, y, z, r, l, c, cc = BO) => ({ f: (X, Y, Z) => max(hypot(Y - y, Z - z) - r, abs(X - x) - l) - .1, b: [[x - l - 1, y - r - 1, z - r - 1], [x + l + 1, y + r + 1, z + r + 1]], h: .26, mat: ([X, Y, Z]) => (hypot(Y - y, Z - z) < r * .45 ? C(cc) : C(c)) });
 export const PIEDS = {
   'c-ninja': (K) => paire(K, { h: K.G ? 14 : 17, e: 1.95, semelle: '#26304e', motif: (l) => { const [x, y, z] = l, B1 = C('#33456e'); if (z > 9.4) return y > 5.8 && z < 11 ? trait(B1, z - 10.8, .2) : orteils(l); if (y < 9 && y > 5.6 && z < -3.2) return orteils([0, 9, 0]); return trait(trait(B1, y - 9.6, .2), z > 1 ? y - 12.6 : 9, .2); } }),

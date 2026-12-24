@@ -1,0 +1,62 @@
+---
+// La fête foraine de la page Jeux. La liste des attractions est dans data/jeux.ts ; les dessins, la promenade et les jeux sont dans src/fete/.
+import '../styles/fete.css';
+import { GENRES, JEUX, PROJETS } from '../data/jeux';
+import { CIEL, ENTREE, GUIRLANDE, ICONES, PALISSADE, STANDS } from '../fete/dessins.js';
+import { LARGEUR, MUR, milieu } from '../fete/plan.js';
+import { u } from '../lib/url';
+import { BAREME } from '../rpg/experience.js';
+
+const etapes = [...JEUX.map((j) => ({ id: j.id as string, court: j.court as string })), { id: 'chantier', court: 'Bientôt' }];
+const icone = (id: string) => `<svg viewBox="0 0 80 80" aria-hidden="true">${(ICONES as Record<string, string>)[id]}</svg>`;
+---
+<div class="fete" data-images={u('/fete/')}>
+  <div class="promenade">
+    <div class="ciel" aria-hidden="true" set:html={CIEL} />
+    <div class="foire">
+      <div class="piste">
+        <div class="monde" style={`width:${LARGEUR}px`}>
+          <Fragment set:html={GUIRLANDE} />
+          <div class="chemin-fete"></div>
+          <Fragment set:html={ENTREE} />
+          {JEUX.map((j, i) => (
+            <button type="button" tabindex="-1" class:list={['stand', { ferme: !j.disponible }]} style={`left:${milieu(i) - 140}px;--c:${j.couleur}`} data-id={j.id} data-jouable={j.disponible || undefined}>
+              <b>{j.titre}</b><svg viewBox="0 0 280 310" aria-hidden="true" set:html={(STANDS as Record<string, string>)[j.id]} />{!j.disponible && <em>Bientôt</em>}
+            </button>
+          ))}
+          <div class="palissade" style={`left:${MUR}px`}>
+            <Fragment set:html={PALISSADE} />
+            <b>Bientôt à la fête</b>
+            <div>{PROJETS.map((p) => <button type="button" tabindex="-1" class="affiche" data-projet={p.id} aria-label={p.titre} aria-pressed="false" set:html={icone(p.id)} />)}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <h1 class="sr-only">Jeux mathématiques</h1>
+    <section class="pancarte" aria-live="polite">
+      {JEUX.map((j) => (
+        <div data-annonce={j.id} hidden>
+          <div><h2>{j.titre}</h2><p>{j.texte}</p><p class="quoi"><span class={`genre ${j.genre}`}>{GENRES[j.genre]}</span> {j.quoi}{BAREME.jeuxAvecXp.includes(j.id) && `, ${BAREME.jeu * BAREME.paliersJeu.length} XP à gagner`} <b data-record hidden></b></p></div>
+          {j.disponible ? <button type="button" class="jouer" data-jouer={j.id}>Jouer</button> : <p class="bientot">Bientôt</p>}
+        </div>
+      ))}
+      <div data-annonce="chantier" hidden><div><h2>Bientôt à la fête</h2><p>D'autres attractions se préparent. Touche une affiche pour voir laquelle.</p></div></div>
+      {PROJETS.map((p) => (
+        <div data-annonce={p.id} hidden><div><h2>{p.titre}</h2><p>{p.texte}</p><p class="quoi"><span class={`genre ${p.genre}`}>{GENRES[p.genre]}</span> {p.quoi}</p></div><p class="bientot">Bientôt</p></div>
+      ))}
+    </section>
+    <a class="inviter" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span> : c'est lui qui se promènera ici.</span></a>
+    <nav class="barre-fete" aria-label="Les attractions">
+      {etapes.map((e) => <button type="button" data-id={e.id} title={e.court}><Fragment set:html={icone(e.id)} /><span>{e.court}</span></button>)}
+    </nav>
+  </div>
+  <section class="jeu-fete" aria-label="Le jeu" hidden>
+    <header><h2></h2><span class="info-jeu"></span><button type="button" class="quitter" aria-label="Revenir à la fête">✕</button></header>
+    <div class="scene-jeu"></div>
+  </section>
+  <noscript><p class="carton echec">La fête a besoin de JavaScript pour s'animer.</p></noscript>
+</div>
+
+<script>
+  import '../fete/fete.js';
+</script>

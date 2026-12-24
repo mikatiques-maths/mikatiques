@@ -35,19 +35,23 @@
 
 Faite le 22/12/2026, en ligne : 173 modèles d'exercices corrigés par le site, pour les 10 chapitres, avec 3 types et 3 difficultés. À faire : ajouter des modèles avec chaque nouveau chapitre.
 
-## Jeux à venir
+## Page « Jeux » : la fête foraine
 
-| Jeu | En ligne | Imprimable |
-|---|---|---|
-| Tables de multiplication | oui | |
-| Fractions (comparer, simplifier, associer) | oui | |
-| Repérage dans le plan | oui | |
-| Le compte est bon | oui | |
-| Pixel art mathématique (coloriage magique) | oui | oui, A4 |
-| Dominos mathématiques | oui | oui, planches A4 à découper |
-| Memory mathématique | oui | oui, planches A4 à découper |
+En ligne depuis le 24/12/2026. Le personnage de l'élève marche (ou court, si c'est loin) de stand en stand, parmi des visiteurs tirés au hasard parmi 40. De jour en thème clair, de nuit en thème sombre.
 
-Pour ajouter un jeu : créer sa page dans `src/pages/jeux/` (en copiant `calcul-mental.astro`), puis passer `disponible: true` dans `src/data/jeux.ts`.
+| Attraction | État |
+|---|---|
+| Calcul mental chrono (mât de force) | jouable ; mêmes records et même XP que `/jeux/calcul-mental/`, qui existe toujours |
+| Saute-multiples, Ballons de fractions | jouables ; 10 XP la première fois qu'on atteint 5, 10, 15 et 20 points (`BAREME`, dans `src/rpg/experience.js`) |
+| Memory du sac | jouable ; record enregistré, pas d'XP (détente) |
+| Pixel art | stand fermé : la feuille à imprimer reste à faire |
+| 10 autres idées | affiches de la palissade « Bientôt à la fête » |
+
+- Liste des attractions et des affiches : `src/data/jeux.ts`, avec la marche à suivre pour ajouter un jeu.
+- Code : `src/components/Fete.astro`, `src/fete/` (`fete.js` : promenade ; `questions.js` : questions, avec leurs tests ; `jeux/` : un fichier par jeu ; `dessins.js` : stands et décor ; `plan.js` : places), `src/styles/fete.css`.
+- Images de la marche : `public/perso/c-x-marcheD…` et `c-x-courseD…`, listées dans `src/rpg/dessin/calques-marche.js`. Visiteurs : `public/fete/`, fabriqués par `atelier/foule.mjs`.
+- Seul le calcul mental compte pour les quêtes « calcul mental » et l'écusson « Éclair ».
+- Autres idées notées avant la fête : repérage dans le plan, le compte est bon, tables de multiplication.
 
 ## Idées pour plus tard
 

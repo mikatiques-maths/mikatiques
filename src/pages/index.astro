@@ -118,7 +118,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 
     <MenuCase id="jeux" titre="Jeux">
       <h3>Jouer</h3>
-      <ul class="entrees">{JEUX.filter((j) => j.disponible).map((j) => <li><a href={u(`/jeux/${j.id}/`)}><b>{j.titre}</b><span>{j.texte}</span><span data-record={j.id} hidden></span></a></li>)}</ul>
+      <ul class="entrees">{JEUX.filter((j) => j.disponible).map((j) => <li><a href={u(`/jeux/#${j.id}`)}><b>{j.titre}</b><span>{j.texte}</span><span data-record={j.id} hidden></span></a></li>)}</ul>
       <h3>Manipuler</h3>
       <ul class="entrees">{ANIMATIONS.map((a) => <li><a href={u(`/animations/${a.id}/`)}><b>{a.titre}</b><span>{a.niveau} · {a.chapitre.titre}</span></a></li>)}</ul>
     </MenuCase>

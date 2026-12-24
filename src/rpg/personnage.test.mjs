@@ -8,6 +8,7 @@ import { CALQUES } from './dessin/calques.js';
 import { place, zonesDe } from './dessin/assembler.js';
 import { pieces, piecesPose } from './dessin/pieces.js';
 import { POSES } from './dessin/poses.js';
+import './dessin/calques-marche.js';
 import { CADRE, POINTS, placerSurLivre } from './dessin/surLivre.js';
 import { ENSEMBLES } from './dessin/tenue.js';
 import { modele, traits } from './dessin/visage.js';

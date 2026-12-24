@@ -47,31 +47,7 @@ const paliers = new Intl.ListFormat('fr').format(BAREME.paliersCalculMental.map(
 <script>
   import { lire, enregistrerRecord } from '../../scripts/progression';
   import { valeur } from '../../lib/reponses';
-
-  const hasard = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
-  const fr = (n: number) => String(n).replace('.', ',');
-
-  // Chaque niveau fabrique un calcul : [texte, résultat]
-  const NIVEAUX: Record<string, () => [string, number]> = {
-    '1': () => {
-      if (Math.random() < 0.5) { const a = hasard(2, 60), b = hasard(2, 40); return [`${a} + ${b}`, a + b]; }
-      const a = hasard(10, 99), b = hasard(2, a - 1); return [`${a} − ${b}`, a - b];
-    },
-    '2': () => {
-      const a = hasard(2, 10), b = hasard(2, 10);
-      if (Math.random() < 0.25) return [`${a * b} ÷ ${a}`, b];
-      return [`${a} × ${b}`, a * b];
-    },
-    '3': () => {
-      const t = hasard(1, 6);
-      if (t === 1) { const a = hasard(11, 25), b = hasard(3, 9); return [`${a} × ${b}`, a * b]; }
-      if (t === 2) { const a = hasard(1, 99) / 10, b = hasard(1, 99) / 10; return [`${fr(a)} + ${fr(b)}`, Math.round((a + b) * 10) / 10]; }
-      if (t === 3) { const a = hasard(2, 99) / 10, p = [10, 100][hasard(0, 1)]; return [`${fr(a)} × ${p}`, Math.round(a * p)]; }
-      if (t === 4) { const a = hasard(2, 9), b = hasard(2, 9), c = hasard(2, 20); return [`${c} + ${a} × ${b}`, c + a * b]; }
-      if (t === 5) { const a = hasard(-15, 15), b = hasard(-15, 15); return [`(${a}) + (${b})`, a + b]; }
-      const a = hasard(2, 12); return [`${a}²`, a * a];
-    },
-  };
+  import { CALCULS, fr } from '../../fete/questions.js';
 
   const $ = (id: string) => document.getElementById(id)!;
   let niveau = '1', score = 0, fin = 0, attendu = 0, minuterie = 0;
@@ -91,7 +67,7 @@ const paliers = new Intl.ListFormat('fr').format(BAREME.paliersCalculMental.map(
   afficherRecord();
 
   function question() {
-    const [texte, res] = NIVEAUX[niveau]();
+    const [texte, res] = (CALCULS as Record<string, () => (string | number)[]>)[niveau]() as [string, number];
     attendu = res;
     $('calcul').textContent = texte + ' = ?';
     ($('rep') as HTMLInputElement).value = '';

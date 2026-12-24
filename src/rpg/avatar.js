@@ -1,7 +1,7 @@
 // Le personnage enregistré, dans les pages : scènes, livres et petit portrait. Chargé seulement quand il faut le dessiner.
 import { aspect, nettoyer } from './personnage.js';
-import { cadreBuste, peindre, peindreRogne } from './dessin/assembler.js';
-import { POSES } from './dessin/poses.js';
+import { assembler, cadreBuste, peindre, peindreRogne } from './dessin/assembler.js';
+import { CREUX, POSES } from './dessin/poses.js';
 import { CADRE, placerSurLivre } from './dessin/surLivre.js';
 
 const SCENE = [-90, 20, 680, 770], PORTRAIT = [372, 330, 270, 270], FACE = 7;
@@ -10,11 +10,25 @@ const lu = (personnage) => aspect(nettoyer(personnage) ?? nettoyer({ version: 2,
 const sansArme = (e) => ({ ...e, arme: 'aucune', bouclier: 'aucun' });
 const toile = (className = '') => Object.assign(document.createElement('canvas'), { className });
 
-/** Le personnage dans une scène (une pose de dessin/poses.js), ou seulement son buste, en image. */
+/** Ce que montre la planche de la fête foraine (page Jeux) : une ligne pour la marche, une pour la course, une pour le reste (l'ordre est repris dans fete/perso.js). */
+const FETE = [...['marcheD', 'courseD'].map((allure) => CREUX[allure].map((creux, i) => ({ pose: allure + i, creux }))), [{ angle: FACE }, { pose: 'salut', content: true }, { pose: 'plieD' }, { pose: 'sautD' }, { pose: 'plieG' }, { pose: 'sautG' }]];
+async function planche(e) {
+  await import('./dessin/calques-marche.js');
+  const c = toile(), l = 456, h = 480, x = c.getContext('2d'), cadre = (creux = 0) => [-120, -10 - Math.round(creux * 4.3), 760, 800];
+  c.width = l * 8; c.height = h * 3;
+  x.imageSmoothingQuality = 'high';
+  await Promise.all(FETE.flatMap((ligne, j) => ligne.map(async ({ creux, content, ...vue }, i) => {
+    const image = await assembler(content ? { ...e, yeux: 'rieurs', bouche: 'joie' } : e, { ...vue, cadre: cadre(creux), garde: (genre) => genre !== 'decor' }), grand = new OffscreenCanvas(760, 800);
+    grand.getContext('2d').putImageData(image, 0, 0);
+    x.drawImage(grand, i * l, j * h, l, h);
+  })));
+  return c;
+}
+/** Le personnage dans une scène (une pose de dessin/poses.js), « fete » (toutes ses images de la page Jeux), ou seulement son buste. */
 export async function fabriquerScene(personnage, scene) {
-  const c = toile(), e = lu(personnage);
+  const e = lu(personnage), c = scene === 'fete' ? await planche(sansArme(e)) : toile();
   if (scene === 'buste') await peindre(c, sansArme(e), await cadreBuste(e));
-  else await peindreRogne(c, e, { pose: scene, cadre: SCENE });
+  else if (scene !== 'fete') await peindreRogne(c, e, { pose: scene, cadre: SCENE });
   return new Promise((fini) => c.toBlob(fini, 'image/webp', 0.92));
 }
 /** Une image du personnage pour la page Niveaux (une clé de POINTS). Assis, ce qui pend dans son dos est à part, pour passer derrière le livre : dos = true. */

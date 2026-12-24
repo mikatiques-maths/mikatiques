@@ -118,7 +118,7 @@ export const marquerEnigmePassee = (id: string) => modifier((p) => { p.rattrapag
 export const marquerDefi = (cle: string, chapitre = '') => modifier((p) => { if (reussirDefi(p, cle, jourLocal())) { compterAleatoire(p, jourLocal()); noterChapitre(p, jourLocal(), chapitre); } });
 export function enregistrerRecord(jeu: string, score: number): boolean {
   let nouveau = false;
-  modifier((p) => { noterPartie(p, jourLocal(), score); if (score > (p.records[jeu] ?? 0)) { p.records[jeu] = score; nouveau = true; } });
+  modifier((p) => { if (jeu.startsWith('calcul-mental')) noterPartie(p, jourLocal(), score); if (score > (p.records[jeu] ?? 0)) { p.records[jeu] = score; nouveau = true; } });
   return nouveau;
 }
 
@@ -174,5 +174,5 @@ export const BADGES = [
   { id: 'cinq-exos', nom: '5 exercices', texte: 'Réussir 5 exercices', test: (p: Progression) => Object.keys(p.reussis).length >= 5 },
   { id: 'vingt-exos', nom: '20 exercices', texte: 'Réussir 20 exercices', test: (p: Progression) => Object.keys(p.reussis).length >= 20 },
   { id: 'detective', nom: 'Détective', texte: 'Résoudre une énigme de la semaine', test: (p: Progression) => Object.keys(p.enigmes).length >= 1 },
-  { id: 'calcul-eclair', nom: 'Éclair', texte: 'Faire 20 points au calcul mental', test: (p: Progression) => Object.values(p.records).some((r) => r >= 20) },
+  { id: 'calcul-eclair', nom: 'Éclair', texte: 'Faire 20 points au calcul mental', test: (p: Progression) => Object.entries(p.records).some(([jeu, r]) => jeu.startsWith('calcul-mental') && r >= 20) },
 ];
