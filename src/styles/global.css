@@ -45,8 +45,8 @@ body {
   color: var(--text); background-color: var(--paper);
   font-family: var(--font-text); font-size: 1.0625rem; line-height: 1.6;
 }
-/* Papier Seyès : 4 lignes fines, 1 ligne marquée tous les 32 px, verticales tous les 32 px. Aussi sur la page du livre qui grandit (page Niveaux) et à l'arrivée sur le cours */
-body, .papier, [data-arrivee='page']::after {
+/* Papier Seyès : 4 lignes fines, 1 ligne marquée tous les 32 px, verticales tous les 32 px. */
+body {
   background-color: var(--paper);
   background-image:
     repeating-linear-gradient(0deg, var(--line-strong) 0 1px, transparent 1px 32px),
@@ -524,12 +524,12 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .figure-exo text { fill: var(--text); font: 700 15px var(--font-text); text-anchor: middle; dominant-baseline: central; paint-order: stroke; stroke: var(--box); stroke-width: 4px; stroke-linejoin: round; }
 .figure-exo .cherche { fill: var(--margin); font-size: 19px; }
 
-/* ---------- Arrivée depuis une planète (page Thèmes) : la couleur de la planète s'ouvre sur la page. Depuis un livre (page Niveaux) : la feuille se remplit de haut en bas, ou le cahier d'entraînement se remplit ---------- */
+/* ---------- Arrivée depuis une planète (page Thèmes) : la couleur de la planète s'ouvre sur la page. Depuis un livre (page Niveaux) : la feuille s'efface de haut en bas sur la leçon, ou le cahier d'entraînement se remplit ---------- */
 @property --trou { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 [data-arrivee]:not([data-arrivee^='cahier'], [data-arrivee='fete'])::after { content: ''; position: fixed; inset: 0; z-index: 99; pointer-events: none; animation: arrivee .7s ease-in-out .05s both; }
 [data-arrivee='']::after { background: radial-gradient(circle, color-mix(in srgb, var(--arrivee) 45%, white), var(--arrivee) 75%); mask-image: radial-gradient(circle, transparent var(--trou), #000 calc(var(--trou) + 25%)); }
+[data-arrivee='page']::after, .papier { background: var(--case, var(--paper)); } /* la feuille de la leçon */
 [data-arrivee='page']::after { mask-image: linear-gradient(transparent var(--trou), #000 calc(var(--trou) + 25%)); }
-[data-arrivee='page'] .page::before { z-index: 100; } /* la marge rouge est déjà là */
 [data-arrivee^='cahier'] :is(.feuille > *, .site-foot > *) { animation: rempli .45s ease-out both; }
 @media (max-width: 860px) { [data-arrivee='cahier'] .site-head { animation: rempli .45s ease-out both; } }
 @keyframes rempli { from { opacity: 0; } }

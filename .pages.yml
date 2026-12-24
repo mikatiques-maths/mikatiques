@@ -79,6 +79,14 @@ content:
       - name: resume
         label: Résumé (une phrase)
         type: string
+      - name: fond
+        label: Décor autour de la leçon (facultatif)
+        description: "Vide : croquis en géométrie, paysage pour les autres."
+        type: select
+        options:
+          values:
+            - { value: paysage, label: Paysage }
+            - { value: croquis, label: Croquis }
       - name: pdf
         label: PDF à télécharger (facultatif)
         description: Uniquement un document dont tu as les droits (pas de scan de manuel).

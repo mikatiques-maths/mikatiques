@@ -75,6 +75,10 @@ La roue en haut à droite remplace le soleil, « Aa », « Ma progression » et 
 
 Une galaxie par thème, puis un soleil et une planète par chapitre (une orbite par classe). `src/components/UniversThemes.astro` sert à `/themes/` et à `/themes/geometrie/`… (l'adresse suit les voyages, le bouton retour marche) ; `Planete.astro` ; styles : `src/styles/themes.css` ; réglages : `src/data/galaxies.ts`. Anneau = exercices réussis ; drapeau = chapitre « travaillé ». La fiche d'un chapitre est commune avec la page Niveaux (`src/lib/fiches.ts`, `src/scripts/fiches.ts`). Idées non retenues : un arbre, un village.
 
+## Page de leçon (décembre 2026)
+
+La leçon est posée sur une feuille unie : règle à gauche, exemple en face (rangement fait à la fabrication : `src/lib/ranger-lecon.mjs`). Un stylo ne garde que le rouge (définitions, propriétés, méthodes) ou le vert (exemples) : `src/components/Stylo.astro`, `src/scripts/stylo.ts`. « Teste-moi » change ce qu'on voit en défis, sans XP : `src/scripts/defis.ts`, réponses acceptées et intrus dans `src/lib/etiquettes.mjs`. Décor immobile dans les marges, croquis ou paysage selon la leçon (`src/components/FondLecon.astro`, champ `fond`). Coffre et quêtes du jour en petit à droite, derrière un bouton sur les écrans étroits (`discret` dans `Base.astro`). Styles : `src/styles/lecon.css`. Idées non retenues : un tableau noir, une carte mentale, un manuel, un grimoire, un sentier ; un bouton « Méthodes » seul. Idées gardées pour plus tard : marquer une notion « à revoir », imprimer une seule couleur.
+
 ## Le cahier d'entraînement (décembre 2026)
 
 La page « S'entraîner » est un cahier ouvert : choix puis liste à gauche, un exercice à la fois à droite, bilan à la fin. Page : `src/pages/entrainement.astro` ; styles : `src/styles/cahier.css` ; page qui tourne : `src/scripts/tourner.ts` (durée : `DUREE`). La correction et l'XP restent dans `src/scripts/exercices.ts`. Les quêtes ne sont plus affichées à côté de cette page (elles comptent toujours).

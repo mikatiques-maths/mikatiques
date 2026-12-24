@@ -36,9 +36,13 @@ function idYoutube(lien = '') {
   return m ? m[1] : lien.trim();
 }
 
+/** Un grand nombre (25 204 879 603) ne se coupe pas en fin de ligne, et « : » ou « ? » ne commence jamais une ligne. */
+export const insecables = (t) => t.replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0').replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0');
+
 export default function remarkMikatiques(options = {}) {
   const base = (options.base || '/').replace(/\/$/, '');
   return (tree) => {
+    visit(tree, 'text', (node) => { node.value = insecables(node.value); });
     visit(tree, (node, index, parent) => {
       // Images : on ajoute l'adresse de base du site (utile sur GitHub Pages).
       if (node.type === 'image' && node.url?.startsWith('/') && base && !node.url.startsWith(base + '/')) {

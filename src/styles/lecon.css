@@ -1,0 +1,183 @@
+/* Page d'une leçon : une feuille unie, le stylo, « Teste-moi », et un décor immobile dans les marges.
+   Rangement des notions : lib/ranger-lecon.mjs ; décor : components/FondLecon.astro ; stylo : scripts/stylo.ts et defis.ts. L'impression garde la mise en page simple. */
+@media screen {
+  :root { --rouge: #C2333A; --vert: #22774A; --haut-menu: 74px;
+    --case: #FFFAF4; --fond-bord: #EFE2CC; --rond: #C9D3B8; --rond2: #94A585; --table: color-mix(in srgb, var(--fond-bord) 88%, #7a5a30); }
+  [data-theme='dark'] { --rouge: #FF9C93; --vert: #9ADBAE;
+    --case: #454B3F; --fond-bord: #2C3129; --rond: #6D7A5F; --rond2: #414A39; --table: color-mix(in srgb, var(--fond-bord) 86%, #000); }
+  body:has(> .fond-lecon) { background: var(--table); }
+
+  /* ---------- La feuille ---------- */
+  .page:has(> .feuille-lecon) { max-width: none; padding: 1.5rem 15rem 4rem calc(var(--mx) + .6rem); }
+  .page:has(> .feuille-lecon)::before { display: none; }
+  .page:has(> .feuille-lecon) > .crumbs { margin: 0; }
+  .page:has(> .feuille-lecon) > .crumbs, .page:has(> .feuille-lecon) > .crumbs a { color: color-mix(in srgb, var(--text) 86%, transparent); }
+  .feuille-lecon { position: relative; max-width: 74rem; margin: .7rem auto 0; padding: 1.8rem 2.2rem 2.6rem 4.6rem; border-radius: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.18), 0 18px 40px -18px rgba(30,20,5,.55);
+    background: linear-gradient(var(--margin), var(--margin)) 3.1rem 0 / 2px 100% no-repeat, var(--case); }
+  .feuille-lecon > h1 { font-size: 2.7rem; color: var(--rouge); text-align: center; margin: 0 0 .5rem; }
+  .feuille-lecon > .chips { justify-content: center; }
+  .feuille-lecon > .muted { text-align: center; max-width: 46rem; margin: 0 auto 1rem; }
+  .feuille-lecon .chapitre { display: block; }
+  .feuille-lecon #cours { max-width: none; }
+  .feuille-lecon #fiche { max-width: 50rem; }
+  body:has(> .fond-lecon) .site-foot { position: relative; background: var(--paper); }
+
+  /* ---------- La leçon : la règle à gauche, l'exemple en face ---------- */
+  .partie-lecon + .partie-lecon { margin-top: 3rem; }
+  .partie-lecon > h2 { color: var(--rouge); font-size: 1.9rem; margin: 0 0 1.4rem; width: fit-content; border-bottom: 3px solid var(--rouge); padding-bottom: .1rem; scroll-margin-top: 1.5rem; } /* titre souligné à la règle */
+  .notion { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 2.6rem; padding-bottom: 1.7rem; }
+  .notion > * > :first-child { margin-top: 0; }
+  .notion > * > :last-child { margin-bottom: 0; }
+  .notion h3 { color: var(--rouge); }
+  .notion .bloc { background: none; margin: 0 0 1.2rem; }
+  .notion .bloc[data-encre='rouge'] { border: 2.5px solid var(--rouge); border-radius: 3px; background: color-mix(in srgb, var(--rouge) 5%, var(--case)); padding: .8rem 1.1rem; }
+  .notion .bloc[data-encre='vert'] { border: 0; padding: 0; }
+  .notion [data-encre='rouge'] .bloc-titre { color: var(--rouge); }
+  .notion [data-encre='vert'] .bloc-titre { color: var(--vert); text-decoration: underline; text-underline-offset: 4px; }
+  .notion [data-encre='vert'] .depliable > summary { color: var(--vert); }
+  .notion .bloc-methode ol > li::before { border-color: var(--rouge); color: var(--rouge); }
+  .notion .postit { transform: none; max-width: none; margin: 1.3rem 0 0; padding: 1rem 1.2rem .8rem; }
+  @media (min-width: 1001px) { .lecon:not([data-garde='rouge'], [data-garde='vert']) .face { position: sticky; top: calc(var(--haut-menu) + 4.6rem); align-self: start; } }
+
+  /* ---------- Le stylo ---------- */
+  .barre-stylo { position: sticky; z-index: 10; top: var(--haut-menu); display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem 1.4rem; margin: 0 0 1.2rem; padding: .5rem 0 1rem; background: linear-gradient(var(--case) 78%, transparent); }
+  .stylo { --encre: var(--text); --bout: #2c2c2c; display: flex; align-items: center; height: 2.7rem; filter: drop-shadow(0 5px 7px rgba(0,0,0,.28)); }
+  .barre-stylo[data-garde='rouge'] .stylo { --encre: #C2333A; --bout: #C2333A; }
+  .barre-stylo[data-garde='vert'] .stylo { --encre: #22774A; --bout: #22774A; }
+  .pointe { width: 3.1rem; height: 2.7rem; background: linear-gradient(90deg, var(--encre) 0 18%, transparent 18%), linear-gradient(#fdfdfd, #d5d9dc 55%, #a5abb0); clip-path: polygon(0 47%, 16% 42%, 20% 32%, 100% 4%, 100% 96%, 20% 68%, 16% 58%, 0 53%); }
+  .bout { width: 1.5rem; height: 2.7rem; border-radius: 0 12px 12px 0; background: linear-gradient(color-mix(in srgb, var(--bout) 62%, #fff), var(--bout) 60%); }
+  .stylo button { --c: #2c2c2c; height: 2.7rem; border: 0; border-right: 1px solid rgba(0,0,0,.13); padding: 0 1.1rem; background: linear-gradient(#fff, #f1f1ee 50%, #d3d3cd); color: #2c2c2c; font-weight: 700; font-size: .95rem; line-height: 1; cursor: pointer; }
+  .stylo [data-couleur='rouge'] { --c: #C2333A; }
+  .stylo [data-couleur='vert'] { --c: #22774A; }
+  .stylo button::before { content: ''; display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; margin-right: .45rem; background: var(--c); }
+  .stylo button[aria-pressed='true'] { background: linear-gradient(color-mix(in srgb, var(--c) 84%, #fff), var(--c)); color: #fff; }
+  .stylo button[aria-pressed='true']::before { background: #fff; }
+  .stylo button:disabled { color: #8a8a86; cursor: default; }
+  .stylo button:disabled::before { opacity: .4; }
+  .stylo button:focus-visible { outline-offset: -4px; outline-color: #2c2c2c; }
+  .stylo button[aria-pressed='true']:focus-visible { outline-color: #fff; }
+  .teste { border: 0; border-radius: 999px; padding: .55rem 1.3rem .6rem; background: var(--margin); color: var(--paper); font-weight: 700; line-height: 1.2; cursor: pointer; }
+  .teste:hover { filter: brightness(1.1); }
+  .teste[aria-pressed='true'] { background: var(--case); color: var(--text); box-shadow: inset 0 0 0 2px var(--muted); }
+  .teste[hidden], .consigne[hidden], .notion[hidden] { display: none; }
+  .barre-stylo:has(.consigne:not([hidden])) { background: linear-gradient(var(--case) 88%, transparent); }
+  .consigne { flex-basis: 100%; margin: .1rem 0 0; text-align: center; font-size: 1rem; line-height: 1.4; }
+  .consigne b { white-space: nowrap; margin-left: .6rem; padding: .1rem .7rem; border-radius: 999px; background: var(--fluo); color: var(--text); }
+
+  /* Une seule couleur : le reste s'efface */
+  .lecon:is([data-garde='rouge'], [data-garde='vert']) { max-width: 50rem; margin-inline: auto; }
+  .lecon:is([data-garde='rouge'], [data-garde='vert']) .notion { display: block; padding-bottom: 1.2rem; }
+  .lecon:is([data-garde='rouge'], [data-garde='vert']) .notion[hidden], .lecon:is([data-garde='rouge'], [data-garde='vert']) .partie-lecon:not(:has(.notion:not([hidden]))) { display: none; }
+  .lecon[data-garde='rouge'] .notion > * > :not([data-encre='rouge']), .lecon[data-garde='vert'] .notion > * > :not([data-encre='vert']) { display: none; }
+  .lecon.en-test .notion > * > :not(.defi, h3) { display: none; }
+  .lecon.en-test .notion { padding-bottom: .6rem; }
+
+  /* ---------- « Teste-moi » ---------- */
+  .notion .defi.bloc[data-encre] { --c: var(--rouge); border: 2px solid color-mix(in srgb, var(--c) 45%, var(--line-strong)); border-radius: 14px; background: var(--case); padding: 1rem 1.3rem; }
+  .notion .defi.bloc[data-encre='vert'] { --c: var(--vert); }
+  .notion .defi.bloc.gagne { border-color: var(--ok); }
+  .defi .bloc-titre { text-decoration: none; }
+  .trou { display: inline-grid; place-items: center; min-width: 7rem; min-height: 2rem; margin: .12rem .15rem; padding: .1rem .7rem; vertical-align: middle; border: 2px dashed var(--c); border-radius: 9px; background: color-mix(in srgb, var(--c) 7%, var(--case)); color: var(--text); font-weight: 700; line-height: 1.3; cursor: pointer; }
+  .trou.vise { border-style: solid; background: var(--fluo); }
+  .trou.juste { min-width: 0; border-color: transparent; background: color-mix(in srgb, var(--ok) 24%, var(--case)); cursor: default; }
+  .trou.faux { border: 2px solid var(--bad); background: color-mix(in srgb, var(--bad) 16%, var(--case)); text-decoration: line-through; }
+  .etiquettes { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; padding-top: .9rem; border-top: 2px dotted var(--line-strong); }
+  .etiquette { min-height: 2.6rem; padding: .35rem 1rem; border: 0; border-radius: 9px; background: var(--c); color: var(--case); font-weight: 700; line-height: 1.25; cursor: pointer; box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 60%, #000); }
+  .etiquette:hover { filter: brightness(1.1); }
+  .etiquette:active { translate: 0 2px; box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 60%, #000); }
+  .etiquette:disabled { visibility: hidden; }
+  .aide { margin: 0 0 .5rem; color: var(--muted); }
+  .notion .defi-ordre ol > li { padding: .65rem 1rem .65rem 3.5rem; margin: .5rem 0; border: 2px solid var(--line-strong); border-radius: 10px; background: var(--paper); cursor: pointer; }
+  .notion .defi-ordre ol > li::before { content: '?'; left: .85rem; top: .55rem; }
+  .defi-ordre ol > li:not(.placee):hover { border-color: var(--c); }
+  .notion .defi-ordre ol > li.placee { cursor: default; border-color: transparent; background: color-mix(in srgb, var(--ok) 20%, var(--case)); }
+  .notion .defi-ordre ol > li.placee::before { content: attr(data-rang); background: var(--ok); border-color: var(--ok); color: var(--case); }
+  .notion .defi-ordre ol > li.non { border-color: var(--bad); animation: non .35s; }
+  .defi-refaire > .btn { margin-top: .3rem; }
+  .solution { margin-top: .9rem; padding-left: 1rem; border-left: 3px solid var(--fluo); }
+  .verdict { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem; }
+  .avis { margin: .7rem 0 0; font-weight: 700; color: var(--bad); }
+  .avis:empty { display: none; }
+  .gagne > .avis { color: var(--ok); }
+  .gagne > .avis::before { content: '✔\FE0E '; }
+  .fin-test { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .7rem 1rem; margin: 1.6rem 0 0; padding: 1.2rem; border-radius: 16px; background: var(--fluo); }
+  .fin-test b { font: 700 1.4rem var(--font-hand); flex-basis: 100%; text-align: center; }
+  @keyframes non { 25%, 75% { transform: translateX(-6px); } 50% { transform: translateX(6px); } }
+  @media (prefers-reduced-motion: reduce) { .notion .defi-ordre ol > li.non { animation: none; } }
+
+  /* ---------- Le décor, dans les marges seulement ---------- */
+  .fond-lecon { position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  .fond-lecon > * { position: absolute; }
+  .croquis { color: var(--ink); }
+  i.croquis { opacity: .34; }
+  .croquis svg { display: block; width: 100%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .croquis .fin { stroke-width: 1.3; }
+  .croquis .chiffre { fill: currentColor; stroke: none; font: 700 15px var(--font-hand); text-anchor: middle; }
+  .c1 { right: 2.2rem; top: 47%; width: 9.5rem; rotate: 8deg; }
+  .c2 { right: 1.6rem; bottom: 2.5rem; width: 11.5rem; rotate: -5deg; }
+  .c3 { left: -6.5rem; top: 6.6rem; width: 13rem; rotate: -14deg; }
+  .c4 { left: -5.5rem; bottom: 1rem; width: 12.5rem; rotate: 9deg; }
+  .paysage { background: linear-gradient(color-mix(in srgb, var(--fond-bord) 70%, var(--paper)), color-mix(in srgb, var(--pink) 34%, var(--paper)) 62%); }
+  .collines { left: 0; bottom: 0; width: 100%; height: 56vh; }
+  .h1 { fill: color-mix(in srgb, var(--rond) 55%, var(--paper)); }
+  .h2 { fill: color-mix(in srgb, var(--rond) 88%, var(--rond2)); }
+  .h3 { fill: color-mix(in srgb, var(--rond2) 78%, var(--rond)); }
+  .arbres { fill: color-mix(in srgb, var(--rond2) 80%, #2b3a22); }
+  .astre { right: 5.4rem; top: 47%; width: 5.2rem; height: 5.2rem; border-radius: 50%; background: #F2B872; box-shadow: 0 0 50px 18px rgba(242,184,114,.4); }
+  [data-theme='dark'] .paysage { background: radial-gradient(1.5px 1.5px at 90% 47%, #fff8, transparent), radial-gradient(1.5px 1.5px at 96% 53%, #fff8, transparent), radial-gradient(1px 1px at 87% 58%, #fff8, transparent), radial-gradient(1.5px 1.5px at 3% 16%, #fff8, transparent), radial-gradient(1px 1px at 5% 26%, #fff8, transparent),
+    linear-gradient(color-mix(in srgb, var(--fond-bord) 72%, #0a1420), color-mix(in srgb, var(--rond2) 60%, var(--fond-bord)) 70%); }
+  [data-theme='dark'] .h1 { fill: color-mix(in srgb, var(--rond2) 82%, var(--fond-bord)); }
+  [data-theme='dark'] .h2 { fill: color-mix(in srgb, var(--rond2) 80%, #000); }
+  [data-theme='dark'] .h3 { fill: color-mix(in srgb, var(--rond2) 55%, #000); }
+  [data-theme='dark'] .arbres { fill: color-mix(in srgb, var(--rond2) 60%, #000); }
+  [data-theme='dark'] .astre { width: 3.6rem; height: 3.6rem; background: none; box-shadow: inset -.9rem .35rem 0 0 #EFE6CB; rotate: 180deg; }
+
+  /* ---------- Coffre et quêtes en discret ---------- */
+  .colonne-aventure.discret { display: flex; flex-direction: column; inset: calc(var(--haut-menu) + 1rem) 1.1rem auto auto; width: 12rem; max-width: none; margin: 0; padding: 0; border: 0; gap: 1.1rem; overflow: visible; background: none; color: inherit; }
+  .discret .carte { background: none; border: 0; padding: 0; border-radius: 0; }
+  .discret .panneau-quetes > div + div, .discret .exploit-medaille { display: none; } /* les quêtes de la semaine sont sur leur page */
+  .discret .panneau-coffre { grid-template-columns: 2.7rem minmax(0, 1fr); gap: .7rem; }
+  .discret .carte h2 { font-size: 1.05rem; margin: 0; }
+  .discret p { font-size: .82rem; margin: 0 0 .3rem; }
+  .discret :is(p, li) { color: color-mix(in srgb, var(--text) 86%, transparent); }
+  .discret .carte .barre { height: 4px; border: 0; margin: .25rem 0 0; background: color-mix(in srgb, var(--text) 18%, transparent); }
+  .discret .btn { background: none; border: 0; padding: 0; margin-top: .35rem; font-size: .82rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .discret .a-ouvrir .btn { background: var(--ink); color: var(--paper); padding: .2rem .7rem; text-decoration: none; }
+  .discret .panneau-quetes li { grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; padding: .35rem 0; border: 0; font-size: .82rem; }
+  .discret .gagnee { opacity: .7; }
+  .rail { display: none; }
+
+  /* Écrans plus étroits : un petit bouton, la colonne sort au clic */
+  @media (max-width: 1420px) {
+    .page:has(> .feuille-lecon) { padding-right: 5.2rem; }
+    .c1, .c2, .astre { display: none; }
+    .colonne-aventure.discret:not(:popover-open) { display: none; }
+    .colonne-aventure.discret { right: 5rem; width: 15rem; padding: 1rem 1.1rem; background: var(--box); border: 2px solid var(--line-strong); border-radius: 14px; box-shadow: 0 14px 30px rgba(0,0,0,.28); }
+    .rail { position: fixed; z-index: 12; right: .8rem; top: calc(var(--haut-menu) + 1rem); width: 3.4rem; padding: .5rem .2rem .4rem; border: 0; border-radius: 12px; background: color-mix(in srgb, var(--box) 86%, transparent); color: var(--text); cursor: pointer; display: grid; justify-items: center; gap: .1rem; line-height: 1.1; }
+    .rail:hover { background: var(--box); box-shadow: 0 0 0 2px var(--margin); }
+    .rail b { font-size: .8rem; }
+    .rail svg { display: block; width: 2.1rem; height: 1.9rem; }
+    .rail-quete { font-size: 1.35rem; line-height: 1.5rem; margin-top: .4rem; color: var(--margin); }
+  }
+  @media (max-width: 1000px) { .notion { display: block; } .face { margin-top: 1.2rem; } }
+  @media (max-width: 860px) {
+    .rail, .fond-lecon .croquis { display: none; }
+    .page:has(> .feuille-lecon) { padding: .6rem .5rem 1rem; }
+    .feuille-lecon { padding: 1.2rem 1rem 1.6rem 1.7rem; background-position: .8rem 0, 0 0; }
+    .feuille-lecon > h1 { font-size: 2.1rem; }
+    .partie-lecon > h2 { font-size: 1.5rem; }
+    .barre-stylo { top: 0; } /* le menu ne reste pas à l'écran sur téléphone */
+    .stylo button { padding: 0 .55rem; font-size: .82rem; }
+    .stylo button::before { margin-right: .3rem; }
+    .pointe { width: 1.7rem; } .bout { width: .7rem; }
+    .teste { padding: .4rem 1rem; }
+    .consigne { font-size: .88rem; }
+    .trou { min-width: 5rem; }
+  }
+  /* Le pense-bête reste visible à droite des exercices */
+  @media (min-width: 1200px) {
+    .feuille-lecon #exercices > :not(.pense-bete) { max-width: calc(100% - 17.2rem); }
+    .feuille-lecon .pense-bete { margin: 0; top: 6.5rem; }
+  }
+}
+@media print { .fond-lecon { display: none; } }

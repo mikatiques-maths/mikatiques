@@ -7,10 +7,11 @@ import Logo from '../components/Logo.astro';
 import Parametres from '../components/Parametres.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
 import ScenePersonnage from '../components/ScenePersonnage.astro';
+import { dessinerCoffre } from '../rpg/dessin/coffre.js';
 import { u } from '../lib/url';
 
-interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean; decor?: boolean }
-const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true, large = false, decor = false } = Astro.props; // large : page pleine largeur, sans la colonne de droite ; decor : sans cahier, avec <FondMaths />
+interface Props { titre: string; description?: string; recherche?: boolean; large?: boolean; decor?: boolean; discret?: boolean }
+const { titre, description = 'Cours, méthodes, exercices corrigés, énigmes et jeux de mathématiques, de la 6e à la Terminale.', recherche = true, large = false, decor = false, discret = false } = Astro.props; // large : page pleine largeur, sans la colonne de droite ; decor : sans cahier, avec <FondMaths /> ; discret : coffre et quêtes en petit, derrière un bouton sur les écrans étroits (styles/lecon.css)
 const titreComplet = titre === 'MikaTiques' ? 'MikaTiques : les maths du cahier à l\'écran' : `${titre} | MikaTiques`;
 const chemin = Astro.url.pathname;
 const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefined);
@@ -58,6 +59,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
   </script>
 </head>
 <body class:list={[{ 'page-accueil': chemin === u('/'), 'page-decor': decor }]}>
+  <slot name="fond" />
   <a class="skip" href="#contenu">Aller au contenu</a>
   <header class="site-head">
     <a class="brand" href={u('/')} aria-label="MikaTiques, accueil">
@@ -88,10 +90,15 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     <slot />
   </main>
 
+  {discret && (
+    <button class="rail no-print" type="button" popovertarget="colonne-aventure" data-pagefind-ignore>
+      <span class="sr-only">Coffre et quêtes du jour</span><span class="rail-coffre" set:html={dessinerCoffre('rail-')} /><b data-compte-coffre></b><span class="rail-quete" aria-hidden="true">★</span><b data-compte-quetes></b>
+    </button>
+  )}
   {!large && (
-    <aside class="colonne-aventure no-print" aria-label="Quêtes, coffres et personnage" data-pagefind-ignore>
+    <aside class:list={['colonne-aventure no-print', { discret }]} id="colonne-aventure" popover={discret ? 'auto' : undefined} aria-label="Quêtes, coffres et personnage" data-pagefind-ignore>
       {!['/quetes/', '/coffres/'].some((p) => chemin.startsWith(u(p))) && <PanneauAventure nom="colonne" />}
-      <ScenePersonnage />
+      {!discret && <ScenePersonnage />}
     </aside>
   )}
 

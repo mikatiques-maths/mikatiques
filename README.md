@@ -220,9 +220,9 @@ Un angle est une portion de plan…
 
 | Encadré | Aspect |
 |---|---|
-| `:::definition[Titre]` | Définition, trait bleu |
+| `:::definition[Titre]` | Définition, cadre rouge |
 | `:::retenir[Titre]` | À retenir, cadre rouge |
-| `:::methode[Titre]` | Méthode, étapes numérotées |
+| `:::methode[Titre]` | Méthode, cadre rouge, étapes numérotées |
 | `:::exemple[Titre]` | Exemple |
 | `:::astuce` | Post-it jaune |
 | `:::erreur` | Post-it rose « Erreur fréquente » |
@@ -240,6 +240,15 @@ Calcule l'angle BAD.
 :::
 ::::
 ```
+
+### Où va chaque encadré sur la page
+
+- La règle (définition, à retenir, méthode) se place à gauche, et l'exemple ou l'astuce **qui la suit** se place en face. Écris donc chaque exemple juste après sa règle.
+- « Teste-moi » se fabrique tout seul :
+  - les mots en **gras** d'une définition ou d'un « à retenir » deviennent des étiquettes à replacer : mets en gras les mots à savoir, et eux seulement ;
+  - les étapes numérotées d'une méthode sont à remettre dans l'ordre ;
+  - un exemple avec une `:::reponse` est à refaire.
+- Le décor : croquis en géométrie et pour les grandeurs, paysage ailleurs. Pour choisir, champ **Décor autour de la leçon** (`fond: croquis` ou `fond: paysage`).
 
 ### GeoGebra, vidéos, animations
 

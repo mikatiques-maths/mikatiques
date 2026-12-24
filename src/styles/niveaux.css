@@ -69,7 +69,7 @@ a.livre.porte:is(:hover, :focus-visible), a.livre.porte:is(:hover, :focus-visibl
 /* ---------- Du livre à la page choisie (scripts/entrer.ts) ---------- */
 .page-livre li a.choisi { background: var(--c); border-color: var(--c); translate: none; } .page-livre li a.choisi * { color: #FFF6E6; } .ouvert:has(.choisi) li a:not(.choisi) { background: none; border-color: var(--line-strong); } .ouvert:has(.choisi) li a:not(.choisi) b { color: var(--text); }
 .ouvert.part.part { overflow: visible; } .part > .pages { transform-origin: 0 0; pointer-events: none; } .cachee > .pages { visibility: hidden; } .cachee::backdrop { opacity: 0; transition: opacity .7s; }
-.papier { position: fixed; inset: 0; } .papier::before { content: ''; position: absolute; top: 0; bottom: 0; left: var(--mx); width: 2px; background: var(--margin); opacity: .75; } /* la feuille du cours, avec sa marge */
+.papier { position: fixed; inset: 0; } /* la feuille de la leçon : couleurs dans global.css, « Arrivée » */
 .sol { position: fixed; inset: 0; overflow: hidden; background: var(--paper); } .ouvert > .bureau { position: fixed; left: 0; right: 0; background: none; overflow: visible; }
 @media (max-width: 860px) { .ouvert .feuille.droite::before { display: none; } }
 .feuille.posee { padding: 0; } .pose { display: grid; transform-origin: 0 0; background: var(--case); }

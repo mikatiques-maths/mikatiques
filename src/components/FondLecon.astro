@@ -1,0 +1,30 @@
+---
+// Le décor autour de la leçon : des croquis au crayon ou un paysage. Il ne bouge pas et reste dans les marges, le texte est sur sa feuille. Styles : styles/lecon.css
+interface Props { fond: 'croquis' | 'paysage'; figures: boolean } // figures : instruments de géométrie, sinon nombres et fractions
+const { fond, figures } = Astro.props;
+const pt = (cx: number, cy: number, r: number, a: number) => `${(cx + r * Math.cos(a * Math.PI / 180)).toFixed(1)} ${(cy - r * Math.sin(a * Math.PI / 180)).toFixed(1)}`;
+const traits = (n: number, f: (i: number) => string) => Array.from({ length: n + 1 }, (_, i) => f(i)).join('');
+const DESSINS = {
+  rapporteur: `<svg viewBox="0 0 240 140"><path d="M10 124A110 110 0 0 1 230 124ZM62 124A58 58 0 0 1 178 124"/><path class="fin" d="${traits(36, (i) => `M${pt(120, 124, 110, i * 5)}L${pt(120, 124, i % 2 ? 103 : 96, i * 5)}`)}M120 124V112M120 124L${pt(120, 124, 128, 50)}"/></svg>`,
+  compas: `<svg viewBox="0 0 220 240"><path d="M112 22V6M104 22H120V40H104ZM106 40L58 196L54 214L68 200L112 58L150 178L146 190L158 186L118 40"/><circle cx="112" cy="31" r="4"/><path class="fin" d="M146 190L152 206L158 186M20 214H204M152 206A100 100 0 0 1 98 228"/><path class="fin" stroke-dasharray="5 7" d="M152 206A98 98 0 0 0 134 142"/></svg>`,
+  equerre: `<svg viewBox="0 0 220 200"><path d="M14 14V186H206ZM52 100V148H106Z"/><path class="fin" d="${traits(17, (i) => `M14 ${186 - i * 9}h${i % 5 ? 6 : 11}`)}${traits(18, (i) => `M${14 + i * 9} 186v${i % 5 ? -6 : -11}`)}"/></svg>`,
+  cercle: `<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="92"/><path d="M${pt(110, 110, 92, 200)}L${pt(110, 110, 92, 340)}L${pt(110, 110, 92, 75)}Z"/><path class="fin" stroke-dasharray="6 6" d="M110 110L${pt(110, 110, 92, 200)}M110 110L${pt(110, 110, 92, 340)}M110 110L${pt(110, 110, 92, 75)}"/><circle cx="110" cy="110" r="3"/></svg>`,
+  boulier: `<svg viewBox="0 0 220 180"><rect x="8" y="8" width="204" height="164" rx="8"/><path class="fin" d="M8 50H212M8 90H212M8 130H212"/>${[[50, 3], [90, 6], [130, 1]].map(([y, n]) => Array.from({ length: 9 }, (_, i) => `<ellipse cx="${i < n ? 26 + i * 15 : 74 + i * 15}" cy="${y}" rx="6.5" ry="13"/>`).join('')).join('')}</svg>`,
+  cubes: `<svg viewBox="0 0 220 190"><path d="M20 60L70 36L170 36L120 60ZM20 60V160H120V60M120 160L170 136V36"/><path class="fin" d="${traits(9, (i) => i ? `M${20 + i * 10} 60V160M20 ${60 + i * 10}H120M${20 + i * 10} 60L${70 + i * 10} 36M120 ${60 + i * 10}L170 ${36 + i * 10}` : '')}"/><path d="M186 148L194 144H208L200 148ZM186 148V162H200V148M200 162L208 158V144M186 176L194 172H208L200 176ZM186 176V190H200V176M200 190L208 186V172"/></svg>`,
+  droite: `<svg viewBox="0 0 240 70"><path d="M6 36H232M224 29L233 36L224 43"/><path class="fin" d="${traits(20, (i) => `M${16 + i * 10} ${i % 5 ? 31 : 25}V${i % 5 ? 41 : 47}`)}"/><g class="chiffre"><text x="16" y="64">0</text><text x="66" y="64">1</text><text x="116" y="64">2</text><text x="166" y="64">3</text><text x="216" y="64">4</text></g><path d="M136 8V24M131 18L136 24L141 18"/></svg>`,
+  parts: `<svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="90"/><path d="M110 110V20M110 110L${pt(110, 110, 90, 30)}M110 110L${pt(110, 110, 90, 330)}M110 110V200M110 110L${pt(110, 110, 90, 210)}M110 110L${pt(110, 110, 90, 150)}"/><path class="fin" d="M116 30L176 66M116 44L168 75M116 58L160 84M116 72L148 91M116 86L136 98"/></svg>`,
+};
+const croquis = figures ? [DESSINS.cercle, DESSINS.compas, DESSINS.rapporteur, DESSINS.equerre] : [DESSINS.parts, DESSINS.cubes, DESSINS.droite, DESSINS.boulier];
+const ARBRES = [[1262, 236, 1], [1300, 226, 1.35], [1342, 222, .9], [1424, 216, 1.2], [1462, 222, .85], [46, 296, 1.1], [84, 284, .8]];
+---
+<div class:list={['fond-lecon', fond]} aria-hidden="true">
+  {fond === 'croquis' ? croquis.map((d, i) => <i class={`croquis c${i + 1}`} set:html={d} />) : (<>
+    <i class="astre"></i>
+    <svg class="collines" viewBox="0 0 1500 460" preserveAspectRatio="xMidYMax slice">
+      <path class="h1" d="M0 460V210C180 120 330 130 520 200S900 250 1080 150S1380 90 1500 150V460Z"/>
+      <path class="h2" d="M0 460V300C220 220 420 250 640 310S1060 320 1240 230S1430 200 1500 220V460Z"/>
+      <g class="arbres">{ARBRES.map(([x, y, s]) => <path transform={`translate(${x} ${y}) scale(${s})`} d="M0 -58L13 -34H7L18 -14H9L22 8H3V20H-3V8H-22L-9 -14H-18L-7 -34H-13Z" />)}</g>
+      <path class="h3" d="M0 460V380C260 320 480 400 760 390S1240 330 1500 350V460Z"/>
+    </svg>
+  </>)}
+</div>

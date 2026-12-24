@@ -3,6 +3,7 @@ titre: Les fractions
 niveau: 4e
 theme: nombres-et-calculs
 numero: 5
+fond: croquis
 difficulte: 1
 publie: true
 mise_a_jour: 2026-12-19

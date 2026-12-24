@@ -1,10 +1,13 @@
 ---
-// Page d'un chapitre : cours, exercices, entraînement à volonté, fiche de révision.
+// Page d'un chapitre : cours, exercices, entraînement à volonté, fiche de révision. Styles : styles/lecon.css
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
+import '../../../styles/lecon.css';
 import Exercice from '../../../components/Exercice.astro';
+import FondLecon from '../../../components/FondLecon.astro';
 import PieceChapitre from '../../../components/PieceChapitre.astro';
 import ExerciceAleatoire from '../../../components/ExerciceAleatoire.astro';
+import Stylo from '../../../components/Stylo.astro';
 import { chapitres, parNiveau, slugChapitre, urlChapitre, type Chapitre } from '../../../lib/chapitres';
 import { niveau as infoNiveau, theme as infoTheme } from '../../../data/niveaux';
 import { MODELES } from '../../../entrainement/modeles';
@@ -38,8 +41,9 @@ const marge = [
 ];
 const idsExos = identifiantsExercices(d.exercices, d.titre);
 const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
+const figures = ['geometrie', 'grandeurs-et-mesures'].includes(d.theme);
 ---
-<Base titre={`${d.titre} (${niv.court})`} description={d.resume || undefined}>
+<Base titre={`${d.titre} (${niv.court})`} description={d.resume || undefined} discret>
   <nav class="crumbs" aria-label="Fil d'Ariane">
     <ol>
       <li><a href={u('/')}>Accueil</a></li>
@@ -47,20 +51,21 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
       <li aria-current="page">{d.titre}</li>
     </ol>
   </nav>
-  <div data-pagefind-body data-pagefind-meta={`niveau:${niv.court}`}>
+  <div class="feuille-lecon" data-pagefind-body data-pagefind-meta={`niveau:${niv.court}`}>
   <h1>{d.titre}</h1>
   <div class="chips">
     <a class="chip" href={u(`/niveaux/${d.niveau}/`)}>{niv.court}</a>
     <a class="chip" href={u(`/themes/${d.theme}/`)}>{th.nom}</a>
     <span class="chip">Difficulté <span class="stars" aria-hidden="true">{'★'.repeat(d.difficulte) + '☆'.repeat(3 - d.difficulte)}</span><span class="sr-only">{d.difficulte} sur 3</span></span>
   </div>
-  {d.resume && <p class="muted" style="max-width:46rem">{d.resume}</p>}
+  {d.resume && <p class="muted">{d.resume}</p>}
 
   <div class="chapitre" data-chapitre={c.id}>
     <article>
       <section id="cours" class="prose">
         <h2 class="sr-only">Cours</h2>
-        <Content />
+        <Stylo />
+        <div class="lecon"><Content /></div>
       </section>
 
       {(d.exercices.length > 0 || generateurs.length > 0) && (
@@ -132,10 +137,12 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
     </div>
   </div>
   </div>
+  <FondLecon slot="fond" fond={d.fond ?? (figures ? 'croquis' : 'paysage')} figures={figures} />
 </Base>
 
 <script>
   import '../../../scripts/exercices';
+  import '../../../scripts/stylo';
   import { lire, marquerVu, basculerTravaille, basculerFavori, recompenserChapitre } from '../../../scripts/progression';
 
   // Sommaire de la marge : met en valeur la partie en cours de lecture
@@ -144,7 +151,7 @@ const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
   const suivre = () => {
     const ligne = innerHeight * 0.3;
     let actuelle = parties[0];
-    for (const p of parties) if (p.getBoundingClientRect().top <= ligne) actuelle = p;
+    for (const p of parties) if (p.getClientRects().length && p.getBoundingClientRect().top <= ligne) actuelle = p; // une partie cachée par le stylo ne compte pas
     liens.forEach((a) => a.toggleAttribute('aria-current', a.dataset.cible === actuelle?.id));
   };
   addEventListener('scroll', suivre, { passive: true });

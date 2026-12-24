@@ -1,0 +1,13 @@
+---
+// Le stylo de la leçon : chaque couleur ne garde que ce qui est écrit avec elle, et « Teste-moi » en fait des défis (scripts/stylo.ts).
+const COULEURS = [['rouge', 'À savoir'], ['vert', 'Exemples'], ['tout', 'Tout']];
+---
+<div class="barre-stylo no-print" data-pagefind-ignore>
+  <div class="stylo" role="group" aria-label="Choisir ce que je relis">
+    <span class="pointe"></span>
+    {COULEURS.map(([c, nom]) => <button type="button" data-couleur={c} aria-pressed={String(c === 'tout')}>{nom}</button>)}
+    <span class="bout"></span>
+  </div>
+  <button type="button" class="teste" aria-pressed="false">Teste-moi</button>
+  <p class="consigne" hidden><span></span> <b role="status"></b></p>
+</div>

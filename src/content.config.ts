@@ -48,6 +48,7 @@ const chapitres = defineCollection({
     difficulte: z.coerce.number().int().min(1).max(3).default(1),
     publie: z.boolean().default(false),
     resume: texte,
+    fond: z.enum(['paysage', 'croquis']).nullish(), // décor autour de la leçon ; vide : croquis en géométrie, paysage ailleurs
     mise_a_jour: z.coerce.date().nullish(),
     pdf: z.string().nullish(),
     exercices: z.array(exercice).nullish().transform((v) => v ?? []),
