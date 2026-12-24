@@ -176,7 +176,8 @@
   }
   /* Le pense-bête reste visible à droite des exercices */
   @media (min-width: 1200px) {
-    .feuille-lecon #exercices > :not(.pense-bete) { max-width: calc(100% - 17.2rem); }
+    .feuille-lecon .chapitre { --pense-l: 15.5rem; } /* la feuille ne grandit pas sur les très grands écrans, lui non plus */
+    .feuille-lecon #exercices > :not(.pense-bete) { max-width: calc(100% - var(--pense-l) - 1.7rem); }
     .feuille-lecon .pense-bete { margin: 0; top: 6.5rem; }
   }
 }
