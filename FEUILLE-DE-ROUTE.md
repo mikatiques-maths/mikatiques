@@ -61,7 +61,7 @@ Le personnage de l'élève apparaît en entier dans la colonne de droite, dans u
 
 ## Nouveau style des personnages (décembre 2026)
 
-Humains seulement, une vraie version fille et une vraie version garçon de chaque visage, coupe de cheveux et habit. Les images sont des calques (`public/perso/`) assemblés dans le navigateur : `src/rpg/dessin/assembler.js` et `pieces.js`. Elles sont fabriquées par l'atelier `maquettes/creation-wakfu/`, hors du dépôt : c'est la seule copie, à conserver. Un humain d'avant est converti (`src/rpg/conversion.js`) ; un élève qui avait un robot, un nain, un golem, un zombie ou un animal garde son XP, ses objets et son titre, et crée un nouveau personnage. Page Niveaux : le personnage saute de livre en livre (`src/scripts/sauteur.ts`).
+Humains seulement, une vraie version fille et une vraie version garçon de chaque visage, coupe de cheveux et habit. Les images sont des calques (`public/perso/`) assemblés dans le navigateur : `src/rpg/dessin/assembler.js` et `pieces.js`. Elles sont fabriquées par l'atelier `maquettes/creation-wakfu/`, hors du dépôt, dont une copie est dans `atelier/` (voir son `LISEZ-MOI.md`). Un humain d'avant est converti (`src/rpg/conversion.js`) ; un élève qui avait un robot, un nain, un golem, un zombie ou un animal garde son XP, ses objets et son titre, et crée un nouveau personnage. Page Niveaux : le personnage saute de livre en livre (`src/scripts/sauteur.ts`).
 
 ## Menu Paramètres et palettes (décembre 2026)
 
