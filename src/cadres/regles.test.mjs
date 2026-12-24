@@ -32,6 +32,7 @@ test('chaque famille a un dessin et un nom pour chaque palier', async () => {
       const d = dessins.paliers[n], tout = (d.derriere ?? '') + d.devant + d.plaque(n, '12 / 34 XP');
       assert.ok(paliers[n], `${f} ${n}`);
       assert.doesNotMatch(tout, /NaN|undefined/, `${f} ${n}`);
+      for (const [balise] of tout.matchAll(/<[a-zA-Z][^>]*>/g)) { const noms = [...balise.matchAll(/\s([\w:-]+)="/g)].map((m) => m[1]); assert.equal(new Set(noms).size, noms.length, `attribut en double, l'image .svg ne s'afficherait pas : ${balise.slice(0, 120)}`); }
     }
   }
 });

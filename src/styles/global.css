@@ -526,11 +526,11 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 
 /* ---------- Arrivée depuis une planète (page Thèmes) : la couleur de la planète s'ouvre sur la page. Depuis un livre (page Niveaux) : la feuille se remplit de haut en bas, ou le cahier d'entraînement se remplit ---------- */
 @property --trou { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
-[data-arrivee]:not([data-arrivee='cahier'], [data-arrivee='fete'])::after { content: ''; position: fixed; inset: 0; z-index: 99; pointer-events: none; animation: arrivee .7s ease-in-out .05s both; }
+[data-arrivee]:not([data-arrivee^='cahier'], [data-arrivee='fete'])::after { content: ''; position: fixed; inset: 0; z-index: 99; pointer-events: none; animation: arrivee .7s ease-in-out .05s both; }
 [data-arrivee='']::after { background: radial-gradient(circle, color-mix(in srgb, var(--arrivee) 45%, white), var(--arrivee) 75%); mask-image: radial-gradient(circle, transparent var(--trou), #000 calc(var(--trou) + 25%)); }
 [data-arrivee='page']::after { mask-image: linear-gradient(transparent var(--trou), #000 calc(var(--trou) + 25%)); }
 [data-arrivee='page'] .page::before { z-index: 100; } /* la marge rouge est déjà là */
-[data-arrivee='cahier'] :is(.feuille > *, .site-foot > *) { animation: rempli .45s ease-out both; }
+[data-arrivee^='cahier'] :is(.feuille > *, .site-foot > *) { animation: rempli .45s ease-out both; }
 @media (max-width: 860px) { [data-arrivee='cahier'] .site-head { animation: rempli .45s ease-out both; } }
 @keyframes rempli { from { opacity: 0; } }
 @keyframes arrivee { 0% { --trou: -25%; opacity: 1; } 70% { opacity: 1; } 100% { --trou: 110%; opacity: 0; visibility: hidden; } }

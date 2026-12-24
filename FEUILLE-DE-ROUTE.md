@@ -95,13 +95,19 @@ Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur
 
 Les jeux jouables en logos (dessins : `ICONES` de `src/fete/dessins.js`) et un bouton vers la fête foraine. Un rideau de chapiteau se ferme sur l'accueil et s'ouvre sur la page Jeux : `src/scripts/chapiteau.ts`, styles « Arrivée » de `src/styles/global.css`. Les animations à manipuler restent dans le menu « Animations ».
 
+Case « S'entraîner » : « C'est parti ! » change la case en cahier fermé (étiquette : classe, chapitre, difficulté), qui se pose sur le bureau et s'ouvre sur la page S'entraîner : `src/scripts/cahier.ts`, styles dans `src/styles/accueil.css`.
+
+## Inventaire sur podium (décembre 2026)
+
+« Mon personnage », sur l'accueil : le héros sur un socle qui tourne, 12 emplacements autour de lui (dont les cadres), et à droite les objets de l'emplacement choisi : ceux de l'élève d'abord, puis ceux à gagner, par façon de les gagner et du plus rare au plus commun. La couleur montre la rareté. Page : `src/components/Inventaire.astro` ; rangement : `src/rpg/rangement.js` ; clics et sauvegarde : `src/rpg/interface/inventaire.js` ; styles : `src/styles/inventaire.css`. Un nouvel objet s'y range tout seul.
+
 ## Statistiques de visite (décembre 2026)
 
 GoatCounter, sans cookie : https://mikatiques.goatcounter.com. Le site envoie lui-même la visite (`src/lib/compteur.ts`, `src/scripts/compteur.ts`) : la page, son titre, le nom du site d'origine, la largeur d'écran. Leur programme officiel n'est pas utilisé, il envoie aussi les mots cherchés. Refus possible dans les mentions légales, à tenir à jour si on compte autre chose. Rien n'est compté en local.
 
 ## Cadres du portrait et plaque de niveau (décembre 2026)
 
-Le portrait de l'accueil gagne un cadre aux niveaux 10, 20, 25, 40 et 50, avec une plaque de niveau assortie. Quatre familles ; « maths » est portée d'office et suit le niveau, l'élève peut en changer (ou remettre un ancien cadre, ou essayer les suivants) dans « Mon personnage », onglet « Cadres ». Règles et noms : `src/cadres/regles.js` ; dessins : un fichier par famille à côté ; affichage : `src/scripts/cadre.ts` ; onglet : `src/cadres/onglet.js` ; vignettes : `src/pages/cadres/[id].svg.ts`. Les paliers et les identifiants ne doivent plus changer.
+Le portrait de l'accueil gagne un cadre aux niveaux 10, 20, 25, 40 et 50, avec une plaque de niveau assortie. Quatre familles ; « maths » est portée d'office et suit le niveau, l'élève peut en changer (ou remettre un ancien cadre, ou essayer les suivants) dans « Mon personnage », emplacement « Cadres ». Règles et noms : `src/cadres/regles.js` ; dessins : un fichier par famille à côté ; affichage : `src/scripts/cadre.ts` ; choix et essai : `src/cadres/onglet.js` ; vignettes : `src/pages/cadres/[id].svg.ts`. Les paliers et les identifiants ne doivent plus changer.
 
 ## Objets clins d'œil aux mangas (décembre 2026)
 

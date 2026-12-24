@@ -1,0 +1,32 @@
+---
+// « Mon personnage », sur l'accueil : le héros sur son podium, les emplacements autour, et à droite les objets de l'emplacement choisi.
+// Rempli par src/rpg/interface/inventaire.js ; styles : styles/inventaire.css
+import '../styles/inventaire.css';
+import { u } from '../lib/url';
+const { chapitres } = Astro.props as { chapitres: Record<string, string> }; // titres, pour dire où gagner une pièce
+const traits = Array.from({ length: 72 }, (_, i) => i), etoile = Array.from({ length: 12 }, (_, i) => { const a = (i * 150 * Math.PI) / 180; return `${i ? 'L' : 'M'}${(98 * Math.sin(a)).toFixed(1)} ${(-98 * Math.cos(a)).toFixed(1)}`; }).join('') + 'Z';
+---
+<script is:inline type="application/json" data-inv-chapitres set:html={JSON.stringify(chapitres)} />
+<div class="inventaire">
+  <div class="cote-hero">
+    <div class="scene-hero">
+      <svg class="embleme" viewBox="-120 -120 240 240" aria-hidden="true"><g fill="none" stroke="currentColor"><circle r="112" stroke-width="3" /><circle r="98" stroke-width="1.5" /><circle r="66" stroke-width="2" />{traits.map((i) => <path d={`M0 -${i % 6 ? 106 : 100}V-112`} stroke-width={i % 6 ? 1.2 : 2.6} transform={`rotate(${i * 5})`} />)}<path d={etoile} stroke-width="1.5" /></g></svg>
+      <svg class="podium" viewBox="0 0 400 170" aria-hidden="true"><g stroke="#2a1a12" stroke-width="4" stroke-linejoin="round"><path d="M20 70v46q0 46 180 46t180-46V70z" fill="#6d6a5c" /><path d="M20 70v46q0 46 180 46V70z" fill="#827e6d" /><ellipse cx="200" cy="70" rx="180" ry="56" fill="#b3ad95" /><ellipse cx="200" cy="70" rx="148" ry="43" fill="#9d977f" /></g><path d="M34 62q24-40 166-42" fill="none" stroke="#d8d2b8" stroke-width="5" stroke-linecap="round" /><g fill="none" stroke="#2a1a12" stroke-width="3"><path d="M96 112v38M200 126v36M304 112v38" /></g><path d="M22 84q20 24 54 32-6 14-20 6-10 8-18-4-14 0-16-14zM300 122q40-8 74-32 6 12-8 18-2 14-18 10-10 14-24 4-14 8-24 0z" fill="#7f9b4e" stroke="#2a1a12" stroke-width="3" stroke-linejoin="round" /><g fill="none" stroke="#4d493c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M128 143l6-3 6 13 7-24h15M238 134h26M245 134l-2 18M257 134q-1 14 4 18" /></g></svg>
+      <div class="hero" data-inv-perso></div>
+      <button type="button" class="pivoter g" data-pivoter="1" aria-label="Tourner le personnage vers la gauche">↶</button>
+      <button type="button" class="pivoter d" data-pivoter="-1" aria-label="Tourner le personnage vers la droite">↷</button>
+      {['gauche', 'droite', 'bas'].map((c, i) => <div class={`slots ${c}`} data-inv-slots={i}></div>)}
+    </div>
+    <div class="pied-hero">
+      <p><b class="hand">Niveau <span data-xp-niveau>1</span></b> <span data-xp-texte></span></p>
+      <p class="titre-porte" data-titre-porte hidden></p>
+      <a class="btn petit" href={u('/personnage/')} data-modifier>Modifier mon personnage</a>
+    </div>
+  </div>
+  <div class="cote-objets">
+    <div data-inv-titre></div>
+    <div class="ligne-filtres"><div class="filtres" role="group" aria-label="Trier les objets">{Object.entries({ tous: 'Tout', gagnes: 'Dans mon sac', 'a-gagner': 'À gagner' }).map(([k, nom]) => <button type="button" data-filtre={k}>{nom}</button>)}</div><span class="muted" data-inv-nombre></span></div>
+    <div class="liste-objets" data-inv-liste></div>
+    <div data-inv-carte role="status"></div>
+  </div>
+</div>

@@ -5,5 +5,5 @@ const DESSINS = import.meta.glob<{ default: any }>('../../cadres/{maths,armureri
 export const getStaticPaths = () => Object.keys(FAMILLES).flatMap((famille) => PALIERS.map((palier) => ({ params: { id: `${famille}-${palier}` }, props: { famille, palier } })));
 export async function GET({ props: { famille, palier } }: { props: { famille: string; palier: number } }) {
   const { derriere = '', devant } = (await DESSINS[`../../cadres/${famille}.js`]()).default.paliers[palier];
-  return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" font-family="sans-serif" font-weight="700">${derriere}<circle r="121" fill="#59634f"/><circle r="99" fill="#92a487"/>${devant}</svg>`, { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
+  return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" font-family="sans-serif" font-weight="700">${derriere}<circle r="121" fill="#59634f"/><circle r="99" fill="#92a487"/>${devant}</svg>`.replace(/\d+\.\d{3,}/g, (x) => String(Math.round(Number(x) * 100) / 100)), { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
 }

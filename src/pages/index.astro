@@ -6,6 +6,7 @@ import '../styles/accueil.css';
 import Base from '../layouts/Base.astro';
 import EnigmeSemaine from '../components/EnigmeSemaine.astro';
 import FondMaths from '../components/FondMaths.astro';
+import Inventaire from '../components/Inventaire.astro';
 import LiensAventure from '../components/LiensAventure.astro';
 import Livre from '../components/Livre.astro';
 import LivreOuvert from '../components/LivreOuvert.astro';
@@ -153,21 +154,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     </MenuCase>}
 
     <MenuCase id="perso" titre="Mon personnage">
-      <script is:inline type="application/json" data-inv-chapitres set:html={JSON.stringify(titres)} />
-      <div class="inventaire" data-inv-corps>
-        <div class="heros">
-          <div class="heros-image"><div data-inv-perso></div><p class="apercu" data-inv-apercu hidden><b>Aperçu</b><button type="button" data-inv-fin>Enlever</button></p></div>
-          <p class="titre-porte" data-titre-porte hidden></p>
-          <p><b class="hand">Niveau <span data-xp-niveau>1</span></b> <span data-xp-texte></span></p>
-          <a class="btn" href={u('/personnage/')} data-modifier>Modifier mon personnage</a>
-        </div>
-        <div class="sac">
-          <h3>Mon inventaire <span class="muted" data-inv-nombre></span></h3>
-          <p data-inv-message role="status"></p>
-          <div class="tri" data-inv-tri role="group" aria-label="Trier les objets"></div>
-          <div class="objets" data-inv-sac></div>
-        </div>
-      </div>
+      <Inventaire chapitres={titres} />
     </MenuCase>
   </div>
   {livres.flatMap(({ liste }) => liste.filter((l) => l.d.publie).map((l) => <LivreOuvert l={l} />))}
@@ -176,6 +163,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 <script>
   import { aUnPersonnage } from '../scripts/avatar';
   import { suivreCadre } from '../scripts/cadre';
+  import { ouvrirCahier } from '../scripts/cahier';
   import { fermerRideau } from '../scripts/chapiteau';
   import { clicSimple } from '../scripts/fiches';
   import { brancherFiches, ficheDe, ouvrirLivre, remplirLivres } from '../scripts/livre';
@@ -259,6 +247,14 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) fermer(); });
   document.addEventListener('click', (e) => { if (ouvert && !e.composedPath().some((x) => x instanceof Element && x.matches('.menu-case, [data-ouvre], .ouvert'))) fermer(false); }); // composedPath : le bouton cliqué a pu être redessiné entre-temps
+  // Le menu « S'entraîner » devient le cahier d'entraînement
+  const choix = zone.querySelector<HTMLFormElement>('.menu-entrainer form')!;
+  choix.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const texte = (nom: string) => choix.querySelector(`[name=${nom}]:checked`)!.closest('label')!.textContent!.trim();
+    const chapitre = texte('chapitre'), etoiles = choix.querySelector('[name=difficulte]:checked')!.closest('label')!.querySelector('.stars')!.textContent!;
+    ouvrirCahier(choix.closest('.menu-case')!, `${choix.action}?${new URLSearchParams(new FormData(choix) as any)}`, [texte('niveau'), chapitre === 'Tous' ? 'Tous les chapitres' : chapitre, etoiles]);
+  });
   // Le menu « Jeux » mène à la fête foraine derrière un rideau de chapiteau
   zone.querySelectorAll<HTMLAnchorElement>('[data-fete]').forEach((a) => a.addEventListener('click', (e) => { if (!clicSimple(e)) return; e.preventDefault(); fermerRideau(a.href); }));
   // Les livres du menu « Cours » s'ouvrent comme sur la page Niveaux
