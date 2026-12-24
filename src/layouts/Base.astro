@@ -35,7 +35,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       try { // on vient d'atterrir sur une planète (scripts/atterrissage.ts) : la page s'ouvre sous sa couleur
         var a = sessionStorage.getItem('mk-arrivee'); sessionStorage.removeItem('mk-arrivee');
         if (/^#[0-9a-f]{3,8}$/i.test(a || '')) { d.dataset.arrivee = ''; d.style.setProperty('--arrivee', a); }
-        else if (a === 'page' || a === 'cahier') d.dataset.arrivee = a; // on vient d'un livre de la page Niveaux (scripts/entrer.ts)
+        else if (a === 'page' || a === 'cahier' || a === 'fete') d.dataset.arrivee = a; // on vient d'un livre de la page Niveaux (scripts/entrer.ts), ou de la case Jeux de l'accueil (scripts/chapiteau.ts)
       } catch (e) {}
       if (location.hash) { // arrivée au milieu d'une page (exercices, fiche) : directement au bon endroit, sans défiler
         d.style.scrollBehavior = 'auto';

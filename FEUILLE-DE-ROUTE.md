@@ -91,6 +91,10 @@ Case de l'accueil sous le personnage, avec un cadenas. Contenu : `src/content/co
 
 Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur place, remplacée par le défi du jour une fois trouvée, avec un petit bouton pour passer de l'une à l'autre, Cours, S'entraîner, Jeux, Quêtes et coffres), sur un fond de symboles animés. Page : `src/pages/index.astro` ; styles et couleurs : `src/styles/accueil.css`. Les classes proposées dans « Cours » sont celles qui ont des chapitres : rien à changer en ajoutant un niveau. Un clic sur une case l'agrandit en petit menu (`src/components/MenuCase.astro`) : classe puis livres des chapitres (les mêmes que page Niveaux : `src/components/Livre.astro`, `LivreOuvert.astro`, `src/scripts/livre.ts`), réglages d'une série d'exercices, jeux et animations disponibles, quêtes et coffres. Le personnage du centre ouvre son inventaire (`src/rpg/interface/inventaire.js`), enregistré à chaque objet ; la page de création ne s'ouvre plus que par « Modifier mon personnage ». En ligne depuis le 23 décembre 2026.
 
+## Case « Jeux » de l'accueil (décembre 2026)
+
+Les jeux jouables en logos (dessins : `ICONES` de `src/fete/dessins.js`) et un bouton vers la fête foraine. Un rideau de chapiteau se ferme sur l'accueil et s'ouvre sur la page Jeux : `src/scripts/chapiteau.ts`, styles « Arrivée » de `src/styles/global.css`. Les animations à manipuler restent dans le menu « Animations ».
+
 ## Statistiques de visite (décembre 2026)
 
 GoatCounter, sans cookie : https://mikatiques.goatcounter.com. Le site envoie lui-même la visite (`src/lib/compteur.ts`, `src/scripts/compteur.ts`) : la page, son titre, le nom du site d'origine, la largeur d'écran. Leur programme officiel n'est pas utilisé, il envoie aussi les mots cherchés. Refus possible dans les mentions légales, à tenir à jour si on compte autre chose. Rien n'est compté en local.

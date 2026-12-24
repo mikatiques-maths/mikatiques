@@ -11,8 +11,8 @@ import Livre from '../components/Livre.astro';
 import LivreOuvert from '../components/LivreOuvert.astro';
 import MenuCase from '../components/MenuCase.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
-import { ANIMATIONS } from '../data/animations';
 import { JEUX } from '../data/jeux';
+import { ICONES } from '../fete/dessins.js';
 import { NIVEAUX } from '../data/niveaux';
 import { chapitres, parNiveau } from '../lib/chapitres';
 import { controlesOuverts } from '../lib/controles';
@@ -73,7 +73,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     <article class="case rubrique jeux">
       <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7H16.5C19.5 7 21 10 21.5 14C22 18 18.5 19 16.5 15.5H7.5C5.5 19 2 18 2.5 14C3 10 4.5 7 7.5 7ZM8 9.5V13.5M6 11.5H10M15.5 10.5V10.6M17.5 12.5V12.6" /></svg></span>
       <h2><a href={u('/jeux/')} data-ouvre="jeux">Jeux</a></h2>
-      <p>Jouer et manipuler</p>
+      <p>La fête foraine des maths</p>
     </article>
     <article class="case rubrique quetes-accueil" data-quetes-resume>
       <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11V9C3.5 6.5 5 5 7.5 5H16.5C19 5 20.5 6.5 20.5 9V11ZM3.5 11V19H20.5V11M10 11V14.5H14V11" /></svg></span>
@@ -120,10 +120,8 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     </MenuCase>
 
     <MenuCase id="jeux" titre="Jeux">
-      <h3>Jouer</h3>
-      <ul class="entrees">{JEUX.filter((j) => j.disponible).map((j) => <li><a href={u(`/jeux/#${j.id}`)}><b>{j.titre}</b><span>{j.texte}</span><span data-record={j.id} hidden></span></a></li>)}</ul>
-      <h3>Manipuler</h3>
-      <ul class="entrees">{ANIMATIONS.map((a) => <li><a href={u(`/animations/${a.id}/`)}><b>{a.titre}</b><span>{a.niveau} · {a.chapitre.titre}</span></a></li>)}</ul>
+      <ul class="logos">{JEUX.filter((j) => j.disponible).map((j) => <li><a href={u(`/jeux/#${j.id}`)} data-fete style={`--j:${j.couleur}`}><svg viewBox="0 0 80 80" aria-hidden="true" set:html={ICONES[j.id]} /><b>{j.court}</b><span data-record={j.id} hidden></span></a></li>)}</ul>
+      <a class="btn vers-fete" href={u('/jeux/')} data-fete>Aller à la fête foraine</a>
     </MenuCase>
 
     <MenuCase id="quetes" titre="Quêtes et coffres">
@@ -178,6 +176,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 <script>
   import { aUnPersonnage } from '../scripts/avatar';
   import { suivreCadre } from '../scripts/cadre';
+  import { fermerRideau } from '../scripts/chapiteau';
   import { clicSimple } from '../scripts/fiches';
   import { brancherFiches, ficheDe, ouvrirLivre, remplirLivres } from '../scripts/livre';
   import { lire } from '../scripts/progression';
@@ -260,6 +259,8 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
   });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) fermer(); });
   document.addEventListener('click', (e) => { if (ouvert && !e.composedPath().some((x) => x instanceof Element && x.matches('.menu-case, [data-ouvre], .ouvert'))) fermer(false); }); // composedPath : le bouton cliqué a pu être redessiné entre-temps
+  // Le menu « Jeux » mène à la fête foraine derrière un rideau de chapiteau
+  zone.querySelectorAll<HTMLAnchorElement>('[data-fete]').forEach((a) => a.addEventListener('click', (e) => { if (!clicSimple(e)) return; e.preventDefault(); fermerRideau(a.href); }));
   // Les livres du menu « Cours » s'ouvrent comme sur la page Niveaux
   const remplir = () => zone.querySelectorAll<HTMLElement>('.etagere').forEach((e) => remplirLivres(lire(), e));
   zone.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => livre.addEventListener('click', (e) => { if (!clicSimple(e)) return; e.preventDefault(); if (!document.querySelector('dialog[open]')) ouvrirLivre(ficheDe(livre), livre); }));
