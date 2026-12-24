@@ -1,17 +1,17 @@
 // Les objets du sac : nom, emplacement sur le personnage et façon de les gagner.
-// Aucun dessin ici : ce fichier est chargé sur toutes les pages. Les dessins sont dans dessin/equipements.js et dessin/equipements-coffres.js.
+// Aucun dessin ici : ce fichier est chargé sur toutes les pages. Les images sont des calques (dessin/pieces.js) et, seules, public/objets/<identifiant>.webp.
 // Ne renomme jamais l'identifiant d'un objet déjà en ligne : les élèves qui le possèdent le perdraient.
-// « niveau », « chapitre », « rarete » (coffres), « quete » ou « exploit » : façon de gagner l'objet. « couleurs » : couleurs que l'élève peut changer.
+// « niveau », « chapitre », « rarete » (coffres), « quete » ou « exploit » : façon de gagner l'objet.
 export const OBJETS = {
   // Paliers de niveau
-  harnais: { nom: "Harnais d'explorateur", emplacement: 'ceintures', niveau: 2, couleurs: ['cape', 'magie'] },
-  cape: { nom: 'Cape du voyageur', emplacement: 'cape', niveau: 5, couleurs: ['cape', 'magie'] },
-  epauliere: { nom: "Épaulière d'acier", emplacement: 'epaule', niveau: 10, couleurs: ['magie'] },
-  baton: { nom: 'Bâton de lune', emplacement: 'baton', niveau: 15, couleurs: ['magie'] },
+  harnais: { nom: "Harnais d'explorateur", emplacement: 'ceintures', niveau: 2 },
+  cape: { nom: 'Cape du voyageur', emplacement: 'cape', niveau: 5 },
+  epauliere: { nom: "Épaulière d'acier", emplacement: 'epaule', niveau: 10 },
+  baton: { nom: 'Bâton de lune', emplacement: 'baton', niveau: 15 },
   'chapeau-aventurier': { nom: "Chapeau d'aventurier", emplacement: 'tete', niveau: 20 },
   'bouclier-acier': { nom: "Bouclier d'acier", emplacement: 'bouclier', niveau: 25 },
   'cape-etoilee': { nom: 'Cape étoilée', emplacement: 'cape', niveau: 30 },
-  'epee-heros': { nom: 'Épée du héros', emplacement: 'baton', niveau: 35, couleurs: ['magie'] },
+  'epee-heros': { nom: 'Épée du héros', emplacement: 'baton', niveau: 35 },
   'ceinturon-champion': { nom: 'Ceinturon de champion', emplacement: 'ceintures', niveau: 40 },
   'epaulieres-ailees': { nom: 'Épaulières ailées', emplacement: 'epaule', niveau: 45 },
   'casque-aile': { nom: 'Casque ailé du maître', emplacement: 'tete', niveau: 50 },
@@ -35,7 +35,7 @@ export const OBJETS = {
   'equerre-tranchante': { nom: 'Équerre tranchante', emplacement: 'baton', rarete: 'rare' },
   'cape-feuilles': { nom: 'Cape de feuilles', emplacement: 'cape', rarete: 'rare' },
   'casque-chevalier': { nom: 'Casque de chevalier', emplacement: 'tete', rarete: 'épique' },
-  'sceptre-cristal': { nom: 'Sceptre de cristal', emplacement: 'baton', rarete: 'épique', couleurs: ['magie'] },
+  'sceptre-cristal': { nom: 'Sceptre de cristal', emplacement: 'baton', rarete: 'épique' },
   'bouclier-soleil': { nom: 'Bouclier du soleil', emplacement: 'bouclier', rarete: 'épique' },
   'couronne-flammes': { nom: 'Couronne de flammes', emplacement: 'tete', rarete: 'légendaire' },
   'cape-infini': { nom: "Cape de l'infini", emplacement: 'cape', rarete: 'légendaire' },
@@ -80,7 +80,7 @@ export const OBJETS = {
   hache: { nom: 'Double hache', emplacement: 'baton', rarete: 'épique' },
   trident: { nom: 'Trident', emplacement: 'baton', rarete: 'épique' },
   serpent: { nom: 'Bâton-serpent', emplacement: 'baton', rarete: 'épique' },
-  baguette: { nom: 'Baguette étoilée', emplacement: 'baton', rarete: 'épique', couleurs: ['magie'] },
+  baguette: { nom: 'Baguette étoilée', emplacement: 'baton', rarete: 'épique' },
   ruche: { nom: 'Bouclier-ruche', emplacement: 'bouclier', rarete: 'épique' },
   glace: { nom: 'Bouclier de glace', emplacement: 'bouclier', rarete: 'épique' },
   grimoire: { nom: 'Grimoire sigma', emplacement: 'bouclier', rarete: 'épique' },
@@ -94,7 +94,7 @@ export const OBJETS = {
   'arc-en-ciel': { nom: 'Cape arc-en-ciel', emplacement: 'cape', rarete: 'légendaire' },
   aurore: { nom: 'Cape aurore boréale', emplacement: 'cape', rarete: 'légendaire' },
   'epaule-cristal': { nom: 'Épaulières de cristal', emplacement: 'epaule', rarete: 'légendaire' },
-  // Clins d'œil aux mangas (dessin/equipements-mangas.js). « quete » : pièces des quêtes de la semaine, gagnées dans cet ordre
+  // Clins d'œil aux mangas. « quete » : pièces des quêtes de la semaine, gagnées dans cet ordre
   'm-paille': { nom: 'Chapeau du futur roi', emplacement: 'tete', rarete: 'légendaire' },
   'm-renne': { nom: 'Chapeau du docteur renne', emplacement: 'tete', rarete: 'épique' },
   'm-ninja': { nom: 'Bandeau du village Pi', emplacement: 'tete', rarete: 'rare' },

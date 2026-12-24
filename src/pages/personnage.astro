@@ -16,24 +16,23 @@ const titres = Object.fromEntries((await chapitres()).filter((c) => c.data.publi
     <div class="xp-telephone"><BarreXp /></div>
     <section class="scene" id="scene" aria-label="Ton personnage">
       <DecorAventure />
-      <div class="acteur"><svg viewBox="0 -90 600 1040" aria-hidden="true"><path d="M70 866V892C70 950 554 950 554 892V866Z" fill="var(--pierre2)" stroke="#2a2320" stroke-width="5" stroke-linejoin="round"/><ellipse cx="312" cy="866" rx="242" ry="46" fill="var(--pierre)" stroke="#2a2320" stroke-width="5"/><ellipse cx="312" cy="864" rx="204" ry="35" fill="none" stroke="var(--pierre2)" stroke-width="5"/><path d="M150 912V930M240 926V944M330 930V948M420 924V942M500 906V924" stroke="#2a2320" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/></svg><div id="grand" class="vivant"></div></div>
+      <div class="acteur"><div id="grand" class="vivant"><canvas id="perso" width="640" height="568" tabindex="0" role="img" aria-label="Ton personnage"></canvas></div></div>
       <div class="titre"><h1 id="titre">Crée ton personnage</h1><p id="devise"></p><BarreXp /></div>
       <a class="titre-porte" id="titre-porte" href={u('/exploits/')} title="Changer de titre" hidden></a>
-      <div class="especes" id="especes" role="group" aria-label="Espèce"></div>
       <div class="coin">
         <div class="sexes" id="sexes" role="group" aria-label="Fille ou garçon"><button type="button" data-sexe="fille">Fille</button><button type="button" data-sexe="garcon">Garçon</button></div>
         <button class="rond" type="button" id="hasard" aria-label="Surprends-moi : tout au hasard" >🎲<span>Surprends-moi !</span></button>
         <button class="rond" type="button" id="annuler" aria-label="Annuler le dernier changement" disabled>↶<span>Annuler</span></button>
         <button class="rond" type="button" id="equipement" aria-pressed="false" aria-label="Voir l'équipement à gagner" >🛡️<span>Équipement à gagner</span></button>
-        <button class="rond" type="button" id="loupe" aria-pressed="false" aria-label="Voir le personnage en entier" >🔍<span>Voir en entier</span></button>
+        <button class="rond" type="button" id="loupe" aria-pressed="false" aria-label="Voir de près" >🔍<span>Voir de près</span></button>
       </div>
-      <div class="pied"><div class="defileur" id="defileur"><button class="rond" type="button" data-pas="-1" aria-label="Choix précédent">‹</button><div aria-live="polite"><small id="d-liste"></small><b id="d-option"></b></div><button class="rond" type="button" data-pas="1" aria-label="Choix suivant">›</button></div></div>
+      <div class="pied"><div class="tourner" id="tourner"><button class="rond" type="button" data-pas="-1" aria-label="Tourner vers la gauche">⟲</button><b id="vue" aria-live="polite"></b><button class="rond" type="button" data-pas="1" aria-label="Tourner vers la droite">⟳</button></div></div>
     </section>
     <section class="carnet" aria-label="Apparence">
       <div class="rubriques" role="tablist" aria-label="Rubriques" id="rubriques"></div>
       <div class="feuille" role="tabpanel" id="feuille">
         <div class="puces" id="puces" role="group" aria-label="Listes"></div>
-        <div class="tiroir" id="tiroir"><div class="grille" id="choix"></div><div id="p-couleurs"><div class="zones" id="zones"></div><div class="selecteur" id="selecteur"></div></div></div>
+        <div class="tiroir" id="tiroir"><div id="choix"></div><div id="p-couleurs"><div class="zones" id="zones"></div><div class="selecteur" id="selecteur"></div></div></div>
       </div>
       <div class="depart"><p class="message" id="message" role="status" hidden></p><button class="commencer" type="button" id="commencer">Commencer l'aventure</button></div>
     </section>

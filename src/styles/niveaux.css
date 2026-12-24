@@ -30,23 +30,14 @@ a.livre:hover, a.livre:focus-visible { transform: translateY(-12px); } a.livre:h
 .signe { font: 700 2.3rem/1 var(--font-hand); } .signe svg { display: block; width: 3rem; height: 3rem; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ruban { position: absolute; top: -4px; right: 5px; width: 12px; height: calc(18px + var(--p) * 42%); background: #F2C862; clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 6px), 0 100%); } /* marque-page : descend avec les exercices réussis */
 .medaille { position: absolute; right: -10px; top: -16px; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: #F2C862; color: #3A2E12; font-weight: 700; border: 3px solid #FFF6E6; }
-.ici .livre { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--ink) 60%, transparent)); }
+.ici .couv { box-shadow: 0 0 24px 4px color-mix(in srgb, var(--ink) 50%, transparent); }
 .a-venir .livre::before { opacity: .35; box-shadow: none; } .a-venir .couv { background: linear-gradient(90deg, rgba(0,0,0,.16) 0 5px, transparent 5px), color-mix(in srgb, var(--muted) 26%, var(--paper)); color: var(--text); } .a-venir .signe { opacity: .45; margin: auto; } .a-venir .etat { font-style: italic; }
 
-/* ---------- Le personnage sur le livre à continuer : poses dans rpg/dessin/surLivre.js. Il ne bouge que si la souris (ou le clavier) est sur le livre ---------- */
-.perso-livre { position: absolute; inset: 0; pointer-events: none; }
-.perso-livre > span { position: absolute; transform: rotate(var(--angle)); transition: translate .35s cubic-bezier(.3,1.6,.5,1), rotate .35s cubic-bezier(.3,1.4,.5,1); } .perso-livre > .perso-dos { z-index: -1; }
-.perso-livre svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.perso-livre .geste, .livre:is(:hover, :focus-visible) .perso-livre .repos { display: none; } .livre:is(:hover, :focus-visible) .perso-livre .geste { display: block; transform-origin: 362px 384px; animation: salue .38s ease-in-out infinite alternate; }
-@keyframes salue { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
-.livre:is(:hover, :focus-visible) [data-pose='assis'] [data-couche='bottes'] > g { animation: pieds .32s ease-in-out infinite alternate; } .livre:is(:hover, :focus-visible) [data-pose='assis'] [data-couche='bottes'] > g:last-child { animation-direction: alternate-reverse; }
-@keyframes pieds { from { translate: 0 8px; } to { translate: 0 -26px; } }
-.livre:is(:hover, :focus-visible) [data-pose='allonge'] > span { translate: 0 -5px; }
-.livre:is(:hover, :focus-visible) [data-pose='cache'] > .perso-dos { translate: 0 calc(var(--l) * -.2); }
-.livre:is(:hover, :focus-visible) [data-pose='appuye'] > span { rotate: 11deg; translate: 6px 0; }
-.livre:is(:hover, :focus-visible) [data-pose='suspendu'] > span { animation: balance .7s ease-in-out infinite alternate; }
-@keyframes balance { from { rotate: -11deg; } to { rotate: 11deg; } }
-.etape[data-pose='suspendu'] .etat { translate: -3.6rem 0; }
+/* ---------- Le personnage, assis sur un livre ou en l'air entre deux (scripts/sauteur.ts, rpg/dessin/surLivre.js) : un point, ses images autour ---------- */
+.perso-livre { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; }
+.perso-livre canvas { position: absolute; max-width: none; visibility: hidden; } .perso-livre canvas.vu { visibility: visible; }
+.livre > .perso-livre > .dos { z-index: -1; } .trajet > .perso-livre { z-index: 2; }
+a.livre.porte:is(:hover, :focus-visible), a.livre.porte:is(:hover, :focus-visible) .couv { transform: none; } /* il est assis dessus : le livre ne bouge plus */
 
 /* ---------- Le livre ouvert ---------- */
 .ouvert { border: 0; background: none; padding: 0; color: var(--text); width: min(1000px, calc(100vw - 1.4rem)); max-width: none; max-height: calc(100dvh - 1.4rem); overflow: visible; } .ouvert::backdrop { background: rgba(20,24,18,.6); animation: nuit .6s ease-out; } @keyframes nuit { from { opacity: 0; } }
@@ -58,7 +49,7 @@ a.livre:hover, a.livre:focus-visible { transform: translateY(-12px); } a.livre:h
 .page-livre ul { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .55rem; }
 .page-livre li a { display: block; border: 2px solid var(--line-strong); border-radius: 14px; padding: .5rem .9rem; text-decoration: none; color: var(--text); line-height: 1.3; transition: translate .15s; } .page-livre li a:hover { border-color: var(--ink); translate: 5px 0; } .page-livre li b, .page-livre li span { display: block; } .page-livre li span { color: var(--muted); font-size: .92rem; }
 .page-livre li:first-child a { background: var(--c); border-color: var(--c); } .page-livre li:first-child a * { color: #FFF6E6; }
-.piece-livre { display: grid; grid-template-columns: 6rem 1fr; gap: .9rem; align-items: center; padding-top: .9rem; border-top: 2px dashed var(--line-strong); line-height: 1.35; } .piece-livre .piece-image { width: 100%; height: 6rem; } .piece-livre b { display: block; } .ouvert:not(.piece-gagnee) .piece-livre svg { filter: grayscale(.8); opacity: .6; }
+.piece-livre { display: grid; grid-template-columns: 6rem 1fr; gap: .9rem; align-items: center; padding-top: .9rem; border-top: 2px dashed var(--line-strong); line-height: 1.35; } .piece-livre .piece-image { width: 100%; height: 6rem; } .piece-livre b { display: block; } .ouvert:not(.piece-gagnee) .piece-livre img { filter: grayscale(.8); opacity: .6; }
 
 /* ---------- Le livre qui s'ouvre (scripts/livre.ts) : des copies jouent le film par-dessus la fiche, invisible pendant ce temps ---------- */
 .ouvert.en-film { overflow: visible; } .en-film > .pages { opacity: 0; } .livre.parti { opacity: 0; }
@@ -88,9 +79,9 @@ a.livre:hover, a.livre:focus-visible { transform: translateY(-12px); } a.livre:h
   .page-livre { font-size: 1.12rem; } .page-livre h2 { font-size: 2.1rem; } .page-livre .hand { font-size: 1.7rem; } .page-livre ul { gap: .9rem; } .page-livre li a { padding: .85rem 1.2rem; } .page-livre li span { font-size: 1rem; } .piece-livre { grid-template-columns: 8rem 1fr; margin-top: 1.6rem; padding-top: 1.6rem; } .piece-livre .piece-image { height: 8rem; }
 }
 @media (max-width: 640px) {
-  .page:has(> .classes) { padding-inline: .9rem; } .classes { gap: .9rem .7rem; } a.classe { flex: 0 0 42%; } .bulle { width: 5rem; height: 5rem; font-size: 1.8rem; } .classe.vide { order: 1; width: 3.4rem; padding: 0; } .vide .bulle { width: 2.7rem; height: 2.7rem; font-size: 1rem; } .vide small { font-size: .8rem; }
-  .chemin { grid-template-columns: minmax(0, 1fr); padding: 6rem .6rem 0; gap: 1.8rem; } .livre { --l: 120px; } .a-venir .livre { --l: 84px; } .a-venir .num { font-size: .75rem; } .a-venir .signe { font-size: 1.5rem; }
+  .page:has(> .classes) { padding-inline: .9rem; overflow-x: clip; } .classes { gap: .9rem .7rem; } a.classe { flex: 0 0 42%; } .bulle { width: 5rem; height: 5rem; font-size: 1.8rem; } .classe.vide { order: 1; width: 3.4rem; padding: 0; } .vide .bulle { width: 2.7rem; height: 2.7rem; font-size: 1rem; } .vide small { font-size: .8rem; }
+  .chemin { grid-template-columns: minmax(0, 1fr); padding: 7.5rem .6rem 0; gap: 3rem; } .livre { --l: 120px; } .a-venir .livre { --l: 84px; } .a-venir .num { font-size: .75rem; } .a-venir .signe { font-size: 1.5rem; }
   .etape { grid-column: 1; grid-row: auto; flex-direction: row; gap: 1.3rem; padding: 0; text-align: left; } .etape:nth-child(even) { flex-direction: row-reverse; text-align: right; } .etat { margin: 0; max-width: 8rem; background: var(--paper); border-radius: 10px; padding: .1rem .3rem; }
   .ouvert:not(.en-film) { overflow-y: auto; } .pages { grid-template-columns: 1fr; padding: 7px; max-height: none; } .page-livre { min-height: 0; padding: 1rem 1.1rem; } .page-livre:first-child { border-radius: 8px 8px 0 0; box-shadow: none; } .page-livre:nth-child(2) { border-radius: 0 0 8px 8px; box-shadow: none; padding-top: 0; } .page-livre .hand { display: none; } .page-livre h2 { padding-right: 3rem; }
   }
-@media (prefers-reduced-motion: reduce) { .livre, .couv, .bulle, .perso-livre > span { transition: none; } .perso-livre * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .livre, .couv, .bulle { transition: none; } }

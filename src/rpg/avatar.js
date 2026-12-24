@@ -1,44 +1,33 @@
-// Fabrique la petite image de l'avatar. Chargé seulement quand elle manque ou que le personnage a changé.
-import { actuel, charger, couleursDe, dessinerPerso, perso, styleDe } from './personnage.js';
-import { rangerObjets } from './dessin/scenes.js';
-import { CADRE, POSES, placerSurLivre } from './dessin/surLivre.js';
+// Le personnage enregistré, dans les pages : scènes, livres et petit portrait. Chargé seulement quand il faut le dessiner.
+import { aspect, nettoyer } from './personnage.js';
+import { cadreBuste, peindre, peindreRogne } from './dessin/assembler.js';
+import { POSES } from './dessin/poses.js';
+import { CADRE, placerSurLivre } from './dessin/surLivre.js';
 
-/** Dessine le personnage enregistré (celui de départ s'il n'y en a pas), sans toucher à celui que la page modifie. */
-function dessiner(personnage, prefixe, options) {
-  const enCours = structuredClone({ ...perso }); // la page de création peut être en train de modifier un personnage
-  charger(personnage);
-  const dessin = { svg: dessinerPerso(actuel(), prefixe, { ...options, equipement: perso.equipement }), style: styleDe(couleursDe()) };
-  Object.assign(perso, enCours);
-  return dessin;
+const SCENE = [-90, 20, 680, 770], PORTRAIT = [372, 330, 270, 270], FACE = 7;
+/** L'aspect du personnage enregistré (celui de départ s'il n'y en a pas). */
+const lu = (personnage) => aspect(nettoyer(personnage) ?? nettoyer({ version: 2, espece: 'humain' }));
+const sansArme = (e) => ({ ...e, arme: 'aucune', bouclier: 'aucun' });
+const toile = (className = '') => Object.assign(document.createElement('canvas'), { className });
+
+/** Le personnage dans une scène (une pose de dessin/poses.js), ou seulement son buste, en image. */
+export async function fabriquerScene(personnage, scene) {
+  const c = toile(), e = lu(personnage);
+  if (scene === 'buste') await peindre(c, sansArme(e), await cadreBuste(e));
+  else await peindreRogne(c, e, { pose: scene, cadre: SCENE });
+  return new Promise((fini) => c.toBlob(fini, 'image/webp', 0.92));
 }
-/** Affiche le personnage dans une scène (voir dessin/scenes.js), ou seulement son buste. */
-export function afficherScene(bloc, personnage, scene) {
-  const { svg, style } = dessiner(personnage, 'sc-', scene === 'buste' ? { portrait: 'buste' } : { scene });
-  bloc.style.cssText = style;
-  bloc.innerHTML = svg;
-  rangerObjets(bloc);
+/** Une image du personnage pour la page Niveaux (une clé de POINTS). Assis, ce qui pend dans son dos est à part, pour passer derrière le livre : dos = true. */
+export async function dessinerSurLivre(personnage, nom, dos = false) {
+  const c = toile(dos ? 'dos' : ''), e = lu(personnage), a = nom === 'bord4' ? { ...e, yeux: 'rieurs', bouche: 'joie' } : e; // il salue en souriant
+  await peindre(c, a, { pose: nom, cadre: CADRE, garde: (genre) => !POSES[nom].assis || (genre === 'dos') === dos });
+  c.dataset.image = nom;
+  c.style.cssText = placerSurLivre(nom);
+  return c;
 }
-/** Pose le personnage sur un livre (page Niveaux) : une partie passe derrière le livre, l'autre devant. */
-export function afficherSurLivre(bloc, personnage, pose) {
-  const { svg, style } = dessiner(personnage, 'li-', { scene: 'livre-' + pose }), { derriere } = POSES[pose];
-  const cachee = (couche) => (derriere === '*' ? couche !== 'tenu' : !!derriere?.includes(couche));
-  bloc.dataset.pose = pose;
-  bloc.replaceChildren(...(derriere ? ['perso-dos', 'perso-devant'] : ['perso-devant']).map((cote) => {
-    const partie = Object.assign(document.createElement('span'), { className: cote, innerHTML: svg.replace(/viewBox="[^"]*"/, `viewBox="${CADRE}"`) });
-    partie.style.cssText = `${style};${placerSurLivre(POSES[pose])}`;
-    partie.querySelectorAll('[data-couche]').forEach((g) => { if (cachee(g.dataset.couche) !== (cote === 'perso-dos')) g.remove(); });
-    return partie;
-  }));
-}
-/** Dessine le portrait du personnage enregistré dans une image de 128 × 128 pixels. Renvoie son adresse « data: », ou null. */
+/** Le portrait du personnage enregistré, en image de 128 × 128 pixels. Renvoie son adresse « data: », ou null. */
 export async function fabriquerAvatar(personnage) {
-  const { svg: dessin, style } = dessiner(personnage, 'av-', { portrait: true });
-  const svg = dessin.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" style="${style}" `);
-  const image = new Image();
-  image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
-  try { await image.decode(); } catch { return null; }
-  const toile = document.createElement('canvas');
-  toile.width = toile.height = 128;
-  toile.getContext('2d').drawImage(image, 0, 0, 128, 128);
-  return toile.toDataURL('image/webp', 0.9);
+  const c = toile();
+  try { await peindre(c, sansArme(lu(personnage)), { plan: 'p', angle: FACE, cadre: PORTRAIT }, 128); } catch { return null; }
+  return c.toDataURL('image/webp', 0.9);
 }

@@ -17,7 +17,7 @@ const total = (r: string) => Object.values(OBJETS).filter((o: any) => o.rarete =
   <div class="coffres">
     <section class="carte salle" id="salle" aria-label="Coffre">
       <div class="coffre" id="coffre" style="--magie:#ffd36b" set:html={dessinerCoffre()} />
-      <div class="trouvailles" id="trouvailles" hidden></div>
+      <div class="trouvailles" id="trouvailles" data-images={u('/objets/')} hidden></div>
       <p id="resultat" role="status"></p>
       <button class="btn" type="button" id="ouvrir" disabled>Ouvrir un coffre</button>
       <a class="btn ghost" id="vers-sac" href={u('/personnage/') + '#sac'} hidden>Voir dans mon sac</a>
@@ -72,21 +72,15 @@ const total = (r: string) => Object.values(OBJETS).filter((o: any) => o.rarete =
     occupe = true; bouton.disabled = true;
     $('trouvailles').hidden = true; $('vers-sac').hidden = true; $('resultat').textContent = '';
     $('salle').className = 'carte salle secoue';
-    const dessins = import('../rpg/personnage.js').catch(() => null); // chargé pendant que le coffre tremble
     await new Promise((r) => setTimeout(r, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900));
-    const d = await dessins, ids = ouvrirCoffre();
+    const ids = ouvrirCoffre();
     occupe = false;
     afficher();
     if (!ids.length) { $('salle').className = 'carte salle'; $('resultat').textContent = "Ton navigateur refuse d'enregistrer : le coffre reste fermé."; return; }
     $('salle').className = 'carte salle ouvert';
-    if (d) {
-      d.charger(lire().personnage);
-      const boite = $('trouvailles');
-      boite.innerHTML = ids.map((id, i) => `<div class="trouvaille" data-rarete="${(OBJETS as any)[id].rarete}">${d.dessinerObjet(id, `trouve${i}-`)}</div>`).join('');
-      d.peindre(boite, d.couleursDe());
-      boite.hidden = false;
-      boite.querySelectorAll('svg').forEach((svg, i) => d.cadrerObjet(svg, ids[i]));
-    }
+    const boite = $('trouvailles');
+    boite.innerHTML = ids.map((id) => `<div class="trouvaille" data-rarete="${(OBJETS as any)[id].rarete}"><img src="${boite.dataset.images}${id}.webp" alt="" width="288" height="288" /></div>`).join('');
+    boite.hidden = false;
     $('resultat').textContent = ids.map((id) => (OBJETS as any)[id]).map((o) => `${o.nom} ! Objet ${o.rarete}, ${(EMPLACEMENTS as any)[o.emplacement].toLowerCase()}.`).join('\n');
     $('vers-sac').hidden = false;
     if (!bouton.disabled) bouton.focus({ preventScroll: true });

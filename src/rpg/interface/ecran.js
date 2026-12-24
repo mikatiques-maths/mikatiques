@@ -1,29 +1,44 @@
 // Écran « Mon personnage » : affiche les choix, dessine le personnage et l'enregistre.
-import { CREATURES, choixDuModele, modeleExact } from '../dessin/creatures.js';
-import { VISAGES } from '../dessin/visages.js';
-import { TRAITS, traitsDe, traitsDuModele } from '../dessin/traits.js';
-import { ANCIENNES_ESPECES, BASE, BASE_HUMAIN, ORDRE_ESPECES, actuel, charger, choixDe, coiffureDe, coiffuresDe, couleursDe, couleursDuModele, dessinerPerso, nettoyer, nomListe, optionsDe, peindre, perso, rubriquesDe, traitsActuels, visagesDe, zones, zoomDe } from '../personnage.js';
-import { afficherSac, aideDuTri, basculerObjet, marquerSac } from './sac.js';
-import { auHasard, couleurAuHasard, creerSelecteur } from './selecteur.js';
+import { VUES, peindre, precharger } from '../dessin/assembler.js';
+import { ENSEMBLES, RUBRIQUES_TENUE, TENUE } from '../dessin/tenue.js';
+import { MODELES, REGLAGES, TRAITS, modele } from '../dessin/visage.js';
 import { possedes as objetsPossedes, titrePorte } from '../exploits.js';
-import { EMPLACEMENTS, nettoyerEquipement } from '../objets.js';
+import { EMPLACEMENTS, PLACES_VISAGE, endroitsDe, enlever, nettoyerEquipement } from '../objets.js';
+import { ANCIENNES_ESPECES, COULEURS, LISTES, VISAGES, aspect, changerSexe, charger, nettoyer, nomDe, perso, zones } from '../personnage.js';
 import { enregistrerPersonnage, lire } from '../../scripts/progression';
+import { afficherSac, aideDuTri, basculerObjet, marquerSac } from './sac.js';
+import { auHasard, creerSelecteur } from './selecteur.js';
+import { CADRES, fileDeVignettes, vignette } from './vignettes.js';
 
-const $ = (id) => document.getElementById(id);
+const $ = (id) => document.getElementById(id), el = (balise, p = {}) => Object.assign(document.createElement(balise), p);
 const adresse = (chemin) => import.meta.env.BASE_URL.replace(/\/$/, '') + chemin;
-const ancienneEspece = ANCIENNES_ESPECES.includes(lire().personnage?.espece); // espèce retirée du site : il faut en choisir une autre
-let existe = !ancienneEspece && !!nettoyer(lire().personnage); // l'élève a-t-il déjà un personnage ?
+const avant = lire().personnage, ancienneEspece = ANCIENNES_ESPECES.includes(avant?.espece); // espèce retirée du site : il faut créer un nouveau personnage
+let existe = !ancienneEspece && !!nettoyer(avant); // l'élève a-t-il déjà un personnage ?
 let modifie = false;
-charger(lire().personnage);
+charger(avant);
 const possedes = objetsPossedes(lire());
-const CHAPITRES = JSON.parse($('chapitres').textContent); // titres, pour dire où gagner une pièce
-let emplacement = ''; // tri du sac ; vide : tout
 perso.equipement = nettoyerEquipement(perso.equipement, possedes);
-const ICONES = {"sac": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M8 13C8 8 11 6 16 6s8 2 8 7l2 11c0 2-1 3-3 3H9c-2 0-3-1-3-3ZM12 6c0-4 8-4 8 0M7 17h18M14 15v5h4v-5\"/></svg>", "visage": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><circle cx=\"16\" cy=\"17\" r=\"11\"/><path d=\"M11.5 15v2M20.5 15v2M11.5 21.500q4.5 3.5 9 0\"/></svg>", "cheveux": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M7 26V15C7 8 11 5 16 5S25 8 25 15V26M7 17C13 16 15 12 16 9C17 13 20 16 25 17\"/></svg>", "style": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M16 4l3.6 7.6 8.4 1-6.2 5.7 1.7 8.200L16 22.400l-7.5 4.1 1.7-8.200L4 12.600l8.4-1Z\"/></svg>", "couleurs": "<svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M16 4C9 4 4 9 4 16s5 12 11 12c3 0 3-2 2-4s0-4 3-4h4c3 0 4-2 4-5C28 8.5 22.5 4 16 4Z\"/><circle cx=\"11\" cy=\"12\" r=\"1.8\"/><circle cx=\"17\" cy=\"9.5\" r=\"1.8\"/><circle cx=\"22.5\" cy=\"13\" r=\"1.8\"/><circle cx=\"9.5\" cy=\"18\" r=\"1.8\"/></svg>"};
-let rubrique = location.hash === '#sac' ? 'sac' : 'visage', liste = 'visage', zone = 'cheveux', equipement = false, entier = false;
-const memoire = {}; // dernière liste ouverte dans chaque rubrique
-const sansListe = () => rubrique === 'couleurs' || rubrique === 'sac';
-const humain = () => perso.espece === 'humain';
+const CHAPITRES = JSON.parse($('chapitres').textContent); // titres, pour dire où gagner une pièce
+
+// ---------- Rubriques ----------
+const SVG = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>`;
+/** Chaque rubrique a des parties : { clé: [nom, listes, couleurs] }. */
+const RUBRIQUES = {
+  visage: { nom: 'Visage', icone: SVG('<circle cx="16" cy="17" r="11"/><path d="M11.5 15v2M20.5 15v2M11.5 21.5q4.5 3.5 9 0"/>'), pres: true, parties: {
+    modele: ['Tout prêts', [], []], forme: ['Forme', ['forme'], ['peau']], yeux: ['Yeux', ['yeux', 'cils', 'pupille'], ['iris']], sourcils: ['Sourcils', ['sourcils'], ['sourcils']], nez: ['Nez', ['nez'], []],
+    bouche: ['Bouche', ['bouche'], []], oreilles: ['Oreilles', ['oreilles'], []], marque: ['Marques', ['marque'], []], accessoire: ['Lunettes', ['accessoire'], []] } },
+  cheveux: { nom: 'Coiffure', icone: SVG('<path d="M7 26V15C7 8 11 5 16 5S25 8 25 15V26M7 17C13 16 15 12 16 9C17 13 20 16 25 17"/>'), pres: true, parties: { cheveux: ['Coiffure', ['cheveux'], ['cheveux']] } },
+  coiffe: { nom: 'Coiffe', icone: SVG('<path d="M4 23C9 26 23 26 28 23M8 23.5C8 13 10 8 16 8S24 13 24 23.5M8.5 18.5C13 20.5 19 20.5 23.5 18.5"/>'), parties: { coiffe: ['Coiffe', ['coiffe'], []] } },
+  tenue: { nom: 'Tenue', icone: SVG('<path d="M12 6L5 10L8 16L10.5 14.5V26H21.5V14.5L24 16L27 10L20 6C19 9 13 9 12 6Z"/>'), parties: RUBRIQUES_TENUE },
+  couleurs: { nom: 'Couleurs', icone: SVG('<path d="M16 4C9 4 4 9 4 16s5 12 11 12c3 0 3-2 2-4s0-4 3-4h4c3 0 4-2 4-5C28 8.5 22.5 4 16 4Z"/><circle cx="11" cy="12" r="1.8"/><circle cx="17" cy="9.5" r="1.8"/><circle cx="22.5" cy="13" r="1.8"/><circle cx="9.5" cy="18" r="1.8"/>') },
+  sac: { nom: 'Sac', icone: SVG('<path d="M8 13C8 8 11 6 16 6s8 2 8 7l2 11c0 2-1 3-3 3H9c-2 0-3-1-3-3ZM12 6c0-4 8-4 8 0M7 17h18M14 15v5h4v-5"/>') },
+};
+const NOMS = { ...Object.fromEntries(Object.entries(TRAITS).map(([k, [nom]]) => [k, nom])), ...Object.fromEntries(Object.keys(TENUE).map((k) => [k, RUBRIQUES_TENUE[k][0]])), cheveux: 'Coiffure', coiffe: 'Coiffe' };
+let rubrique = location.hash === '#sac' ? 'sac' : 'visage', emplacement = ''; // tri du sac ; vide : tout
+const partie = { visage: 'modele', cheveux: 'cheveux', coiffe: 'coiffe', tenue: 'ensemble' }; // dernière partie ouverte dans chaque rubrique
+let zone = 'cheveux', angle = 0, pres = rubrique === 'visage', apercu = false;
+/** Tenue d'exemple, pour donner envie : les quatre premiers objets de niveau. */
+const EXEMPLE = { ceintures: 'harnais', cape: 'cape', epaule: 'epauliere', baton: 'baton' };
 
 // ---------- Annuler ----------
 const passe = [];
@@ -36,124 +51,188 @@ function retenir(groupe) {
   $('annuler').disabled = false;
   aEnregistrer();
 }
+/** Change l'apparence. Une coiffe, une ceinture ou des lunettes choisies ici remplacent l'objet du sac qui les cacherait. */
+function changer(x) {
+  retenir();
+  Object.assign(perso.apparence, x);
+  const caches = Object.entries(perso.equipement).filter(([cle, id]) => ('coiffe' in x && cle === 'tete') || ('ceinture' in x && cle === 'ceintures') || ('accessoire' in x && x.accessoire !== 'aucun' && endroitsDe(id).includes('yeux')));
+  for (const [, id] of caches) perso.equipement = enlever(perso.equipement, id);
+  apercu = false;
+  rafraichir();
+}
+const colorer = (z, couleur, groupe) => { retenir(groupe); if (couleur) perso.apparence.couleurs[z] = couleur; else delete perso.apparence.couleurs[z]; rafraichir(); };
 
 // ---------- Dessin ----------
-$('especes').innerHTML = ORDRE_ESPECES.map((e) => `<button type="button" class="espece" data-espece="${e}" aria-label="${e === 'humain' ? 'Humain' : CREATURES[e].nom}"></button>`).join('');
-/** Le portrait d'une espèce garde ses propres couleurs, même quand une autre est choisie. */
-function portraitEspece(e) {
-  const b = document.querySelector(`[data-espece=${e}]`);
-  b.innerHTML = dessinerPerso(actuel(e), `e-${e}-`, { portrait: true }) + `<span>${b.getAttribute('aria-label')}</span>`;
-  peindre(b, couleursDe(e));
+let enCours = false, encore = false;
+/** Dessine le personnage. Si on règle plus vite qu'il ne se dessine, seules les dernières valeurs comptent. */
+async function dessiner() {
+  if (enCours) { encore = true; return; }
+  enCours = true;
+  do {
+    encore = false;
+    try {
+      await peindre($('perso'), aspect(perso, apercu ? EXEMPLE : undefined), { angle, plan: pres ? 'p' : 'c' });
+      $('perso').classList.toggle('pres', pres);
+    } catch { dire('Les images du personnage n’arrivent pas. Vérifie ta connexion, puis recharge la page.'); }
+  } while (encore);
+  enCours = false;
 }
-function dessiner() {
-  $('grand').innerHTML = dessinerPerso(actuel(), 'grand-', { equipement: equipement || perso.equipement }).replace(/viewBox="[^"]*"/, 'viewBox="0 -90 600 1040"').replace(/<ellipse cx="312"[^>]*>/, '');
-  portraitEspece(perso.espece);
+function tourner(pas) {
+  angle = (angle + pas + 8) % 8;
+  marquer();
+  dessiner();
+  precharger(aspect(), (angle + pas + 8) % 8, pres ? 'p' : 'c');
 }
-/** Le personnage tel qu'il serait avec une option de la liste ouverte. */
-function essai(id) {
-  const a = actuel();
-  if (!humain()) return { ...a, choix: liste === 'modele' ? choixDuModele(a.espece, id) : { ...a.choix, [liste]: id } };
-  if (TRAITS[liste]) return { ...a, traits: { ...a.traits, [liste]: id } };
-  return liste === 'visage' ? { ...a, visage: id, traits: traitsDuModele(id), coiffure: VISAGES[id].coiffure } : { ...a, coiffure: id };
-}
-const optionActuelle = () => (!humain() ? (liste === 'modele' ? modeleExact(perso.espece, choixDe()) : choixDe()[liste]) : liste === 'coiffure' ? coiffureDe() : liste === 'visage' ? (Object.keys(choixDe().traits).length ? null : choixDe().visage) : traitsActuels()[liste]);
-function colorier() {
-  const c = couleursDe();
-  peindre($('ecran'), c);
-  peindre(document.querySelector(`[data-espece=${perso.espece}]`), c);
-  // Une vignette de modèle montre les couleurs qu'on obtiendra en la choisissant
-  if (humain() && liste === 'visage' && !sansListe()) $('choix').querySelectorAll('button').forEach((b) => peindre(b, { ...BASE, ...BASE_HUMAIN[perso.sexe], ...VISAGES[b.dataset.option].couleurs, ...choixDe().couleurs }));
-  if (liste === 'modele' && !sansListe()) $('choix').querySelectorAll('button').forEach((b) => peindre(b, { ...couleursDuModele(perso.espece, b.dataset.option), ...choixDe().couleurs }));
-  $('zones').querySelectorAll('.zone').forEach((b) => { b.firstChild.style.background = c[b.dataset.zone]; b.setAttribute('aria-pressed', b.dataset.zone === zone); });
-}
-/** Affiche la rubrique ouverte : puces, vignettes ou couleurs. */
-function feuille() {
-  const rubriques = rubriquesDe(perso.espece), r = rubriques.find((x) => x.id === rubrique), couleurs = rubrique === 'couleurs';
-  if (!sansListe() && !r.listes.includes(liste)) liste = r.listes.includes(memoire[rubrique]) ? memoire[rubrique] : r.listes[0];
-  memoire[rubrique] = liste;
-  $('rubriques').innerHTML = rubriques.map((x) => `<button type="button" role="tab" id="t-${x.id}" aria-controls="feuille" aria-selected="${x.id === rubrique}" tabindex="${x.id === rubrique ? 0 : -1}" style="--t:var(--t-${x.id})">${ICONES[x.id]}${x.nom}</button>`).join('');
-  $('feuille').setAttribute('aria-labelledby', 't-' + rubrique);
-  $('puces').hidden = r.listes.length < 2 && rubrique !== 'sac';
-  $('puces').innerHTML = rubrique === 'sac' ? Object.entries({ '': 'Tout', ...EMPLACEMENTS }).map(([k, nom]) => `<button type="button" data-place="${k}" aria-pressed="${k === emplacement}">${nom}</button>`).join('') : r.listes.map((l) => `<button type="button" data-liste="${l}" aria-pressed="${l === liste}">${nomListe(l)}</button>`).join('');
-  $('p-couleurs').hidden = !couleurs; $('choix').hidden = couleurs; $('defileur').hidden = sansListe();
-  const cadre = liste === 'modele' || CREATURES[perso.espece]?.listes[liste]?.corps ? 'corps' : humain() && TRAITS[liste]?.gros ? 'gros' : true;
-  $('choix').innerHTML = sansListe() ? '' : optionsDe(liste).map(([id, nom]) => `<button type="button" class="vignette" data-option="${id}">${dessinerPerso(essai(id), `o-${id}-`, { portrait: cadre })}<span>${nom}</span></button>`).join('');
-  if (rubrique === 'sac') { afficherSac($('choix'), emplacement, possedes, CHAPITRES); if (aideDuTri(emplacement)) $('choix').insertAdjacentHTML('afterbegin', `<p class="aide-sac">${aideDuTri(emplacement)}</p>`); }
-  const zs = zones(equipement);
-  if (!zs.some((z) => z.id === zone)) zone = zs[0].id;
-  $('zones').innerHTML = couleurs ? zs.map((z) => `<button type="button" class="zone" data-zone="${z.id}"><i></i>${z.nom}</button>`).join('') : '';
-  selecteur.ouvrir(zs.find((z) => z.id === zone));
-}
-function equiper(id) {
-  retenir();
-  basculerObjet(id);
-  equipement = false; // on quitte l'aperçu « équipement à gagner » pour voir ce qu'on porte vraiment
-  dessiner(); colorier(); marquer(); sauter();
-}
-function devise() {
-  if (!humain()) return CREATURES[perso.espece].caractere;
-  const v = VISAGES[choixDe().visage];
-  return Object.keys(choixDe().traits).length ? 'Un visage rien qu’à toi.' : `${v.nom} : ${v.trait.toLowerCase()}.`;
-}
-function marquer() {
-  const etat = (s, attribut, v) => document.querySelectorAll(s).forEach((b) => b.setAttribute('aria-pressed', b.dataset[attribut] === v));
-  const o = optionActuelle();
-  etat('[data-espece]', 'espece', perso.espece); etat('[data-sexe]', 'sexe', perso.sexe); etat('[data-option]', 'option', o);
-  marquerSac($('choix'));
-  $('sexes').hidden = !humain();
-  $('devise').textContent = devise();
-  const titre = titrePorte(lire(), perso);
-  $('titre-porte').textContent = titre; $('titre-porte').hidden = !titre;
-  if (!sansListe()) { $('d-liste').textContent = nomListe(liste); $('d-option').textContent = optionsDe(liste).find(([k]) => k === o)?.[1] ?? 'Rien qu’à toi'; }
-  $('equipement').setAttribute('aria-pressed', equipement); $('loupe').setAttribute('aria-pressed', entier);
-  $('scene').dataset.zoom = entier || sansListe() ? 'corps' : zoomDe(liste);
-}
-const toutAfficher = () => { dessiner(); feuille(); colorier(); marquer(); };
-const ouvrir = () => { feuille(); colorier(); marquer(); $('tiroir').scrollTop = 0; };
-const selecteur = creerSelecteur($('selecteur'), (c) => { retenir('couleur'); choixDe().couleurs[zone] = c; colorier(); });
+function zoomer(oui) { pres = oui; marquer(); dessiner(); }
 function sauter() { const g = $('grand'); g.className = ''; void g.offsetWidth; g.className = 'saut'; }
 $('grand').addEventListener('animationend', () => { $('grand').className = 'vivant'; });
 
-function choisir(id) {
-  retenir();
-  const c = choixDe();
-  if (humain() && TRAITS[liste]) c.traits[liste] = id; else c[liste] = id;
-  if (liste === 'modele') Object.assign(c, choixDuModele(perso.espece, id));
-  if (liste === 'visage') Object.assign(c, { traits: {}, coiffure: null }); // un modèle remplit tout d'un coup
-  dessiner(); colorier(); marquer();
+// ---------- La feuille : les choix de la rubrique ouverte ----------
+const file = fileDeVignettes();
+let choix = []; // les vignettes affichées : { bouton, toile, aspect(), mis(), cadre }
+/** L'aspect des vignettes : sans les objets qui cacheraient ce qu'on choisit. */
+function nu(liste) {
+  const { apparence: a } = perso, [plan] = CADRES[liste], e = aspect(perso, {});
+  if (plan === 'p') return { ...e, coiffe: 'aucune', accessoire: liste === 'accessoire' ? a.accessoire : 'aucun' };
+  return liste === 'cheveux' ? { ...e, coiffe: 'aucune' } : liste === 'haut' ? { ...e, ceinture: 'aucune', cou: 'aucun', gants: 'aucun' } : e;
+}
+function grille(liste, options) {
+  const g = el('div', { className: 'grille' });
+  for (const { id, nom, x, mis } of options) {
+    const b = el('button', { type: 'button', className: 'vignette', onclick: () => { changer(structuredClone(x())); sauter(); } }), [, , [, , l, h]] = CADRES[liste], toile = el('canvas', { width: 210, height: Math.round(210 * h / l) });
+    toile.setAttribute('aria-hidden', 'true');
+    b.dataset.option = id;
+    b.append(toile, el('span', { textContent: nom }));
+    g.append(b);
+    choix.push({ b, toile, mis, dessiner: () => vignette(toile, { ...nu(liste), ...x() }, CADRES[liste]) });
+  }
+  return g;
+}
+const egal = (x) => Object.entries(x).every(([k, v]) => perso.apparence[k] === v);
+const grilleListe = (liste) => grille(liste, Object.entries(LISTES[liste]).map(([id, nom]) => ({ id, nom: nomDe(nom, perso.sexe), x: () => ({ [liste]: id }), mis: () => egal({ [liste]: id }) && !(liste === 'coiffe' && perso.equipement.tete) && !(liste === 'ceinture' && perso.equipement.ceintures) })));
+/** Couleurs proposées pour une zone, directement dans la partie concernée. La rubrique Couleurs permet d'aller plus loin. */
+function pastilles(z) {
+  const d = el('div', { className: 'pastilles', role: 'group' }), { nom, choix: C } = COULEURS[z];
+  d.setAttribute('aria-label', `Couleur : ${nom.toLowerCase()}`);
+  if (z === 'sourcils') { const b = el('button', { type: 'button', className: 'comme', textContent: 'Comme les cheveux', onclick: () => colorer(z) }); b.dataset.c = ''; d.append(b); }
+  for (const c of C) { const b = el('button', { type: 'button', onclick: () => colorer(z, c) }); b.dataset.c = c; b.style.background = c; b.setAttribute('aria-label', `Couleur ${c}`); d.append(b); }
+  const l = el('label', { title: 'Une autre couleur' }), i = el('input', { type: 'color', value: perso.apparence.couleurs[z] ?? perso.apparence.couleurs.cheveux, oninput: () => colorer(z, i.value, 'couleur') });
+  i.setAttribute('aria-label', `${nom} : une autre couleur`);
+  l.append(i); d.append(l); d.dataset.zone = z;
+  return [el('h2', { textContent: `Couleur : ${nom.toLowerCase()}` }), d];
+}
+/** Curseurs du visage : il change pendant qu'on règle. */
+function curseurs(reglages) {
+  const d = el('div', { className: 'reglages' });
+  for (const [k, nom] of reglages) {
+    const l = el('label'), i = el('input', { type: 'range', min: -3, max: 3, step: 1, value: perso.apparence[k], oninput: () => { retenir('curseur'); perso.apparence[k] = +i.value; dessiner(); }, onchange: () => rafraichir() });
+    i.dataset.reglage = k;
+    l.append(el('span', { textContent: nom }), i);
+    d.append(l);
+  }
+  return [el('h2', { textContent: 'Régler' }), d];
+}
+/** Construit la rubrique ouverte. */
+function feuille() {
+  const R = RUBRIQUES[rubrique], ici = partie[rubrique];
+  $('rubriques').innerHTML = Object.entries(RUBRIQUES).map(([id, x]) => `<button type="button" role="tab" id="t-${id}" aria-controls="feuille" aria-selected="${id === rubrique}" tabindex="${id === rubrique ? 0 : -1}" style="--t:var(--t-${id})">${x.icone}${x.nom}</button>`).join('');
+  $('feuille').setAttribute('aria-labelledby', 't-' + rubrique);
+  const puces = rubrique === 'sac' ? Object.entries({ '': 'Tout', ...EMPLACEMENTS }) : Object.entries(R.parties ?? {}).map(([k, [nom]]) => [k, nom]), ouverte = rubrique === 'sac' ? emplacement : ici;
+  $('puces').hidden = puces.length < 2;
+  $('puces').innerHTML = puces.map(([k, nom]) => `<button type="button" data-puce="${k}" aria-pressed="${k === ouverte}">${nom}</button>`).join('');
+  $('p-couleurs').hidden = rubrique !== 'couleurs'; $('choix').hidden = rubrique === 'couleurs';
+  $('choix').className = rubrique === 'sac' ? 'grille' : '';
+  file.vider(); choix = [];
+  $('choix').replaceChildren();
+  if (rubrique === 'sac') {
+    afficherSac($('choix'), emplacement, possedes, CHAPITRES);
+    if (aideDuTri(emplacement)) $('choix').insertAdjacentHTML('afterbegin', `<p class="aide-sac">${aideDuTri(emplacement)}</p>`);
+  } else if (rubrique !== 'couleurs') {
+    const [, listes, couleurs] = R.parties[ici], C = $('choix');
+    if (ici === 'modele') C.append(el('p', { textContent: 'Pars d’un visage, puis change ce que tu veux.' }), grille('modele', VISAGES(perso.sexe).map((id) => ({ id, nom: MODELES[id][0], x: () => modele(id), mis: () => egal(modele(id)) }))));
+    if (ici === 'ensemble') C.append(el('p', { textContent: 'Pars d’un ensemble, puis mélange les pièces comme tu veux.' }), grille('ensemble', Object.entries(ENSEMBLES).map(([id, E]) => { const { pieces, couleurs: c } = E[perso.sexe]; return { id, nom: E.nom, x: () => ({ ...pieces, couleurs: { ...perso.apparence.couleurs, ...c } }), mis: () => egal(pieces) }; })));
+    const suite = [...(REGLAGES[ici] ? curseurs(REGLAGES[ici]) : []), ...couleurs.flatMap(pastilles)];
+    listes.filter((l) => l !== 'cils' || perso.sexe === 'fille').forEach((l, i) => { C.append(el('h2', { textContent: NOMS[l] }), grilleListe(l)); if (!i) C.append(...suite); });
+  }
+  rafraichir();
+}
+/** Remet à jour ce qui est affiché après un changement, sans reconstruire la feuille. */
+function rafraichir() {
+  dessiner();
+  for (const c of choix) file.ajouter(c.toile, c.dessiner);
+  for (const i of document.querySelectorAll('[data-reglage]')) i.value = perso.apparence[i.dataset.reglage];
+  if (rubrique === 'couleurs') {
+    const zs = zones(perso, apercu ? EXEMPLE : undefined);
+    if (!zs.some((z) => z.id === zone)) zone = zs[0].id;
+    $('zones').innerHTML = zs.map((z) => `<button type="button" class="zone" data-zone="${z.id}" aria-pressed="${z.id === zone}"><i style="background:${z.couleur}"></i>${z.nom}</button>`).join('');
+  }
+  marquer();
+}
+function marquer() {
+  const presse = (b, v) => b.setAttribute('aria-pressed', !!v), { couleurs } = perso.apparence;
+  $('sexes').querySelectorAll('button').forEach((b) => presse(b, b.dataset.sexe === perso.sexe));
+  for (const c of choix) presse(c.b, c.mis());
+  document.querySelectorAll('.pastilles').forEach((d) => d.querySelectorAll('button').forEach((b) => presse(b, b.dataset.c === (couleurs[d.dataset.zone] ?? ''))));
+  if (rubrique === 'sac') marquerSac($('choix'));
+  const id = VISAGES(perso.sexe).find((k) => egal(modele(k)));
+  $('devise').textContent = id ? `${MODELES[id][0]}.` : 'Un visage rien qu’à toi.';
+  const titre = titrePorte(lire(), perso);
+  $('titre-porte').textContent = titre; $('titre-porte').hidden = !titre;
+  $('vue').textContent = VUES[angle];
+  $('perso').setAttribute('aria-label', `Ton personnage, vue : ${VUES[angle].toLowerCase()}. Flèches gauche et droite pour le faire tourner.`);
+  presse($('equipement'), apercu); presse($('loupe'), pres);
+  $('scene').dataset.zoom = pres ? 'tete' : 'corps';
+}
+const selecteur = creerSelecteur($('selecteur'), (c) => colorer(zone, c, 'couleur'));
+const ouvrirZone = () => selecteur.ouvrir(zones(perso, apercu ? EXEMPLE : undefined).find((z) => z.id === zone));
+const toutAfficher = () => { feuille(); if (rubrique === 'couleurs') ouvrirZone(); };
+function ouvrir() {
+  pres = !!RUBRIQUES[rubrique].pres || (rubrique === 'sac' && PLACES_VISAGE.includes(emplacement));
+  toutAfficher();
+  $('tiroir').scrollTop = 0;
 }
 
 // ---------- Commandes ----------
-$('especes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b || b.dataset.espece === perso.espece) return; retenir(); perso.espece = b.dataset.espece; rubrique = 'visage'; toutAfficher(); $('tiroir').scrollTop = 0; sauter(); });
-$('sexes').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.sexe !== perso.sexe) { retenir(); perso.sexe = b.dataset.sexe; toutAfficher(); sauter(); } });
+$('sexes').addEventListener('click', (e) => { const s = e.target.closest('button')?.dataset.sexe; if (s && s !== perso.sexe) { retenir(); Object.assign(perso, changerSexe(perso, s)); toutAfficher(); sauter(); } });
 $('rubriques').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { rubrique = b.id.slice(2); ouvrir(); $('t-' + rubrique).focus({ preventScroll: true }); } });
 $('rubriques').addEventListener('keydown', (e) => {
-  const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key], ids = rubriquesDe(perso.espece).map((r) => r.id);
+  const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key], ids = Object.keys(RUBRIQUES);
   if (pas) { rubrique = ids[(ids.indexOf(rubrique) + pas + ids.length) % ids.length]; ouvrir(); $('t-' + rubrique).focus({ preventScroll: true }); }
 });
-$('puces').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (rubrique === 'sac') { emplacement = b.dataset.place; ouvrir(); $('puces').querySelector(`[data-place="${emplacement}"]`).focus({ preventScroll: true }); return; } liste = b.dataset.liste; ouvrir(); const n = $('puces').querySelector(`[data-liste=${liste}]`); n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-$('choix').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b?.dataset.equiper) equiper(b.dataset.equiper); else if (b) choisir(b.dataset.option); });
-$('defileur').addEventListener('click', (e) => {
+$('puces').addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b) return;
-  const ids = optionsDe(liste).map(([k]) => k), i = ids.indexOf(optionActuelle()), pas = Number(b.dataset.pas);
-  choisir(ids[i < 0 ? 0 : (i + pas + ids.length) % ids.length]);
-  if (!matchMedia('(max-width:860px)').matches) $('choix').querySelector('[aria-pressed=true]')?.scrollIntoView({ block: 'nearest' });
+  if (rubrique === 'sac') emplacement = b.dataset.puce; else partie[rubrique] = b.dataset.puce;
+  ouvrir();
+  const n = $('puces').querySelector(`[data-puce="${b.dataset.puce}"]`);
+  n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest', inline: 'center' });
 });
-$('zones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; zone = b.dataset.zone; selecteur.ouvrir(zones(true).find((z) => z.id === zone)); colorier(); $('selecteur').scrollIntoView({ block: matchMedia('(max-width:860px)').matches ? 'start' : 'nearest' }); });
+$('choix').addEventListener('click', (e) => { const id = e.target.closest('[data-equiper]')?.dataset.equiper; if (id) { retenir(); basculerObjet(id); apercu = false; rafraichir(); sauter(); } });
+$('zones').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; zone = b.dataset.zone; ouvrirZone(); rafraichir(); $('zones').querySelector(`[data-zone=${zone}]`).focus({ preventScroll: true }); $('selecteur').scrollIntoView({ block: matchMedia('(max-width:860px)').matches ? 'start' : 'nearest' }); });
 $('hasard').addEventListener('click', () => {
   retenir();
-  const c = choixDe();
-  if (humain()) { c.visage = auHasard(visagesDe(perso.sexe)); c.coiffure = auHasard(coiffuresDe(perso.sexe)); c.traits = Object.fromEntries(Object.keys(TRAITS).map((k) => [k, auHasard(traitsDe(k, perso.sexe))])); }
-  else Object.entries(CREATURES[perso.espece].listes).forEach(([k, l]) => { c[k] = auHasard(Object.keys(l.options)); });
-  c.couleurs = Object.fromEntries(zones(true).map((z) => [z.id, couleurAuHasard(z)]));
+  const a = perso.apparence;
+  for (const [k, options] of Object.entries(LISTES)) a[k] = auHasard(Object.keys(options));
+  for (const [k] of Object.values(REGLAGES).flat()) a[k] = auHasard([-2, -1, 0, 0, 0, 1, 2]);
+  if (Math.random() < 0.6) a.accessoire = 'aucun';
+  if (Math.random() < 0.5) a.marque = 'aucune';
+  for (const [z, { choix: C }] of Object.entries(COULEURS)) a.couleurs[z] = auHasard(C);
+  delete a.couleurs.sourcils;
+  if (a.couleurs.tissu1 === a.couleurs.tissu2) a.couleurs.tissu2 = auHasard(COULEURS.tissu2.choix.filter((c) => c !== a.couleurs.tissu1));
   toutAfficher(); sauter();
 });
-$('annuler').addEventListener('click', () => { Object.assign(perso, JSON.parse(passe.pop())); dernier = 0; $('annuler').disabled = !passe.length; aEnregistrer(); ORDRE_ESPECES.forEach(portraitEspece); toutAfficher(); });
-$('equipement').addEventListener('click', () => { equipement = !equipement; toutAfficher(); sauter(); });
-$('loupe').addEventListener('click', () => { entier = !entier; marquer(); });
+$('annuler').addEventListener('click', () => { Object.assign(perso, JSON.parse(passe.pop())); dernier = 0; $('annuler').disabled = !passe.length; aEnregistrer(); toutAfficher(); });
+$('equipement').addEventListener('click', () => { apercu = !apercu; if (apercu) pres = false; toutAfficher(); sauter(); });
+$('loupe').addEventListener('click', () => zoomer(!pres));
+$('tourner').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) tourner(+b.dataset.pas); });
+$('perso').addEventListener('keydown', (e) => { const pas = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (pas) { e.preventDefault(); tourner(pas); } });
+let depart = null; // on fait aussi tourner le personnage en le faisant glisser
+$('perso').addEventListener('pointerdown', (e) => { depart = e.clientX; $('perso').setPointerCapture(e.pointerId); });
+$('perso').addEventListener('pointermove', (e) => { if (depart !== null && Math.abs(e.clientX - depart) > 46) { tourner(e.clientX > depart ? 1 : -1); depart = e.clientX; } });
+for (const fin of ['pointerup', 'pointercancel']) $('perso').addEventListener(fin, () => { depart = null; });
 
 // ---------- Enregistrement ----------
+const dire = (texte) => { $('message').textContent = texte; $('message').hidden = false; };
 function aEnregistrer() { modifie = true; boutonEnregistrer(); $('message').hidden = true; }
 function boutonEnregistrer() {
   $('titre').textContent = existe ? 'Mon personnage' : 'Crée ton personnage';
@@ -161,15 +240,12 @@ function boutonEnregistrer() {
   $('commencer').disabled = existe && !modifie;
 }
 $('commencer').addEventListener('click', () => {
-  const nouveau = !existe, m = $('message');
-  m.hidden = false;
-  if (!enregistrerPersonnage(perso)) {
-    m.textContent = "Ton navigateur refuse d'enregistrer. Tu es peut-être en navigation privée, ou sa mémoire est pleine.";
-    return;
-  }
+  const nouveau = !existe;
+  if (!enregistrerPersonnage(perso)) return dire("Ton navigateur refuse d'enregistrer. Tu es peut-être en navigation privée, ou sa mémoire est pleine.");
   existe = true; modifie = false;
   boutonEnregistrer(); sauter();
-  m.innerHTML = nouveau ? `Ton personnage est prêt ! <a href="${adresse('/niveaux/')}">Choisir un chapitre</a>` : `C’est enregistré ! <a href="${adresse('/#personnage')}">Voir mon personnage</a>`;
+  dire('');
+  $('message').innerHTML = nouveau ? `Ton personnage est prêt ! <a href="${adresse('/niveaux/')}">Choisir un chapitre</a>` : `C’est enregistré ! <a href="${adresse('/#personnage')}">Voir mon personnage</a>`;
 });
 // Quitter la page avec des changements non enregistrés : le navigateur demande confirmation
 addEventListener('beforeunload', (e) => { if (existe && modifie) e.preventDefault(); });
@@ -178,10 +254,9 @@ addEventListener('beforeunload', (e) => { if (existe && modifie) e.preventDefaul
 const entete = document.querySelector('.site-head');
 new ResizeObserver(() => $('ecran').style.setProperty('--entete', entete.offsetHeight + 'px')).observe(entete);
 
-ORDRE_ESPECES.forEach(portraitEspece);
-toutAfficher();
+ouvrir();
 boutonEnregistrer();
-if (ancienneEspece) {
-  $('message').textContent = 'Les animaux ont quitté le site. Choisis ta nouvelle espèce : ton XP, tes objets et ton titre sont gardés.';
-  $('message').hidden = false;
-}
+/** Un accueil ne reste pas : sur téléphone, il cache une partie des choix. */
+const accueillir = (texte) => { dire(texte); setTimeout(() => { if ($('message').textContent === texte) $('message').hidden = true; }, 9000); };
+if (ancienneEspece) accueillir('Les personnages ont un nouveau style ! Crée le tien : ton XP, tes objets et ton titre sont gardés.');
+else if (existe && avant.version !== 2) accueillir('Ton personnage a un nouveau style ! Son visage et ses couleurs ont été repris. Tu peux changer ce que tu veux.');

@@ -16,7 +16,6 @@ import { controlesOuverts } from '../lib/controles';
 import { md } from '../lib/markdown';
 import { u } from '../lib/url';
 import { MODELES } from '../entrainement/modeles';
-import { ORDRE_ESPECES } from '../rpg/personnage.js';
 
 const tous = await chapitres();
 const classes = NIVEAUX.filter((n) => parNiveau(tous, n.id).length);
@@ -44,12 +43,12 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
         </svg>
         <span class="photo">
           <span class="buste" data-scene="buste" data-avec-personnage hidden></span>
-          <span class="defile" data-sans-personnage>{ORDRE_ESPECES.map((e: string) => <img src={u(`/bustes/${e}.svg`)} alt="" width="320" height="320" loading="lazy" />)}</span>
+          <span class="defile" data-sans-personnage>{[1, 2, 3, 4, 5].map((n) => <img src={u(`/bustes/${n}.webp`)} alt="" width="320" height="320" loading="lazy" />)}</span>
         </span>
       </a>
       <a class="etiquette creer" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span data-avec-xp hidden>Niveau <span data-xp-niveau>1</span></span></a>
       <div class="etiquette" data-avec-personnage hidden><b>Niveau <span data-xp-niveau>1</span></b><span data-titre-porte hidden></span><span data-xp-texte></span></div>
-      <a class="etiquette creer" href={u('/personnage/')} data-ancienne-espece hidden>De nouvelles espèces sont arrivées ! <b>Choisis la tienne</b></a>
+      <a class="etiquette creer" href={u('/personnage/')} data-ancienne-espece hidden>Les personnages ont un nouveau style ! <b>Crée le tien</b></a>
     </div>
 
     <article class="case rubrique cours">

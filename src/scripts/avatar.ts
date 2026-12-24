@@ -5,7 +5,7 @@ import { lire } from './progression';
 const CLE = 'mk-avatar';
 
 async function image(personnage: unknown): Promise<string | null> {
-  const marque = `2${JSON.stringify(personnage)}`; // augmenter ce numéro quand les dessins changent
+  const marque = `6${JSON.stringify(personnage)}`; // augmenter ce numéro quand les dessins changent
   try {
     const garde = JSON.parse(localStorage.getItem(CLE) || 'null');
     if (garde?.marque === marque && String(garde.image).startsWith('data:image/')) return garde.image;
@@ -16,9 +16,10 @@ async function image(personnage: unknown): Promise<string | null> {
   return nouvelle;
 }
 
-const ANCIENNES = ['lapin', 'chat', 'renard', 'dragon'];
-/** L'élève a-t-il un personnage d'une espèce toujours sur le site ? */
-export const aUnPersonnage = () => { const espece = (lire().personnage as { espece?: string } | undefined)?.espece; return !!espece && !ANCIENNES.includes(espece); };
+/** Personnage d'une espèce retirée du site : l'élève doit en créer un nouveau. */
+const ancien = (personnage: unknown) => !!personnage && (personnage as { espece?: string }).espece !== 'humain';
+/** L'élève a-t-il un personnage du nouveau style, ou qui sait y passer ? */
+export const aUnPersonnage = () => { const { personnage } = lire(); return !!personnage && !ancien(personnage); };
 
 /** Met à jour les avatars ; data-sans et data-avec montrent un bloc selon qu'un personnage existe ou non. */
 export async function afficherAvatar() {
@@ -26,7 +27,7 @@ export async function afficherAvatar() {
   // toggleAttribute et non « hidden = » : la silhouette est un dessin SVG, qui n'a pas cette propriété
   document.querySelectorAll('[data-sans-personnage]').forEach((e) => e.toggleAttribute('hidden', !!personnage));
   document.querySelectorAll('[data-avec-personnage]').forEach((e) => e.toggleAttribute('hidden', !personnage));
-  document.querySelectorAll('[data-ancienne-espece]').forEach((e) => e.toggleAttribute('hidden', !ANCIENNES.includes((personnage as { espece?: string })?.espece ?? '')));
+  document.querySelectorAll('[data-ancienne-espece]').forEach((e) => e.toggleAttribute('hidden', !ancien(personnage)));
   const src = personnage ? await image(personnage) : null;
   document.querySelectorAll<HTMLImageElement>('img[data-avatar]').forEach((i) => { i.hidden = !src; if (src) i.src = src; });
   if (!personnage) try { localStorage.removeItem(CLE); } catch { /* rien */ }

@@ -79,7 +79,7 @@
 .heros p { margin: 0; } .heros .hand { font-size: 1.3rem; color: var(--ink); }
 .heros-image { flex: 1; min-height: 0; width: 100%; border-radius: 22px; background: radial-gradient(circle at 50% 40%, var(--rond), var(--rond2)); }
 .heros-image { position: relative; } .heros-image > div { height: 100%; }
-.heros-image svg { display: block; width: 100%; height: 100%; }
+.heros-image canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
 .apercu { position: absolute; bottom: .5rem; left: .6rem; right: .6rem; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .25rem .3rem .25rem .9rem; border: 2px dashed var(--c); border-radius: 99px; background: var(--case); }
 .apercu button { border: 0; border-radius: 99px; background: var(--c); color: var(--paper); font-weight: 700; padding: .15rem .8rem; cursor: pointer; }
 .sac h3 { margin-top: 0; } .sac p { margin: 0 0 .5rem; color: var(--muted); line-height: 1.35; }
@@ -88,12 +88,12 @@
 .tri button:hover { border-color: var(--c); } .tri button[aria-pressed='true'] { background: var(--c); border-color: var(--c); color: var(--paper); font-weight: 700; }
 .objets { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--c) transparent; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: .6rem; padding: 4px; }
 .objets .objet { position: relative; display: flex; flex-direction: column; padding: 0; border: 2px solid var(--line-strong); border-radius: 16px; background: var(--rond2); overflow: hidden; cursor: pointer; font-size: .88rem; line-height: 1.2; }
-.objets .objet svg { display: block; width: 100%; height: 6.2rem; padding: .4rem; }
+.objets .objet img { display: block; width: 100%; height: 6.2rem; object-fit: contain; padding: .4rem; }
 .objets .objet > span { flex: 1; padding: .3rem; background: var(--paper); } .objets .objet b { display: block; color: var(--margin); }
 .objets .objet:hover { border-color: var(--c); }
 .objets .objet[aria-pressed='true'] { border-color: var(--c); box-shadow: 0 0 0 2px var(--c); }
 .objets .objet[aria-pressed='true']::after { content: '✓'; position: absolute; right: 6px; top: 6px; width: 26px; height: 26px; border-radius: 50%; background: var(--c); color: var(--paper); font-weight: 700; line-height: 26px; }
-.objets .a-gagner:not([aria-pressed='true']) svg { filter: grayscale(.75); opacity: .55; }
+.objets .a-gagner:not([aria-pressed='true']) img { filter: grayscale(.75); opacity: .55; }
 .objets .a-gagner[aria-pressed='true'] { border-style: dashed; box-shadow: none; } .objets .a-gagner[aria-pressed='true']::after { content: '👁'; } /* essayé, pas porté */
 
 /* ---------- Énigme : on répond sur place ---------- */
@@ -127,7 +127,7 @@
 .piste { stroke: var(--piste); }
 .plein { stroke: url(#degrade-xp); stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0; transition: stroke-dashoffset 1.2s cubic-bezier(.3,.8,.3,1); }
 .photo { position: absolute; inset: 9%; border-radius: 50%; overflow: hidden; background: radial-gradient(circle at 40% 25%, var(--rond), var(--rond2)); }
-.buste, .buste svg, .defile img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.buste, .buste img, .defile img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .defile img { opacity: 0; animation: defile 12.5s infinite; }
 .defile img:nth-child(1) { animation-delay: -.4s; } .defile img:nth-child(2) { animation-delay: 2.1s; } .defile img:nth-child(3) { animation-delay: 4.6s; } .defile img:nth-child(4) { animation-delay: 7.1s; } .defile img:nth-child(5) { animation-delay: 9.6s; }
 @keyframes defile { 0% { opacity: 0; } 3%, 20% { opacity: 1; } 23%, 100% { opacity: 0; } }

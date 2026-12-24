@@ -1,5 +1,28 @@
-// Le coffre au trésor, dans le même style que le personnage. Le couvercle est une couche à part, pour s'ouvrir.
-import { ENCRE, dessinerHeros, gemme, piece, rivet } from './base.js';
+// Le coffre au trésor, dessiné à l'encre : ombres franches et lumière venant de la gauche. Le couvercle est une couche à part, pour s'ouvrir.
+let numero = 0;
+const ENCRE = '#1d1420';
+/**
+ * d : contour ; teinte : couleur ; s : largeur de l'ombre de bord ; o : ombres dessinées ; l : lumières ; t : traits ; ombre, force : sa couleur et son opacité ; w : épaisseur du contour
+ */
+function piece(d, teinte, { s = 9, o = '', l = '', t = '', w = 4, brut = '', ombre = '#20123f', force = 0.36 } = {}) {
+  const n = 'a' + numero++;
+  return `<g><clipPath id="${n}c"><path d="${d}"/></clipPath>
+  <mask id="${n}o" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900"><rect width="600" height="900" fill="#fff"/><path d="${d}" transform="translate(${-s} ${-s * 0.55})" fill="#000"/></mask>
+  <mask id="${n}l" maskUnits="userSpaceOnUse" x="0" y="0" width="600" height="900"><rect width="600" height="900" fill="#fff"/><path d="${d}" transform="translate(${s * 0.42} ${s * 0.36})" fill="#000"/></mask>
+  <path d="${d}" fill="${teinte}"/><g clip-path="url(#${n}c)"><path d="${d}" fill="url(#${ombre === '#20123f' ? 'volume' : 'volumePeau'})"/>
+  <g fill="${ombre}" fill-opacity="${force}"><path d="${d}" mask="url(#${n}o)"/>${o && `<path d="${o}"/>`}</g>
+  <g fill="#fff0c4" fill-opacity=".42"><path d="${d}" mask="url(#${n}l)"/>${l && `<path d="${l}"/>`}</g>${brut}</g>
+  <path d="${d}" fill="none" stroke="${ENCRE}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>
+  ${t && `<path d="${t}" fill="none" stroke="${ENCRE}" stroke-width="2.3" stroke-opacity=".8" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`;
+}
+const rivet = (x, y, r = 4) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#or)" stroke="${ENCRE}" stroke-width="1.8"/>`;
+const gemme = (x, y, r, c = 'var(--magie)') => `<g><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${ENCRE}" stroke-width="2.6"/><path d="M${x - r * 0.8} ${y + r * 0.2}A${r} ${r} 0 0 0 ${x + r * 0.8} ${y + r * 0.3}A${r * 1.3} ${r * 1.3} 0 0 1 ${x - r * 0.8} ${y + r * 0.2}Z" fill="#fff" fill-opacity=".45"/><ellipse cx="${x - r * 0.3}" cy="${y - r * 0.4}" rx="${r * 0.32}" ry="${r * 0.22}" fill="#fff" transform="rotate(-30 ${x - r * 0.3} ${y - r * 0.4})"/></g>`;
+
+const DEFS = `
+  <linearGradient id="volume" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff2cf" stop-opacity=".22"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#1b1140" stop-opacity=".38"/></linearGradient>
+  <linearGradient id="volumePeau" x1=".15" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#fff2cf" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#a8323a" stop-opacity=".22"/></linearGradient>
+  <linearGradient id="or" x1=".1" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".45" stop-color="#d79a34"/><stop offset="1" stop-color="#8a5318"/></linearGradient>
+  <radialGradient id="halo"><stop offset="0" stop-color="var(--magie)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--magie)" stop-opacity=".25"/><stop offset="1" stop-color="var(--magie)" stop-opacity="0"/></radialGradient>`;
 
 const OR = 'url(#or)', planche = '#8a5a34';
 const COFFRE = {
@@ -10,5 +33,7 @@ const COFFRE = {
     + piece('M162 432C160 350 178 312 214 298L250 296C218 312 202 352 204 432Z', OR, { s: 7 }) + piece('M438 432C440 350 422 312 386 298L350 296C382 312 398 352 396 432Z', OR, { s: 7 }) + piece('M126 410H474V436H126Z', OR, { s: 6 })
     + piece('M266 400H334V462C334 480 318 490 300 490C282 490 266 480 266 462Z', OR, { s: 7, w: 4.6 }) + gemme(300, 428, 13, '#5fd3e0') + `<path d="M300 450V472" stroke="${ENCRE}" stroke-width="8" stroke-linecap="round"/>`,
 };
-export const dessinerCoffre = (prefixe = 'coffre-') => dessinerHeros('Coffre', prefixe, { propre: COFFRE, couches: Object.keys(COFFRE) })
-  .replace(/viewBox="[^"]*"/, 'viewBox="70 120 460 530"').replace('cx="312" cy="852" rx="190" ry="24"', 'cx="300" cy="618" rx="190" ry="20"').replace(' role="img" aria-label="Coffre"', ' aria-hidden="true"');
+/** « prefixe » évite que deux coffres d'une même page partagent leurs dégradés. */
+export const dessinerCoffre = (prefixe = 'coffre-') => (`<svg viewBox="70 120 460 530" aria-hidden="true"><defs>${DEFS}</defs><ellipse cx="300" cy="618" rx="190" ry="20" fill="#1d1420" opacity=".28"/>`
+  + Object.entries(COFFRE).map(([couche, dessin]) => `<g data-couche="${couche}">${dessin()}</g>`).join('') + '</svg>')
+  .replace(/ id="/g, ` id="${prefixe}`).replace(/url\(#/g, `url(#${prefixe}`);

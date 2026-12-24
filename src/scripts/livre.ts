@@ -49,7 +49,7 @@ function filmer(fiche: HTMLDialogElement, livre: HTMLElement, ouvre: boolean) {
   ];
   const anims = [
     relie.animate([{ transform: surLeChemin, easing: 'cubic-bezier(.35,.1,.25,1)' }, { transform: ouvert, offset: .92 }, { transform: ouvert }], reglage),
-    ...tourner(volet, .04, .72, 3, ouvre && livre.matches(':hover') ? -30 : 0), // au survol, la couverture est déjà entrouverte
+    ...tourner(volet, .04, .72, 3, ouvre && livre.matches(':hover:not(.porte)') ? -30 : 0), // au survol, la couverture est déjà entrouverte
     ...tourner(feuilles[0], .16, .86, 2),
     ...tourner(feuilles[1], .28, .99, 1),
     relie.querySelector('.tranche')!.animate([{ opacity: 1 }, { opacity: 1, offset: .15 }, { opacity: 0, offset: .5 }, { opacity: 0 }], reglage),

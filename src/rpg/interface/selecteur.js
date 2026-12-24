@@ -1,6 +1,6 @@
 // Sélecteur de couleur : nuancier (teinte et intensité), clarté, code, couleurs proposées.
 // ouvrir({ nom, couleur, choix }) affiche une zone ; surChange(couleur) est appelé à chaque modification.
-import { clarte, hexVersHsl, hslVersHex, lireHex } from '../couleurs.js';
+import { hexVersHsl, hslVersHex, lireHex } from '../couleurs.js';
 
 export function creerSelecteur(racine, surChange) {
   racine.innerHTML = `<div class="sel-tete"><b></b><button class="outil" type="button" data-r="origine">Couleur d'origine</button><button class="outil" type="button" data-r="hasard">Au hasard</button></div>

@@ -1,7 +1,8 @@
 // Inventaire de l'accueil : le personnage en entier et son sac. Chaque objet mis ou enlevé est enregistré tout de suite ; un objet pas encore gagné s'essaie, sans être enregistré.
 import { possedes as objetsPossedes } from '../exploits.js';
 import { EMPLACEMENTS, OBJETS, enlever, estPorte, genants, mettre, nettoyerEquipement } from '../objets.js';
-import { actuel, charger, couleursDe, dessinerPerso, peindre, perso } from '../personnage.js';
+import { peindre } from '../dessin/assembler.js';
+import { aspect, charger, perso } from '../personnage.js';
 import { enregistrerPersonnage, lire } from '../../scripts/progression';
 import { afficherSac, aideDuTri, basculerObjet, marquerSac } from './sac.js';
 
@@ -11,9 +12,11 @@ export function ouvrirInventaire(menu) {
   charger(lire().personnage);
   const possedes = objetsPossedes(lire());
   perso.equipement = nettoyerEquipement(perso.equipement, possedes);
-  let essais = {}; // objets essayés, rangés comme l'équipement
+  let tour = 0, essais = {}; // tour : seul le dernier dessin demandé s'affiche ; essais : objets essayés, rangés comme l'équipement
   const dessiner = () => {
-    zone('perso').innerHTML = dessinerPerso(actuel(), 'inv-', { equipement: Object.values(essais).reduce(mettre, perso.equipement), portrait: 'corps' }).replace(/viewBox="[^"]*"/, 'viewBox="-90 -80 780 960"');
+    const n = ++tour, toile = document.createElement('canvas');
+    toile.setAttribute('role', 'img'); toile.setAttribute('aria-label', 'Ton personnage');
+    peindre(toile, aspect(perso, Object.values(essais).reduce(mettre, perso.equipement))).then(() => { if (n === tour) zone('perso').replaceChildren(toile); }, () => {});
     marquer();
   };
   const marquer = () => {
@@ -27,7 +30,6 @@ export function ouvrirInventaire(menu) {
     zone('sac').scrollTop = 0;
     marquer();
   };
-  peindre(zone('corps'), couleursDe());
   const consigne = possedes.length ? 'Clique sur un objet pour le mettre ou l’enlever. Tu peux aussi essayer ceux que tu n’as pas encore.' : 'Ton sac est encore vide. Clique sur un objet pour l’essayer, et réussis des exercices pour le gagner !';
   const conseiller = () => { zone('message').textContent = aideDuTri(emplacement) || consigne; };
   conseiller();

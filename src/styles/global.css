@@ -409,9 +409,9 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .piece-chapitre p { margin: 0 0 .7rem; }
 .piece-chapitre [hidden] { display: none; }
 .piece-image { flex: none; width: 9rem; height: 9rem; padding: .5rem; border: 3px solid var(--line-strong); border-radius: 16px; background: #efdfb4; }
-.piece-image svg { display: block; width: 100%; height: 100%; }
+.piece-image img { display: block; width: 100%; height: 100%; }
 .exploits .piece-quete .piece-image { width: 9rem; height: 9rem; }
-.piece-chapitre:not(.gagnee) .piece-image svg { filter: grayscale(1) brightness(.55); opacity: .7; }
+.piece-chapitre:not(.gagnee) .piece-image img { filter: grayscale(1) brightness(.55); opacity: .7; }
 .piece-chapitre.gagnee .piece-image { border-color: var(--margin); }
 @media (max-width: 600px) { .piece-chapitre { flex-direction: column; text-align: center; } }
 
@@ -430,7 +430,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .exploits li small { display: block; color: var(--muted); }
 .exploits .piece-image { width: 4rem; height: 4rem; padding: .2rem; border-width: 2px; border-radius: 12px; }
 .exploit-medaille { display: grid; place-items: center; width: 4rem; height: 4rem; font-size: 1.8rem; color: var(--muted); border: 2px dashed var(--line-strong); border-radius: 50%; }
-.exploits li:not(.gagnee) .piece-image svg { filter: grayscale(1) brightness(.55); opacity: .7; }
+.exploits li:not(.gagnee) .piece-image img { filter: grayscale(1) brightness(.55); opacity: .7; }
 .exploits .gagnee .exploit-medaille { color: #5a3414; background: #ffe9a0; border: 2px solid var(--margin); }
 .exploits .gagnee .piece-image { border-color: var(--margin); }
 .exploits button:disabled { opacity: .6; cursor: default; filter: none; }
@@ -456,7 +456,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .salle.ouvert .lueur { opacity: 1; }
 .trouvailles { position: absolute; inset: 1rem 1rem auto; display: flex; justify-content: center; gap: 1rem; }
 .trouvaille { --r: #a59c8c; flex: 0 1 11rem; min-width: 0; aspect-ratio: 1; padding: .7rem; border: 5px solid var(--r); border-radius: 20px; background: #efdfb4; box-shadow: 0 0 34px 6px var(--r); animation: surgit .6s cubic-bezier(.3, 1.4, .5, 1); }
-.trouvaille svg { display: block; width: 100%; height: 100%; }
+.trouvaille img { display: block; width: 100%; height: 100%; }
 .trouvaille[data-rarete='rare'] { --r: #4f8fc0; } .trouvaille[data-rarete='épique'] { --r: #9a5ac8; } .trouvaille[data-rarete='légendaire'] { --r: #e0a02c; }
 .collection { list-style: none; margin: 0 0 .6rem; padding: 0; }
 .collection li { --r: #a59c8c; padding: .4rem .8rem; border-left: 6px solid var(--r); margin-bottom: .4rem; }
@@ -500,8 +500,8 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 @media (max-height: 940px), (max-width: 1650px) { .colonne-aventure .scene-personnage { order: -1; } } /* écran bas ou colonne étroite : le personnage reste visible, les quêtes défilent */
 .scene-personnage { display: flex; flex-direction: column; padding: .5rem; color: inherit; text-decoration: none; }
 .scene-personnage:hover { border-color: var(--margin); }
-.scene-personnage [data-scene] { flex: 1; min-height: 0; aspect-ratio: 1275 / 935; max-width: 32rem; width: 100%; margin: 0 auto; }
-.scene-personnage svg { display: block; width: 100%; height: 100%; }
+.scene-personnage [data-scene] { flex: 1; min-height: 0; aspect-ratio: 1.12; max-width: 24rem; width: 100%; margin: 0 auto; }
+.scene-personnage img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .scene-personnage p { margin: .2rem 0; text-align: center; }
 .colonne-aventure .scene-personnage { flex: 0 1 auto; min-height: 15rem; } /* se réduit un peu si l'écran est bas */
 

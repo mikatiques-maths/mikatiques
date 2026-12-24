@@ -1,11 +1,6 @@
 ---
-// Image d'un objet du sac, dessinée pendant la fabrication du site (coupe neutre).
-import { OBJETS } from '../rpg/objets.js';
-import { couleursDe, dessinerObjet, styleDe } from '../rpg/personnage.js';
+// Image d'un objet du sac, toute faite (public/objets) : l'objet seul, dans ses couleurs de départ.
+import { u } from '../lib/url';
 interface Props { id: string }
-const { id } = Astro.props;
-// Cadre de chaque emplacement, et de quelques objets plus grands que les autres
-const CADRES: Record<string, string> = { tete: '150 -4 300 172', bouclier: '306 424 222 222', baton: '34 90 200 330', epaule: '140 296 320 166', ceintures: '208 456 184 172', cape: '132 300 384 510',
-  'epee-partage': '90 210 180 390', 'marteau-or': '40 80 234 330', loupe: '58 80 198 300', ailes: '10 215 580 290' };
 ---
-<div class="piece-image" style={styleDe(couleursDe('robot'))} set:html={dessinerObjet(id, `i-${id}-`, { espece: 'vitrine', sexe: 'fille' }, CADRES[id] ?? CADRES[OBJETS[id as keyof typeof OBJETS].emplacement])} />
+<div class="piece-image"><img src={u(`/objets/${Astro.props.id}.webp`)} alt="" width="288" height="288" loading="lazy" /></div>

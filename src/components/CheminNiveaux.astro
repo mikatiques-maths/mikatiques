@@ -68,12 +68,12 @@ const info = NIVEAUX.find((n) => n.id === niveau);
 <script>
   import { clicSimple, fermetures, remplirChapitre, s } from '../scripts/fiches';
   import { fermerLivre, ouvrirLivre } from '../scripts/livre';
-  import { POSES } from '../rpg/dessin/surLivre.js';
   import { lire } from '../scripts/progression';
+  import { creerSauteur } from '../scripts/sauteur';
 
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
   const annees = [...document.querySelectorAll<HTMLElement>('[data-annee]')], boutons = [...document.querySelectorAll<HTMLElement>('[data-classe]')];
-  const perso = document.querySelector<HTMLElement>('.perso-livre')!;
+  const sauteur = creerSauteur(document.querySelector<HTMLElement>('.perso-livre')!);
   const visible = () => annees.find((a) => !a.hidden);
 
   /** Écrit la progression de l'élève sur les livres. */
@@ -94,31 +94,11 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     }
     poser();
   }
-  /** Une pose au hasard, différente de la dernière. Sur téléphone, seulement celles qui tiennent sur le livre. */
-  function tirerPose() {
-    let derniere: string | null = null;
-    try { derniere = sessionStorage.getItem('mk-pose'); } catch { /* rien */ }
-    const libres = Object.entries(POSES).filter(([nom, p]) => nom !== derniere && !(tel.matches && 'grand' in p)).map(([nom]) => nom);
-    pose = libres[Math.floor(Math.random() * libres.length)];
-    try { sessionStorage.setItem('mk-pose', pose); } catch { /* rien */ }
+  /** Installe le personnage sur le livre à continuer. S'il est déjà en visite sur un autre livre de la classe, il y reste. */
+  function poser() {
+    const annee = visible(), ici = annee?.querySelector<HTMLElement>('.ici .livre'), la = sauteur.ou();
+    sauteur.poser(ici && la && annee!.contains(la) ? la : ici, lire().personnage);
   }
-  const tel = matchMedia('(max-width: 640px)');
-  let pose = '', dessin = '';
-  /** Installe le personnage sur le livre à continuer, et le redessine si lui ou sa pose a changé. */
-  async function poser(changer = false) {
-    if (changer || !pose) tirerPose();
-    const etape = visible()?.querySelector<HTMLElement>('.ici'), { personnage } = lire(), voulu = JSON.stringify([pose, personnage]);
-    perso.hidden = !etape;
-    if (!etape) return;
-    etape.querySelector('.livre')!.append(perso);
-    document.querySelectorAll<HTMLElement>('.etape[data-pose]').forEach((e) => delete e.dataset.pose);
-    etape.dataset.pose = pose;
-    if (dessin === voulu) return;
-    dessin = voulu;
-    const { afficherSurLivre } = await import('../rpg/avatar.js');
-    if (dessin === voulu) afficherSurLivre(perso, personnage, pose); // sinon, il a encore changé entre-temps
-  }
-  tel.addEventListener('change', () => poser(true));
 
   /** Range les livres en serpentin, puis trace la courbe qui passe par leurs centres. */
   function placer(anime = false) {
@@ -127,11 +107,12 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     const chemin = annee.querySelector<HTMLElement>('.chemin')!, etapes = [...chemin.children] as HTMLElement[], tel = innerWidth <= 640;
     const col = Math.min(5, Math.max(2, Math.floor(chemin.clientWidth / (etapes[0].querySelector<HTMLElement>('.livre')!.offsetWidth + 66))));
     chemin.style.setProperty('--col', String(col));
+    const place = etapes[0].querySelector<HTMLElement>('.livre')!.offsetWidth * 0.9, ouvert = (y: number) => etapes.slice(y * col, (y + 1) * col).some((e) => e.dataset.etape); // au-dessus des livres ouverts, la place du personnage et de son chapeau
     etapes.forEach((e, i) => {
       const y = Math.floor(i / col), x = i % col;
       e.style.setProperty('--x', String(y % 2 ? col - x : x + 1));
       e.style.setProperty('--y', String(y + 1));
-      e.style.setProperty('--bas', i % 2 ? '2.5rem' : '6.5rem');
+      e.style.setProperty('--bas', `${(i % 2 ? 40 : 104) + (ouvert(y) ? place - 40 : 0)}px`);
     });
     // offsetLeft et non getBoundingClientRect : ne dépend pas des animations en cours
     const centres = etapes.map((e) => { const l = e.querySelector<HTMLElement>('.livre')!; return [l.offsetLeft + l.offsetWidth / 2, l.offsetTop + l.offsetHeight / 2]; });
@@ -153,7 +134,7 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     annees.forEach((a) => { a.hidden = a.dataset.annee !== classe; });
     boutons.forEach((b) => (b.dataset.classe === classe ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
     document.querySelector<HTMLElement>('[data-vide]')?.toggleAttribute('hidden', true);
-    poser(true);
+    poser();
     placer(true);
   }
   boutons.forEach((b) => b.addEventListener('click', (e) => {
@@ -163,11 +144,23 @@ const info = NIVEAUX.find((n) => n.id === niveau);
     try { localStorage.setItem('mk-classe', b.dataset.classe!); } catch { /* rien */ }
   }));
 
-  document.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => livre.addEventListener('click', (e) => {
-    if (!clicSimple(e)) return;
-    e.preventDefault();
-    ouvrirLivre(document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!, livre);
-  }));
+  const toucher = matchMedia('(hover: none)');
+  document.querySelectorAll<HTMLAnchorElement>('a.livre').forEach((livre) => {
+    let attente = 0;
+    const viser = (ms: number) => { clearTimeout(attente); attente = window.setTimeout(() => sauteur.aller(livre), ms); };
+    livre.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') viser(160); }); // un court délai : il ne saute pas sur les livres qu'on ne fait que traverser
+    livre.addEventListener('pointerleave', () => clearTimeout(attente));
+    livre.addEventListener('focus', () => { if (livre.matches(':focus-visible')) viser(160); });
+    livre.addEventListener('click', async (e) => {
+      if (!clicSimple(e)) return;
+      e.preventDefault();
+      clearTimeout(attente);
+      const saut = sauteur.aller(livre);
+      if (toucher.matches && sauteur.ou() !== livre) await Promise.race([saut, new Promise((r) => setTimeout(r, 900))]); // au doigt : il saute d'abord, puis le livre s'ouvre
+      const fiche = document.querySelector<HTMLDialogElement>(`[data-fiche="${CSS.escape(livre.closest<HTMLElement>('[data-etape]')!.dataset.etape!)}"]`)!;
+      if (!document.querySelector('dialog[open]')) ouvrirLivre(fiche, livre);
+    });
+  });
   const fermer = (fiche: HTMLDialogElement) => fermerLivre(fiche, document.querySelector<HTMLElement>(`[data-etape="${CSS.escape(fiche.dataset.fiche!)}"] .livre`)!);
   const fiches = document.querySelectorAll<HTMLDialogElement>('dialog.ouvert');
   fiches.forEach((d) => d.addEventListener('cancel', (e) => { e.preventDefault(); fermer(d); })); // touche Échap

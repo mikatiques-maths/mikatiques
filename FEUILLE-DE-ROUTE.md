@@ -21,7 +21,7 @@
 
 ## Aventure (système RPG)
 
-1. Création et sauvegarde du personnage : fait le 22/12/2026, en ligne. Cinq espèces, fille ou garçon pour l'humain, couleurs libres, avatar dans le menu.
+1. Création et sauvegarde du personnage : fait le 22/12/2026, en ligne. Fille ou garçon, couleurs libres, avatar dans le menu. Dessins refaits ensuite : voir « Nouveau style des personnages ».
 2. Expérience et niveaux : fait le 22/12/2026, en ligne. Exercice corrigé 25 XP, exercice libre 12 XP, énigme 60 XP, calcul mental 12 XP par palier, exercices à volonté 3 XP (24 par jour au plus). Niveau 2 à 70 XP, puis 84, 98, 112… jusqu'au niveau 50, le maximum (19 894 XP en tout).
 3. Inventaire et équipements : fait le 22/12/2026, en ligne. 97 objets dessinés. Se gagnent déjà : 11 par les niveaux (2 à 50) et 10 par les chapitres (moitié des exercices faits, puis « Marquer comme travaillé »). 9 autres se gagnent par les exploits. Les 67 derniers sont dans les coffres.
 4. Coffres et raretés : fait le 22/12/2026, en ligne. Un coffre tous les 5 exercices, 5 par jour au plus, plus celui de l'énigme. 67 objets, 4 raretés, jamais de doublon.
@@ -57,11 +57,11 @@ Pour ajouter un jeu : créer sa page dans `src/pages/jeux/` (en copiant `calcul-
 
 ## Personnage en situation (décembre 2026)
 
-Le personnage de l'élève apparaît en entier dans la colonne de droite, dans une position qui dépend de la page. Positions et décors : `src/rpg/dessin/scenes.js`. Choix de la scène selon la page : `src/components/ScenePersonnage.astro`. Il n'est visible que sur les écrans d'au moins 1500 px. En ligne depuis le 23 décembre 2026.
+Le personnage de l'élève apparaît en entier dans la colonne de droite, dans une position qui dépend de la page. Positions : `src/rpg/dessin/poses.js`. Choix de la scène selon la page : `src/components/ScenePersonnage.astro`. Il n'est visible que sur les écrans d'au moins 1500 px. En ligne depuis le 23 décembre 2026.
 
-## Nouvelles espèces (décembre 2026)
+## Nouveau style des personnages (décembre 2026)
 
-Le lapin, le chat, le renard et le dragon sont remplacés par le robot, le nain, le golem et le zombie (`src/rpg/dessin/creatures.js`). Un élève qui avait un animal garde son XP, ses objets et son titre, et choisit une nouvelle espèce. En ligne depuis le 23 décembre 2026.
+Humains seulement, une vraie version fille et une vraie version garçon de chaque visage, coupe de cheveux et habit. Les images sont des calques (`public/perso/`) assemblés dans le navigateur : `src/rpg/dessin/assembler.js` et `pieces.js`. Elles sont fabriquées par l'atelier `maquettes/creation-wakfu/`, hors du dépôt : c'est la seule copie, à conserver. Un humain d'avant est converti (`src/rpg/conversion.js`) ; un élève qui avait un robot, un nain, un golem, un zombie ou un animal garde son XP, ses objets et son titre, et crée un nouveau personnage. Page Niveaux : le personnage saute de livre en livre (`src/scripts/sauteur.ts`).
 
 ## Menu Paramètres et palettes (décembre 2026)
 
@@ -69,7 +69,7 @@ La roue en haut à droite remplace le soleil, « Aa », « Ma progression » et 
 
 ## Page Thèmes (décembre 2026)
 
-Une galaxie par thème, puis un soleil et une planète par chapitre (une orbite par classe). `src/components/UniversThemes.astro` sert à `/themes/` et à `/themes/geometrie/`… (l'adresse suit les voyages, le bouton retour marche) ; `Planete.astro` ; styles : `src/styles/themes.css` ; réglages : `src/data/galaxies.ts`. Anneau = exercices réussis ; drapeau = chapitre « travaillé ». La fiche d'un chapitre est commune avec la page Niveaux (`src/lib/fiches.ts`, `src/scripts/fiches.ts`). Maquettes : `maquettes/prototype-themes/` (l'arbre et le village peuvent resservir).
+Une galaxie par thème, puis un soleil et une planète par chapitre (une orbite par classe). `src/components/UniversThemes.astro` sert à `/themes/` et à `/themes/geometrie/`… (l'adresse suit les voyages, le bouton retour marche) ; `Planete.astro` ; styles : `src/styles/themes.css` ; réglages : `src/data/galaxies.ts`. Anneau = exercices réussis ; drapeau = chapitre « travaillé ». La fiche d'un chapitre est commune avec la page Niveaux (`src/lib/fiches.ts`, `src/scripts/fiches.ts`). Idées non retenues : un arbre, un village.
 
 ## Le cahier d'entraînement (décembre 2026)
 
@@ -77,7 +77,7 @@ La page « S'entraîner » est un cahier ouvert : choix puis liste à gauche, un
 
 ## Page Niveaux (décembre 2026)
 
-Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Maquettes des 4 idées : `maquettes/prototype-niveaux/` (la carte au trésor et l'étagère peuvent resservir).
+Choix de la classe, puis un chemin de livres : un par chapitre, 15 par classe, les futurs grisés. `src/components/CheminNiveaux.astro` sert à `/niveaux/` et à `/niveaux/6e/`… ; styles : `src/styles/niveaux.css` ; couvertures : `src/data/couvertures.ts`. Médaille = chapitre marqué « travaillé » ; marque-page = exercices réussis ; le personnage est sur le premier chapitre pas encore travaillé. Le fond animé est partagé avec l'accueil (`FondMaths.astro`, `decor.css`). Idées non retenues : une carte au trésor, une étagère.
 
 ## Se préparer au prochain contrôle (décembre 2026)
 
@@ -89,4 +89,4 @@ Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur
 
 ## Objets clins d'œil aux mangas (décembre 2026)
 
-88 objets de plus (`src/rpg/dessin/equipements-mangas.js`), avec deux nouvelles places sur le personnage : marque et accessoire. 76 sortent des coffres ; 12 sont réservés aux quêtes de la semaine (`quete` dans `src/rpg/objets.js`), une par semaine quand les trois sont réussies. Noms et symboles inventés : ne pas reprendre ceux des œuvres. Planche : `maquettes/prototype-manga/`. En ligne depuis le 23 décembre 2026.
+88 objets de plus (`src/rpg/objets.js`), avec deux nouvelles places sur le personnage : marque et accessoire. 76 sortent des coffres ; 12 sont réservés aux quêtes de la semaine (`quete` dans `src/rpg/objets.js`), une par semaine quand les trois sont réussies. Noms et symboles inventés : ne pas reprendre ceux des œuvres. En ligne depuis le 23 décembre 2026.
