@@ -5,6 +5,7 @@ import { corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourL
 import { avancerCoffres, COFFRES, coffresUtiles, nettoyerCoffres, tirer } from '../rpg/coffres.js';
 import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
 import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
+import { nettoyerCadre } from '../cadres/regles.js';
 import { OBJETS, exercicesManquants, nettoyerObjets, objetDuChapitre } from '../rpg/objets.js';
 
 const CLE = 'mikatiques-progression';
@@ -23,6 +24,7 @@ export interface Progression {
   aleatoires: { total: number; jour: string; n: number }; // exercices à volonté réussis (exploits)
   coffres: { fermes: number; avance: number; jour: string; n: number }; // coffres à ouvrir (règles : src/rpg/coffres.js)
   quetes: ReturnType<typeof quetesVides>; // compteurs du jour et de la semaine (règles : src/rpg/quetes.js)
+  cadre?: string;                     // cadre du portrait choisi par l'élève ; absent : celui d'office (règles : src/cadres/regles.js)
   personnage?: unknown;               // personnage de l'élève (relu et vérifié par src/rpg/personnage.js)
 }
 
@@ -41,6 +43,7 @@ function completer(brut: object): Progression {
   p.aleatoires = nettoyerAleatoires(p.aleatoires);
   p.coffres = nettoyerCoffres(p.coffres);
   p.quetes = nettoyerQuetes(p.quetes);
+  if (!nettoyerCadre(p.cadre)) delete p.cadre;
   crediter(p, jourLocal());
   return p;
 }
@@ -128,6 +131,12 @@ export function enregistrerPersonnage(personnage: unknown): boolean {
   return JSON.stringify(lire().personnage) === JSON.stringify(personnage);
 }
 
+/** Porte un cadre (« foret » ou « foret-20 »). Renvoie false si le navigateur refuse d'enregistrer. */
+export function porterCadre(cadre: string): boolean {
+  modifier((p) => { p.cadre = cadre; });
+  return lire().cadre === cadre;
+}
+
 /** Ouvre un coffre et range ses objets dans le sac. Renvoie ces objets : aucun s'il n'y a rien à ouvrir ou si le navigateur refuse d'enregistrer. */
 export function ouvrirCoffre(): string[] {
   const ids: string[] = [];
@@ -157,8 +166,8 @@ export function importer(code: string): boolean {
     const p = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     if (typeof p !== 'object' || !p || Array.isArray(p)) return false;
     // Un code fait avant l'arrivée des personnages, de l'XP ou des objets n'en contient pas : on garde ceux de cet appareil.
-    const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages } = lire();
-    const importee = completer({ ...(personnage ? { personnage } : {}), gains, aides, objets, coffres, quetes, rattrapages, ...p });
+    const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages, cadre } = lire();
+    const importee = completer({ ...(personnage ? { personnage } : {}), gains, aides, objets, coffres, quetes, rattrapages, cadre, ...p });
     if (!p.aleatoires && aleatoires.total > importee.aleatoires.total) importee.aleatoires = aleatoires;
     ecrire(importee);
     return true;

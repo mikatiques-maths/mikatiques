@@ -1,4 +1,5 @@
 // Affiche le niveau et l'XP partout où la page les demande, et annonce les gains.
+import { FAMILLES, cadrePorte, palierFranchi } from '../cadres/regles.js';
 import { etatNiveau, totalXp } from '../rpg/experience.js';
 import { accorder, titrePorte } from '../rpg/exploits.js';
 import { OBJETS, objetsGagnes } from '../rpg/objets.js';
@@ -51,6 +52,8 @@ addEventListener('gain-xp', (ev) => {
   const monte = apres.niveau > avant.niveau, liens: [string, string][] = [];
   const objets = objetsGagnes(apres.niveau, avant.niveau) as (keyof typeof OBJETS)[];
   if (objets.length) liens.push([`Dans ton sac : ${objets.map((id) => OBJETS[id].nom).join(', ')}`, page + '#sac']);
+  const palier = palierFranchi(avant.niveau, apres.niveau) as 10 | 20 | 25 | 40 | 50;
+  if (palier && lire().personnage) liens.push([`Nouveau cadre pour ton portrait : ${FAMILLES[cadrePorte(lire().cadre, palier)!.famille as keyof typeof FAMILLES].paliers[palier]}`, page]);
   // Sans personnage, l'XP compte quand même : simple invitation au premier gain et à chaque niveau
   if (!lire().personnage && (monte || !avant.total)) liens.push(['Crée ton personnage', page]);
   annoncer(monte ? `Niveau ${apres.niveau} !` : `+${xp} XP`, monte ? `+${xp} XP. Bravo, tu progresses !` : '', liens, monte);

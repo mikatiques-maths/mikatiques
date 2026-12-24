@@ -1,0 +1,9 @@
+// Les vignettes des cadres, pour l'onglet « Cadres » de l'inventaire : une image par cadre, fabriquée avec le site.
+import { FAMILLES, PALIERS } from '../../cadres/regles.js';
+
+const DESSINS = import.meta.glob<{ default: any }>('../../cadres/{maths,armurerie,foret,cosmos}.js');
+export const getStaticPaths = () => Object.keys(FAMILLES).flatMap((famille) => PALIERS.map((palier) => ({ params: { id: `${famille}-${palier}` }, props: { famille, palier } })));
+export async function GET({ props: { famille, palier } }: { props: { famille: string; palier: number } }) {
+  const { derriere = '', devant } = (await DESSINS[`../../cadres/${famille}.js`]()).default.paliers[palier];
+  return new Response(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" font-family="sans-serif" font-weight="700">${derriere}<circle r="121" fill="#59634f"/><circle r="99" fill="#92a487"/>${devant}</svg>`, { headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
+}

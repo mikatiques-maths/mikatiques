@@ -42,6 +42,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     <div class="centre">
       <a class="rond" href={u('/personnage/')} data-ouvre="perso">
         <span class="sr-only">Mon personnage</span>
+        <span data-fond></span>
         <svg viewBox="0 0 100 100" aria-hidden="true">
           <defs><linearGradient id="degrade-xp"><stop offset="0" stop-color="var(--entrainer)" /><stop offset=".5" stop-color="var(--cours)" /><stop offset="1" stop-color="var(--enigme)" /></linearGradient></defs>
           <circle class="piste" cx="50" cy="50" r="46.5" /><circle class="plein" cx="50" cy="50" r="46.5" pathLength="100" data-xp-anneau />
@@ -50,7 +51,9 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
           <span class="buste" data-scene="buste" data-avec-personnage hidden></span>
           <span class="defile" data-sans-personnage>{[1, 2, 3, 4, 5].map((n) => <img src={u(`/bustes/${n}.webp`)} alt="" width="320" height="320" loading="lazy" />)}</span>
         </span>
+        <span data-devant></span>
       </a>
+      <div class="plaque" data-plaque></div>
       <a class="etiquette creer" href={u('/personnage/')} data-sans-personnage><b>Crée ton personnage</b><span data-avec-xp hidden>Niveau <span data-xp-niveau>1</span></span></a>
       <div class="etiquette" data-avec-personnage hidden><b>Niveau <span data-xp-niveau>1</span></b><span data-titre-porte hidden></span><span data-xp-texte></span></div>
       <a class="etiquette creer" href={u('/personnage/')} data-ancienne-espece hidden>Les personnages ont un nouveau style ! <b>Crée le tien</b></a>
@@ -174,6 +177,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 
 <script>
   import { aUnPersonnage } from '../scripts/avatar';
+  import { suivreCadre } from '../scripts/cadre';
   import { clicSimple } from '../scripts/fiches';
   import { brancherFiches, ficheDe, ouvrirLivre, remplirLivres } from '../scripts/livre';
   import { lire } from '../scripts/progression';
@@ -187,7 +191,8 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     liens.innerHTML = [...zone.querySelectorAll('.case:not(.menu-case, [hidden])')].map((e) => { const [a, b] = milieu(e); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`; }).join('');
   };
   const taille = new ResizeObserver(relier);
-  [zone, ...zone.querySelectorAll('.case:not(.menu-case)')].forEach((e) => taille.observe(e));
+  [zone, zone.querySelector('.centre')!, ...zone.querySelectorAll('.case:not(.menu-case)')].forEach((e) => taille.observe(e));
+  suivreCadre(zone.querySelector<HTMLElement>('.centre')!);
 
   // Petits menus : la case cliquée s'agrandit. Sans JavaScript, ou avec Ctrl + clic, le lien mène à la page.
   const calme = matchMedia('(prefers-reduced-motion: reduce)');

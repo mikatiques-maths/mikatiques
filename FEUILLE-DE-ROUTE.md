@@ -91,6 +91,10 @@ Case de l'accueil sous le personnage, avec un cadenas. Contenu : `src/content/co
 
 Le buste du personnage au centre, les rubriques autour (énigme à résoudre sur place, remplacée par le défi du jour une fois trouvée, avec un petit bouton pour passer de l'une à l'autre, Cours, S'entraîner, Jeux, Quêtes et coffres), sur un fond de symboles animés. Page : `src/pages/index.astro` ; styles et couleurs : `src/styles/accueil.css`. Les classes proposées dans « Cours » sont celles qui ont des chapitres : rien à changer en ajoutant un niveau. Un clic sur une case l'agrandit en petit menu (`src/components/MenuCase.astro`) : classe puis livres des chapitres (les mêmes que page Niveaux : `src/components/Livre.astro`, `LivreOuvert.astro`, `src/scripts/livre.ts`), réglages d'une série d'exercices, jeux et animations disponibles, quêtes et coffres. Le personnage du centre ouvre son inventaire (`src/rpg/interface/inventaire.js`), enregistré à chaque objet ; la page de création ne s'ouvre plus que par « Modifier mon personnage ». En ligne depuis le 23 décembre 2026.
 
+## Cadres du portrait et plaque de niveau (décembre 2026)
+
+Le portrait de l'accueil gagne un cadre aux niveaux 10, 20, 25, 40 et 50, avec une plaque de niveau assortie. Quatre familles ; « maths » est portée d'office et suit le niveau, l'élève peut en changer (ou remettre un ancien cadre, ou essayer les suivants) dans « Mon personnage », onglet « Cadres ». Règles et noms : `src/cadres/regles.js` ; dessins : un fichier par famille à côté ; affichage : `src/scripts/cadre.ts` ; onglet : `src/cadres/onglet.js` ; vignettes : `src/pages/cadres/[id].svg.ts`. Les paliers et les identifiants ne doivent plus changer.
+
 ## Objets clins d'œil aux mangas (décembre 2026)
 
 88 objets de plus (`src/rpg/objets.js`), avec deux nouvelles places sur le personnage : marque et accessoire. 76 sortent des coffres ; 12 sont réservés aux quêtes de la semaine (`quete` dans `src/rpg/objets.js`), une par semaine quand les trois sont réussies. Noms et symboles inventés : ne pas reprendre ceux des œuvres. En ligne depuis le 23 décembre 2026.
