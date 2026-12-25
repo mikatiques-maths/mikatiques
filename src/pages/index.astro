@@ -158,6 +158,32 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
       <Inventaire chapitres={titres} />
     </MenuCase>
   </div>
+  <script is:inline>
+    // Sur ordinateur, toutes les cases se voient sans descendre, quels que soient l'écran et la taille d'écriture du navigateur : on cherche la plus grande échelle (--k) qui tient.
+    // Écrit dans la page pour agir avant le premier affichage.
+    (function () {
+      var page = document.querySelector('.page'), zone = document.querySelector('.constellation'), ordinateur = matchMedia('(min-width: 901px)'), fige = false, prevu = 0;
+      function ajuster() {
+        prevu = 0;
+        var essai = function (k) { page.style.setProperty('--k', k); return page.offsetHeight; };
+        var haut = page.getBoundingClientRect().top + scrollY, place = innerHeight - haut;
+        page.style.setProperty('--tete', haut + 'px');
+        page.style.minHeight = 0; page.style.flex = 'none'; // le temps de mesurer
+        if (ordinateur.matches && essai(1) > place) {
+          var bas = Math.min(1, 10 / parseFloat(getComputedStyle(document.documentElement).fontSize)), k = 1; // jamais trop petit pour être lu
+          for (var i = 0; i < 7; i++) { var m = (bas + k) / 2; if (essai(m) > place) k = m; else bas = m; }
+          essai(bas.toFixed(3));
+        } else essai(1);
+        page.style.minHeight = page.style.flex = '';
+      }
+      var bientot = function () { if (!prevu) prevu = requestAnimationFrame(ajuster); };
+      ajuster();
+      addEventListener('resize', bientot);
+      new ResizeObserver(function () { if (!fige) bientot(); }).observe(zone);
+      // une correction ou un indice qu'on ouvre ne doit pas faire rapetisser la page sous les yeux de l'élève
+      zone.addEventListener('click', function (e) { if (e.target.closest('.enigme-accueil')) fige = !e.target.closest('[data-bascule], .ma-classe'); });
+    })();
+  </script>
   {livres.flatMap(({ liste }) => liste.filter((l) => l.d.publie).map((l) => <LivreOuvert l={l} />))}
 </Base>
 
@@ -172,9 +198,10 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 
   // Traits entre le personnage et les cases
   const zone = document.querySelector<HTMLElement>('.constellation')!, liens = zone.querySelector('.liens')!;
+  const echelle = () => zone.getBoundingClientRect().width / zone.offsetWidth || 1; // la page est peut-être rapetissée
   const relier = () => {
     const cadre = zone.getBoundingClientRect();
-    const milieu = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2 - cadre.x, b.y + b.height / 2 - cadre.y]; };
+    const k = echelle(), milieu = (e: Element) => { const b = e.getBoundingClientRect(); return [(b.x + b.width / 2 - cadre.x) / k, (b.y + b.height / 2 - cadre.y) / k]; };
     const [x, y] = milieu(zone.querySelector('.rond')!);
     liens.innerHTML = [...zone.querySelectorAll('.case:not(.menu-case, [hidden])')].map((e) => { const [a, b] = milieu(e); return `<line x1="${x}" y1="${y}" x2="${a}" y2="${b}"/>`; }).join('');
   };
@@ -188,7 +215,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
   let ouvert: { menu: HTMLElement; lien: HTMLElement } | null = null;
   /** Fait passer le menu de la taille de la case à la sienne, ou l'inverse. */
   const grandir = (menu: HTMLElement, depart: DOMRect, sens: PlaybackDirection) => {
-    const m = menu.getBoundingClientRect(), bord = (...b: number[]) => `inset(${b.map((x) => `${Math.max(0, x)}px`).join(' ')} round 28px)`;
+    const k = echelle(), m = menu.getBoundingClientRect(), bord = (...b: number[]) => `inset(${b.map((x) => `${Math.max(0, x / k)}px`).join(' ')} round 28px)`;
     return menu.animate([
       { clipPath: bord(depart.top - m.top, m.right - depart.right, m.bottom - depart.bottom, depart.left - m.left), opacity: .3 },
       { clipPath: bord(0, 0, 0, 0), opacity: 1 },
@@ -206,12 +233,18 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     if (place.width && getComputedStyle(menu).position === 'absolute') grandir(menu, place, 'reverse').onfinish = fini; else fini(); // sur téléphone, le menu prend la place des cases
     if (rendreFocus) lien.focus({ preventScroll: true });
   }
+  /** Un menu trop long pour descendre depuis sa case s'aligne sur le bas, sans dépasser de l'écran. */
+  const caler = (menu: HTMLElement) => {
+    menu.classList.remove('vers-le-haut');
+    menu.classList.toggle('vers-le-haut', getComputedStyle(menu).position === 'absolute' && menu.getBoundingClientRect().bottom > zone.getBoundingClientRect().bottom + 2);
+  };
   function choisirClasse(menu: HTMLElement, classe: string) {
     menu.querySelectorAll<HTMLInputElement>('[data-choix-classe]').forEach((c) => { c.checked = c.value === classe; });
     menu.querySelectorAll<HTMLElement>('[data-classe]').forEach((e) => { e.hidden = e.dataset.classe !== classe; });
     menu.querySelectorAll<HTMLElement>('[data-apres-classe]').forEach((e) => { e.hidden = false; });
     const tousChapitres = menu.querySelector<HTMLInputElement>('[name=chapitre][value=""]');
     if (tousChapitres) tousChapitres.checked = true;
+    if (!menu.hidden) caler(menu);
     try { localStorage.setItem('mk-classe', classe); } catch { /* rien */ }
     dispatchEvent(new Event('mk-classe')); // le défi du jour suit
   }
@@ -229,6 +262,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     });
     menu.hidden = false;
     menu.scrollTop = 0;
+    caler(menu);
     zone.classList.add('menu-ouvert');
     ouvert = { menu, lien };
     declencheurs.forEach((d) => d.setAttribute('aria-expanded', String(d.dataset.ouvre === lien.dataset.ouvre)));

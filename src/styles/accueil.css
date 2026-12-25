@@ -1,8 +1,8 @@
 /* Accueil : le personnage au centre, les rubriques autour. Couleurs : une par rubrique, en clair puis en sombre. */
-.page-accueil .page { display: flex; flex-direction: column; justify-content: center; max-width: 1540px; min-height: calc(100vh - 4.7rem); margin-inline: auto; padding: 1rem 1.4rem 1.5rem; }
+.page-accueil .page { display: flex; flex-direction: column; justify-content: center; max-width: 1540px; min-height: calc(100vh - var(--tete, 4.7rem)); margin-inline: auto; padding: 1rem 1.4rem 1.5rem; }
 .page-accueil h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); text-align: center; margin: 0 0 1rem; position: relative; }
 
-
+.page-accueil h1, .constellation { zoom: var(--k, 1); } /* ordinateur : tout rapetisse juste assez pour tenir sans descendre (script de pages/index.astro) */
 
 /* ---------- Disposition ---------- */
 .constellation { position: relative; display: grid; align-items: center; gap: clamp(.8rem, (100vh - 640px) * .22, 4rem) clamp(1.5rem, 8vw, 8rem);
@@ -13,7 +13,7 @@
 .case { position: relative; background: var(--case); border: 2px solid color-mix(in srgb, var(--c) 45%, transparent); border-radius: 28px; box-shadow: 0 8px 26px rgba(0,0,0,.16); transition: transform .28s cubic-bezier(.3,1.5,.5,1), box-shadow .2s, border-color .2s; }
 
 /* ---------- Rubriques ---------- */
-.rubrique { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; padding: 1.2rem 1rem; width: min(300px, 100%); }
+.rubrique { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .15rem; padding: 1.2rem 1rem; width: min(18.75rem, 100%); }
 .rubrique:is(:hover, :has(:focus-visible)) { border-color: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 35%, transparent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { /* la case, ou le personnage, grandit sous la souris */
   .rubrique:is(:hover, :has(:focus-visible)) { transform: scale(1.08); }
@@ -29,7 +29,7 @@
 .jeux { grid-area: jeux; --c: var(--jeux); }
 .entrainer { grid-area: entrainer; justify-self: end; --c: var(--entrainer); }
 .quetes-accueil { grid-area: quetes; justify-self: end; --c: var(--quetes); }
-.controle { grid-area: controle; justify-self: center; width: min(440px, 100%); --c: var(--controle); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; text-align: left; }
+.controle { grid-area: controle; justify-self: center; width: min(27.5rem, 100%); --c: var(--controle); display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; text-align: left; }
 .controle .pastille { grid-row: 1 / span 2; } .controle h2 { margin-top: 0; }
 .controle.ferme { --c: var(--muted); border-style: dashed; box-shadow: none; transform: none; } .controle.ferme h2 { color: var(--muted); } /* cadenas fermé : rien à ouvrir */
 .choix { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; position: relative; z-index: 1; }
@@ -43,8 +43,8 @@
 .menu-case { position: absolute; z-index: 3; width: max(100%, min(500px, 38vw)); min-height: 100%; max-height: max(100%, 32rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--c) transparent; padding: 0 1.4rem 1.2rem; border-color: var(--c); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 35%, transparent), 0 16px 50px rgba(0,0,0,.35); }
 .menu-cours, .menu-jeux { grid-area: 2 / 1 / 5 / 2; left: 0; }
 .menu-entrainer, .menu-quetes { grid-area: 2 / 3 / 5 / 4; right: 0; }
-.menu-cours, .menu-entrainer { top: 0; } .menu-jeux, .menu-quetes { bottom: 0; }
-.menu-controle { --c: var(--controle); grid-area: 1 / 1 / 5 / 4; inset: 0; margin: auto; width: min(1100px, 100%); min-height: 0; max-height: calc(100vh - 10rem); } /* la croix reste sous l'en-tête */
+.menu-cours, .menu-entrainer { top: 0; } .menu-jeux, .menu-quetes { bottom: 0; } .menu-case.vers-le-haut { top: auto; bottom: 0; }
+.menu-controle { --c: var(--controle); grid-area: 1 / 1 / 5 / 4; inset: 0; margin: auto; width: min(1100px, 100%); min-height: 0; max-height: calc((100vh - 10rem) / var(--k, 1)); } /* la croix reste sous l'en-tête */
 .prepa > .entrees { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .sujets { list-style: none; margin: 0; padding: 0; } .sujets li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .3rem 0; }
 .prepa-textes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 0 2rem; line-height: 1.5; }
