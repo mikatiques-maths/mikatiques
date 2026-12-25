@@ -33,7 +33,7 @@ beforeEach(() => { memoire.clear(); plein = false; charger(null); });
 test('une ancienne sauvegarde garde tout quand on ajoute un personnage', () => {
   memoire.set(CLE, JSON.stringify(ANCIENNE));
   assert.equal(progression.enregistrerPersonnage(perso), true);
-  const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages, duels, ...reste } = progression.lire();
+  const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages, duels, tour, ...reste } = progression.lire();
   assert.deepEqual(reste, ANCIENNE);
   assert.deepEqual(nettoyer(personnage), copie(perso));
 });

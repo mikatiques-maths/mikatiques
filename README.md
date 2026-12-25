@@ -72,6 +72,10 @@ Tes 10 chapitres existent déjà, rangés par niveau et par numéro dans `src/co
 
 Ouvre le chapitre « Les angles » dans le back-office pour avoir un modèle complet sous les yeux.
 
+### La tour (page Défis)
+
+La tour aux cent étages se règle dans `src/rpg/tour.js` : nombre de cœurs, questions de chaque étage, récompenses tous les dix étages. L'XP est dans `src/rpg/experience.js` (`tour`). Les salles et leurs thèmes sont dans `src/tour/`. Une classe apparaît dans la tour dès que ses exercices à volonté existent ; la couleur de sa corruption se choisit dans `src/tour/corrompre.js` (`DE_CLASSE`).
+
 ### La page Niveaux
 
 Chaque chapitre est un livre posé sur un chemin. Un chapitre publié apparaît tout seul en couleur ; les autres sont grisés, jusqu'à 15 par classe (nombre `CHAPITRES_PAR_AN` dans `src/data/niveaux.ts`). Pour annoncer le titre d'un futur chapitre, crée-le sans cocher **Publié** : son titre s'écrit sur le livre gris.

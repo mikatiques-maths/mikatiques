@@ -15,6 +15,7 @@ export const BAREME = {
   aleatoireParJour: 24, // …jusqu'à ce total d'XP par jour
   calculMental: 12,     // chaque palier de points atteint, une fois par palier et par niveau du jeu
   paliersCalculMental: [5, 10, 15, 20, 25, 30],
+  tour: { etage: 10, gardien: 30 }, // étage de la tour vaincu, une seule fois par étage
   jeu: 10,              // autres jeux de maths de la fête foraine : chaque palier de points, une fois par palier et par jeu
   paliersJeu: [5, 10, 15, 20],
   jeuxAvecXp: ['multiples', 'ballons'],
@@ -45,7 +46,7 @@ const estJour = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\d$/.test(v);
 export function nettoyerGains(brut) {
   if (!brut || typeof brut !== 'object') return {};
   return Object.fromEntries(Object.entries(brut)
-    .filter(([id, g]) => /^(exo|enigme|defi|calcul|jeu|alea|quete):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
+    .filter(([id, g]) => /^(exo|enigme|defi|calcul|jeu|alea|quete|tour):./.test(id) && id.length <= 200 && Number.isInteger(g?.xp) && g.xp > 0 && g.xp <= 1000 && estJour(g.le))
     .map(([id, { xp, le }]) => [id, { xp, le }]));
 }
 

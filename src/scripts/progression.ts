@@ -1,9 +1,10 @@
 // Suivi de progression de l'élève.
 // Tout est enregistré dans le navigateur (localStorage) : rien n'est envoyé
 // sur Internet. Effacer les données du navigateur efface la progression.
-import { corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerAides, nettoyerGains, nettoyerRattrapages, noterAide, reussirDefi, totalXp } from '../rpg/experience.js';
+import { BAREME, corrigeVu, crediter, crediterAleatoire, declarerFait, etatNiveau, jourLocal, nettoyerAides, nettoyerGains, nettoyerRattrapages, noterAide, reussirDefi, totalXp } from '../rpg/experience.js';
 import { changerQuestion, nettoyerDuels, porterCoup } from '../rpg/duel.js';
 import { avancerCoffres, COFFRES, coffresUtiles, nettoyerCoffres, tirer } from '../rpg/coffres.js';
+import { gardien, nettoyerTour, ouvrirSommet, vaincreEtage } from '../rpg/tour.js';
 import { avancerQuetes, nettoyerQuetes, noterChapitre, noterPartie, quetesVides } from '../rpg/quetes.js';
 import { compterAleatoire, exercicesFaits, exploitsReussis, nettoyerAleatoires } from '../rpg/exploits.js';
 import { nettoyerCadre } from '../cadres/regles.js';
@@ -25,12 +26,13 @@ export interface Progression {
   objets: Record<string, string>;     // objets gagnés autrement que par le niveau : id → date (liste : src/rpg/objets.js)
   aleatoires: { total: number; jour: string; n: number }; // exercices à volonté réussis (exploits)
   coffres: { fermes: number; avance: number; jour: string; n: number }; // coffres à ouvrir (règles : src/rpg/coffres.js)
+  tour: { n: number; tirage: number; coffre: string }; // étages vaincus dans la tour (règles : src/rpg/tour.js)
   quetes: ReturnType<typeof quetesVides>; // compteurs du jour et de la semaine (règles : src/rpg/quetes.js)
   cadre?: string;                     // cadre du portrait choisi par l'élève ; absent : celui d'office (règles : src/cadres/regles.js)
   personnage?: unknown;               // personnage de l'élève (relu et vérifié par src/rpg/personnage.js)
 }
 
-const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, rattrapages: {}, duels: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, quetes: quetesVides() });
+const vide = (): Progression => ({ vus: {}, travailles: {}, reussis: {}, favoris: [], enigmes: {}, rattrapages: {}, duels: {}, records: {}, gains: {}, aides: {}, objets: {}, aleatoires: { total: 0, jour: '', n: 0 }, coffres: { fermes: 0, avance: 0, jour: '', n: 0 }, tour: { n: 0, tirage: 0, coffre: '' }, quetes: quetesVides() });
 
 /** Complète une progression enregistrée ou importée, et donne l'XP des réussites qui ne l'ont pas encore reçue. */
 function completer(brut: object): Progression {
@@ -46,6 +48,7 @@ function completer(brut: object): Progression {
   p.aleatoires = nettoyerAleatoires(p.aleatoires);
   p.coffres = nettoyerCoffres(p.coffres);
   p.quetes = nettoyerQuetes(p.quetes);
+  p.tour = nettoyerTour(p.tour);
   if (!nettoyerCadre(p.cadre)) delete p.cadre;
   crediter(p, jourLocal());
   return p;
@@ -127,6 +130,17 @@ export const frapper = (cle: string, chapitre = '') => modifier((p) => {
   compterAleatoire(p, jourLocal());
   noterChapitre(p, jourLocal(), chapitre);
 });
+/** Une réponse dans la tour : elle amène toujours une autre question. Juste, elle compte comme un exercice à volonté pour les quêtes et les coffres. */
+export const repondreTour = (juste: boolean, chapitre = '') => modifier((p) => { p.tour.tirage++; if (juste) { compterAleatoire(p, jourLocal()); noterChapitre(p, jourLocal(), chapitre); } });
+/** Un étage de la tour est vaincu. Renvoie les objets gagnés, ou null si ce n'était pas le bon étage. */
+export function gagnerEtage(n: number): string[] | null {
+  const avant = lire().objets;
+  let gagne = false;
+  modifier((p) => { gagne = vaincreEtage(p, n, jourLocal()); if (gagne) p.gains['tour:' + n] ??= { xp: BAREME.tour[gardien(n) ? 'gardien' : 'etage'], le: jourLocal() }; });
+  return gagne && lire().tour.n === n ? Object.keys(lire().objets).filter((id) => !avant[id]) : null;
+}
+/** Ouvre le coffre du sommet. Renvoie son objet, ou « vide » si l'élève avait déjà tout. */
+export function ouvrirCoffreTour(): string { modifier((p) => ouvrirSommet(p, jourLocal())); return lire().tour.coffre; }
 export const passerQuestion = (cle: string) => modifier((p) => changerQuestion(p, cle));
 export function enregistrerRecord(jeu: string, score: number): boolean {
   let nouveau = false;
@@ -175,8 +189,8 @@ export function importer(code: string): boolean {
     const p = JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
     if (typeof p !== 'object' || !p || Array.isArray(p)) return false;
     // Un code fait avant l'arrivée des personnages, de l'XP ou des objets n'en contient pas : on garde ceux de cet appareil.
-    const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages, duels, cadre } = lire();
-    const importee = completer({ ...(personnage ? { personnage } : {}), gains, aides, objets, coffres, quetes, rattrapages, duels, cadre, ...p });
+    const { personnage, gains, aides, objets, aleatoires, coffres, quetes, rattrapages, duels, cadre, tour } = lire();
+    const importee = completer({ ...(personnage ? { personnage } : {}), gains, aides, objets, coffres, quetes, rattrapages, duels, cadre, tour, ...p });
     if (!p.aleatoires && aleatoires.total > importee.aleatoires.total) importee.aleatoires = aleatoires;
     ecrire(importee);
     return true;

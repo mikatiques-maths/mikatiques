@@ -277,11 +277,13 @@ body.assaut .annonces-xp { opacity: 0; }
 #duel [data-boss][data-forme='tel'] .plaque { left: 150px; right: 14px; width: auto; top: 12px; } #duel [data-boss][data-forme='tel'] .plaque b { font-size: 34px; -webkit-text-stroke-width: 8px; } #duel [data-boss][data-forme='tel'] .plaque em { font-size: 15px; margin-bottom: 6px; } #duel [data-boss][data-forme='tel'] .vies i { height: 10px; } #duel [data-boss][data-forme='tel'] .plaque .vies { height: auto; }
 
 /* ---------- Le héros : en garde face au monstre, puis il frappe. Deux images de 900 × 800 dans le même cadre (rpg/avatar.js) ; ses pieds sont à 83 % de la hauteur ---------- */
-#duel .heros { --l: 485px; position: absolute; z-index: 6; left: 12px; top: 66px; width: var(--l); height: calc(var(--l) * .8889); pointer-events: none; }
+#duel .heros { --l: 485px; position: absolute; z-index: 6; left: 40px; top: 66px; width: var(--l); height: calc(var(--l) * .8889); pointer-events: none; }
 #duel .heros::before { content: ''; position: absolute; left: 23%; top: 77%; width: 37%; height: 8%; border-radius: 50%; background: radial-gradient(closest-side, #1d1016a8, #1d101600); }
 #duel .heros img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 41% 83%; animation: garde 1.5s ease-in-out infinite; } @keyframes garde { 50% { transform: translateY(1%) scale(1.012, .982); } }
 #duel .heros img:not([src]), #duel .heros .frappe, #duel .heros.tape .garde { visibility: hidden; } #duel .heros.tape .frappe[src] { visibility: visible; animation: none; }
 #duel [data-forme='tel'] .heros { --l: 285px; left: -38px; top: auto; bottom: -30px; }
+/* ---------- La porte de la tour, sous « Mes cartes » (la tour elle-même : tour.css) ---------- */
+#duel .a-gauche { display: grid; gap: 9px; align-content: start; } #duel .outils { align-items: flex-start; } #duel [data-forme='tel'] .a-gauche { display: contents; } #duel [data-forme='tel'] .outils { flex-wrap: wrap; } #duel .vers-tour .nb-tour { color: #f2c14e; } #duel .vers-tour[aria-busy] { animation: attend .7s ease-in-out infinite alternate; } @keyframes attend { to { opacity: .55; } }
 /* ---------- Le monstre en 3D (duel/anime.ts) : ses pieds sur la ligne de sol du dessin qu'il remplace, à la même échelle que le héros ---------- */
 #duel .anime { position: absolute; left: -19%; top: -28%; width: 138%; height: auto; pointer-events: none; }
 #duel .legendaire .anime { left: -8%; top: -9.5%; width: 116%; }

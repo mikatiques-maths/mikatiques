@@ -9,7 +9,7 @@ export const FAMILLES = {
   cosmos: { nom: 'Le voyage cosmique', paliers: { 10: 'Première orbite', 20: 'Lune et étoiles', 25: "Ceinture d'astéroïdes", 40: 'Comète de feu', 50: 'Cœur de galaxie' } },
 };
 /** Les cadres des exploits, à tout niveau (quel exploit donne quoi : rpg/exploits.js). Choix enregistré : « trophees-griffes ». */
-export const TROPHEES = { griffes: 'Griffes du chasseur', bestiaire: 'Médaillons du bestiaire', sphinx: 'Trésor du Sphinx', legende: 'Couronne des légendes', fete: 'Fête foraine', tresor: 'Coffre au trésor' };
+export const TROPHEES = { griffes: 'Griffes du chasseur', bestiaire: 'Médaillons du bestiaire', sphinx: 'Trésor du Sphinx', legende: 'Couronne des légendes', fete: 'Fête foraine', tresor: 'Coffre au trésor', tour: 'La tour', constellation: 'Constellation' };
 export const nomCadre = ({ famille, palier }) => (famille === 'trophees' ? TROPHEES[palier] : FAMILLES[famille].paliers[palier]);
 const DOFFICE = Object.keys(FAMILLES)[0];
 /** Le dernier palier atteint, 0 avant le premier. */

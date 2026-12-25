@@ -3,28 +3,35 @@
 import { u } from '../lib/url';
 import { CADRES, ECH } from './cadres.js';
 
-const NOMS: Record<string, string> = { glouton: 'gelatitan', minotaure: 'minodedale', dragon: 'fractalgor', kraken: 'krakencre' };
+/** Noms des fichiers, quand ce ne sont pas ceux des monstres. */
+export const NOMS: Record<string, string> = { glouton: 'gelatitan', minotaure: 'minodedale', dragon: 'fractalgor', kraken: 'krakencre' };
 /** Durée d'une image au repos : les gluants tremblotent vite, la pierre est lente. */
 const RYTHMES: Record<string, number> = { virgulin: 85, signos: 90, retenard: 85, rapporthibou: 100, hexatortue: 140, pythonagore: 95, kubor: 125, pyrax: 120, octaedros: 135, gommator: 80, calculox: 90, kompassor: 95, troikar: 75, dedoublob: 80, zeros: 100, gelatitan: 109, minodedale: 132, fractalgor: 109, sphinx: 150, divizero: 127, krakencre: 115 };
-const V = '?v=1', calme = matchMedia('(prefers-reduced-motion: reduce)'), attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const V = '?v=1';
+/** L'adresse d'une planche. */
+export const image3d = (m: string, planche: string) => u(`/monstres3d/${m}-${planche}.avif`) + V;
+const calme = matchMedia('(prefers-reduced-motion: reduce)'), attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Planche = { img: HTMLImageElement; nom: string };
+/** repeindre : change l'image qu'on vient de dessiner (la corruption de la tour) ; k : son numéro. vite : actions plus courtes. */
+interface Options { repeindre?: (dessin: CanvasRenderingContext2D, m: string, x: number, y: number, l: number, h: number, k: number) => void; vite?: boolean }
 
 /** Pose le monstre dans l'arène. part : ce qu'il lui reste de vie, de 0 à 1. */
-export function animer(corps: HTMLElement, id: string, boss: boolean, part: number) {
-  const m = NOMS[id] ?? id, cadres = (CADRES as Record<string, Record<string, number[]>>)[m], [l, h] = boss ? [880, 840] : [680, 680], ms = RYTHMES[m], toile = document.createElement('canvas'), dessin = toile.getContext('2d')!;
+export function animer(corps: HTMLElement, id: string, boss: boolean, part: number, { repeindre, vite = false }: Options = {}) {
+  const m = NOMS[id] ?? id, cadres = (CADRES as Record<string, Record<string, number[]>>)[m], [l, h] = boss ? [880, 840] : [680, 680], ms = RYTHMES[m], toile = document.createElement('canvas'), dessin = toile.getContext('2d', { willReadFrequently: !!repeindre })!, r = vite ? .7 : 1;
   toile.width = l * ECH; toile.height = h * ECH; toile.className = 'anime'; toile.setAttribute('aria-hidden', 'true');
   const recues = new Map<string, Promise<Planche | null>>(), pretes = new Map<string, Planche>();
   let vie = part, tour = 0, fini = false;
   const niveau = () => (vie > 2 / 3 ? 0 : vie > 1 / 3 ? 1 : 2);
   function charger(nom: string) {
     if (!cadres?.[nom]) return Promise.resolve(null);
-    if (!recues.has(nom)) { const img = new Image(); img.src = u(`/monstres3d/${m}-${nom}.avif`) + V; recues.set(nom, img.decode().then(() => { const p = { img, nom }; pretes.set(nom, p); return p; }).catch(() => { recues.delete(nom); return null; })); }
+    if (!recues.has(nom)) { const img = new Image(); img.src = image3d(m, nom); recues.set(nom, img.decode().then(() => { const p = { img, nom }; pretes.set(nom, p); return p; }).catch(() => { recues.delete(nom); return null; })); }
     return recues.get(nom)!;
   }
   function peindre({ img, nom }: Planche, k: number) {
     const [x, y, w, t] = cadres[nom], W = Math.round(w * ECH), H = Math.round(t * ECH);
     dessin.clearRect(0, 0, toile.width, toile.height);
     dessin.drawImage(img, (k % 6) * W, Math.floor(k / 6) * H, W, H, x * ECH, y * ECH, W, H);
+    repeindre?.(dessin, m, x * ECH, y * ECH, W, H, k);
     if (!toile.isConnected && !fini) { corps.append(toile); corps.classList.add('en-3d'); }
   }
   /** Une planche en boucle, jusqu'à la prochaine action. */
@@ -51,9 +58,9 @@ export function animer(corps: HTMLElement, id: string, boss: boolean, part: numb
   return {
     prevoir,
     /** Renvoient false si les images ne sont pas arrivées : le duel garde alors son ancien mouvement. */
-    esquiver() { const p = pretes.get(`esquive${niveau()}`); if (!p || !toile.isConnected) return false; jouer(p, 12, boss ? 72 : 60).then(repos); return true; },
-    toucher(part2: number) { vie = part2; const p = pretes.get(`coup${niveau()}`); if (!p || !toile.isConnected) { repos(); return false; } jouer(p, 12, boss ? 76 : 64).then(repos); return true; },
-    async tomber() { vie = 0; const p = toile.isConnected ? await Promise.race([charger('mort'), attendre(2500).then(() => null)]) : null; if (!p) { toile.remove(); corps.classList.remove('en-3d'); return; } if (!calme.matches) await jouer(p, 24, boss ? 78 : 66); await aTerre(); },
+    esquiver() { const p = pretes.get(`esquive${niveau()}`); if (!p || !toile.isConnected) return false; jouer(p, 12, (boss ? 72 : 60) * r).then(repos); return true; },
+    toucher(part2: number) { vie = part2; const p = pretes.get(`coup${niveau()}`); if (!p || !toile.isConnected) { repos(); return false; } jouer(p, 12, (boss ? 76 : 64) * r).then(repos); return true; },
+    async tomber() { vie = 0; const p = toile.isConnected ? await Promise.race([charger('mort'), attendre(2500).then(() => null)]) : null; if (!p) { toile.remove(); corps.classList.remove('en-3d'); return; } if (!calme.matches) await jouer(p, 24, (boss ? 78 : 66) * r); await aTerre(); },
     retirer() { fini = true; tour++; toile.remove(); corps.classList.remove('en-3d'); },
   };
 }

@@ -18,6 +18,19 @@ export function defiDuJour(classe: string, jour: string, chapitres: string[]): E
 }
 
 /**
+ * La question d'un étage de la tour. tirage : questions déjà posées à cet étage. La même tant qu'on n'a pas répondu : recharger la page n'en change pas.
+ * genre et difficulte : ceux du coup à porter (rpg/tour.js).
+ */
+export function questionTour(classe: string, chapitres: string[], etage: number, tirage: number, genre: string, difficulte: 1 | 2 | 3): Exercice {
+  try {
+    reglerHasard(suite(`tour ${classe} ${etage} ${genre}`));
+    const liste = melanger(MODELES.filter((m) => m.type === genre && chapitres.includes(m.chapitre))), modele = liste[tirage % liste.length];
+    reglerHasard(suite(`tour ${classe} ${etage} ${genre} ${tirage}`));
+    return tirer(modele, difficulte);
+  } finally { reglerHasard(Math.random); }
+}
+
+/**
  * La question d'un duel : des automatismes du chapitre du jour, puis le problème du jour pour le dernier coup.
  * vie : coups nécessaires ; coups : déjà portés ; vues : corrections lues depuis le dernier coup (chacune amène une autre question).
  */

@@ -36,7 +36,7 @@ const rare = (c: Cible) => RARETES[c.rarete];
 /** Une carte ; de dos tant qu'elle n'est pas gagnée. */
 const carte = (c: Cible, dos = false) => `<span class="ct ${c.rarete} ${dos ? 'dos' : ''}">${dos ? `<b>?</b><span class="gemmes">${'<i></i>'.repeat(rare(c).vie)}</span>` : `<b>${nomMonstre(c.id)}</b><span class="art">${monstre(c)}</span><em>${rare(c).nom}</em>`}</span>`;
 
-zone.innerHTML = `<div class="scene"><div class="fond"></div><div class="outils"><button type="button" data-album>${icone('succes')}<span>Mes cartes <b class="nb"></b></span></button><button type="button" data-culture>${icone('cours')}<span>Minute culture</span></button></div>
+zone.innerHTML = `<div class="scene"><div class="fond"></div><div class="outils"><div class="a-gauche"><button type="button" data-album>${icone('succes')}<span>Mes cartes <b class="nb"></b></span></button><button type="button" class="vers-tour" data-tour>${icone('tour')}<span>La tour <b class="nb-tour"></b></span></button></div><button type="button" data-culture>${icone('cours')}<span>Minute culture</span></button></div>
   <nav class="fil-s" aria-label="Les monstres de la semaine"></nav><div class="piste"><div class="heros"><img class="garde" alt="Ton personnage, en garde" /><img class="frappe" alt="" /></div><div class="rival"><div class="corps"></div></div><div class="plaque"></div></div><section class="hud" aria-label="Le duel"></section></div>`;
 const scene = $('.scene', zone), heros = $('.heros', zone), rival = $('.rival', zone), corps = $('.corps', zone), hud = $('.hud', zone), fil = $('.fil-s', zone), plaque = $('.plaque', zone);
 // Deux images dans le même cadre : en garde, puis il frappe (avec son arme, ou ses poings)
@@ -231,6 +231,20 @@ function album() {
     incliner($('.tilt', vue.d));
   });
 }
+/** La tour aux cent étages et sa 3D : chargées au premier clic seulement. */
+async function versLaTour() {
+  const bouton = $<HTMLButtonElement>('[data-tour]', scene);
+  if (bouton.getAttribute('aria-busy')) return;
+  bouton.setAttribute('aria-busy', 'true');
+  try {
+    if (!document.createElement('canvas').getContext('webgl2')) throw new Error('pas de 3D');
+    const { ouvrirTour } = await import('../tour/jeu.js');
+    await ouvrirTour({ bouton, cours: donnees.cours, classe, fermer(c: string) { if (c !== classe) { classe = c; choisi = choisi.enigme ? choisi : cibleDuJour(choisi.jour, classe); } poser(); montrerTour(); caler(); } });
+  } catch {
+    feuille('<div class="culture"><button type="button" class="x" aria-label="Fermer">✕</button><h2>La tour ne s’ouvre pas</h2><p>Elle est en 3D : il faut une connexion et un appareil assez récent. Essaie plus tard, ou sur un autre appareil.</p></div>', 'La tour ne s’ouvre pas', false);
+  } finally { bouton.removeAttribute('aria-busy'); }
+}
+const montrerTour = () => { $('.nb-tour', scene).textContent = `${lire().tour.n}/100`; };
 function culture() {
   const textes = $$('#cultures > article'), t = textes[(SEMAINES.length - 1 - SEMAINES.indexOf(semaine())) % textes.length];
   if (t) feuille(`<div class="culture"><button type="button" class="x" aria-label="Fermer">✕</button>${t.innerHTML}</div>`, 'Minute culture', false);
@@ -243,6 +257,7 @@ scene.addEventListener('click', (e) => {
   const cible = e.target as Element, b = cible.closest<HTMLElement>('[data-cible]'), c = cible.closest<HTMLElement>('[data-classe]');
   if (cible.closest('[data-album]')) album();
   else if (cible.closest('[data-culture]')) culture();
+  else if (cible.closest('[data-tour]')) versLaTour();
   else if (cible.closest('[data-auj]')) choisir(cibleDuJour(auj, classe));
   else if (b) { choisir(cibles(semaine()).find((x) => x.cle === b.dataset.cible)!); fil.querySelector<HTMLElement>('[aria-pressed="true"]')?.focus({ preventScroll: true }); }
   else if (c) {
@@ -267,7 +282,9 @@ function caler() {
   zone.style.height = `${tel ? H * k + 24 : libre < 260 ? Math.max(haut, H * k) : H * k}px`;
 }
 poser(!!choisi.enigme);
+montrerTour();
 caler();
+if (location.hash === '#tour') versLaTour();
 addEventListener('resize', caler);
 document.fonts.ready.then(() => { caler(); setTimeout(() => { scene.dataset.pret = ''; }, 300); }); // ensuite, tout glisse au lieu de sauter
 new ResizeObserver(caler).observe(hud);
