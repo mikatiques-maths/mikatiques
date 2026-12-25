@@ -55,8 +55,8 @@ export function piecesPose(e, pose) {
   const P = POSES[pose], couches = (rien(e.arme) && P.sans) || P.couches, L = [];
   for (const nom of debout(e)) {
     const genre = nom.split('-')[0];
-    if ((genre === 'main' && !P.arme) || genre === 'bouclier') continue; // les mains sont prises
-    if (genre === 'epaule' && COMPAGNONS.has(e.epaule)) { if (P.decor && !P.assis) L.push({ nom, genre }); continue; }
+    if ((genre === 'main' && !P.arme) || (genre === 'bouclier' && !P.combat)) continue; // les mains sont prises
+    if (genre === 'epaule' && COMPAGNONS.has(e.epaule)) { if ((P.decor || P.combat) && !P.assis) L.push({ nom, genre }); continue; }
     L.push({ nom: couches[genre] ? `x-${couches[genre]}-${nom}` : nom, genre });
   }
   if (P.tenu) L.push({ nom: `x-${pose}-tenu-${e.sexe}`, genre: 'tenu' });

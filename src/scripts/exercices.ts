@@ -4,7 +4,7 @@ import katex from 'katex';
 import { canonique, valeur } from '../lib/reponses';
 import { GENERATEURS, type Question } from './generateurs';
 import { AIDES, BAREME, xpAvecAides } from '../rpg/experience.js';
-import { lire, marquerAide, marquerAleatoire, marquerDefi, marquerFait, marquerReussi } from './progression';
+import { lire, marquerAide, marquerAleatoire, marquerFait, marquerReussi } from './progression';
 
 const BRAVO = ['Bravo !', 'Exact !', 'Parfait !', 'Bien joué !', 'Excellent !'];
 const ENCORE = ['Pas tout à fait. Réessaie !', "Ce n'est pas ça. Regarde l'indice si tu bloques.", 'Non, mais tu vas y arriver. Réessaie !'];
@@ -28,10 +28,15 @@ function estJuste(proposee: string, attendue: string, tolerance?: number, choix?
   return canonique(proposee) === canonique(attendue);
 }
 
+/** La réponse de l'élève est-elle juste ? null : il n'a rien répondu. */
+export function verifier(exo: HTMLElement, form: HTMLFormElement): boolean | null {
+  const s = saisie(form);
+  return s === null ? null : estJuste(s, exo.dataset.reponse ?? '', exo.dataset.tolerance ? Number(exo.dataset.tolerance) : undefined, [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')].map((r) => r.value));
+}
+
 /** Affiche ce que coûtent encore l'indice et la correction, et ce que rapporte un exercice à déclarer. */
 function afficherCouts(exo: HTMLElement) {
   const id = exo.dataset.exo, libre = exo.dataset.type === 'libre', reussi = exo.classList.contains('reussi');
-  if (exo.dataset.sansXp) return; // défi d'un autre jour : rien à gagner, rien à perdre
   const aides = id ? lire().aides['exo:' + id] ?? 0 : exo.dataset.corrige ? AIDES.correction : 0, base = libre ? BAREME.exerciceLibre : BAREME.exercice;
   const ecrire = (s: string, texte: string) => {
     const summary = exo.querySelector(`:scope > ${s} > summary`);
@@ -56,7 +61,7 @@ function surveillerAides(exo: HTMLElement) {
   correction.before(avis);
   correction.querySelector('summary')!.addEventListener('click', (e) => {
     if (correction.open || exo.classList.contains('reussi') || exo.dataset.corrige) return;
-    if (!avis.textContent && !exo.dataset.sansXp) {
+    if (!avis.textContent) {
       e.preventDefault();
       avis.textContent = "Si tu ouvres la correction maintenant, cet exercice ne te donnera pas d'XP. Clique encore une fois pour l'ouvrir quand même.";
       return;
@@ -64,7 +69,6 @@ function surveillerAides(exo: HTMLElement) {
     avis.textContent = '';
     exo.dataset.corrige = '1';
     if (id) marquerAide('exo:' + id, AIDES.correction);
-    else if (exo.dataset.defi) marquerAide(exo.dataset.defi, AIDES.correction);
     afficherCouts(exo);
   });
 }
@@ -79,21 +83,16 @@ export function brancher(exo: HTMLElement) {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const fb = form.querySelector<HTMLElement>('.feedback')!;
-    const s = saisie(form);
-    if (s === null) return afficher(fb, false, form.querySelector('input[type=radio]') ? 'Choisis une réponse.' : 'Écris ta réponse dans la case.');
-    const attendue = exo.dataset.reponse ?? '';
-    const tol = exo.dataset.tolerance ? Number(exo.dataset.tolerance) : undefined;
-    const juste = estJuste(s, attendue, tol, [...form.querySelectorAll<HTMLInputElement>('input[type=radio]')].map((r) => r.value));
+    const juste = verifier(exo, form);
+    if (juste === null) return afficher(fb, false, form.querySelector('input[type=radio]') ? 'Choisis une réponse.' : 'Écris ta réponse dans la case.');
     afficher(fb, juste);
     if (!juste || exo.classList.contains('reussi')) return;
     exo.classList.add('reussi');
     if (exo.dataset.exo) marquerReussi(exo.dataset.exo);
     exo.querySelector('.avis-correction')!.textContent = '';
     afficherCouts(exo);
-    if (exo.dataset.sansXp) { if (!exo.dataset.corrige) marquerDefi(exo.dataset.defi!, exo.dataset.chapitre); }
-    else if (exo.dataset.corrige) fb.textContent += " Pas d'XP cette fois : tu avais ouvert la correction.";
+    if (exo.dataset.corrige) fb.textContent += " Pas d'XP cette fois : tu avais ouvert la correction.";
     else if (exo.dataset.exo) return;
-    else if (exo.dataset.defi) marquerDefi(exo.dataset.defi, exo.dataset.chapitre);
     else if (!marquerAleatoire(exo.closest<HTMLElement>('[data-chapitre]')?.dataset.chapitre)) fb.textContent += " Tu as déjà gagné toute l'XP d'entraînement du jour, mais tu peux continuer !";
   });
 }

@@ -1,12 +1,8 @@
 // Le défi du jour : un problème choisi par la date et la classe. Tous les élèves d'une classe ont donc le même, avec les mêmes nombres.
+import { suite } from '../rpg/duel.js';
 import { MODELES, tirer, type Exercice } from './modeles.ts';
 import { melanger, reglerHasard } from './outils.ts';
 
-/** Hasard qui donne toujours la même suite pour un même texte. */
-function suite(texte: string) {
-  let g = [...texte].reduce((t, c) => Math.imul(t ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
-  return () => { g = (g + 0x6d2b79f5) >>> 0; let t = Math.imul(g ^ (g >>> 15), g | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32; };
-}
 /**
  * jour : AAAA-MM-JJ ; chapitres : ceux de la classe. Chaque problème passe une fois avant qu'un autre revienne.
  * Ajouter ou retirer un modèle change aussi les défis des jours passés.
@@ -18,5 +14,21 @@ export function defiDuJour(classe: string, jour: string, chapitres: string[]): E
     const modele = melanger(liste)[n % liste.length];
     reglerHasard(suite(`${classe} ${jour}`));
     return tirer(modele, 2);
+  } finally { reglerHasard(Math.random); }
+}
+
+/**
+ * La question d'un duel : des automatismes du chapitre du jour, puis le problème du jour pour le dernier coup.
+ * vie : coups nécessaires ; coups : déjà portés ; vues : corrections lues depuis le dernier coup (chacune amène une autre question).
+ */
+export function questionDuel(classe: string, jour: string, chapitres: string[], vie: number, coups: number, vues: number): Exercice {
+  const duJour = defiDuJour(classe, jour, chapitres), dernier = coups === vie - 1;
+  if (dernier && !vues) return duJour;
+  try {
+    reglerHasard(suite(`duel ${classe} ${jour}`));
+    const liste = melanger(MODELES.filter((m) => m.chapitre === duJour.modele.chapitre && m.type === (dernier ? 'probleme' : 'automatisme') && m !== duJour.modele));
+    const modele = liste[(dernier ? vues - 1 : coups + vues * (vie - 1)) % liste.length];
+    reglerHasard(suite(`duel ${classe} ${jour} ${coups} ${vues}`));
+    return tirer(modele, dernier || coups > 1 ? 2 : 1);
   } finally { reglerHasard(Math.random); }
 }

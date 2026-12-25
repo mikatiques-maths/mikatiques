@@ -130,6 +130,18 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
   </script>
 
   <script>
+    // Les liens vers les quêtes, les coffres et les exploits ouvrent la fenêtre « Quêtes et coffres » sans changer de page (scripts/aventure.ts, chargé seulement au clic)
+    import { clicSimple } from '../scripts/fiches';
+    const PARTIES = { quetes: '', coffres: 'coffres', exploits: 'exploits' } as const, base = import.meta.env.BASE_URL.replace(/\/$/, '');
+    if (self === top) document.addEventListener('click', (e) => {
+      const lien = (e.target as Element).closest<HTMLAnchorElement>('a[href]'), partie = lien?.origin === location.origin && !lien.closest('.liens-aventure') && lien.pathname.slice(base.length).replaceAll('/', '');
+      if (!lien || !partie || !(partie in PARTIES) || e.defaultPrevented || !clicSimple(e)) return;
+      e.preventDefault();
+      import('../scripts/aventure').then((m) => m.ouvrirAventure(PARTIES[partie as keyof typeof PARTIES], lien)).catch(() => { location.href = lien.href; });
+    });
+  </script>
+
+  <script>
     import { habiller } from '../scripts/habiller-animation';
     // Animations intégrées : le cadre grandit jusqu'à la hauteur réelle de l'animation (pas de défilement à l'intérieur)
     document.querySelectorAll<HTMLIFrameElement>('.animation iframe').forEach((f) => {

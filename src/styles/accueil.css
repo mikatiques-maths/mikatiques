@@ -17,14 +17,14 @@
 .rubrique:is(:hover, :has(:focus-visible)) { border-color: var(--c); box-shadow: 0 0 32px color-mix(in srgb, var(--c) 35%, transparent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { /* la case, ou le personnage, grandit sous la souris */
   .rubrique:is(:hover, :has(:focus-visible)) { transform: scale(1.08); }
-  .enigme-accueil:hover { transform: scale(1.025); } /* bien plus large : grandit moins */
+  .combat-accueil:hover { transform: scale(1.025); } /* bien plus large : grandit moins */
   .rond:is(:hover, :focus-visible) { transform: scale(1.06); } /* surtout vers le haut : l'étiquette est juste dessous */
 }
 .rubrique h2 { font-size: 1.55rem; line-height: 1.2; margin: .45rem 0 0; }
 .rubrique h2 a { color: var(--text); text-decoration: none; }
 .rubrique h2 a::after { content: ''; position: absolute; inset: 0; border-radius: 26px; } /* toute la case est cliquable */
 .rubrique p { margin: 0; color: var(--muted); }
-.pastille { display: grid; place-items: center; width: 4.9rem; height: 4.9rem; } .pastille .encre { width: 100%; height: 100%; scale: 1.12; } .enigme-accueil .pastille .encre { scale: 1.25; }
+.pastille { position: relative; display: grid; place-items: center; width: 4.9rem; height: 4.9rem; } .pastille .encre { width: 100%; height: 100%; scale: 1.12; }
 .cours { grid-area: cours; --c: var(--cours); }
 .jeux { grid-area: jeux; --c: var(--jeux); }
 .entrainer { grid-area: entrainer; justify-self: end; --c: var(--entrainer); }
@@ -35,21 +35,20 @@
 .choix { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .5rem; position: relative; z-index: 1; }
 .choix a { border: 2px solid color-mix(in srgb, var(--c) 60%, transparent); color: var(--c); font-weight: 700; text-decoration: none; border-radius: 99px; padding: .2rem .95rem; }
 .choix a:hover { background: color-mix(in srgb, var(--c) 22%, transparent); }
-.a-ouvrir-ici { position: absolute; z-index: 1; top: -.9rem; right: 1.2rem; background: var(--c); color: var(--paper); font-weight: 700; font-size: .9rem; text-decoration: none; white-space: nowrap; border-radius: 99px; padding: .15rem .8rem; }
-.jauge { width: 75%; height: 8px; border-radius: 9px; background: var(--piste); margin-top: .55rem; overflow: hidden; }
-.jauge span { display: block; width: 0; height: 100%; background: var(--c); border-radius: 9px; }
+.nb-coffres { position: absolute; right: -.7rem; top: -.35rem; min-width: 1.7rem; height: 1.7rem; border: 2.5px solid #2a2320; border-radius: 99px; background: #cf5a2e; color: #fff1d6; font: 700 1.05rem/1.4rem var(--font-hand); text-align: center; }
+.etoiles-jour { display: flex; gap: .35rem; margin-top: .3rem; } .etoiles-jour .encre { width: 1.6rem; height: 1.6rem; } .etoiles-jour > span:not(.ok) { filter: grayscale(1); opacity: .4; }
 
 /* ---------- Petits menus : la case s'agrandit ---------- */
 .menu-case { position: absolute; z-index: 3; width: max(100%, min(500px, 38vw)); min-height: 100%; max-height: max(100%, 32rem); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--c) transparent; padding: 0 1.4rem 1.2rem; border-color: var(--c); box-shadow: 0 0 40px color-mix(in srgb, var(--c) 35%, transparent), 0 16px 50px rgba(0,0,0,.35); }
 .menu-cours, .menu-jeux { grid-area: 2 / 1 / 5 / 2; left: 0; }
-.menu-entrainer, .menu-quetes { grid-area: 2 / 3 / 5 / 4; right: 0; }
-.menu-cours, .menu-entrainer { top: 0; } .menu-jeux, .menu-quetes { bottom: 0; } .menu-case.vers-le-haut { top: auto; bottom: 0; }
+.menu-entrainer { grid-area: 2 / 3 / 5 / 4; right: 0; }
+.menu-cours, .menu-entrainer { top: 0; } .menu-jeux { bottom: 0; } .menu-case.vers-le-haut { top: auto; bottom: 0; }
 .menu-controle { --c: var(--controle); grid-area: 1 / 1 / 5 / 4; inset: 0; margin: auto; width: min(1100px, 100%); min-height: 0; max-height: calc((100vh - 10rem) / var(--k, 1)); } /* la croix reste sous l'en-tête */
 .prepa > .entrees { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
 .sujets { list-style: none; margin: 0; padding: 0; } .sujets li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; padding: .3rem 0; }
 .prepa-textes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr)); gap: 0 2rem; line-height: 1.5; }
 .prepa-textes .postit:nth-of-type(n) { transform: none; margin: .6rem 0; padding: .7rem 1rem; } .prepa-textes .postit::before { display: none; } .prepa-textes .bloc-titre { font-size: 1.15rem; margin: 0; } .prepa-textes .postit p { margin: 0; } .prepa-textes :is(p, li):has(.mfrac) { line-height: 2.3; } /* les fractions ne se touchent pas */
-.menu-cours { --c: var(--cours); } .menu-entrainer { --c: var(--entrainer); } .menu-jeux { --c: var(--jeux); } .menu-quetes { --c: var(--quetes); }
+.menu-cours { --c: var(--cours); } .menu-entrainer { --c: var(--entrainer); } .menu-jeux { --c: var(--jeux); }
 .menu-case header { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 -1.4rem .3rem; padding: .8rem 1rem .5rem 1.4rem; background: var(--case); }
 .menu-case h2 { font-size: 1.55rem; margin: 0; color: var(--c); outline: none; }
 .menu-case h3 { font-size: 1.2rem; margin: .8rem 0 .2rem; }
@@ -82,10 +81,6 @@
 .logos a:hover { background: color-mix(in srgb, var(--c) 14%, transparent); }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) { .logos a:hover svg { transform: translateY(-4px) rotate(-3deg) scale(1.06); } }
 .menu-case .vers-fete { width: 100%; justify-content: center; padding-block: .75rem; background: var(--c); border-color: var(--c); color: var(--paper); font-size: 1.1rem; }
-.menu-case .carte { background: none; border: 0; border-bottom: 1px dashed var(--line-strong); border-radius: 0; padding: .3rem 0 .8rem; margin: 0 0 .7rem; }
-.menu-case .panneau-coffre { grid-template-columns: 5rem minmax(0, 1fr); }
-.menu-case .panneau-quetes div + div { margin-top: .8rem; }
-.menu-case .liens-aventure { margin: 0; }
 
 /* ---------- Mon personnage : en entier, avec son inventaire ---------- */
 .menu-perso { --c: var(--enigme); grid-area: 1 / 1 / 5 / 4; inset: 0; margin: auto; width: min(1100px, 100%); max-height: none; display: flex; flex-direction: column; overflow: hidden; }
@@ -104,44 +99,17 @@
 .nom-cahier b { font: 700 2.5rem/1.15 var(--font-hand); } .nom-cahier span { font: 700 1.7rem/1.35 var(--font-hand); color: #8a4b2a; } .nom-cahier span:last-child { color: #c98a12; letter-spacing: .15em; }
 @media (max-width: 860px) { .cahier-ferme > .cahier { clip-path: none; } .cahier-ferme .cahier > .gauche, .cahier-ferme > .spirale { display: none; } .couverture { left: 0; bottom: auto; height: 82vh; } .nom-cahier b { font-size: 1.7rem; } .nom-cahier span { font-size: 1.3rem; } }
 
-/* ---------- Énigme : on répond sur place ---------- */
-.enigme-accueil { grid-area: enigme; justify-self: center; --c: var(--enigme); width: min(62rem, 100%); display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; padding: 1rem 1.6rem 1.4rem 7.2rem; border-color: var(--c); box-shadow: 0 0 34px color-mix(in srgb, var(--c) 26%, transparent); }
-.enigme-accueil > * { flex: 0 0 100%; min-width: 0; }
-.enigme-accueil .pastille { position: absolute; left: 1.5rem; top: 50%; translate: 0 -50%; }
-.enigme-accueil.validee .feedback::before { content: '✔ '; }
-.enigme-accueil .qui { color: var(--c); font-weight: 700; font-size: .95rem; line-height: 1.3; }
-.enigme-accueil h2 { font-size: 1.35rem; margin: 0; color: var(--text); }
-.enigme-accueil :is([data-enonce], .depliable) p { margin: 0; }
-.enigme-accueil form { flex: 0 1 auto; margin: .2rem 0 0; }
-.enigme-accueil .champ { flex: 1 1 7rem; max-width: 13rem; border-color: var(--c); background: var(--paper); }
-.enigme-accueil .btn { background: var(--c); border-color: var(--c); color: var(--paper); font-size: 1rem; padding: .5rem 1.1rem; margin-top: .2rem; }
-.enigme-accueil form .btn { margin-top: 0; }
-.enigme-accueil .btn.ghost { background: none; color: var(--c); }
-.enigme-accueil [data-indices] { display: contents; }
-.enigme-accueil .depliable { flex: 0 0 100%; order: 1; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 .5rem; }
-.enigme-accueil .depliable p { margin: 0 !important; }
-.enigme-accueil form { order: 2; } .enigme-accueil [data-indices] > .btn { order: 3; } .enigme-accueil .feedback { order: 4; min-height: 0; margin: 0; } .enigme-accueil .passees { order: 5; margin: 0; display: none; }
-.enigme-accueil.validee { --c: var(--entrainer); }
-.enigme-accueil.validee :is(form, [data-indices], [data-enonce]) { display: none; }
-.enigme-accueil.validee .passees { display: block; }
-.enigme-accueil[hidden] { display: none; }
-.bascule { position: absolute; z-index: 1; bottom: -.95rem; right: 1.4rem; flex: none !important; border: 2px solid var(--c); border-radius: 99px; background: var(--case); color: var(--c); font-weight: 700; font-size: .95rem; line-height: 1.3; padding: .15rem .9rem; cursor: pointer; }
-.bascule::after { content: ''; position: absolute; inset: -.1rem -.5rem -.5rem; } /* plus facile à toucher du doigt */
-.bascule:hover { background: var(--c); color: var(--paper); }
-
-/* Le défi du jour prend la place de l'énigme trouvée : ses morceaux se rangent à la suite dans la même case */
-.defi-accueil { --c: var(--entrainer); }
-.defi-accueil :is([data-defi], .exo, header, .verif, .aides) { display: contents; }
-.defi-accueil h3 { order: -1; flex: 0 0 100%; margin: 0; font-size: 1.35rem; } .defi-accueil .exo.reussi h3::after { content: none; }
-.defi-accueil h2.qui { order: -3; flex: 0 1 auto; font-family: inherit; font-size: .95rem; color: var(--c); }
-.defi-accueil .ma-classe { order: -2; flex: none; margin-left: auto; font-size: .9rem; } .defi-accueil .ma-classe label { padding: 0 .7rem; }
-.defi-accueil :is(header .muted, [data-suite]) { display: none; }
-.defi-accueil .enonce { text-wrap: balance; flex: 0 0 100%; min-width: 0; display: flow-root; } .defi-accueil .enonce > .figure-exo:first-child { float: right; margin: 0 0 0 1.2rem; } .defi-accueil .enonce > .figure-exo:first-child svg { max-height: 8.5rem; width: auto; } .defi-accueil .enonce > :first-child { margin-top: 0; }
-.defi-accueil .reponse-ligne { margin: 0; } .defi-accueil .champ { width: 8.5rem; }
-.defi-accueil .exo.reussi :is(.zone-reponse, .verifier) { display: none; }
-.defi-accueil .correction[open] { flex: 0 0 100%; order: 3; } .defi-accueil .avis-correction { flex: 0 0 100%; order: 2; margin: 0; } .defi-accueil .avis-correction:empty { display: none; }
-.defi-accueil .passees { display: block; flex: 0 0 auto; order: 0; }
-.defi-accueil .feedback { flex: 0 0 100%; } .defi-accueil .feedback:empty { display: none; } .defi-accueil .exo.reussi .feedback::before { content: '✔ '; }
+/* ---------- Le monstre du jour (components/Combat.astro) ---------- */
+.combat-accueil { --c: #8d9a76; grid-area: enigme; justify-self: center; display: flex; align-items: center; gap: 1.2rem; width: min(40rem, 100%); height: 7.4rem; padding: 0 1.6rem 0 10rem; margin-top: 1.4rem; border-color: var(--c); overflow-x: clip; }
+.combat-accueil.rare { --c: #3f86c4; } .combat-accueil.legendaire { --c: #e3a02a; } .combat-accueil.boss { --c: #c8472b; } .combat-accueil.boss:not(.fini) { padding-left: 13.6rem; } .combat-accueil.boss:not(.fini) .creature { left: 1.1rem; width: 11.4rem; height: 8.35rem; filter: drop-shadow(0 0 5px #ff8a5a); }
+.paysage { position: absolute; inset: 0; border-radius: 26px; overflow: hidden; } .paysage svg { display: block; width: 100%; height: 100%; } .paysage::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #1c261b00 12%, #1c261bb8 42%, #1c261bd9); } .combat-accueil.fini .paysage { filter: saturate(.55); }
+.creature { position: absolute; left: 1.4rem; bottom: .35rem; width: 8rem; height: 8rem; } .creature > svg { display: block; width: 100%; height: 100%; overflow: visible; } .combat-accueil.fini .creature { left: 3.4rem; bottom: 1.4rem; width: 4.4rem; height: 4.4rem; }
+.combat-accueil.legendaire:not(.fini) .creature { filter: drop-shadow(0 0 7px #ffd34e); } .combat-accueil.rare:not(.fini) .creature { filter: drop-shadow(0 0 7px #7cc4ff); }
+.combat-accueil .oeil { transform-box: fill-box; transform-origin: center; animation: cligne 5s infinite; } @keyframes cligne { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(.1); } }
+.combat-accueil > div { position: relative; flex: 1; } .combat-accueil h2 { margin: 0; font-size: 1.8rem; line-height: 1.15; } .combat-accueil h2 a { color: #fff6e0; text-decoration: none; } .combat-accueil:not([class*=' ']) h2 a { color: var(--text); } .combat-accueil h2 a::after { content: ''; position: absolute; inset: -3rem -12rem -3rem -10rem; z-index: 2; } /* tout le bandeau est cliquable */
+.vies-a { display: flex; gap: .35rem; margin-top: .35rem; } .vies-a i { width: 1.35rem; height: .62rem; border: 2px solid #2a1a12; border-radius: 4px; background: linear-gradient(#f0654b, #c93321); } .vies-a .vide { background: #ffffff40; }
+.go { position: relative; padding: .55rem 1.3rem .4rem; border: 2px solid #2a1a12; border-radius: 13px; background: #cf5a2e; color: #fff; font: 700 1.3rem/1.2 var(--font-hand); } .combat-accueil:hover .go { background: #e2703f; }
+.combat-accueil:has(a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 5px; } .combat-accueil a:focus-visible { outline: none; }
 
 /* ---------- Personnage ---------- */
 .centre { grid-area: centre; display: flex; flex-direction: column; align-items: center; position: relative; }
@@ -182,14 +150,10 @@
 .etiquette.creer, .etiquette.creer span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 /* ---------- Écrans plus petits ---------- */
-@media (min-width: 901px) { /* case tout en longueur : titre et gain sur la même ligne */
-  .enigme-accueil :is(.qui, h2) { flex: 0 0 auto; } .enigme-accueil h2 { order: -1; }
-  .defi-accueil h3 { order: -4; flex: 0 0 auto; }
-}
 @media (min-width: 901px) and (max-height: 62.5rem) { /* portables : tout tient sans descendre. En rem : suit la taille d'écriture réglée dans le navigateur */
   .page-accueil .page { padding-block: .6rem 1rem; }
   .page-accueil h1 { font-size: 1.6rem; margin-bottom: .5rem; }
-  .enigme-accueil { padding: .6rem 1.4rem 1.2rem 6rem; gap: .2rem .6rem; } .enigme-accueil :is(h2:not(.qui), h3) { font-size: 1.2rem; }
+  .combat-accueil { margin-top: .9rem; }
   .rubrique { padding: .7rem .8rem; } .rubrique h2 { font-size: 1.35rem; margin-top: .25rem; }
   .pastille { width: 3.5rem; height: 3.5rem; }
   .choix { margin-top: .3rem; } .choix a { padding: .05rem .9rem; }
@@ -201,9 +165,9 @@
   .liens { display: none; }
   .constellation { grid-template: "centre centre" auto "enigme enigme" auto "cours entrainer" auto "jeux quetes" auto "controle controle" auto / minmax(0, 1fr) minmax(0, 1fr); gap: 1.1rem .8rem; align-items: stretch; }
   .rubrique { width: 100%; padding: 1rem .5rem; border-radius: 22px; } .rubrique h2 { font-size: 1.25rem; } .rubrique p { font-size: .95rem; line-height: 1.35; }
-  .pastille { width: 3.7rem; height: 3.7rem; } .choix a { padding: .2rem .75rem; } .a-ouvrir-ici { right: .6rem; }
+  .pastille { width: 3.7rem; height: 3.7rem; } .choix a { padding: .2rem .75rem; }
   .centre { --large: 210px; } .centre[data-palier] { --large: 240px; } .centre::before { width: 300px; }
-  .enigme-accueil { padding: 1rem 1rem 1.7rem; } .enigme-accueil .pastille { display: none; }
+  .combat-accueil { height: 6.6rem; gap: .6rem; margin-top: .6rem; padding: 0 1rem 0 7.4rem; } .creature { left: .8rem; width: 6.2rem; height: 6.2rem; } .combat-accueil.fini .creature { left: 1.8rem; } .combat-accueil.boss:not(.fini) { padding-left: 9rem; } .combat-accueil.boss:not(.fini) .creature { left: .4rem; width: 8.3rem; height: 6.1rem; } .combat-accueil h2 { font-size: 1.45rem; } .vies-a i { width: 1rem; } .go { font-size: 1.1rem; padding-inline: .8rem; }
   .menu-ouvert .rubrique { display: none; } /* le menu prend la place des cases */
   .menu-case { position: relative; grid-area: 3 / 1 / 6 / 3; width: 100%; max-height: none; padding-inline: 1rem; border-radius: 22px; scroll-margin: .8rem; }
   .menu-case header { margin-inline: -1rem; padding-left: 1rem; }
@@ -212,6 +176,6 @@
   .menu-perso { overflow: visible; } .menu-perso header { border-radius: 22px 22px 0 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .page-accueil :is(.liens line, .defile img), .centre::before, .dessin-cadre :is(.tourne, .scintille) { animation: none !important; }
+  .page-accueil :is(.liens line, .defile img, .oeil), .centre::before, .dessin-cadre :is(.tourne, .scintille) { animation: none !important; }
   .defile img:first-child { opacity: 1; }
 }

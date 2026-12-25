@@ -114,6 +114,14 @@ const CATEGORIES: { id: string; nom: string; icone?: NomIcone }[] = [
     onglet('couleurs').focus();
     bouton.setAttribute('aria-expanded', 'true');
   });
+  // Un autre endroit du site demande une catégorie, et un endroit précis de sa page (scripts/aventure.ts)
+  addEventListener('ouvrir-parametres', (e) => {
+    const { categorie, endroit } = (e as CustomEvent<{ categorie: string; endroit: string }>).detail;
+    montrer(categorie);
+    if (!menu.open) menu.showModal();
+    const cadre = menu.querySelector<HTMLIFrameElement>(`#vue-${categorie}`)!, aller = () => { const x = cadre.contentDocument?.getElementById(endroit); if (x?.tagName === 'DETAILS') (x as HTMLDetailsElement).open = true; x?.scrollIntoView(); };
+    if (cadre.classList.contains('pret')) aller(); else cadre.addEventListener('load', () => setTimeout(aller, 50), { once: true });
+  });
   menu.addEventListener('close', () => bouton.setAttribute('aria-expanded', 'false'));
   addEventListener('storage', (e) => { if (e.key === 'mk-theme' && e.newValue) colorer(e.newValue); if (e.key === 'mk-palette' && e.newValue) colorer(undefined, e.newValue); }); // choix fait dans un autre onglet
   colorer();

@@ -5,6 +5,8 @@ import { CREUX, POSES } from './dessin/poses.js';
 import { CADRE, placerSurLivre } from './dessin/surLivre.js';
 
 const SCENE = [-90, 20, 680, 770], PORTRAIT = [372, 330, 270, 270], FACE = 7;
+/** Le cadre des poses de combat : toujours le même, pour passer de la garde à la frappe sans que le personnage saute. */
+const COMBAT = [-120, -10, 900, 800];
 /** L'aspect du personnage enregistré (celui de départ s'il n'y en a pas). */
 const lu = (personnage) => aspect(nettoyer(personnage) ?? nettoyer({ version: 2, espece: 'humain' }));
 const sansArme = (e) => ({ ...e, arme: 'aucune', bouclier: 'aucun' });
@@ -28,6 +30,8 @@ async function planche(e) {
 export async function fabriquerScene(personnage, scene) {
   const e = lu(personnage), c = scene === 'fete' ? await planche(sansArme(e)) : toile();
   if (scene === 'buste') await peindre(c, sansArme(e), await cadreBuste(e));
+  else if (scene === 'heros') await peindreRogne(c, e, { pose: 'salut', cadre: SCENE, garde: (genre) => genre !== 'decor' }); // il salue, sans décor
+  else if (POSES[scene]?.combat) await peindre(c, { ...e, sourcilsIncl: Math.min(3, (e.sourcilsIncl ?? 0) + 2), bouche: scene === 'garde' ? 'serieux' : 'grimace' }, { pose: scene, cadre: COMBAT });
   else if (scene !== 'fete') await peindreRogne(c, e, { pose: scene, cadre: SCENE });
   return new Promise((fini) => c.toBlob(fini, 'image/webp', 0.92));
 }

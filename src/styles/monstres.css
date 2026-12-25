@@ -1,0 +1,4 @@
+/* Les monstres et les boss (duel/monstres.js, duel/boss.js) : de trois couleurs, toutes les ombres et les lumières */
+.monstre { --trait: color-mix(in oklab, var(--a), #180a18 80%); --ombre: color-mix(in srgb, #2a0f45 30%, transparent); --ao: color-mix(in oklab, var(--a), #22103c 34%); --al: color-mix(in oklab, var(--a), #fff 36%); --bo: color-mix(in oklab, var(--b), #22103c 34%); --bl: color-mix(in oklab, var(--b), #fff 30%); --co: color-mix(in oklab, var(--c), #5a1c10 26%); }
+.flotte { animation: bouge 3s ease-in-out infinite; } .f2 { animation-delay: -1.4s; animation-duration: 3.8s; } @keyframes bouge { 50% { transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .flotte { animation: none; } }

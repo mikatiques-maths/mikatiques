@@ -3,12 +3,14 @@
 // Le total et le niveau ne sont jamais enregistrés, ils se déduisent des gains.
 // Tout se passe dans le navigateur : un élève qui sait modifier sa sauvegarde peut tricher.
 
+import { monstreDu } from './duel.js';
+
 /** Le barème. Changer une valeur ne modifie pas les gains déjà enregistrés. */
 export const BAREME = {
   exercice: 25,         // exercice corrigé par le site
   exerciceLibre: 12,    // exercice que l'élève déclare avoir fait et comparé au corrigé
   enigme: 60,           // énigme de la semaine
-  defi: 15,             // défi du jour, le jour même : une fois par jour, quelle que soit la classe choisie
+  defi: { commun: 15, rare: 25, legendaire: 40 }, // monstre du jour vaincu le jour même, selon sa rareté : une fois par jour, quelle que soit la classe choisie
   aleatoire: 3,         // exercice généré au hasard…
   aleatoireParJour: 24, // …jusqu'à ce total d'XP par jour
   calculMental: 12,     // chaque palier de points atteint, une fois par palier et par niveau du jeu
@@ -97,7 +99,7 @@ export const nettoyerRattrapages = (brut) => Object.fromEntries(Object.entries(b
 export function reussirDefi(p, cle, jour) {
   if (p.rattrapages[cle]) return false;
   p.rattrapages[cle] = jour;
-  const date = cle.split(':')[1], xp = xpAvecAides(BAREME.defi, p.aides[cle]);
+  const date = cle.split(':')[1], xp = xpAvecAides(BAREME.defi[monstreDu(date).rarete], p.aides[cle]);
   if (date === jour && xp) p.gains['defi:' + jour] ??= { xp, le: jour };
   return true;
 }

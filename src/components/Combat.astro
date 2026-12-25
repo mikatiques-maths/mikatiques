@@ -1,0 +1,37 @@
+---
+// Le bandeau de l'accueil : un seul monstre à la fois. D'abord celui du jour, puis le boss de la semaine (l'énigme), puis « À demain ! ». Un clic ouvre le duel (page Défis).
+import '../styles/monstres.css';
+import { NIVEAUX } from '../data/niveaux';
+import { MODELES } from '../entrainement/modeles';
+import { toutesLesEnigmes } from '../lib/enigmes';
+import { u } from '../lib/url';
+const enigmes = (await toutesLesEnigmes()).map(({ id, titre, date }) => ({ id, titre, date }));
+const classes = NIVEAUX.map((n) => n.id).filter((id) => MODELES.some((m) => m.chapitre.startsWith(id + '-')));
+---
+<section class="case combat-accueil" aria-label="Le monstre du jour" data-combat={JSON.stringify({ enigmes, classes })}><div><h2><a href={u('/enigme/')}>Le monstre du jour</a></h2></div></section>
+
+<script>
+  import { icone } from '../data/icones';
+  import { boss, cibleDuJour, lireClasse, vaincu, vies } from '../duel/etat';
+  import { fond } from '../duel/fonds.js';
+  import { lieu, monstre, nomMonstre } from '../duel/monstres.js';
+  import { u } from '../lib/url';
+  import { RARETES } from '../rpg/duel.js';
+  import { jourLocal } from '../rpg/experience.js';
+  import { lundi } from '../rpg/quetes.js';
+
+  const bloc = document.querySelector<HTMLElement>('[data-combat]')!, { enigmes, classes } = JSON.parse(bloc.dataset.combat!);
+  let vu = '';
+  function afficher() {
+    const auj = jourLocal(), chef = boss(lundi(auj), enigmes), duJour = cibleDuJour(auj, lireClasse(classes));
+    const c = !vaincu(duJour) ? duJour : chef && !vaincu(chef) ? chef : null, reste = c ? vies(c) : 0, signe = `${c?.cle} ${reste}`;
+    if (signe === vu) return;
+    vu = signe;
+    const rarete = c?.rarete ?? duJour.rarete, { nom, vie } = RARETES[rarete];
+    bloc.className = `case combat-accueil ${rarete} ${c ? '' : 'fini'}`;
+    bloc.innerHTML = `<span class="paysage" aria-hidden="true">${fond(c ? lieu(c) : 'vallee', false, true)}</span><span class="creature">${c ? monstre(c) : icone('fait')}</span><div><h2><a href="${u('/enigme/')}${c?.enigme ? '#boss' : ''}">${c ? nomMonstre(c.id) : 'À demain !'}</a></h2>${c ? `<span class="vies-a" role="img" aria-label="${nom}, ${reste} vie${reste > 1 ? 's' : ''} sur ${vie}">${Array.from({ length: vie }, (_, i) => `<i class="${i < reste ? '' : 'vide'}"></i>`).join('')}</span>` : ''}</div>${c ? '<span class="go" aria-hidden="true">Combattre</span>' : ''}`;
+  }
+  afficher();
+  for (const quand of ['progression', 'storage', 'mk-classe', 'pageshow']) addEventListener(quand, afficher);
+  document.addEventListener('visibilitychange', afficher); // page laissée ouverte après minuit
+</script>

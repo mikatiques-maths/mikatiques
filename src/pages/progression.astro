@@ -27,12 +27,12 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
   <h2>Mon niveau</h2>
   <BarreXp />
   <p><span id="xp-total"></span> <span id="prochain-objet"></span></p>
-  <details class="depliable etroit"><summary>Comment gagner de l'XP ?</summary>
+  <details class="depliable etroit" id="gagner"><summary>Comment gagner de l'XP ?</summary>
     <ul>
       <li>Un exercice corrigé par le site : {BAREME.exercice} XP.</li>
       <li>Un exercice que tu fais sur ton cahier et que tu compares avec le corrigé : {BAREME.exerciceLibre} XP.</li>
       <li>L'énigme de la semaine : {BAREME.enigme} XP.</li>
-      <li>Le défi du jour, si tu le réussis le jour même : {BAREME.defi} XP.</li>
+      <li>Le monstre du jour, vaincu le jour même : {BAREME.defi.commun} XP, {BAREME.defi.rare} XP s'il est rare, {BAREME.defi.legendaire} XP s'il est légendaire.</li>
       <li>Le calcul mental : {BAREME.calculMental} XP à chaque nouveau palier de points.</li>
       <li>{JEUX.filter((j) => BAREME.jeuxAvecXp.includes(j.id)).map((j) => j.titre).join(' et ')} : {BAREME.jeu} XP la première fois que tu atteins {new Intl.ListFormat('fr').format(BAREME.paliersJeu.map(String))} points.</li>
       <li>Une quête du jour : {RECOMPENSES.jour} XP ; une quête de la semaine : {RECOMPENSES.semaine} XP.</li>
@@ -41,7 +41,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
     <p>Chaque réussite compte une seule fois. Une erreur ne fait jamais perdre d'XP.</p>
     <p>Chaque indice ouvert avant de réussir retire {AIDES.indice * 100} % de l'XP de l'exercice ou de l'énigme (il en reste toujours au moins {AIDES.minimum * 100} %). Si tu ouvres la correction avant de réussir, l'exercice compte pour ton chapitre, mais il ne donne pas d'XP. Une fois l'exercice réussi, tu peux tout relire librement.</p>
   </details>
-  <details class="depliable etroit"><summary>Historique de mes gains</summary><div class="historique-xp" id="historique" tabindex="0" role="region" aria-label="Historique de mes gains"></div></details>
+  <details class="depliable etroit" id="historique"><summary>Historique de mes gains</summary><div class="historique-xp" id="gains" tabindex="0" role="region" aria-label="Historique de mes gains"></div></details>
 
   <LiensAventure />
 
@@ -57,7 +57,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
   <h2>Mes favoris</h2>
   <ul id="favoris"></ul>
 
-  <h2>Sauvegarde</h2>
+  <h2 id="sauvegarde">Sauvegarde</h2>
   <div class="etroit">
     <p>Copie ce code et garde-le (dans un message, sur une feuille…). Colle-le sur un autre appareil pour y retrouver ta progression et ton personnage.</p>
     <div class="print-row">
@@ -89,7 +89,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
   function nomGain(id: string): string {
     const [type, a, b] = id.split(':');
     if (type === 'enigme') return 'Énigme de la semaine';
-    if (type === 'defi') return 'Défi du jour';
+    if (type === 'defi') return 'Monstre du jour';
     if (type === 'quete') return 'Quêtes';
     if (type === 'alea') return "Exercices à volonté";
     if (type === 'calcul') return `Calcul mental, niveau ${a} : ${b} points`;
@@ -110,7 +110,7 @@ const niveaux = NIVEAUX.filter((n) => publies.some((c) => c.data.niveau === n.id
     $('xp-total').textContent = `${totalXp(p.gains)} XP en tout.`;
     const objet = prochainObjet(etatNiveau(totalXp(p.gains)).niveau);
     $('prochain-objet').textContent = objet ? `Prochain objet pour ton personnage : ${objet.nom}, au niveau ${objet.niveau}.` : '';
-    $('historique').innerHTML = historique(p.gains);
+    $('gains').innerHTML = historique(p.gains);
     const nb = (o: object) => Object.keys(o).length;
     const cartes: [string, number][] = [
       ['chapitres ouverts', nb(p.vus)], ['chapitres travaillés', nb(p.travailles)],
