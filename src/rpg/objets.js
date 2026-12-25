@@ -260,6 +260,12 @@ export const OBJETS = {
   temps: { nom: 'Bouclier du temps', emplacement: 'bouclier', exploit: '100 jours' },
   toque: { nom: 'Toque du savant', emplacement: 'tete', exploit: '10 chapitres' },
   laurier: { nom: 'Couronne de laurier', emplacement: 'tete', exploit: '30 jours' },
+  nemes: { nom: 'Némès du Sphinx', emplacement: 'tete', exploit: '3 boss' },
+  'plume-lance': { nom: 'Plume-lance de Krakencre', emplacement: 'baton', exploit: '15 monstres' },
+  'ailes-dragon': { nom: 'Ailes de Fractalgor', emplacement: 'cape', exploit: '150 monstres' },
+  'capuche-renard': { nom: 'Capuche de Retenard', emplacement: 'tete', exploit: '4 légendaires' },
+  'trou-noir': { nom: 'Bouclier du trou noir', emplacement: 'bouclier', exploit: '4 semaines complètes' },
+  'couronne-gelee': { nom: 'Couronne de Gélatitan', emplacement: 'tete', exploit: '75 jours de quêtes' },
 };
 export const EMPLACEMENTS = { tete: 'Tête', marque: 'Marque', accessoire: 'Accessoire', cape: 'Dos', epaule: 'Épaules', baton: 'Main', bouclier: 'Bouclier', haut: 'Haut', ceintures: 'Taille', bas: 'Pantalon', pieds: 'Chaussures' };
 

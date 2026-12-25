@@ -3,7 +3,7 @@
 import { finirEssai, cadreVu, choisirCadre, montrerCadre } from '../../cadres/onglet.js';
 import { peindre } from '../dessin/assembler.js';
 import { etatNiveau, totalXp } from '../experience.js';
-import { possedes as objetsPossedes } from '../exploits.js';
+import { cadresGagnes, possedes as objetsPossedes } from '../exploits.js';
 import { OBJETS, PLACES_VISAGE, enlever, estPorte, genants, mettre, nettoyerEquipement } from '../objets.js';
 import { aspect, charger, perso } from '../personnage.js';
 import { NOMS, PLACES, ranger } from '../rangement.js';
@@ -30,11 +30,11 @@ let place = 'tete', filtre = 'tous';
 export function ouvrirInventaire(menu) {
   const zone = (nom) => menu.querySelector(`[data-inv-${nom}]`), scene = menu.querySelector('.scene-hero'), chapitres = JSON.parse(zone('chapitres').textContent);
   charger(lire().personnage);
-  const possedes = objetsPossedes(lire()), niveau = etatNiveau(totalXp(lire().gains)).niveau;
+  const possedes = objetsPossedes(lire()), cadres = cadresGagnes(lire()), niveau = etatNiveau(totalXp(lire().gains)).niveau;
   perso.equipement = nettoyerEquipement(perso.equipement, possedes);
   finirEssai();
   let tour = 0, angle = 0, essais = {}, vu = null, refus = false; // tour : seul le dernier dessin demandé s'affiche ; essais : objets essayés, rangés comme l'équipement ; vu : l'objet de la carte
-  const TOUS = Object.fromEntries(PLACES.flat().map((p) => [p, ranger(p, { possedes, niveau, chapitres }).flatMap(([, l]) => l)])), FICHES = Object.fromEntries(Object.values(TOUS).flat().map((f) => [f.id, f]));
+  const TOUS = Object.fromEntries(PLACES.flat().map((p) => [p, ranger(p, { possedes, niveau, chapitres, cadres }).flatMap(([, l]) => l)])), FICHES = Object.fromEntries(Object.values(TOUS).flat().map((f) => [f.id, f]));
   const montre = () => Object.values(essais).reduce(mettre, perso.equipement); // ce que le personnage a sur lui, essais compris
   const portes = (p) => { if (p !== 'cadres') return Object.values(montre()).filter((id) => OBJETS[id].emplacement === p); const c = cadreVu(); return c ? [`cadre-${c.famille}-${c.palier}`] : []; };
   const porte = (id) => portes(FICHES[id].famille ? 'cadres' : OBJETS[id].emplacement).includes(id);
@@ -64,7 +64,7 @@ export function ouvrirInventaire(menu) {
     if (retour) menu.querySelector(retour)?.focus({ preventScroll: true }); // le bouton vient d'être redessiné
   };
   const lister = () => {
-    const eus = TOUS[place].filter((f) => f.gagne).length, total = TOUS[place].length, groupes = ranger(place, { possedes, niveau, chapitres, filtre });
+    const eus = TOUS[place].filter((f) => f.gagne).length, total = TOUS[place].length, groupes = ranger(place, { possedes, niveau, chapitres, cadres, filtre });
     zone('titre').innerHTML = `<div class="titre-slot">${GLYPHES[place]}<div><h3>${NOMS[place]}</h3><div class="avance" aria-hidden="true"><i style="width:${100 * eus / total}%"></i></div></div><b>${eus} / ${total}</b></div>`;
     menu.querySelectorAll('[data-filtre]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filtre === filtre)));
     zone('liste').innerHTML = groupes.map(([nom, l]) => `<h4>${nom} <span>${l.length}</span></h4><div class="grille${place === 'cadres' ? ' par5' : ''}">${l.map((f) => `<button type="button" class="jeton${f.gagne ? '' : ' manque'}" data-objet="${f.id}" data-r="${f.r}" title="${f.nom}" aria-label="${f.nom}, ${f.etiquette}${f.gagne ? '' : `, à gagner : ${f.comment}`}"><img src="${BASE}${f.image}" alt="" width="288" height="288" loading="lazy"></button>`).join('')}</div>`).join('') || `<p class="rien">${filtre === 'gagnes' ? 'Tu n’as encore rien pour cet emplacement.' : 'Bravo, tu as tout gagné ici !'}</p>`;

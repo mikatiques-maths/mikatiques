@@ -6,9 +6,9 @@ import { MAINS_COUVERTES } from './tenue.js';
 
 const ens = (texte) => new Set(texte.split(' '));
 /** Chapeaux qui couvrent le crâne : on prend les cheveux tassés (« sous-… »). */
-const COUVRE = ens('chapeau-aventurier casque-aile chapeau-puissances beret casque-chevalier bonnet paille bandana tricorne champignon haut-de-forme cornes turban m-paille m-renne m-bob m-ombre m-samourai m-tachete detective toque cone de i-dresseur i-lutin i-plume i-cowboy');
+const COUVRE = ens('chapeau-aventurier casque-aile chapeau-puissances beret casque-chevalier bonnet paille bandana tricorne champignon haut-de-forme cornes turban m-paille m-renne m-bob m-ombre m-samourai m-tachete detective toque cone de i-dresseur i-lutin i-plume i-cowboy nemes capuche-renard');
 /** Ceux-ci se posent sur les cheveux. Une version plus large (« -gros ») existe : LARGE dit quelles coupes, trop amples, la demandent. */
-const POSE = ens('couronne-chiffres lunettes-explorateur couronne-flammes fleurs audio diademe m-ninja m-tiare m-oreilles m-aureole laurier rapporteur lunettes');
+const POSE = ens('couronne-chiffres lunettes-explorateur couronne-flammes fleurs audio diademe m-ninja m-tiare m-oreilles m-aureole laurier rapporteur lunettes couronne-gelee');
 const LARGE = {
   boucles: POSE, herisson: POSE, banane: POSE, ondule: ens('audio'), ondes: ens('audio diademe'), couronne: ens('diademe'),
   balayee: ens('diademe lunettes-explorateur lunettes'), nounours: ens('m-aureole m-oreilles equerres'), chignons: ens('equerres'), rideau: ens('lunettes'), locks: ens('lunettes'),
@@ -16,7 +16,7 @@ const LARGE = {
 /** Celui-ci remplace les cheveux. */
 const PERRUQUE = ens('m-guerrier');
 /** Casques à protège-nuque, voile ou bord rentrant : cheveux plaqués (« cache-… »). */
-const GARDE = ens('casque-chevalier m-samourai turban m-ombre');
+const GARDE = ens('casque-chevalier m-samourai turban m-ombre nemes');
 /** Moulés sur chaque forme de visage. */
 const MOULES = ens('acc-masque-ninja acc-oni acc-os acc-bambou acc-tartine acc-moustache acc-gaulois');
 /** Compagnons posés à côté du personnage. */

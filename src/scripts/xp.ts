@@ -1,5 +1,5 @@
 // Affiche le niveau et l'XP partout où la page les demande, et annonce les gains.
-import { FAMILLES, cadrePorte, palierFranchi } from '../cadres/regles.js';
+import { FAMILLES, TROPHEES, cadrePorte, palierFranchi } from '../cadres/regles.js';
 import { etatNiveau, totalXp } from '../rpg/experience.js';
 import { accorder, titrePorte } from '../rpg/exploits.js';
 import { OBJETS, objetsGagnes } from '../rpg/objets.js';
@@ -61,8 +61,8 @@ addEventListener('gain-xp', (ev) => {
 addEventListener('quete-reussie', (ev) => annoncer('Quête réussie !', (ev as CustomEvent<{ texte: string }>).detail.texte, [['Voir mes quêtes', zone.dataset.pageQuetes!]], true));
 addEventListener('coffre-gagne', () => annoncer('Coffre gagné !', '', [["L'ouvrir", zone.dataset.pageCoffres!]], true));
 addEventListener('exploit-reussi', (ev) => {
-  const { titre, objet } = (ev as CustomEvent<{ titre: string; objet?: keyof typeof OBJETS }>).detail;
-  annoncer('Exploit réussi !', `Nouveau titre : « ${accorder(titre, lire().personnage as any)} »${objet ? ` et ${OBJETS[objet].nom}` : ''}`, [['Voir mes exploits', zone.dataset.exploits!]], true);
+  const { titre, objet, cadre } = (ev as CustomEvent<{ titre: string; objet?: keyof typeof OBJETS; cadre?: keyof typeof TROPHEES }>).detail;
+  annoncer('Exploit réussi !', `Nouveau titre : « ${accorder(titre, lire().personnage as any)} »${objet ? ` et ${OBJETS[objet].nom}` : cadre ? ` et le cadre « ${TROPHEES[cadre]} »` : ''}`, [['Voir mes exploits', zone.dataset.exploits!]], true);
 });
 addEventListener('objet-gagne', (ev) => {
   const { id } = (ev as CustomEvent<{ id: keyof typeof OBJETS }>).detail;

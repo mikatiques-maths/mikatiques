@@ -1,15 +1,16 @@
 // Le cadre du portrait de l'accueil et sa plaque de niveau. Règles et noms : src/cadres/regles.js ; dessins : un fichier par famille, chargé seulement s'il sert.
 import { cadrePorte } from '../cadres/regles.js';
 import { etatNiveau, totalXp } from '../rpg/experience.js';
+import { cadresGagnes } from '../rpg/exploits.js';
 import { lire } from './progression';
 
 type Dessin = { derriere?: string; devant: string; plaque: (niveau: number, xp: string) => string };
-const DESSINS: Record<string, () => Promise<{ default: { paliers: Record<number, Dessin> } }>> = {
-  maths: () => import('../cadres/maths.js'), armurerie: () => import('../cadres/armurerie.js'), foret: () => import('../cadres/foret.js'), cosmos: () => import('../cadres/cosmos.js'),
+const DESSINS: Record<string, () => Promise<{ default: { paliers: Record<string, Dessin> } }>> = {
+  maths: () => import('../cadres/maths.js'), armurerie: () => import('../cadres/armurerie.js'), foret: () => import('../cadres/foret.js'), cosmos: () => import('../cadres/cosmos.js'), trophees: () => import('../cadres/trophees.js'),
 };
 const svg = (cadre: string, contenu = '') => `<svg class="dessin-cadre" viewBox="${cadre}" aria-hidden="true">${contenu}</svg>`;
 /** Dessine un cadre et sa plaque dans un bloc .centre. essai : aperçu de l'inventaire (ses dégradés portent d'autres noms que ceux de l'accueil). */
-export async function poserCadre(centre: HTMLElement, { famille, palier }: { famille: string; palier: number }, niveau: number, essai = false) {
+export async function poserCadre(centre: HTMLElement, { famille, palier }: { famille: string; palier: number | string }, niveau: number, essai = false) {
   const cle = `${famille}-${palier}`, avant = centre.dataset.cadre, e = etatNiveau(totalXp(lire().gains)), xp = e.max ? 'MAX' : `${e.dansNiveau} / ${e.pourMonter} XP`;
   centre.dataset.cadre = cle;
   centre.dataset.palier = String(palier); // la place est gardée avant l'arrivée du dessin
@@ -27,7 +28,7 @@ export async function poserCadre(centre: HTMLElement, { famille, palier }: { fam
 export function suivreCadre(centre: HTMLElement) {
   const enlever = () => { delete centre.dataset.cadre; delete centre.dataset.palier; centre.querySelectorAll('[data-fond], [data-devant], [data-plaque]').forEach((x) => { x.innerHTML = ''; }); };
   const afficher = () => {
-    const p = lire(), { niveau } = etatNiveau(totalXp(p.gains)), porte = p.personnage ? cadrePorte(p.cadre, niveau) : null;
+    const p = lire(), { niveau } = etatNiveau(totalXp(p.gains)), porte = p.personnage ? cadrePorte(p.cadre, niveau, cadresGagnes(p)) : null;
     if (porte) poserCadre(centre, porte, niveau).catch(enlever); else enlever(); // dessin pas arrivé : on garde l'affichage simple
   };
   afficher();
