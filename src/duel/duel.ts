@@ -1,5 +1,5 @@
 // La page Défis : un duel contre le monstre du jour, le boss de la semaine (l'énigme), et une carte à gagner pour chacun.
-// Dessins : monstres.js et fonds.js ; règles : rpg/duel.js ; questions : entrainement/defi.ts ; styles : styles/duel.css
+// Dessins : monstres.js et fonds.js ; le grand monstre de l'arène en 3D : anime.ts ; règles : rpg/duel.js ; questions : entrainement/defi.ts ; styles : styles/duel.css
 import { icone } from '../data/icones';
 import { questionDuel } from '../entrainement/defi';
 import { u } from '../lib/url';
@@ -11,6 +11,7 @@ import { remplir, verifier } from '../scripts/exercices';
 import { frapper, lire, passerQuestion } from '../scripts/progression';
 import { imageScene } from '../scripts/scene';
 import { boss, cibleDuJour, lireClasse, plus, vaincu, vies, xpDe, type Cible } from './etat';
+import { animer } from './anime';
 import { BOSS } from './boss.js';
 import { fond } from './fonds.js';
 import { lieu, monstre, nomMonstre, secret } from './monstres.js';
@@ -27,7 +28,7 @@ const zone = $('#duel'), auj = jourLocal(), cetteSemaine = lundi(auj), classes =
 const debut = [lundi(donnees.enigmes[0]?.date ?? auj), cetteSemaine].sort()[0];
 const SEMAINES: string[] = []; for (let s = cetteSemaine; s >= debut; s = plus(s, -7)) SEMAINES.push(s);
 const nomSemaine = (s: string) => (s === cetteSemaine ? 'Cette semaine' : `Semaine du ${dateFr(s)}`);
-let classe = lireClasse(classes), tel = false, occupe = false;
+let classe = lireClasse(classes), tel = false, occupe = false, bete: ReturnType<typeof animer> | undefined;
 const cibles = (s: string) => [...JOURS.map((_, i) => cibleDuJour(plus(s, i), classe)), ...[boss(s, donnees.enigmes)].filter((x) => !!x)] as Cible[];
 let choisi: Cible = (location.hash === '#boss' && boss(cetteSemaine, donnees.enigmes)) || cibleDuJour(auj, classe);
 const semaine = () => lundi(choisi.jour), futur = (c: Cible) => !c.enigme && c.jour > auj, jourDe = (c: Cible) => (c.enigme ? 'Boss' : JOURS[(new Date(c.jour + 'T12:00:00').getDay() + 6) % 7]);
@@ -70,8 +71,11 @@ function montrerPlaque() {
 }
 function poser(entree = false) {
   paysage(); montrerFil(); montrerPlaque();
+  bete?.retirer();
   corps.innerHTML = monstre(choisi) + (choisi.rarete === 'legendaire' ? COURONNE : '');
   rival.className = `rival ${choisi.rarete} m-${choisi.id} ${vaincu(choisi) ? 'ko' : ''}`;
+  const { vie } = rare(choisi); bete = animer(corps, choisi.id, !!choisi.enigme, vies(choisi) / vie);
+  if (!vaincu(choisi)) bete.prevoir(1 / vie);
   interroger();
   if (entree && chef() && !vaincu(choisi)) return surgir();
   if (entree) rival.animate([{ transform: 'translateX(240px)' }, { transform: 'none' }], { duration: duree(380), easing: 'cubic-bezier(.2,1.2,.4,1)' });
@@ -139,11 +143,12 @@ function questionBoss() {
 /** Le coup part, puis la question suivante ou la carte. */
 async function apresCoup(reste: number, xp: number) {
   document.body.classList.add('assaut'); // les annonces attendent la fin du coup
-  await lancer(true, reste ? 0 : xp);
+  await lancer(true, reste ? 0 : xp, reste);
   montrerPlaque(); montrerFil();
-  if (reste) { document.body.classList.remove('assaut'); await attendre(450); occupe = false; return interroger(true); }
+  if (reste) { bete?.prevoir(1 / rare(choisi).vie); document.body.classList.remove('assaut'); await attendre(450); occupe = false; return interroger(true); }
   rival.classList.add('ko');
-  await attendre(850);
+  await Promise.all([chute, attendre(850)]);
+  await attendre(corps.classList.contains('en-3d') ? 500 : 0); // le temps de le voir à terre
   document.body.classList.remove('assaut');
   occupe = false;
   interroger();
@@ -152,9 +157,12 @@ async function apresCoup(reste: number, xp: number) {
 
 // ---------- L'attaque ----------
 const cadre = (el: Element) => { const a = el.getBoundingClientRect(), s = scene.getBoundingClientRect(), k = s.width / scene.offsetWidth; return { x: (a.x - s.x) / k, y: (a.y - s.y) / k, l: a.width / k, h: a.height / k }; };
-/** Le personnage fonce et frappe : le monstre est touché, ou l'esquive. */
-async function lancer(touche: boolean, xp = 0) {
-  if (mouvement.matches) return;
+let chute: Promise<void> | undefined;
+/** Le personnage fonce et frappe : le monstre est touché, ou l'esquive. reste : ses vies après le coup. */
+async function lancer(touche: boolean, xp = 0, reste = 1) {
+  chute = undefined;
+  const recevoir = () => { if (reste) return bete?.toucher(reste / rare(choisi).vie); chute = bete?.tomber(); return corps.classList.contains('en-3d'); };
+  if (mouvement.matches) { if (touche) recevoir(); return; }
   const h = cadre(heros), m = cadre(corps), a = m.x + m.l / 2, b = m.y + m.h / 2, t = tel ? 52 : 92;
   const portee = lire().personnage?.equipement?.baton ? .67 : .53, dx = m.x + m.l * .3 - h.x - h.l * portee; // où arrive le coup dans l'image
   const aller = heros.animate([{ transform: 'none' }, { transform: 'translateX(-22px)', offset: .35 }, { transform: `translate(${dx}px, ${tel ? 0 : -10}px)` }], { duration: 430, easing: 'ease-in', fill: 'forwards' });
@@ -162,7 +170,7 @@ async function lancer(touche: boolean, xp = 0) {
   heros.classList.add('tape');
   const retour = () => { heros.classList.remove('tape'); heros.animate([{ transform: `translateX(${dx}px)` }, { transform: `translate(${dx * .5}px, -34px)` }, { transform: 'none' }], { duration: 380, easing: 'ease-in-out' }); aller.cancel(); };
   if (!touche) {
-    corps.animate([{ transform: 'none' }, { transform: 'translate(34px, -46px) rotate(10deg)', offset: .4 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' });
+    if (!bete?.esquiver()) corps.animate([{ transform: 'none' }, { transform: 'translate(34px, -46px) rotate(10deg)', offset: .4 }, { transform: 'none' }], { duration: 620, easing: 'ease-in-out' });
     await attendre(330); retour();
     return attendre(330);
   }
@@ -171,7 +179,7 @@ async function lancer(touche: boolean, xp = 0) {
   choc.style.cssText = `left:${a - l / 2}px;top:${b - l / 2}px;width:${l}px`;
   scene.append(choc);
   choc.animate([{ transform: 'scale(.2)' }, { transform: 'scale(1.1) rotate(14deg)' }], 170);
-  corps.animate([{ transform: 'none' }, { transform: 'translateX(22px) rotate(9deg)' }, { transform: 'translateX(-10px)' }, { transform: 'none' }], 320);
+  if (!recevoir()) corps.animate([{ transform: 'none' }, { transform: 'translateX(22px) rotate(9deg)' }, { transform: 'translateX(-10px)' }, { transform: 'none' }], 320);
   await attendre(260);
   choc.remove();
   retour();

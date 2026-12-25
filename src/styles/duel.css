@@ -282,3 +282,12 @@ body.assaut .annonces-xp { opacity: 0; }
 #duel .heros img { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 41% 83%; animation: garde 1.5s ease-in-out infinite; } @keyframes garde { 50% { transform: translateY(1%) scale(1.012, .982); } }
 #duel .heros img:not([src]), #duel .heros .frappe, #duel .heros.tape .garde { visibility: hidden; } #duel .heros.tape .frappe[src] { visibility: visible; animation: none; }
 #duel [data-forme='tel'] .heros { --l: 285px; left: -38px; top: auto; bottom: -30px; }
+/* ---------- Le monstre en 3D (duel/anime.ts) : ses pieds sur la ligne de sol du dessin qu'il remplace, à la même échelle que le héros ---------- */
+#duel .anime { position: absolute; left: -19%; top: -28%; width: 138%; height: auto; pointer-events: none; }
+#duel .legendaire .anime { left: -8%; top: -9.5%; width: 116%; }
+#duel .boss .anime { left: -10%; top: -38.5%; width: 120%; }
+#duel .en-3d > .monstre, #duel .en-3d > .couronne { visibility: hidden; }
+#duel .rival .corps.en-3d { animation: none; rotate: none !important; translate: none !important; scale: none !important; filter: none; transition: none; }
+#duel .scene:not([data-forme='tel']) .rare .anime { filter: drop-shadow(0 0 9px #7cc4ff); } #duel .scene:not([data-forme='tel']) .legendaire .anime { filter: drop-shadow(0 0 11px #ffd34e); } #duel .scene:not([data-forme='tel']) .boss .anime { filter: drop-shadow(0 0 12px color-mix(in srgb, var(--eclat) 50%, transparent)); }
+#duel .en-3d::before { content: ''; position: absolute; left: 14%; right: 14%; bottom: 3.5%; height: 11%; border-radius: 50%; background: radial-gradient(closest-side, #1d101690, #1d101600); } #duel .boss .en-3d::before { bottom: -1%; }
+#duel [data-forme='tel'] .boss .anime { left: 2%; top: -14%; width: 96%; } /* sous le nom du boss */
