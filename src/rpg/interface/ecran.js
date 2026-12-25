@@ -1,4 +1,5 @@
 // Écran « Mon personnage » : affiche les choix, dessine le personnage et l'enregistre.
+import { icone } from '../../data/icones';
 import { VUES, peindre, precharger } from '../dessin/assembler.js';
 import { ENSEMBLES, RUBRIQUES_TENUE, TENUE } from '../dessin/tenue.js';
 import { MODELES, REGLAGES, TRAITS, modele } from '../dessin/visage.js';
@@ -21,17 +22,16 @@ perso.equipement = nettoyerEquipement(perso.equipement, possedes);
 const CHAPITRES = JSON.parse($('chapitres').textContent); // titres, pour dire où gagner une pièce
 
 // ---------- Rubriques ----------
-const SVG = (d) => `<svg viewBox="0 0 32 32" aria-hidden="true">${d}</svg>`;
 /** Chaque rubrique a des parties : { clé: [nom, listes, couleurs] }. */
 const RUBRIQUES = {
-  visage: { nom: 'Visage', icone: SVG('<circle cx="16" cy="17" r="11"/><path d="M11.5 15v2M20.5 15v2M11.5 21.5q4.5 3.5 9 0"/>'), pres: true, parties: {
+  visage: { nom: 'Visage', icone: icone('visage'), pres: true, parties: {
     modele: ['Tout prêts', [], []], forme: ['Forme', ['forme'], ['peau']], yeux: ['Yeux', ['yeux', 'cils', 'pupille'], ['iris']], sourcils: ['Sourcils', ['sourcils'], ['sourcils']], nez: ['Nez', ['nez'], []],
     bouche: ['Bouche', ['bouche'], []], oreilles: ['Oreilles', ['oreilles'], []], marque: ['Marques', ['marque'], []], accessoire: ['Lunettes', ['accessoire'], []] } },
-  cheveux: { nom: 'Coiffure', icone: SVG('<path d="M7 26V15C7 8 11 5 16 5S25 8 25 15V26M7 17C13 16 15 12 16 9C17 13 20 16 25 17"/>'), pres: true, parties: { cheveux: ['Coiffure', ['cheveux'], ['cheveux']] } },
-  coiffe: { nom: 'Coiffe', icone: SVG('<path d="M4 23C9 26 23 26 28 23M8 23.5C8 13 10 8 16 8S24 13 24 23.5M8.5 18.5C13 20.5 19 20.5 23.5 18.5"/>'), parties: { coiffe: ['Coiffe', ['coiffe'], []] } },
-  tenue: { nom: 'Tenue', icone: SVG('<path d="M12 6L5 10L8 16L10.5 14.5V26H21.5V14.5L24 16L27 10L20 6C19 9 13 9 12 6Z"/>'), parties: RUBRIQUES_TENUE },
-  couleurs: { nom: 'Couleurs', icone: SVG('<path d="M16 4C9 4 4 9 4 16s5 12 11 12c3 0 3-2 2-4s0-4 3-4h4c3 0 4-2 4-5C28 8.5 22.5 4 16 4Z"/><circle cx="11" cy="12" r="1.8"/><circle cx="17" cy="9.5" r="1.8"/><circle cx="22.5" cy="13" r="1.8"/><circle cx="9.5" cy="18" r="1.8"/>') },
-  sac: { nom: 'Sac', icone: SVG('<path d="M8 13C8 8 11 6 16 6s8 2 8 7l2 11c0 2-1 3-3 3H9c-2 0-3-1-3-3ZM12 6c0-4 8-4 8 0M7 17h18M14 15v5h4v-5"/>') },
+  cheveux: { nom: 'Coiffure', icone: icone('cheveux'), pres: true, parties: { cheveux: ['Coiffure', ['cheveux'], ['cheveux']] } },
+  coiffe: { nom: 'Coiffe', icone: icone('coiffe'), parties: { coiffe: ['Coiffe', ['coiffe'], []] } },
+  tenue: { nom: 'Tenue', icone: icone('tenue'), parties: RUBRIQUES_TENUE },
+  couleurs: { nom: 'Couleurs', icone: icone('couleurs') },
+  sac: { nom: 'Sac', icone: icone('sac') },
 };
 const NOMS = { ...Object.fromEntries(Object.entries(TRAITS).map(([k, [nom]]) => [k, nom])), ...Object.fromEntries(Object.keys(TENUE).map((k) => [k, RUBRIQUES_TENUE[k][0]])), cheveux: 'Coiffure', coiffe: 'Coiffe' };
 let rubrique = location.hash === '#sac' ? 'sac' : 'visage', emplacement = ''; // tri du sac ; vide : tout

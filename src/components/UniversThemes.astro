@@ -5,6 +5,7 @@ import '../styles/decor.css';
 import ImageObjet from './ImageObjet.astro';
 import Planete from './Planete.astro';
 import { COULEURS_PLANETES, GALAXIES } from '../data/galaxies';
+import { icone, type NomIcone } from '../data/icones';
 import { NIVEAUX, THEMES } from '../data/niveaux';
 import { chapitres, parTheme } from '../lib/chapitres';
 import { ficheChapitre } from '../lib/fiches';
@@ -20,7 +21,7 @@ const galaxies = THEMES.map((t) => {
 const ouverte = galaxies.find((x) => x.t.id === theme && x.planetes.length);
 const fermee = THEMES.find((t) => t.id === theme && !ouverte); // thème encore sans chapitre
 // Les trois boutons de la fiche d'une planète
-const ICONES: Record<string, string> = { Leçon: 'M12 6C9.5 4 6 3.6 2.5 4.2V19C6 18.4 9.5 18.8 12 20.8C14.5 18.8 18 18.4 21.5 19V4.2C18 3.6 14.5 4 12 6ZM12 6V20.8', Exercices: 'M4 20L5 15.5L16 4.5L19.5 8L8.5 19ZM13.8 6.7L17.3 10.2', 'Fiche de révision': 'M6 2.5H15L19 6.5V21.5H6ZM15 2.5V6.5H19M9 11H16M9 14.5H16M9 18H13' };
+const ICONES: Record<string, NomIcone> = { Leçon: 'cours', Exercices: 'entrainer', 'Fiche de révision': 'fiche' };
 const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
 ---
 <div class="cosmos" data-accueil={u('/themes/')}>
@@ -63,7 +64,7 @@ const planetes = (nb: number) => `${nb} planète${nb > 1 ? 's' : ''}`;
             <Planete couleur={p.couleur} signe={p.signe} numero={p.i} />
             <div class="carte-planete">
               <header><div><span class="classe-planete">{NIVEAUX.find((n) => n.id === p.d.niveau)!.nom}</span><h2 id={`p-${p.id}`} tabindex="-1">{p.d.titre}</h2></div><button class="fermer" type="button" aria-label="Fermer">✕</button></header>
-              <ul>{p.liens.filter((x) => x.nom in ICONES).map((x) => <li><a href={x.url} data-atterrir><svg viewBox="0 0 24 24" aria-hidden="true"><path d={ICONES[x.nom]} /></svg><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
+              <ul>{p.liens.filter((x) => x.nom in ICONES).map((x) => <li><a href={x.url} data-atterrir><Fragment set:html={icone(ICONES[x.nom])} /><b>{x.nom}</b><span>{x.texte}</span></a></li>)}</ul>
               {p.piece && <div class="piece-planete"><ImageObjet id={p.piece} /><div><b><span data-piece-titre>À gagner</span> : {p.nomPiece}</b><span data-piece-texte></span></div></div>}
             </div>
           </div>

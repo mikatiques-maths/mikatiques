@@ -9,6 +9,7 @@ import PieceChapitre from '../../../components/PieceChapitre.astro';
 import ExerciceAleatoire from '../../../components/ExerciceAleatoire.astro';
 import Stylo from '../../../components/Stylo.astro';
 import { chapitres, parNiveau, slugChapitre, urlChapitre, type Chapitre } from '../../../lib/chapitres';
+import { icone } from '../../../data/icones';
 import { niveau as infoNiveau, theme as infoTheme } from '../../../data/niveaux';
 import { MODELES } from '../../../entrainement/modeles';
 import { GENERATEURS } from '../../../scripts/generateurs';
@@ -36,8 +37,8 @@ const sommaire = headings.filter((h) => h.depth === 2);
 // Sommaire de la marge : numéro du grand titre (« 1) … ») + intitulé complet au survol
 const marge = [
   ...sommaire.map((h, k) => ({ id: h.slug, num: h.text.match(/^(\d+)\)/)?.[1] ?? String(k + 1), texte: h.text.replace(/^\d+\)\s*/, '') })),
-  ...(d.exercices.length > 0 || d.generateurs.some((g) => GENERATEURS[g]) ? [{ id: 'exercices', num: '✎', texte: 'Exercices' }] : []),
-  ...(d.fiche ? [{ id: 'fiche', num: '★', texte: 'Fiche de révision' }] : []),
+  ...(d.exercices.length > 0 || d.generateurs.some((g) => GENERATEURS[g]) ? [{ id: 'exercices', num: icone('entrainer'), texte: 'Exercices' }] : []),
+  ...(d.fiche ? [{ id: 'fiche', num: icone('fiche'), texte: 'Fiche de révision' }] : []),
 ];
 const idsExos = identifiantsExercices(d.exercices, d.titre);
 const generateurs = d.generateurs.filter((g) => GENERATEURS[g]);
@@ -127,12 +128,12 @@ const figures = ['geometrie', 'grandeurs-et-mesures'].includes(d.theme);
     <div class="marge-toc no-print" data-pagefind-ignore>
       <nav aria-label="Sommaire du chapitre">
         <ol>
-          {marge.map((m) => <li><a href={`#${m.id}`} data-cible={m.id}><span class="marge-num">{m.num}</span><span class="marge-texte">{m.texte}</span></a></li>)}
+          {marge.map((m) => <li><a href={`#${m.id}`} data-cible={m.id}><span class="marge-num" set:html={m.num} /><span class="marge-texte">{m.texte}</span></a></li>)}
         </ol>
       </nav>
       <div class="marge-actions">
-        <button class="btn ghost petit" type="button" id="btn-travaille"><span aria-hidden="true">✔&#xFE0E;</span><span class="marge-texte">Marquer comme travaillé</span></button>
-        <button class="btn ghost petit" type="button" id="btn-favori"><span aria-hidden="true">♥&#xFE0E;</span><span class="marge-texte">Ajouter aux favoris</span></button>
+        <button class="btn ghost petit" type="button" id="btn-travaille"><Fragment set:html={icone('fait')} /><span class="marge-texte">Marquer comme travaillé</span></button>
+        <button class="btn ghost petit" type="button" id="btn-favori"><Fragment set:html={icone('coeur')} /><span class="marge-texte">Ajouter aux favoris</span></button>
       </div>
     </div>
   </div>

@@ -1,18 +1,36 @@
 ---
+// Page Animations : un carnet (folioscope) par animation. Les pages défilent tant que la souris est dessus ; un clic ouvre l'animation en grand.
+// Dessins des carnets : data/scenes-animations.ts ; styles : styles/animations.css. Sans JavaScript, le carnet mène à la page de l'animation.
+import '../../styles/decor.css';
+import '../../styles/animations.css';
 import Base from '../../layouts/Base.astro';
 import { ANIMATIONS } from '../../data/animations';
+import { scene } from '../../data/scenes-animations';
 import { u } from '../../lib/url';
+const COULEURS = ['#cf5a2e', '#2f857e', '#8a4f86', '#5a7f35', '#b3781f', '#3f72a3'];
 ---
-<Base titre="Animations">
-  <h1>Animations</h1>
-  <p class="muted etroit">Pour voir les maths bouger : manipule, observe, puis essaie toi-même.</p>
-  <div class="grille-cartes">
-    {ANIMATIONS.map((a) => (
-      <article class="carte">
-        <h3><a href={u(`/animations/${a.id}/`)}>{a.titre}</a></h3>
-        <p>{a.texte}</p>
-        <p class="muted" style="margin-bottom:0">{a.niveau}{a.chapitre && <> · <a href={u(a.chapitre.url)}>{a.chapitre.titre}</a></>}</p>
-      </article>
-    ))}
+<Base titre="Animations" description="Des animations pour voir les maths bouger : manipule, observe, puis essaie toi-même." large decor>
+  <div class="folios">
+    <h1>Animations</h1>
+    <p class="muted"><span class="souris">Passe ta souris sur un carnet : les pages tournent toutes seules. Clique pour l'ouvrir.</span><span class="doigt">Touche un carnet pour l'ouvrir.</span></p>
+    <ul>
+      {ANIMATIONS.map((a, i) => (
+        <li style={`--c:${COULEURS[i % COULEURS.length]}`}>
+          <a class="folio" href={u(`/animations/${a.id}/`)} data-folio={a.id} data-fichier={u(`/animations/${a.id}.html`)} data-titre={a.titre} data-lecon={a.chapitre && u(a.chapitre.url)} aria-haspopup="dialog" aria-labelledby={`t-${a.id}`}><span class="livret"><span class="page-c"><Fragment set:html={scene(a.id, 0)} /><small>1</small></span><i></i></span></a>
+          <h2 id={`t-${a.id}`}>{a.titre}</h2>
+          <p>{a.texte}</p>
+          <p class="muted">{a.niveau}{a.chapitre && <>, <a href={u(a.chapitre.url)}>leçon « {a.chapitre.titre} »</a></>}</p>
+        </li>
+      ))}
+    </ul>
   </div>
 </Base>
+
+<script>
+  import { clicSimple } from '../../scripts/fiches';
+  import { feuilleter, ouvrirAnimation } from '../../scripts/folioscope';
+  document.querySelectorAll<HTMLAnchorElement>('[data-folio]').forEach((f) => {
+    const tourner = feuilleter(f);
+    f.addEventListener('click', (e) => { if (!clicSimple(e)) return; e.preventDefault(); tourner(-1); ouvrirAnimation(f); });
+  });
+</script>

@@ -12,6 +12,7 @@ import Livre from '../components/Livre.astro';
 import LivreOuvert from '../components/LivreOuvert.astro';
 import MenuCase from '../components/MenuCase.astro';
 import PanneauAventure from '../components/PanneauAventure.astro';
+import { icone } from '../data/icones';
 import { JEUX } from '../data/jeux';
 import { ICONES } from '../fete/dessins.js';
 import { NIVEAUX } from '../data/niveaux';
@@ -61,23 +62,23 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     </div>
 
     <article class="case rubrique cours">
-      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3 4.5V18C7 18 10 18.5 12 20C14 18.5 17 18 21 18V4.5C17 4.5 14 5 12 6.5ZM12 6.5V20" /></svg></span>
+      <span class="pastille"><Fragment set:html={icone('cours')} /></span>
       <h2><a href={u('/niveaux/')} data-ouvre="cours">Cours</a></h2>
       <p>Choisis ta classe</p>
       <div class="choix">{classes.map((n) => <a href={u(`/niveaux/${n.id}/`)} data-ouvre="cours" data-pour={n.id}>{n.court}</a>)}</div>
     </article>
     <article class="case rubrique entrainer">
-      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.2" /></svg></span>
+      <span class="pastille"><Fragment set:html={icone('entrainer')} /></span>
       <h2><a href={u('/entrainement/')} data-ouvre="entrainer">S'entraîner</a></h2>
       <p>Des exercices à volonté</p>
     </article>
     <article class="case rubrique jeux">
-      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 7H16.5C19.5 7 21 10 21.5 14C22 18 18.5 19 16.5 15.5H7.5C5.5 19 2 18 2.5 14C3 10 4.5 7 7.5 7ZM8 9.5V13.5M6 11.5H10M15.5 10.5V10.6M17.5 12.5V12.6" /></svg></span>
+      <span class="pastille"><Fragment set:html={icone('jeux')} /></span>
       <h2><a href={u('/jeux/')} data-ouvre="jeux">Jeux</a></h2>
       <p>La fête foraine des maths</p>
     </article>
     <article class="case rubrique quetes-accueil" data-quetes-resume>
-      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11V9C3.5 6.5 5 5 7.5 5H16.5C19 5 20.5 6.5 20.5 9V11ZM3.5 11V19H20.5V11M10 11V14.5H14V11" /></svg></span>
+      <span class="pastille"><Fragment set:html={icone('quetes')} /></span>
       <h2><a href={u('/quetes/')} data-ouvre="quetes">Quêtes et coffres</a></h2>
       <p>3 petites quêtes chaque jour</p>
       <div class="jauge" aria-hidden="true"><span></span></div>
@@ -85,7 +86,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     </article>
 
     <article class:list={['case rubrique controle', { ferme: !controles.length }]}>
-      <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d={`M5 11H19V20H5ZM12 14.5V16.5M8 11V7.5A4 4 0 0 1 ${controles.length ? '15.7 6' : '16 7.5V11'}`} /></svg></span>
+      <span class="pastille"><Fragment set:html={icone(controles.length ? 'controleOuvert' : 'controle')} /></span>
       <h2>{controles.length ? <a href={controles[0].liens[0].url} data-ouvre="controle">Se préparer au prochain contrôle</a> : 'Se préparer au prochain contrôle'}</h2>
       {controles.length ? controles.map((c) => <p><b>{c.titre}</b> · {c.quand}</p>) : <p>Aucun contrôle prévu</p>}
     </article>

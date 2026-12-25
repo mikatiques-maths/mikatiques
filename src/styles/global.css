@@ -58,6 +58,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 img, svg { max-width: 100%; height: auto; }
+.encre { flex: none; width: 1.5em; height: 1.5em; overflow: visible; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.35em; } /* logos : data/icones.ts */
 h1, h2, h3, .hand { font-family: var(--font-hand); color: var(--ink); line-height: 1.15; font-weight: 700; }
 h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); margin: .2em 0 .3em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 1.6em 0 .5em; }
@@ -200,6 +201,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .side-toc a { display: block; padding: .2rem .8rem; text-decoration: none; }
 .side-toc a:hover { background: var(--fluo); color: var(--text); }
 .marge-actions .actif { background: var(--ink); color: var(--paper); }
+.marge-actions .btn:not(.actif) .encre { filter: grayscale(1); opacity: .65; }
 .voisins { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; padding-top: 1rem; border-top: 2px dashed var(--line-strong); }
 
 /* ---------- Exercices ---------- */
@@ -433,6 +435,7 @@ details.depliable > :not(summary) { padding-left: 1rem; border-left: 3px solid v
 .exploits li small { display: block; color: var(--muted); }
 .exploits .piece-image { width: 4rem; height: 4rem; padding: .2rem; border-width: 2px; border-radius: 12px; }
 .exploit-medaille { display: grid; place-items: center; width: 4rem; height: 4rem; font-size: 1.8rem; color: var(--muted); border: 2px dashed var(--line-strong); border-radius: 50%; }
+.exploit-medaille .encre { width: 66%; height: 66%; } li:not(.gagnee) > .exploit-medaille .encre { filter: grayscale(1); opacity: .5; }
 .exploits li:not(.gagnee) .piece-image img { filter: grayscale(1) brightness(.55); opacity: .7; }
 .exploits .gagnee .exploit-medaille { color: #5a3414; background: #ffe9a0; border: 2px solid var(--margin); }
 .exploits .gagnee .piece-image { border-color: var(--margin); }

@@ -1,4 +1,5 @@
 // Remplit les listes de quêtes et l'état des coffres, partout où la page les demande.
+import { icone } from '../data/icones';
 import { COFFRES, coffresDuJour, restants } from '../rpg/coffres.js';
 import { jourLocal } from '../rpg/experience.js';
 import { actualiser, avancee, quetesDuJour, quetesSemaine } from '../rpg/quetes.js';
@@ -10,7 +11,7 @@ function afficher() {
     const semaine = liste.dataset.quetes === 'semaine', compteur = semaine ? c.semaine : c.jour;
     liste.innerHTML = (semaine ? quetesSemaine(jour) : quetesDuJour(jour)).map((q) => {
       const n = avancee(compteur, q), fait = (compteur.payees as string[]).includes(q.id);
-      return `<li class="${fait ? 'gagnee' : ''}"><span class="exploit-medaille" aria-hidden="true">${fait ? '✔' : '★'}</span><div>${q.texte}
+      return `<li class="${fait ? 'gagnee' : ''}"><span class="exploit-medaille">${icone(fait ? 'fait' : 'etoile')}</span><div>${q.texte}
         <div class="barre" role="progressbar" aria-label="${q.texte}" aria-valuemin="0" aria-valuemax="${q.but}" aria-valuenow="${n}"><span style="width:${(100 * n) / q.but}%"></span></div></div>
         <b>${fait ? 'Réussie' : `${n} / ${q.but}`}</b></li>`;
     }).join('');

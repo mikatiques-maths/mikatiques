@@ -4,6 +4,7 @@
 import '../styles/personnage.css';
 import Base from '../layouts/Base.astro';
 import BarreXp from '../components/BarreXp.astro';
+import { icone } from '../data/icones';
 import { chapitres } from '../lib/chapitres';
 import { u } from '../lib/url';
 import DecorAventure from '../components/DecorAventure.astro';
@@ -21,10 +22,10 @@ const titres = Object.fromEntries((await chapitres()).filter((c) => c.data.publi
       <a class="titre-porte" id="titre-porte" href={u('/exploits/')} title="Changer de titre" hidden></a>
       <div class="coin">
         <div class="sexes" id="sexes" role="group" aria-label="Fille ou garçon"><button type="button" data-sexe="fille">Fille</button><button type="button" data-sexe="garcon">Garçon</button></div>
-        <button class="rond" type="button" id="hasard" aria-label="Surprends-moi : tout au hasard" >🎲<span>Surprends-moi !</span></button>
+        <button class="rond" type="button" id="hasard" aria-label="Surprends-moi : tout au hasard" ><Fragment set:html={icone('de')} /><span>Surprends-moi !</span></button>
         <button class="rond" type="button" id="annuler" aria-label="Annuler le dernier changement" disabled>↶<span>Annuler</span></button>
-        <button class="rond" type="button" id="equipement" aria-pressed="false" aria-label="Voir l'équipement à gagner" >🛡️<span>Équipement à gagner</span></button>
-        <button class="rond" type="button" id="loupe" aria-pressed="false" aria-label="Voir de près" >🔍<span>Voir de près</span></button>
+        <button class="rond" type="button" id="equipement" aria-pressed="false" aria-label="Voir l'équipement à gagner" ><Fragment set:html={icone('bouclier')} /><span>Équipement à gagner</span></button>
+        <button class="rond" type="button" id="loupe" aria-pressed="false" aria-label="Voir de près" ><Fragment set:html={icone('loupe')} /><span>Voir de près</span></button>
       </div>
       <div class="pied"><div class="tourner" id="tourner"><button class="rond" type="button" data-pas="-1" aria-label="Tourner vers la gauche">⟲</button><b id="vue" aria-live="polite"></b><button class="rond" type="button" data-pas="1" aria-label="Tourner vers la droite">⟳</button></div></div>
     </section>

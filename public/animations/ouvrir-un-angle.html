@@ -73,6 +73,10 @@ svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif;paint-order:stroke;st
 .scene{overflow:hidden;position:relative}
 #scene{overflow:visible}
 </style>
+<style>/* Couleurs et écritures de MikaTiques (les fichiers des écritures sont prêtés par la page : src/scripts/habiller-animation.ts) */
+:root{--marine:#46573C;--nuit:#36312B;--profond:#2f6f6a;--ardoise:#6B6359;--terracotta:#C2562E;--terracotta_texte:#9a3f1f;--ivoire:#FFF5EE;--fond_page_ecran:#FFFAF2;--trait_clair:#DCCDAE;--fond_propriete:#e4efe9;--bleugris:#2f857e;--bleugris_texte:#24635e;--fond_retenir:#F7EDD5;--ocre:#C28945;
+--fond:#FFFAF2;--panneau:#F7EDDC;--texte:#36312B;--secondaire:#6B6359;--bord:#DCCDAE;--grille:#EFE2CC;--bleu:#2f7570;--rouge:#C2562E;--bleu-clair:#d9ebe6}
+html,body{background:#FFFAF2!important}body,button,input,svg text{font-family:Andika,"Segoe UI",sans-serif!important}h1,h2,.titre-diapo{font-family:Kalam,"Comic Sans MS",cursive!important;text-transform:none!important;letter-spacing:0!important}header .chap{display:none}</style>
 </head>
 <body>
 <header class="entete">
@@ -119,7 +123,7 @@ window.addEventListener('unhandledrejection', e => window.__ERREURS.push(String(
 const Anim = (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
-  const COULEURS = { bleu: '#2563c9', rouge: '#cf3b3b', vert: '#228a4e', orange: '#d9790f', violet: '#7a45c4', noir: '#1c2333', gris: '#8a93a3' };
+  const COULEURS = { bleu: '#2f7570', rouge: '#C2562E', vert: '#228a4e', orange: '#d9790f', violet: '#7a45c4', noir: '#36312B', gris: '#8a93a3' };
 
   function attr(e, attrs) {
     for (const k in attrs) {
@@ -413,7 +417,7 @@ const Anim = (() => {
   }
 
   // Objets graphiques
-  const remplissage = A.svg('path', { fill: '#dce8fb', stroke: 'none' }, scene);
+  const remplissage = A.svg('path', { fill: '#d9ebe6', stroke: 'none' }, scene);
   const marque = A.svg('path', { fill: '#f7c873', stroke: C.orange, 'stroke-width': 3 }, scene);
   const codeDroit = A.svg('polyline', { fill: 'none', stroke: C.orange, 'stroke-width': 3 }, scene);
   const coteX = A.svg('line', { stroke: C.noir, 'stroke-width': 5, 'stroke-linecap': 'round' }, scene);

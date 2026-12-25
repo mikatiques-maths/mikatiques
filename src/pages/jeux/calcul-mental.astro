@@ -47,6 +47,7 @@ const paliers = new Intl.ListFormat('fr').format(BAREME.paliersCalculMental.map(
 <script>
   import { lire, enregistrerRecord } from '../../scripts/progression';
   import { valeur } from '../../lib/reponses';
+  import { icone } from '../../data/icones';
   import { CALCULS, fr } from '../../fete/questions.js';
 
   const $ = (id: string) => document.getElementById(id)!;
@@ -93,7 +94,7 @@ const paliers = new Intl.ListFormat('fr').format(BAREME.paliersCalculMental.map(
     $('ecran-jeu').hidden = true; $('ecran-fin').hidden = false;
     $('bilan').textContent = `${score} point${score > 1 ? 's' : ''} !`;
     const nouveau = enregistrerRecord(cle(), score);
-    $('bilan-record').textContent = nouveau && score > 0 ? '🎉 Nouveau record !' : `Ton record : ${lire().records[cle()] ?? 0}.`;
+    $('bilan-record').innerHTML = nouveau && score > 0 ? `${icone('succes')} Nouveau record !` : `Ton record : ${lire().records[cle()] ?? 0}.`;
     ($('rejouer') as HTMLButtonElement).focus();
   }
 

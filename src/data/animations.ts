@@ -1,6 +1,7 @@
 // Liste des animations affichées sur la page « Animations ».
 // Pour ajouter une animation : dépose le fichier .html dans public/animations/,
 // puis ajoute une ligne ici. « chapitre » est l'adresse du chapitre lié (facultatif).
+// Le petit dessin de son carnet (facultatif) se trouve dans scenes-animations.ts.
 export const ANIMATIONS = [
   {
     id: 'ouvrir-un-angle',

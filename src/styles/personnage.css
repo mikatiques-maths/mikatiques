@@ -54,7 +54,7 @@
 .ecran .rubriques { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.2rem; padding:0 .5rem; }
 .ecran .rubriques button { display:grid; justify-items:center; gap:.05rem; padding:.45rem .2rem .55rem; margin-top:.45rem; border:3px solid #2a2320; border-bottom:0; border-radius:16px 16px 0 0; background:var(--t); font:700 1rem var(--font-hand); color:var(--text); transition:margin .15s,padding .15s; }
 .ecran .rubriques button:hover { margin-top:.2rem; padding-bottom:.8rem; }
-.ecran .rubriques svg { width:30px; height:30px; fill:none; stroke:currentColor; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.ecran .rubriques svg { width:36px; height:36px; }
 .ecran .rubriques button[aria-selected=true] { position:relative; z-index:1; margin:0 0 -3px; padding-bottom:1.05rem; background:var(--box); color:var(--ink); }
 .ecran .feuille { display:flex; flex-direction:column; min-height:0; border:3px solid #2a2320; border-radius:18px; background:var(--box); overflow:hidden; }
 .ecran .puces { display:flex; flex-wrap:wrap; gap:.35rem; padding:.75rem .8rem .55rem; border-bottom:2px dashed var(--line-strong); }
@@ -122,7 +122,7 @@
   .ecran .carnet { display:block; margin-top:.6rem; }
   .ecran .rubriques { padding:0 .3rem; }
   .ecran .rubriques button { font-size:.86rem; padding-inline:0; }
-  .ecran .rubriques svg { width:25px; height:25px; }
+  .ecran .rubriques svg { width:29px; height:29px; }
   .ecran .puces { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; }
   .ecran .puces button { flex:none; min-height:44px; }
   .ecran .tiroir { overflow:visible; padding:.6rem; }

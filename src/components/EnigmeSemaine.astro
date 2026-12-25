@@ -3,6 +3,7 @@
 // Le navigateur choisit selon la date : l'énigme change chaque lundi et le défi chaque jour, même si le site n'est pas reconstruit.
 import { toutesLesEnigmes } from '../lib/enigmes';
 import { u } from '../lib/url';
+import { icone } from '../data/icones';
 import ModeleDefi from './ModeleDefi.astro';
 
 // On n'envoie jamais les réponses : seulement leurs empreintes.
@@ -10,7 +11,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
 ---
 <section class="case enigme-accueil" aria-labelledby="enigme-titre" data-enigme>
   <span class="qui">Énigme de la semaine<span data-gain></span></span>
-  <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5C14.7 15.2 14.5 15.7 14.5 16.5H9.5C9.5 15.7 9.3 15.2 8.5 14.5Z" /></svg></span>
+  <span class="pastille"><Fragment set:html={icone('enigme')} /></span>
   <h2 id="enigme-titre" data-titre>L'énigme de la semaine</h2>
   <div data-enonce><p>Chargement de l'énigme…</p></div>
   <form class="reponse-ligne" data-form novalidate>
@@ -27,7 +28,7 @@ const donnees = (await toutesLesEnigmes()).map(({ solution, terminee, ...e }) =>
 
 <section class="case enigme-accueil defi-accueil" aria-labelledby="defi-titre" data-defi-jour hidden>
   <h2 class="qui" id="defi-titre">Défi du jour<span data-gain></span></h2>
-  <span class="pastille"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6H20V20H4ZM4 10.5H20M8.5 3.5V7.5M15.5 3.5V7.5M8.8 15.2L11.2 17.5L15.5 13" /></svg></span>
+  <span class="pastille"><Fragment set:html={icone('defi')} /></span>
   <ModeleDefi court />
   <div data-defi><p>Chargement du défi…</p></div>
   <p class="passees"><a href={u('/enigme/')}>Tous les défis</a></p>
