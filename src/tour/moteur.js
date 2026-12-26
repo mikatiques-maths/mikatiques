@@ -89,7 +89,15 @@ export function rayon(coins, couleur, force = .3) {
 }
 
 // ---------- L'image finale ----------
-const NB = 12, FINAL = `precision highp float; varying vec2 vU; uniform sampler2D tA,tB,tP,tO; uniform mat4 inv, lum; uniform vec3 cam, soleil, cLum, cOmb, brume, cielB, cielM, cielH, lune, cLune; uniform vec2 px, pf, bz; uniform vec4 feux[${NB}]; uniform vec3 feuxC[${NB}]; uniform float temps, nuit, trait, tLune, nuages, omb;
+const NB = 12, FINAL = `precision highp float;
+#ifdef LEGER
+#define FEUX 5
+#define TAPS 1
+#else
+#define FEUX ${NB}
+#define TAPS 4
+#endif
+varying vec2 vU; uniform sampler2D tA,tB,tP,tO; uniform mat4 inv, lum; uniform vec3 cam, soleil, cLum, cOmb, brume, cielB, cielM, cielH, lune, cLune; uniform vec2 px, pf, bz; uniform vec4 feux[${NB}]; uniform vec3 feuxC[${NB}]; uniform float temps, nuit, trait, tLune, nuages, omb;
 float lin(float z){ z=z*2.-1.; return 2.*pf.x*pf.y/(pf.y+pf.x-z*(pf.y-pf.x)); }
 float h3(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
 float v3(vec3 p){ vec3 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
@@ -97,14 +105,20 @@ void main(){
   float z=texture2D(tP,vU).r, d=lin(z); vec4 q=inv*vec4(vU*2.-1.,z*2.-1.,1.); vec3 w=q.xyz/q.w, dir=normalize(w-cam);
   float s=dir.y; vec3 ciel=s<.0?mix(cielM,cielB,smoothstep(0.,-.45,s)):mix(cielM,cielH,smoothstep(0.,.62,s));
   if(nuit>.01){ vec3 g=floor(dir*150.); float e=step(.9965,h3(g))*smoothstep(.62,.1,length(fract(dir*150.)-.5)); ciel+=e*nuit*(.6+.4*sin(temps*2.+h3(g+3.)*30.)); }
-  float lu=dot(dir,normalize(lune)), voile=0.; if(nuages>0.&&z>=.99999){ vec3 q=dir*vec3(3.2,7.5,3.2)+vec3(temps*.025,0.,temps*.01); q+=1.4*v3(q*.8+4.); float n=v3(q)*.5+v3(q*2.1)*.28+v3(q*4.3)*.14+v3(q*8.7)*.08; n=.5*n+.5*floor(n*7.)/7.; voile=smoothstep(.42,.72,n); ciel=mix(ciel*.66,ciel*1.22+.05*cLune,smoothstep(.28,.74,n)*nuages+.35*(1.-nuages)); } ciel=mix(ciel,mix(cLune,ciel,.62*voile),smoothstep(tLune,tLune+.0006,lu)); ciel+=cLune*.35*pow(max(lu,0.),60.)*step(-1.5,-tLune);
+  float lu=dot(dir,normalize(lune)), voile=0.; if(nuages>0.&&z>=.99999){ vec3 q=dir*vec3(3.2,7.5,3.2)+vec3(temps*.025,0.,temps*.01); q+=1.4*v3(q*.8+4.); float n=v3(q)*.5+v3(q*2.1)*.28;
+#ifdef LEGER
+    n*=1.28;
+#else
+    n+=v3(q*4.3)*.14+v3(q*8.7)*.08;
+#endif
+     n=.5*n+.5*floor(n*7.)/7.; voile=smoothstep(.42,.72,n); ciel=mix(ciel*.66,ciel*1.22+.05*cLune,smoothstep(.28,.74,n)*nuages+.35*(1.-nuages)); } ciel=mix(ciel,mix(cLune,ciel,.62*voile),smoothstep(tLune,tLune+.0006,lu)); ciel+=cLune*.35*pow(max(lu,0.),60.)*step(-1.5,-tLune);
   vec3 c=ciel;
   if(z<.99999){
     vec4 A=texture2D(tA,vU), B=texture2D(tB,vU); vec3 n=normalize(B.xyz*2.-1.);
     vec4 o=lum*vec4(w+n*.05,1.); vec3 u=o.xyz*.5+.5; float om=1.;
-    if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.&&u.z<1.){ om=0.; for(int i=0;i<4;i++){ vec2 e=vec2(i<2?-.5:.5,(i==0||i==2)?-.5:.5)/omb; om+=.25*step(u.z-.0016,texture2D(tO,u.xy+e).r); } }
+    if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.&&u.z<1.){ om=0.; for(int i=0;i<TAPS;i++){ vec2 e=vec2(i<2?-.5:.5,(i==0||i==2)?-.5:.5)/omb; om+=1./float(TAPS)*step(u.z-.0016,texture2D(tO,u.xy+e).r); } }
     float nl=dot(n,soleil), clair=smoothstep(.02,.07,nl)*om; vec3 l=mix(cOmb,cLum,clair); l*=.9+.13*n.y; l+=.08*cLum*smoothstep(.72,.76,nl)*om;
-    for(int i=0;i<${NB};i++){ if(feux[i].w<=0.) continue; vec3 e=feux[i].xyz-w; float r=length(e), k=max(0.,1.-r/feux[i].w)*(.45+.55*max(0.,dot(n,e/max(r,.001)))); l+=feuxC[i]*k*k*1.5; }
+    for(int i=0;i<FEUX;i++){ if(feux[i].w<=0.) continue; vec3 e=feux[i].xyz-w; float r=length(e), k=max(0.,1.-r/feux[i].w)*(.45+.55*max(0.,dot(n,e/max(r,.001)))); l+=feuxC[i]*k*k*1.5; }
     c=mix(A.rgb*l,A.rgb*1.12,A.a);
     // le trait : silhouettes et arêtes franches
     vec2 p=px*trait; float dl=lin(texture2D(tP,vU-vec2(p.x,0.)).r), dr=lin(texture2D(tP,vU+vec2(p.x,0.)).r), dh=lin(texture2D(tP,vU+vec2(0.,p.y)).r), db=lin(texture2D(tP,vU-vec2(0.,p.y)).r);
@@ -118,32 +132,33 @@ void main(){
   vec2 v=vU-.5; c*=1.-.32*dot(v,v)*1.6; gl_FragColor=vec4(c,1.); }`;
 export class Monde {
   constructor(toile) {
-    this.r = new T.WebGLRenderer({ canvas: toile, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: false }); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.autoClear = false;
+    this.r = new T.WebGLRenderer({ canvas: toile, antialias: false }); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.autoClear = false;
     this.solides = new T.Scene(); this.images = new T.Scene(); this.cam = new T.PerspectiveCamera(40, 1, .3, 240); this.soleil = new T.OrthographicCamera(-17, 17, 17, -17, 1, 90);
     const prof = (w, h) => { const t = new T.DepthTexture(w, h); t.type = T.UnsignedIntType; return t; };
     this.g = new T.WebGLRenderTarget(4, 4, { count: 2, depthTexture: prof(4, 4), minFilter: T.NearestFilter, magFilter: T.NearestFilter }); this.o = new T.WebGLRenderTarget(2048, 2048, { depthTexture: prof(2048, 2048), minFilter: T.NearestFilter, magFilter: T.NearestFilter });
     const f = (x) => ({ value: x }), nul = () => rvb('#000');
     this.u = { tA: f(this.g.textures[0]), tB: f(this.g.textures[1]), tP: f(this.g.depthTexture), tO: f(this.o.depthTexture), inv: f(new T.Matrix4()), lum: f(new T.Matrix4()), cam: f(V(0, 0, 0)), soleil: f(V(0, 1, 0)), cLum: f(nul()), cOmb: f(nul()), brume: f(nul()), cielB: f(nul()), cielM: f(nul()), cielH: f(nul()), lune: f(V(0, 1, 0)), cLune: f(nul()), tLune: f(2), px: f(new T.Vector2()), pf: communs.pf, bz: f(new T.Vector2(30, 90)), feux: f(Array.from({ length: NB }, () => new T.Vector4())), feuxC: f(Array.from({ length: NB }, nul)), temps: communs.temps, nuit: f(0), nuages: f(0), trait: f(1.5), omb: f(2048) };
     communs.tP.value = this.g.depthTexture;
-    this.fin = new T.Scene(); this.fin.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ uniforms: this.u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: FINAL }))); this.fin.children[0].frustumCulled = false; this.plan = new T.Camera();
+    this.fin = new T.Scene(); this.fin.add(new T.Mesh(new T.PlaneGeometry(2, 2), new T.ShaderMaterial({ defines: {}, uniforms: this.u, depthTest: false, depthWrite: false, vertexShader: 'varying vec2 vU; void main(){ vU=uv; gl_Position=vec4(position.xy,0.,1.); }', fragmentShader: FINAL }))); this.fin.children[0].frustumCulled = false; this.plan = new T.Camera();
   }
-  /** qualite : 0 la plus belle, 3 la plus légère (appareils lents). */
-  taille(l, h, qualite = 0) {
-    const e = devicePixelRatio || 1, k = [Math.min(2, Math.max(1.5, e)), Math.min(1.25, Math.max(1, e)), .9, .65][qualite], o = [2048, 1024, 1024, 512][qualite]; this.r.setPixelRatio(k); this.r.setSize(l, h, false);
+  /** qualite : 0 la plus belle, 3 la plus légère (appareils lents). tel : image et lumières plus simples, pour que le téléphone ne chauffe pas. */
+  taille(l, h, qualite = 0, tel = false) {
+    const e = devicePixelRatio || 1, k = (tel ? [1.4, 1.1, .85, .65] : [Math.min(2, Math.max(1.5, e)), Math.min(1.25, Math.max(1, e)), .9, .65])[qualite], o = (tel ? [1024, 1024, 512, 512] : [2048, 1024, 1024, 512])[qualite]; this.r.setPixelRatio(k); this.r.setSize(l, h, false);
     const L = Math.floor(l * k), H = Math.floor(h * k); this.g.setSize(L, H); this.o.setSize(o, o); this.u.omb.value = o; communs.res.value.set(L, H); this.u.px.value.set(1 / L, 1 / H); this.u.trait.value = Math.max(1, H / 900); this.cam.aspect = l / h;
+    const m = this.fin.children[0].material; if (!!m.defines.LEGER !== tel) { m.defines = tel ? { LEGER: 1 } : {}; m.needsUpdate = true; }
   }
   /** Place la caméra. */
   viser(vue) { const c = this.cam; c.position.copy(vue.pos); c.fov = vue.fov; c.up.set(0, 1, 0); c.lookAt(vue.cible); c.updateProjectionMatrix(); c.projectionMatrix.elements[8] = -(vue.dx ?? 0); c.projectionMatrix.elements[9] = -(vue.dy ?? 0); c.projectionMatrixInverse.copy(c.projectionMatrix).invert(); c.updateMatrixWorld(); return c; }
   /** Le point du sol (y = 0) vu à cet endroit de l'image (de -1 à 1), et la taille d'un pixel à cette distance. */
   auSol(vue, x, y, H) { const c = this.viser(vue), q = V(x, y, .5).applyMatrix4(c.projectionMatrixInverse).applyMatrix4(c.matrixWorld).sub(c.position), p = c.position.clone().addScaledVector(q, -c.position.y / q.y), d = -p.clone().applyMatrix4(c.matrixWorldInverse).z; return { p, px: 2 * d * Math.tan(vue.fov * Math.PI / 360) / H }; }
   /** vue : { pos, cible, fov, dx, dy } (dx, dy : décalage de l'image, de -1 à 1) ; amb : les couleurs du moment ; feux : [{ p, c, r }] */
-  rendre(vue, amb, feux, temps) {
+  rendre(vue, amb, feux, temps, ombres = true) {
     const c = this.cam, u = this.u, r = this.r; communs.temps.value = temps; communs.pf.value.set(c.near, c.far);
     this.viser(vue); u.inv.value.copy(c.matrixWorld).multiply(c.projectionMatrixInverse); u.cam.value.copy(c.position);
     for (const k of ['cLum', 'cOmb', 'brume', 'cielB', 'cielM', 'cielH', 'cLune']) if (amb[k]) u[k].value.copy(amb[k]); u.bz.value.set(...(amb.bz ?? [30, 90])); u.nuit.value = amb.nuit ?? 0; u.nuages.value = amb.nuages ?? 0; u.tLune.value = amb.tLune ?? 2; if (amb.lune) u.lune.value.copy(amb.lune);
-    const L = u.soleil.value.copy(amb.soleil).normalize(), s = this.soleil; s.position.copy(vue.foyer ?? vue.cible).addScaledVector(L, 45); s.lookAt(vue.foyer ?? vue.cible); s.updateMatrixWorld(); u.lum.value.multiplyMatrices(s.projectionMatrix, s.matrixWorldInverse);
+    // les ombres coûtent cher : on ne les refait que si la caméra ou le décor bouge
+    if (ombres) { const L = u.soleil.value.copy(amb.soleil).normalize(), s = this.soleil; s.position.copy(vue.foyer ?? vue.cible).addScaledVector(L, 45); s.lookAt(vue.foyer ?? vue.cible); s.updateMatrixWorld(); u.lum.value.multiplyMatrices(s.projectionMatrix, s.matrixWorldInverse); this.solides.overrideMaterial = OMBRE; r.setRenderTarget(this.o); r.clear(); r.render(this.solides, s); this.solides.overrideMaterial = null; }
     const pr = feux.map((f) => [f, f.p.distanceToSquared(vue.foyer ?? vue.cible)]).sort((a, b) => a[1] - b[1]); for (let i = 0; i < NB; i++) { const f = pr[i]?.[0]; if (f) { u.feux.value[i].set(f.p.x, f.p.y, f.p.z, f.r * (1 + .05 * Math.sin(temps * 7 + i * 3))); u.feuxC.value[i].set(f.c); } else u.feux.value[i].w = 0; }
-    this.solides.overrideMaterial = OMBRE; r.setRenderTarget(this.o); r.clear(); r.render(this.solides, s); this.solides.overrideMaterial = null;
     r.setRenderTarget(this.g); r.setClearColor(0, 0); r.clear(); r.render(this.solides, c); r.setRenderTarget(null); r.render(this.fin, this.plan); r.render(this.images, c);
   }
 }

@@ -255,7 +255,7 @@
 /* Les annonces (XP, coffre, quête) passent entre les deux adversaires, ou à côté de la carte gagnée */
 @media (min-width: 900px) { body:has(#duel) .annonces-xp { top: 10.5rem; bottom: auto; } body:has(#duel .feuille) .annonces-xp { left: 1.2rem; right: auto; transform: none; } }
 body.assaut .annonces-xp { opacity: 0; }
-@media (max-width: 899px) { body:has(#duel) .annonces-xp { top: 5rem; bottom: auto; } }
+@media (max-width: 899px) { body:has(#duel) .annonces-xp { top: 11rem; bottom: auto; } }
 @media print { #duel { display: none; } }
 #duel [data-forme='tel'] .outils { position: relative; left: auto; right: auto; top: auto; order: 9; justify-content: center; padding: 10px 0 14px; }
 #duel .hud .q-haut { align-self: start; }

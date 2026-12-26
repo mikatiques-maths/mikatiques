@@ -1,5 +1,7 @@
 // Page Thèmes : le vaisseau de l'élève. Il tourne autour de sa planète (devant, puis derrière) et vole jusqu'à celle qu'on choisit, en laissant de la fumée.
 // Tout est dessiné image par image ; avec « mouvement réduit », il reste garé à côté de la planète.
+import { suivre } from './rythme';
+
 type Point = [number, number];
 interface Vol { depuis: Point; a: Point; b: Point; fin: Point; angle: number; debut: number; duree: number; arrive: () => void }
 interface Bouffee { x: number; y: number; vx: number; vy: number; r: number; age: number; vie: number; force: number }
@@ -49,8 +51,8 @@ export function creerVaisseau(vaisseau: HTMLElement, calme: MediaQueryList) {
     }
   }
   function avancer(t: number) {
-    image = requestAnimationFrame(avancer);
-    const dt = Math.min(50, t - (dernier || t));
+    image = vol ? requestAnimationFrame(avancer) : 0; // en vol, à pleine vitesse ; en orbite, au rythme calme du site
+    const dt = Math.min(100, t - (dernier || t));
     dernier = t;
     if (!vue || !escale || !vue.offsetWidth) return;
     let taille = 1, derriere = false;
@@ -80,6 +82,7 @@ export function creerVaisseau(vaisseau: HTMLElement, calme: MediaQueryList) {
     poser(ici, taille, derriere);
     dessinerFumee(dt);
   }
+  suivre((t) => { if (!vol && vue && escale && !calme.matches) avancer(t); });
   function mesurer() {
     if (!vue) return;
     fumee.width = vue.clientWidth; fumee.height = vue.clientHeight;
@@ -91,9 +94,10 @@ export function creerVaisseau(vaisseau: HTMLElement, calme: MediaQueryList) {
     const c = centre(vers), t = Math.atan2(ici[1] - c[1], ici[0] - c[0]), fin = orbite(vers, t), apres = orbite(vers, t + 0.1);
     const loin = Math.hypot(fin[0] - ici[0], fin[1] - ici[1]), n = Math.hypot(apres[0] - fin[0], apres[1] - fin[1]) || 1, cap = Math.sign(fin[0] - ici[0]) || 1;
     vol = { depuis: ici, a: [ici[0] + cap * loin * 0.3, ici[1] - loin * 0.12], b: [fin[0] - (apres[0] - fin[0]) / n * loin * 0.3, fin[1] - (apres[1] - fin[1]) / n * loin * 0.3], fin, angle: t, debut: 0, duree: Math.max(400, Math.min(900, loin * 1.05)), arrive };
+    image ||= requestAnimationFrame(avancer);
   }
   addEventListener('resize', () => requestAnimationFrame(mesurer));
-  calme.addEventListener('change', () => { cancelAnimationFrame(image); image = 0; vol?.arrive(); vol = null; bouffees = []; mesurer(); if (!calme.matches && escale) image = requestAnimationFrame(avancer); });
+  calme.addEventListener('change', () => { cancelAnimationFrame(image); image = 0; vol?.arrive(); vol = null; bouffees = []; mesurer(); });
 
   return {
     /** La planète où il se trouve, ou vers laquelle il vole. */
@@ -109,7 +113,6 @@ export function creerVaisseau(vaisseau: HTMLElement, calme: MediaQueryList) {
       if (nouvelle) { ici = avant = [-vaisseau.offsetWidth, centre(astre)[1] + 60]; sens = 1; }
       if (nouvelle || astre !== escale) partir(astre, () => {});
       dernier = 0;
-      image ||= requestAnimationFrame(avancer);
     },
     /** Vole jusqu'à une planète. La promesse se termine à l'arrivée. */
     voler: (astre: HTMLElement) => new Promise<void>((fini) => {

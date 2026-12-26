@@ -71,7 +71,7 @@ export function dehors(s, dans, mal, vif) {
   const passer = () => { const g = volant(mal, (1.1 + Math.random() * .8) * (s.boss ? 1.8 : 1.1)), sens = Math.random() < .5 ? 1 : -1, l = s.boss ? 24 : 12; vols.push({ g, sens, x: -sens * l, l, y: s.bas + Math.random() * (s.boss ? 8 : 3.2) + .8, z: s.ZF - 2.5 - Math.random() * 5, v: (s.boss ? 6 : 3.4) * (1 + Math.random() * .5), d: Math.random() * 9 }); g.rotation.y = sens * PI / 2; dans.add(g); };
   const oter = (g) => { dans.remove(g); g.traverse((x) => x.geometry?.dispose()); };
   const api = {
-    flash: () => flash,
+    flash: () => flash, agite: () => !!choque,
     eclater() { if (foudre) oter(foudre.g); const w = s.F[Math.random() < .6 ? 1 : Math.random() < .5 ? 0 : 2], z = -44, cz = s.vues.combat.pos.z, g = eclair(mal, 30, .62); g.position.set((w.x + (Math.random() - .5) * w.l * .5) * (cz - z) / (cz - s.ZF), -4, z); /* dans l'axe d'une fenêtre */ dans.add(g); foudre = { g, t: 0 }; },
     ecraser() { if (choque) return; choque = { t: 0, vol: volant(mal, s.e * 1.15), mou: null, dx: (Math.random() - .5) * .3 }; dans.add(choque.vol); },
     pas(dt, temps) {

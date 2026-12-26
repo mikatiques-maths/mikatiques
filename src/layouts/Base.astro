@@ -67,13 +67,14 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       <Logo taille={46} />
       <span>MikaTiques</span>
     </a>
-    <nav class="site-nav" aria-label="Menu principal">
+    <nav class="site-nav" id="menu-site" popover aria-label="Menu principal">{/* téléphone : replié derrière le bouton « Menu » (styles/global.css) */}
       <a href={u('/niveaux/')} aria-current={actif('/niveaux/')}>Niveaux</a>
       <a href={u('/themes/')} aria-current={actif('/themes/')}>Thèmes</a>
       <a href={u('/entrainement/')} aria-current={actif('/entrainement/')}>S'entraîner</a>
       <a href={u('/enigme/')} aria-current={actif('/enigme/')}>Défis</a>
       <a href={u('/jeux/')} aria-current={actif('/jeux/')}>Jeux</a>
       <a href={u('/animations/')} aria-current={actif('/animations/')}>Animations</a>
+      <a class="chercher" href={u('/recherche/')} aria-current={actif('/recherche/')}>Rechercher</a>
     </nav>
     <div class="head-tools">
       {recherche && (
@@ -84,6 +85,7 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
       )}
       <a class="tool lien-coffres" href={u('/coffres/')} title="Coffres à ouvrir" data-coffres hidden><Fragment set:html={icone('quetes')} /> <span data-coffres-nb>0</span><span class="sr-only"> coffre à ouvrir</span></a>
       <button class="btn-param" type="button" aria-haspopup="dialog" aria-expanded="false" title="Paramètres"><Fragment set:html={icone('reglages')} /><span class="sr-only">Paramètres</span></button>
+      <button class="tool btn-menu" type="button" popovertarget="menu-site">Menu</button>
     </div>
   </header>
 
@@ -127,6 +129,8 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     import '../scripts/xp';
     import '../scripts/quetes';
     import '../scripts/compteur';
+    import { ralentir } from '../scripts/rythme';
+    ralentir();
   </script>
 
   <script>

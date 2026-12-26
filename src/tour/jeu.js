@@ -14,6 +14,7 @@ import { OBJETS } from '../rpg/objets.js';
 import { COEURS, ETAGES, RECOMPENSES, coupsDe, gardien, mondeDe, monstreDeLetage } from '../rpg/tour.js';
 import { remplir, verifier } from '../scripts/exercices';
 import { gagnerEtage, lire, ouvrirCoffreTour, repondreTour } from '../scripts/progression';
+import { suivre } from '../scripts/rythme';
 import { imageScene } from '../scripts/scene';
 import { eclair, volant } from './corbeaux.js';
 import { CORRUPTIONS, DE_CLASSE, corrompre, petite } from './corrompre.js';
@@ -74,7 +75,7 @@ function chantier([sol, im]) {
 }
 const finir = (d, o) => { if (o.tas.p.length) d.g.add(o.tas.objet()); return d; };
 function oter(d) { d.g.parent?.remove(d.g); d.g.traverse((x) => x.geometry?.dispose()); d.images.forEach((m) => { m.parent?.remove(m); m.material.dispose(); }); }
-function poserEtage(n) { const [d, o] = chantier(DEHORS); TOUR.etage(n, o); poses.set(n, finir(d, o)); }
+function poserEtage(n) { const [d, o] = chantier(DEHORS); TOUR.etage(n, o); poses.set(n, finir(d, o)); neuf = 2; }
 /** Change de corruption : tout est rebâti. */
 function rebatir() {
   poses.forEach(oter); poses.clear(); vols.forEach((v) => { DEHORS[0].remove(v); }); vols = []; if (grains) { monde.images.remove(grains); grains.material.dispose(); } grains = poussieres(170, malDe()); monde.images.add(grains);
@@ -82,7 +83,7 @@ function rebatir() {
   tour.style.setProperty('--mal', malDe());
 }
 /** Entre dans la salle de l'étage (elle est bâtie à ce moment-là). */
-function ouvrirSalle(n) { fermerSalle(); etat.battants = 0; const [d, o] = chantier(DEDANS), s = salle(n, o, tel); s.clair = o.feu(s.choc.clone().add(V(0, .3, 1.5)), '#000000', 3.4 * s.e); s.d = finir(d, o); vitre = dehors(s, d.g, malDe(), () => { secousse = Math.max(secousse, .16); s.lueur = 3.2; if (s.boss) plaque.animate([{ opacity: 1 }, { opacity: .06, offset: .06 }, { opacity: .06, offset: .8 }, { opacity: 1 }], duree(3600)); /* le nom du boss s'efface pour laisser voir */ }); return s; }
+function ouvrirSalle(n) { fermerSalle(); etat.battants = 0; const [d, o] = chantier(DEDANS), s = salle(n, o, tel); s.clair = o.feu(s.choc.clone().add(V(0, .3, 1.5)), '#000000', 3.4 * s.e); s.d = finir(d, o); neuf = 2; vitre = dehors(s, d.g, malDe(), () => { secousse = Math.max(secousse, .16); s.lueur = 3.2; if (s.boss) plaque.animate([{ opacity: 1 }, { opacity: .06, offset: .06 }, { opacity: .06, offset: .8 }, { opacity: 1 }], duree(3600)); /* le nom du boss s'efface pour laisser voir */ }); return s; }
 function fermerSalle() { if (!piece) return; oter(piece.d); acteurs.forEach((m) => { m.visible = false; }); if (boss3d) { DEDANS[1].remove(boss3d.m, boss3d.o); boss3d = null; } piece = vitre = null; }
 
 // Le personnage de l'élève, sur sa planche (8 colonnes, 3 lignes)
@@ -103,13 +104,16 @@ function mesurer(ms) {
   qualite++; try { sessionStorage.setItem('mk-tour-qualite', String(qualite)); } catch { /* rien */ } caler();
 }
 const tremble = (t, f) => Math.sin(t * 41 * f) * .6 + Math.sin(t * 67 * f + 2) * .4;
+/** Pleine vitesse quand la caméra ou le combat bouge ; au repos, la 3D suit le rythme des monstres (scripts/rythme.ts). */
+let demandee = 0, enCours = 0, etaitVif = false, neuf = 2, battements = 0;
+const agite = () => enCours > 0 || !!prise || Math.abs(but - p) > .002 || secousse > .003 || !!vitre?.agite(), reveiller = () => { if (ouvert) demandee ||= requestAnimationFrame(image3d); };
 function image3d(t) {
-  if (!ouvert) return; requestAnimationFrame(image3d);
-  const dt = Math.min(.05, (t - avant) / 1000); mesurer(t - avant); avant = t; if (!calme.matches) temps += dt;
+  demandee = 0; if (!ouvert) return; const vif = agite(); if (vif && t - avant < 13) { demandee = requestAnimationFrame(image3d); return; } // jamais plus de 60 images par seconde, même sur un écran rapide
+  const dt = Math.min(.12, (t - avant) / 1000); if (vif && etaitVif) mesurer(t - avant); etaitVif = vif; avant = t; if (!calme.matches) temps += dt;
   if (!montee) { const f = but - p; p = calme.matches || Math.abs(f) < .002 ? but : p + f * (1 - Math.exp(-dt * 8)); }
   const dedans = !!piece, c = Math.round(p), mal = rvb(malDe()), ton = rvb(CORRUPTIONS[cleDe()].ciel ?? malDe()); DEHORS.forEach((g) => { g.visible = !dedans; }); DEDANS.forEach((g) => { g.visible = dedans; });
   // au plus un étage bâti par image, le plus proche d'abord
-  if (!dedans) { let mieux = null; for (let n = Math.max(0, c - TOUR.avant); n <= Math.min(SOMMET, c + TOUR.portee); n++) if (!poses.has(n) && (mieux === null || Math.abs(n - c) < Math.abs(mieux - c))) mieux = n; if (mieux !== null) poserEtage(mieux); poses.forEach((d, n) => { if (n < c - TOUR.avant - 1 || n > c + TOUR.portee + 1) { oter(d); poses.delete(n); } }); }
+  if (!dedans) { const bas = tel ? 4 : TOUR.avant, haut = tel ? 5 : TOUR.portee; let mieux = null; for (let n = Math.max(0, c - bas); n <= Math.min(SOMMET, c + haut); n++) if (!poses.has(n) && (mieux === null || Math.abs(n - c) < Math.abs(mieux - c))) mieux = n; if (mieux !== null) poserEtage(mieux); poses.forEach((d, n) => { if (n < c - bas - 1 || n > c + haut + 1) { oter(d); poses.delete(n); } }); }
   const la = dedans ? [piece.d] : [...poses.values()], amb = dedans ? piece.ambiance(ton, mal) : TOUR.ambiance(p, ton, mal), feux = []; for (const d of la) { d.vie.forEach((f) => f(temps)); feux.push(...d.feux); }
   let flash = 0; const vue = prise ? prise() : dedans ? vueCombat() : TOUR.vue(p, tel);
   if (dedans) {
@@ -124,7 +128,7 @@ function image3d(t) {
   if (flash) { const f = mal.clone().lerp(rvb('#ffffff'), .6); for (const q of ['cielB', 'cielM', 'cielH', 'brume']) amb[q].lerp(f, flash * .4); amb.cLum.lerp(f, flash * .5).multiplyScalar(1 + flash * .5); amb.cOmb.lerp(f, flash * .16); }
   if (perso) { const u = perso.material.uniforms, h = vuP.h; perso.visible = ombreP.visible = vuP.la; u.taille.value.set(1.241 * h, 1.306 * h); u.deca.value.set(.0125 * h, -.253 * h); u.pied.value.copy(vuP.p); u.cadre.value.set(vuP.k / 8, vuP.l / 3, 1 / 8, 1 / 3); u.sens.value = vuP.sens; u.jour.value.copy(amb.cLum).lerp(rvb('#ffffff'), .6); ombreP.position.copy(vuP.p); ombreP.position.y += .03; ombreP.scale.set(h * .42, 1, h * .3); }
   if (secousse > .003 && !calme.matches) { const s = secousse * (dedans && piece.boss ? 1.6 : 1); vue.pos.x += tremble(temps, 1) * s * .5; vue.pos.y += tremble(temps + 9, 1.1) * s * .4; vue.cible.y += tremble(temps + 4, .9) * s * .3; combat.style.translate = `${tremble(temps, 1) * -secousse * 26}px ${tremble(temps + 9, 1.1) * secousse * 20}px`; secousse *= Math.exp(-dt * 1.9); } else if (combat.style.translate) combat.style.translate = '';
-  grains.material.uniforms.centre.value.copy(vue.foyer); monde.rendre(vue, amb, feux, temps); peindrePortrait();
+  grains.material.uniforms.centre.value.copy(vue.foyer); monde.rendre(vue, amb, feux, temps, vif || neuf > 0 || !(++battements % (dedans ? 12 : 6))); neuf--; peindrePortrait(); if (agite()) reveiller();
   const n = borne(Math.round(p), 1, SOMMET); if (!montee && !occupe && !dedans && n !== vu) { vu = n; montrer(); }
 }
 let montee = false, enCombat = false;
@@ -133,10 +137,10 @@ const fondu = (ferme, ms, couleur = '#07040c') => { noir.style.background = coul
 /** Va regarder un étage. Très loin : un fondu, puis les derniers étages. */
 async function aller(n) { n = borne(n, 1, SOMMET); if (Math.abs(n - p) > 12) { await fondu(true, 220); p = n > p ? n - 4 : n + 4; if (calme.matches) p = n; fondu(false, 480); } but = n; }
 let presse = false; // un clic pendant l'entrée l'accélère
-const glisser = (de, a, ms, f) => new Promise((fini) => { if (calme.matches) { f(a); return fini(); } let av = performance.now(), q = 0; const pas = (t) => { q = Math.min(1, q + (t - av) / ms * (presse ? 6 : 1)); av = t; f(de + (a - de) * q); if (q < 1) requestAnimationFrame(pas); else fini(); }; requestAnimationFrame(pas); });
+const glisser = (de, a, ms, f) => new Promise((fini) => { if (calme.matches) { f(a); return fini(); } let av = performance.now(), q = 0; enCours++; reveiller(); const pas = (t) => { q = Math.min(1, q + (t - av) / ms * (presse ? 6 : 1)); av = t; f(de + (a - de) * q); if (q < 1) requestAnimationFrame(pas); else { enCours--; fini(); } }; requestAnimationFrame(pas); });
 
 // Molette, doigt, flèches : on monte et on descend le long de la tour
-let arret; const poserBut = () => { clearTimeout(arret); arret = setTimeout(() => { but = Math.round(but); }, 170); }, bouger = (d) => { if (occupe || montee || enCombat) return; but = borne(but + d, 1, SOMMET); poserBut(); };
+let arret; const poserBut = () => { clearTimeout(arret); arret = setTimeout(() => { but = Math.round(but); }, 170); }, bouger = (d) => { if (occupe || montee || enCombat) return; but = borne(but + d, 1, SOMMET); poserBut(); reveiller(); };
 toile.addEventListener('wheel', (e) => { e.preventDefault(); bouger(-borne(e.deltaY, -120, 120) * .006); }, { passive: false });
 let doigt = null; toile.addEventListener('pointerdown', (e) => { doigt = { y: e.clientY, b: 0 }; toile.setPointerCapture(e.pointerId); }); toile.addEventListener('pointermove', (e) => { if (!doigt) return; const d = e.clientY - doigt.y; doigt.y = e.clientY; doigt.b += Math.abs(d); bouger(d * 3.6 / toile.clientHeight); }); for (const e of ['pointerup', 'pointercancel']) toile.addEventListener(e, () => { doigt = null; });
 toile.addEventListener('keydown', (e) => { const d = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); bouger(d); } });
@@ -165,19 +169,19 @@ async function monter() {
 
 // ---------- Entrer, sortir ----------
 const iris = (el, ou, ferme) => { if (calme.matches) return Promise.resolve(); const f = [{ clipPath: `circle(0px at ${ou})` }, { clipPath: `circle(150% at ${ou})` }]; return el.animate(ferme ? f.reverse() : f, { duration: ferme ? 320 : 480, easing: ferme ? 'ease-in' : 'cubic-bezier(.5,0,.3,1)' }).finished; };
-let bouton = null, endormis = [];
+let bouton = null, dessous = null, endormis = [], arret3d = null;
 const centre = () => { const b = bouton.getBoundingClientRect(), t = tour.getBoundingClientRect(); return `${b.x + b.width / 2 - t.x}px ${b.y + b.height / 2 - t.y}px`; };
 /** Tout ce qui est sous la tour ne se touche plus et ne se lit plus, sauf l'en-tête du site et les annonces. */
 function endormir() { for (let e = tour; e !== document.body; e = e.parentElement) for (const x of e.parentElement.children) if (x !== e && !x.inert && !x.matches('.site-head, #annonces-xp, script, style')) { x.inert = true; endormis.push(x); } }
-/** options : { bouton, cours, classe, fermer(classe) }. */
+/** options : { bouton, dessous (la scène des Défis, cachée tant que la tour est ouverte), cours, classe, fermer(classe) }. */
 export async function ouvrirTour(options) {
-  if (ouvert) return; ({ bouton, cours, classe } = options); rappel = options.fermer; classes = [...new Set(cours.map((c) => c.niveau))]; courant = etageActuel();
+  if (ouvert) return; ({ bouton, dessous, cours, classe } = options); rappel = options.fermer; classes = [...new Set(cours.map((c) => c.niveau))]; courant = etageActuel();
   scrollTo({ top: 0, behavior: 'instant' }); document.documentElement.classList.add('dans-tour'); tour.hidden = false; ouvert = true; endormir(); vu = but = Math.min(SOMMET, courant); p = calme.matches ? but : borne(but + 4, 1, SOMMET);
   $('.classes', ui).innerHTML = classes.map((c) => { const k = CORRUPTIONS[DE_CLASSE[c]]; return `<button type="button" data-c="${c}" style="--c:${k.veine}"><b>${c}</b><small>${k.nom}</small></button>`; }).join('');
-  rebatir(); poserPerso(); caler(); montrer(); avant = performance.now(); requestAnimationFrame(image3d); await iris(tour, centre()); toile.focus({ preventScroll: true });
+  rebatir(); poserPerso(); caler(); montrer(); avant = performance.now(); arret3d = suivre(reveiller); reveiller(); await iris(tour, centre()); dessous.style.display = 'none'; toile.focus({ preventScroll: true });
 }
 async function sortir() {
-  if (occupe) return; occupe = true; await iris(tour, centre(), true); occupe = false; tour.hidden = true; ouvert = false; endormis.forEach((x) => { x.inert = false; }); endormis = []; document.documentElement.classList.remove('dans-tour');
+  if (occupe) return; occupe = true; dessous.style.display = ''; await iris(tour, centre(), true); arret3d(); occupe = false; tour.hidden = true; ouvert = false; endormis.forEach((x) => { x.inert = false; }); endormis = []; document.documentElement.classList.remove('dans-tour');
   poses.forEach(oter); poses.clear(); rappel(classe); bouton.focus({ preventScroll: true });
 }
 
@@ -197,7 +201,7 @@ function reperes() {
 async function combattre() {
   if (occupe || courant > ETAGES) return; occupe = true; presse = false; if (vu !== courant || Math.abs(p - courant) > .4) { vu = courant; await aller(courant); await pause(380); } but = p = courant; montrer(); const n = courant, g = gardien(n);
   // dehors : la caméra vient devant la porte, la porte s'ouvre vers l'intérieur, et seulement alors le personnage entre
-  tour.classList.add('en-combat', 'en-route'); const a = TOUR.vue(p, tel), seuil = TOUR.seuil(n); let q1 = 0, q2 = 0; prise = () => entre(a, TOUR.devant(n, doux(q2)), doux(q1));
+  tour.classList.add('en-combat', 'en-route'); const a = TOUR.vue(p, tel), seuil = TOUR.seuil(n); let q1 = 0, q2 = 0; prise = () => entre(a, TOUR.devant(n, doux(q2), tel), doux(q1));
   await glisser(0, 1, g ? 560 : 360, (q) => { q1 = q; }); if (g) secousse = .11; await glisser(0, 1, g ? 620 : 300, (q) => { etat.porte = g ? (q < .16 ? q * .3 : .05 + .95 * doux((q - .16) / .84)) : doux(q); });
   const court = marcher(vuP.p.clone(), seuil, g ? 280 : 200).then(() => marcher(seuil, TOUR.dedans(n), g ? 420 : 320)); await pause(presse ? 0 : g ? 230 : 150); const plonge = glisser(0, 1, g ? 520 : 420, (q) => { q2 = q * q; }); await pause(presse ? 0 : g ? 250 : 190); await Promise.all([court, plonge, fondu(true, g ? 280 : 230, melange(malDe(), '#07040c', .8).getStyle())]);
   // dedans
@@ -216,7 +220,7 @@ async function combattre() {
 }
 /** Retour devant la porte. */
 async function revenir(gagne) {
-  occupe = true; presse = false; await fondu(true, 220); combat.hidden = true; combat.style.opacity = ''; bete?.retirer(); fermerSalle(); tour.classList.remove('en-combat', 'en-route'); enCombat = false; poserPerso(); etat.porte = 1; const n = courant; prise = () => entre(TOUR.devant(n, 0), TOUR.vue(p, tel), doux(q)); let q = 0; vuP.p.copy(TOUR.seuil(n)); marcher(TOUR.seuil(n), TOUR.heros(n), 380); fondu(false, 240); await glisser(0, 1, 460, (x) => { q = x; }); prise = null; if (!gagne) glisser(1, 0, 320, (x) => { etat.porte = x; }); occupe = false;
+  occupe = true; presse = false; await fondu(true, 220); combat.hidden = true; combat.style.opacity = ''; bete?.retirer(); fermerSalle(); tour.classList.remove('en-combat', 'en-route'); enCombat = false; poserPerso(); etat.porte = 1; const n = courant; prise = () => entre(TOUR.devant(n, 0, tel), TOUR.vue(p, tel), doux(q)); let q = 0; vuP.p.copy(TOUR.seuil(n)); marcher(TOUR.seuil(n), TOUR.heros(n), 380); fondu(false, 240); await glisser(0, 1, 460, (x) => { q = x; }); prise = null; if (!gagne) glisser(1, 0, 320, (x) => { etat.porte = x; }); occupe = false;
 }
 /** La salle tremble : poussière et gravats. */
 function trembler() { secousse = piece.boss ? .34 : 0; piece.fini = true; if (!piece.boss || calme.matches) return; piece.gravats = Array.from({ length: 22 }, () => { const s = .1 + Math.random() * .24, m = new Tas().add(boule(0), { s, c: '#5d5468' }).objet(); m.position.set((Math.random() - .5) * 17, 9 + Math.random() * 9, -8 + Math.random() * 8); piece.d.g.add(m); return { m, v: 0 }; }); }
@@ -298,7 +302,7 @@ addEventListener('keydown', (e) => { if (!ouvert) return; if (tour.classList.con
 // ---------- La taille ----------
 function caler() {
   if (!ouvert) return; const haut = Math.max(0, zone.getBoundingClientRect().top), H = innerHeight - haut, larg = document.documentElement.clientWidth; tel = innerWidth < 900; tour.style.top = `${haut}px`; tour.dataset.forme = ui.dataset.forme = tel ? 'tel' : 'large';
-  const L = tel ? 400 : 1240, k = tel ? Math.min(larg / 400, 1.5) : Math.min(larg / 1240, H / 650, 1.35); ui.style.cssText = `width:${L}px;height:${H / k}px;transform:translate(${(larg - L * k) / 2}px,0) scale(${k})`; monde.taille(larg, H, qualite); if (enCombat) calerCombat();
+  const L = tel ? 400 : 1240, k = tel ? Math.min(larg / 400, 1.5) : Math.min(larg / 1240, H / 650, 1.35); ui.style.cssText = `width:${L}px;height:${H / k}px;transform:translate(${(larg - L * k) / 2}px,0) scale(${k})`; monde.taille(larg, H, qualite, tel); neuf = 2; reveiller(); if (enCombat) calerCombat();
 }
 function calerCombat() {
   if (combat.hidden) return; const H = combat.clientHeight, larg = combat.clientWidth, L = tel ? 400 : 1240; scene.dataset.forme = tel ? 'tel' : 'large'; scene.style.width = `${L}px`;

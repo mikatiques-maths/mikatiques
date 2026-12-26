@@ -239,7 +239,7 @@ async function versLaTour() {
   try {
     if (!document.createElement('canvas').getContext('webgl2')) throw new Error('pas de 3D');
     const { ouvrirTour } = await import('../tour/jeu.js');
-    await ouvrirTour({ bouton, cours: donnees.cours, classe, fermer(c: string) { if (c !== classe) { classe = c; choisi = choisi.enigme ? choisi : cibleDuJour(choisi.jour, classe); } poser(); montrerTour(); caler(); } });
+    await ouvrirTour({ bouton, dessous: scene, cours: donnees.cours, classe, fermer(c: string) { if (c !== classe) { classe = c; choisi = choisi.enigme ? choisi : cibleDuJour(choisi.jour, classe); } poser(); montrerTour(); caler(); } });
   } catch {
     feuille('<div class="culture"><button type="button" class="x" aria-label="Fermer">✕</button><h2>La tour ne s’ouvre pas</h2><p>Elle est en 3D : il faut une connexion et un appareil assez récent. Essaie plus tard, ou sur un autre appareil.</p></div>', 'La tour ne s’ouvre pas', false);
   } finally { bouton.removeAttribute('aria-busy'); }

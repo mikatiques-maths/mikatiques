@@ -1,5 +1,6 @@
 // La fête foraine (page Jeux) : le personnage de l'élève se promène de stand en stand, parmi des visiteurs. Dessins : dessins.js ; places : plan.js ; jeux : jeux/<id>.js ; styles : styles/fete.css.
 import { enregistrerRecord, lire } from '../scripts/progression';
+import { suivre as battre } from '../scripts/rythme';
 import { LARGEUR, MUR, NB_STANDS, PAS, SOL, milieu, place, vue } from './plan.js';
 import { Perso, calme, chargerPlanche, pause } from './perso.js';
 import { hasard, melanger } from './questions.js';
@@ -101,8 +102,11 @@ class Visiteur {
   async aller(x) {
     this.occupe = true;
     this.el.classList.add('marche'); this.el.classList.toggle('gauche', x < this.x);
-    this.trajet = this.el.animate([this.x, x].map((v) => ({ transform: `translate(${v}px,${this.y()}px)` })), { duration: Math.abs(x - this.x) / 46 * 1000 });
-    await this.trajet.finished.catch(() => {});
+    const sens = Math.sign(x - this.x);
+    await new Promise((fini) => {
+      let avant = performance.now(), arret = false; this.trajet = { pause() { arret = true; }, play() { arret = false; } };
+      const finir = battre((t) => { const pas = arret ? 0 : Math.min(200, t - avant) * .046; avant = t; if (Math.abs(x - this.x) <= pas) { finir(); fini(); } else if (pas) this.poser(this.x + sens * pas); }); // au rythme calme du site : 46 px par seconde
+    });
     this.trajet = null; this.poser(x); this.el.classList.remove('marche', 'gauche'); this.occupe = false;
   }
   /** Le personnage de l'élève arrive : le visiteur lui laisse la place, puis le salue. */
@@ -132,6 +136,11 @@ class Visiteur {
     }
   }
 }
+
+// Le train du grand huit : son mouvement est écrit dans le dessin (animateMotion) et ferait repeindre tout le ciel sans arrêt. Il suit donc le rythme calme du site.
+const grandHuit = $('svg:has(animateMotion)');
+grandHuit.pauseAnimations();
+if (!calme.matches) battre((t) => { if (ecran.hidden) grandHuit.setCurrentTime(t / 1000); });
 
 // ---------- Feux d'artifice : la nuit, et pour fêter une réussite ----------
 function feu(dans) {
@@ -173,7 +182,7 @@ perso.poser(parAdresse() > 0 ? place(parAdresse()) - 260 : 156, ySol());
 cam = Math.max(perso.x, foire.clientWidth / K / 2); cadrer();
 visiteurs = melanger(Array.from({ length: 40 }, (_, i) => i)).slice(0, 12).map((numero, i, t) => new Visiteur(numero, aCote(260 + (i + .15 + Math.random() * .7) * (FIN - 280) / t.length)));
 visiteurs.forEach((v) => v.vivre());
-new ResizeObserver(() => { mesurer(); perso.poser(perso.x, ySol()); suivre(); visiteurs.forEach((v) => (v.trajet ? v.trajet.finish() : v.poser(v.x))); // la hauteur du sol a changé
+new ResizeObserver(() => { mesurer(); perso.poser(perso.x, ySol()); suivre(); visiteurs.forEach((v) => v.poser(v.x)); // la hauteur du sol a changé
 }).observe(foire);
 new ResizeObserver(mesurer).observe(entete);
 addEventListener('hashchange', () => { if (parAdresse() >= 0) { if (!ecran.hidden) quitter(); aller(parAdresse()); } });

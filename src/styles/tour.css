@@ -4,7 +4,7 @@
 .tour[hidden], .tour [hidden] { display: none !important; }
 .tour .toile { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; } .tour .toile:active { cursor: grabbing; } .tour .toile:focus { outline: none; } .tour .toile:focus-visible ~ .ui .bulle { outline: 3px solid #fff; outline-offset: 5px; }
 .tour .voile-noir { position: absolute; z-index: 40; inset: 0; opacity: 0; pointer-events: none; }
-body:has(.tour:not([hidden])) .annonces-xp { top: 9.5rem !important; bottom: auto !important; z-index: 60; }
+body:has(.tour:not([hidden])) .annonces-xp { top: 9.5rem !important; bottom: auto !important; z-index: 60; } @media (max-width: 899px) { body:has(.tour:not([hidden])) .annonces-xp { top: 12.8rem !important; } } /* sous le nom de l'étage */
 
 body.assaut:has(.tour:not([hidden])) .annonce-xp { animation-play-state: paused; } /* les annonces attendent la sortie de la salle */
 body:has(.tour:not([hidden])) .annonce-xp:nth-child(n+3) { display: none; } /* deux à la fois : les suivantes attendent leur tour */
@@ -44,6 +44,7 @@ body:has(.tour:not([hidden])) .annonce-xp:nth-child(n+3) { display: none; } /* d
 #duel .tour .hud .correction { border-left-color: var(--mal); background: #0c0713a6; } #duel .tour .hud .corrige .q-ligne { margin-top: 14px; } #duel .tour .hud .q-dit { color: #e6d9f5; } #duel .tour .hud .q-dit.bon { color: var(--mal); font-size: 22px; }
 
 /* ---------- Téléphone ---------- */
+#duel .tour [data-forme='tel'] .rival .anime { filter: none !important; } /* un halo redessiné à chaque image fait chauffer */
 #duel .tour [data-forme='tel'].ui::before { content: ''; position: absolute; left: -40px; right: -40px; top: 0; height: 113px; background: #2f3b2df2; border-bottom: 3px solid #2a1a12; box-shadow: 0 2px 0 #b08d4a; }
 #duel [data-forme='tel'] .bouton-t { left: 10px; top: 10px; padding: 4px 12px 2px 4px; font-size: 17px; } #duel .tour [data-forme='tel'] .classes { right: 12px; top: 10px; } #duel .tour [data-forme='tel'] .classes button { min-width: 52px; padding: 3px 8px 1px; } .tour [data-forme='tel'] .classes small { display: none; } #duel [data-forme='tel'] .retour-moi { right: auto; left: 50%; top: 168px; padding: 4px 14px 2px; translate: -50% 0; }
 [data-forme='tel'] .paliers { left: 8px; right: 8px; top: 58px; bottom: auto; width: auto; height: 50px; flex-direction: row; align-items: center; } [data-forme='tel'] .paliers::before, [data-forme='tel'] .paliers::after { left: 16px; right: 24px; width: auto; bottom: auto; top: 17px; height: 6px; } [data-forme='tel'] .paliers::after { transform: scaleX(var(--monte)); transform-origin: 0 50%; } #duel [data-forme='tel'] .paliers button { width: 36px; } [data-forme='tel'] .paliers span { width: 33px; height: 33px; padding: 3px; border-width: 3px; } [data-forme='tel'] .paliers .legende span { width: 40px; height: 40px; margin: -4px -2px 0; } [data-forme='tel'] .paliers b { margin-top: -6px; padding: 0 5px; font-size: 12px; }

@@ -91,7 +91,7 @@ export const TOUR = {
   haute: (p) => { const n = Math.floor(p); return lerp(Y(n), Y(n + 1), p - n); },
   vue(p, tel) { const a = A(p) + .16, d = tel ? 27.5 : 25.5, som = borne(p - 100, 0, 1), y = this.haute(p); return { pos: P(d + som * 2, a, y + 3.4 + som * 3), cible: P(2, a, y + 1.35 + som), fov: tel ? 40 : 36, foyer: P(6, a, y + 1), dx: tel ? 0 : -.12, dy: tel ? .2 : 0 }; },
   /** Devant la porte. q : 0 à distance, 1 le nez dedans. */
-  devant(n, q) { const c = gardien(n), a = A(n), h = c ? 1.8 : 1.35; return { pos: P(lerp(R + (c ? 7.8 : 5.4), R - (c ? 1.6 : 1.1), q), a, Y(n) + h + (c ? .15 : .1) * (1 - q)), cible: P(R - 5, a, Y(n) + h + (c ? .35 : 0) * (1 - q)), fov: 46, foyer: P(R + 1, a, Y(n)), dx: 0, dy: .16 * (1 - q) }; },
+  devant(n, q, tel) { const c = gardien(n), a = A(n), h = c ? 1.8 : 1.35; return { pos: P(lerp(R + (c ? 7.8 : 5.4) * (tel ? 1.6 : 1), R - (c ? 1.6 : 1.1), q), a, Y(n) + h + (c ? .15 : .1) * (1 - q)), cible: P(R - 5, a, Y(n) + h + (c ? .35 : 0) * (1 - q)), fov: 46, foyer: P(R + 1, a, Y(n)), dx: 0, dy: .16 * (1 - q) }; },
   ambiance(p, m, mal = m) {
     const k = borne(p / 100, 0, 1), a = A(p), vers = (c, d, q) => melange(melange(c, d, k), m, q); return {
       cLum: vers('#f0dfd2', '#c3b2ea', .06 + k * .14), cOmb: vers('#6a6088', '#372c56', .04 + k * .1), brume: vers('#4d4166', '#1b132d', .34 + k * .06), cielB: vers('#5b4c72', '#0e091a', .3 - k * .08), cielM: vers('#4f4269', '#1c1432', .4 + k * .06), cielH: vers('#231d3b', '#06040c', .1 - k * .05), nuit: borne((k - .35) * 2, 0, 1), bz: [26, 85],

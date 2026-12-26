@@ -2,6 +2,7 @@
 // Le dessin de monstres.js reste en dessous : il sert tant que les images ne sont pas là, ou si le navigateur ne lit pas l'AVIF.
 import { u } from '../lib/url';
 import { CADRES, ECH } from './cadres.js';
+import { suivre } from '../scripts/rythme';
 
 /** Noms des fichiers, quand ce ne sont pas ceux des monstres. */
 export const NOMS: Record<string, string> = { glouton: 'gelatitan', minotaure: 'minodedale', dragon: 'fractalgor', kraken: 'krakencre' };
@@ -27,20 +28,26 @@ export function animer(corps: HTMLElement, id: string, boss: boolean, part: numb
     if (!recues.has(nom)) { const img = new Image(); img.src = image3d(m, nom); recues.set(nom, img.decode().then(() => { const p = { img, nom }; pretes.set(nom, p); return p; }).catch(() => { recues.delete(nom); return null; })); }
     return recues.get(nom)!;
   }
-  function peindre({ img, nom }: Planche, k: number) {
-    const [x, y, w, t] = cadres[nom], W = Math.round(w * ECH), H = Math.round(t * ECH);
+  let peinte: { nom: string; c: HTMLCanvasElement; vues: Set<number> } | undefined; // la planche en boucle déjà repeinte : chaque image ne se repeint qu'une fois
+  function peindre({ img, nom }: Planche, k: number, garder = false) {
+    const [x, y, w, t] = cadres[nom], W = Math.round(w * ECH), H = Math.round(t * ECH), dx = (k % 6) * W, dy = Math.floor(k / 6) * H;
     dessin.clearRect(0, 0, toile.width, toile.height);
-    dessin.drawImage(img, (k % 6) * W, Math.floor(k / 6) * H, W, H, x * ECH, y * ECH, W, H);
-    repeindre?.(dessin, m, x * ECH, y * ECH, W, H, k);
+    if (repeindre && garder && peinte?.nom !== nom) peinte = { nom, c: Object.assign(document.createElement('canvas'), { width: W * 6, height: H * 4 }), vues: new Set() };
+    const prete = garder && peinte?.vues.has(k);
+    dessin.drawImage(prete ? peinte!.c : img, dx, dy, W, H, x * ECH, y * ECH, W, H);
+    if (repeindre && !prete) { repeindre(dessin, m, x * ECH, y * ECH, W, H, k); if (garder) { peinte!.c.getContext('2d')!.drawImage(toile, x * ECH, y * ECH, W, H, dx, dy, W, H); peinte!.vues.add(k); } }
     if (!toile.isConnected && !fini) { corps.append(toile); corps.classList.add('en-3d'); }
   }
   /** Une planche en boucle, jusqu'à la prochaine action. */
   function boucler(p: Planche, duree: number) {
     const moi = ++tour; let vu = -1;
-    peindre(p, 0);
+    peindre(p, 0, true);
     if (calme.matches) return;
-    const pas = (temps: number) => { if (moi !== tour || fini) return; const k = Math.floor(temps / duree) % 24; if (k !== vu) peindre(p, vu = k); requestAnimationFrame(pas); };
-    requestAnimationFrame(pas);
+    const arreter = suivre((temps) => {
+      if (moi !== tour || fini) return arreter();
+      const k = Math.floor(temps / duree) % 24, { top, bottom, width } = toile.getBoundingClientRect();
+      if (k !== vu && width && bottom > 0 && top < innerHeight) peindre(p, vu = k, true); // caché ou hors de l'écran : il attend
+    });
   }
   async function jouer(p: Planche, n: number, duree: number) { const moi = ++tour; for (let k = 0; k < n && moi === tour && !fini; k++) { peindre(p, k); await attendre(duree); } }
   async function repos() { const moi = tour, n = niveau(), p = await charger(`vie${n}`); if (p && moi === tour && !fini) boucler(p, ms * [1, 1.12, 1.3][n]); }
