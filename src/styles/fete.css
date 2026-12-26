@@ -21,14 +21,12 @@ body:has(.fete) .annonces-xp { bottom: 15%; z-index: 70; } /* au-dessus de l'exp
 @keyframes mongol { to { translate: 14px -22px; } }
 .feu { position: absolute; } .feu svg { position: absolute; width: 1px; height: 1px; overflow: visible; } .feu path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 16 200; animation: feu 1.3s forwards ease-out; }
 @keyframes feu { from { stroke-dashoffset: 16; } to { stroke-dashoffset: -86; opacity: 0; } }
-.tourne { transform-origin: 200px 200px; animation: roue 60s linear infinite; } .nac { transform-box: fill-box; transform-origin: 50% 0; animation: roue 60s linear infinite reverse; } @keyframes roue { to { rotate: 360deg; } }
-.cheval { animation: cheval 2.4s infinite alternate ease-in-out; } .cheval:nth-child(even) { animation-delay: -2.4s; } @keyframes cheval { from { translate: 0 -9px; } to { translate: 0 13px; } }
 
 /* ---------- Le chemin et les stands ---------- */
 .foire { position: absolute; inset: 0; overflow: auto hidden; scrollbar-width: none; overscroll-behavior-x: contain; } .foire::-webkit-scrollbar { display: none; }
 .piste { height: 100%; overflow: hidden; position: relative; } .monde { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--k)); }
 .chemin-fete { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; background: linear-gradient(var(--sol1), var(--sol2)); border-top: 6px solid var(--herbe); }
-.guirlande { position: absolute; top: 0; left: 0; pointer-events: none; } .guirlande circle, .ampoules circle { animation: clignote 1.6s infinite alternate; } .guirlande circle:nth-child(3n), .ampoules circle:nth-child(2n) { animation-delay: .8s; } @keyframes clignote { to { opacity: .35; } }
+.guirlande { position: absolute; top: 0; left: 0; pointer-events: none; }
 .entree { position: absolute; left: 16px; bottom: 150px; pointer-events: none; }
 .fete .stand { position: absolute; bottom: 158px; width: 280px; height: 348px; padding: 0; border: 0; background: none; transform-origin: 50% 100%; transition: scale .3s cubic-bezier(.3,1.5,.5,1); }
 .stand::after { content: ''; position: absolute; left: -8px; right: -8px; bottom: -9px; height: 20px; border-radius: 50%; background: #1d1a24; opacity: .24; z-index: -1; }
@@ -39,7 +37,6 @@ body:has(.fete) .annonces-xp { bottom: 15%; z-index: 70; } /* au-dessus de l'exp
 .ici .palet { animation: palet 2.2s infinite; } @keyframes palet { 0%, 12% { translate: 0 0; } 40%, 52% { translate: 0 -206px; } 100% { translate: 0 0; } }
 .cloche { transform-box: fill-box; transform-origin: 50% 0; } .ici .cloche { animation: cloche 2.2s infinite; } @keyframes cloche { 0%, 40%, 62% { rotate: 0deg; } 45% { rotate: 14deg; } 51% { rotate: -11deg; } 57% { rotate: 6deg; } }
 .ici .saute { animation: saute .7s infinite alternate ease-out; } .ici .saute:nth-of-type(2) { animation-delay: -.45s; } .ici .saute:nth-of-type(3) { animation-delay: -.9s; } @keyframes saute { to { translate: 0 -13px; } }
-.gonfle { animation: gonfle 3s infinite alternate ease-in-out; } .gonfle:nth-of-type(2n) { animation-delay: -1.4s; } @keyframes gonfle { from { translate: 0 3px; } to { translate: 3px -5px; } }
 .carte1 { transform-box: fill-box; transform-origin: 50% 50%; } .ici .carte1 { animation: carte1 1.8s infinite; } @keyframes carte1 { 0%, 60%, 100% { scale: 1 1; } 30% { scale: -1 1; } }
 .palissade { position: absolute; bottom: 158px; width: 560px; height: 262px; } .palissade > svg { position: absolute; inset: 0; overflow: visible; }
 .palissade > b { position: absolute; z-index: 2; left: 50%; top: -20px; translate: -50% 0; rotate: -2deg; background: #f2c14e; border: 3px solid var(--noir); font: 700 23px/1 var(--font-hand); padding: 9px 18px 4px; border-radius: 8px; white-space: nowrap; }

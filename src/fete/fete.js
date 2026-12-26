@@ -137,10 +137,8 @@ class Visiteur {
   }
 }
 
-// Le train du grand huit : son mouvement est écrit dans le dessin (animateMotion) et ferait repeindre tout le ciel sans arrêt. Il suit donc le rythme calme du site.
-const grandHuit = $('svg:has(animateMotion)');
-grandHuit.pauseAnimations();
-if (!calme.matches) battre((t) => { if (ecran.hidden) grandHuit.setCurrentTime(t / 1000); });
+// Le décor ne bouge pas (les téléphones chauffaient). Le train du grand huit est placé sur ses rails par animateMotion : on l'y arrête.
+$('svg:has(animateMotion)').pauseAnimations();
 
 // ---------- Feux d'artifice : la nuit, et pour fêter une réussite ----------
 function feu(dans) {

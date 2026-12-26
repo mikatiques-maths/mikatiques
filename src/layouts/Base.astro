@@ -129,8 +129,9 @@ const actif = (debut: string) => (chemin.startsWith(u(debut)) ? 'page' : undefin
     import '../scripts/xp';
     import '../scripts/quetes';
     import '../scripts/compteur';
-    import { ralentir } from '../scripts/rythme';
+    import { adoucirFond, ralentir } from '../scripts/rythme';
     ralentir();
+    adoucirFond();
   </script>
 
   <script>
