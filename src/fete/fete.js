@@ -137,9 +137,6 @@ class Visiteur {
   }
 }
 
-// Le décor ne bouge pas (les téléphones chauffaient). Le train du grand huit est placé sur ses rails par animateMotion : on l'y arrête.
-$('svg:has(animateMotion)').pauseAnimations();
-
 // ---------- Feux d'artifice : la nuit, et pour fêter une réussite ----------
 function feu(dans) {
   const couleur = ['#ffe08a', '#ff9d7a', '#9fe0d4', '#e6a8dc'][hasard(0, 3)], r = 90 * Math.max(.8, K), s = document.createElement('div');

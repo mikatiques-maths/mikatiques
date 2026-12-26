@@ -179,3 +179,4 @@
   .page-accueil :is(.liens line, .defile img, .oeil), .centre::before, .dessin-cadre :is(.tourne, .scintille) { animation: none !important; }
   .defile img:first-child { opacity: 1; }
 }
+.si-tel { display: none; } @media (pointer: coarse), (max-width: 600px) { .si-pc { display: none; } .si-tel { display: inline; } } /* fête foraine : scripts/chapiteau.ts */

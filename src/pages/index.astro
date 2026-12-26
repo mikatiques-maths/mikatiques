@@ -73,7 +73,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
     <article class="case rubrique jeux">
       <span class="pastille"><Fragment set:html={icone('jeux')} /></span>
       <h2><a href={u('/jeux/')} data-ouvre="jeux">Jeux</a></h2>
-      <p>La fête foraine des maths</p>
+      <p>La fête foraine <span class="si-pc">des maths</span><span class="si-tel">sur ordinateur</span></p>
     </article>
     <article class="case rubrique quetes-accueil" data-quetes-resume>
       <span class="pastille"><Fragment set:html={icone('quetes')} /><b class="nb-coffres" data-coffres hidden><span data-coffres-nb>0</span><span class="sr-only"> coffre à ouvrir</span></b></span>
@@ -181,7 +181,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
   import { aUnPersonnage } from '../scripts/avatar';
   import { suivreCadre } from '../scripts/cadre';
   import { ouvrirCahier } from '../scripts/cahier';
-  import { fermerRideau } from '../scripts/chapiteau';
+  import { fermerRideau, sansFete } from '../scripts/chapiteau';
   import { clicSimple } from '../scripts/fiches';
   import { brancherFiches, ficheDe, ouvrirLivre, remplirLivres } from '../scripts/livre';
   import { lire } from '../scripts/progression';
@@ -201,7 +201,7 @@ const titres = Object.fromEntries(tous.filter((c) => c.data.publie).map((c) => [
 
   // Petits menus : la case cliquée s'agrandit. Sans JavaScript, ou avec Ctrl + clic, le lien mène à la page.
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  const declencheurs = [...zone.querySelectorAll<HTMLAnchorElement>('[data-ouvre]')];
+  const declencheurs = [...zone.querySelectorAll<HTMLAnchorElement>('[data-ouvre]')].filter((d) => !sansFete.matches || d.dataset.ouvre !== 'jeux'); // téléphone : la fête est fermée, la case mène à la page qui l'explique
   let ouvert: { menu: HTMLElement; lien: HTMLElement } | null = null;
   /** Fait passer le menu de la taille de la case à la sienne, ou l'inverse. */
   const grandir = (menu: HTMLElement, depart: DOMRect, sens: PlaybackDirection) => {

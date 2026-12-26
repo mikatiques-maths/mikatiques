@@ -117,3 +117,13 @@ body:has(.fete) .annonces-xp { bottom: 15%; z-index: 70; } /* au-dessus de l'exp
   .mat { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); padding: 8px; gap: 4px; justify-items: center; } .mat .carton { justify-self: center; font-size: 15px; padding: .5em .9em; } .cible { white-space: normal; width: max-content; max-width: 96%; }
 }
 @media (prefers-reduced-motion: reduce) { .fete *, .fete *::before, .fete *::after { animation: none !important; transition: none !important; } .wagon { display: none; } }
+
+/* ---------- Téléphones et tablettes : la fête est réservée aux ordinateurs (scripts/chapiteau.ts). Il reste son décor, immobile, et un panneau. ---------- */
+.fete-fermee { display: none; }
+@media (pointer: coarse), (max-width: 600px) {
+  .fete { --k: .85; } .fete :is(.foire, .pancarte, .inviter, .barre-fete) { display: none; } .fete .mongol { animation: none; }
+  .ciel::after { content: ''; position: absolute; inset: auto 0 0; height: calc(170px * var(--k)); background: linear-gradient(var(--sol1), var(--sol2)); }
+  .fete-fermee { position: absolute; z-index: 5; inset: 22% 1rem auto; margin: auto; max-width: 24rem; display: grid; gap: .7rem; justify-items: center; text-align: center; padding: 1.4rem 1.2rem; background: var(--creme); color: var(--noir); border: 3px solid #b8402a; border-radius: 18px; box-shadow: 0 8px 0 #0003; }
+  .fete-fermee h2 { margin: 0; color: #b8402a; font: 700 1.7rem/1.15 var(--font-hand); } .fete-fermee p { margin: 0; } .fete-fermee .btn { width: 100%; justify-content: center; background: #b8402a; border-color: #b8402a; color: #fff; } .fete-fermee .btn.ghost { background: none; color: #b8402a; }
+}
+@media (pointer: coarse) and (max-width: 860px), (max-width: 600px) { .fete { --entete: 3.25rem; } }

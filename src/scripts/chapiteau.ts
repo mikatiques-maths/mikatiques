@@ -1,6 +1,9 @@
 // De l'accueil à la fête foraine : un rideau de chapiteau se ferme, et s'ouvre sur la page Jeux (styles « Arrivée » de global.css).
 import { partirApres } from './depart';
 
+/** La fête foraine est réservée aux ordinateurs : trop lourde pour un téléphone ou une tablette. Même règle dans fete.css et accueil.css. */
+export const sansFete = matchMedia('(pointer: coarse), (max-width: 600px)');
+
 export function fermerRideau(adresse: string) {
   if (document.querySelector('.rideau')) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { location.href = adresse; return; }

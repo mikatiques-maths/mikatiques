@@ -56,9 +56,20 @@ const icone = (id: string) => `<svg viewBox="0 0 80 80" aria-hidden="true">${(IC
     <header><h2></h2><span class="info-jeu"></span><button type="button" class="quitter" aria-label="Revenir à la fête">✕</button></header>
     <div class="scene-jeu"></div>
   </section>
+  {/* téléphones et tablettes : la fête est fermée, seul le calcul mental (page légère) reste possible, pour les quêtes */}
+  <section class="fete-fermee">
+    <h2>La fête foraine est sur ordinateur</h2>
+    <p>Ici, tu peux jouer au calcul mental.</p>
+    <a class="btn" href={u('/jeux/calcul-mental/')}>Calcul mental</a>
+    <a class="btn ghost" href={u('/enigme/')}>Le monstre du jour</a>
+  </section>
   <noscript><p class="carton echec">La fête a besoin de JavaScript pour s'animer.</p></noscript>
 </div>
 
 <script>
-  import '../fete/fete.js';
+  import { sansFete } from '../scripts/chapiteau';
+  document.querySelector<SVGSVGElement>('.ciel svg:has(animateMotion)')!.pauseAnimations(); // le décor ne bouge pas : animateMotion sert seulement à poser le train du grand huit sur ses rails
+  if (!sansFete.matches) import('../fete/fete.js');
+  else if (location.hash === '#calcul-mental') location.replace(document.querySelector<HTMLAnchorElement>('.fete-fermee a')!.href); // on vient d'une quête
+  else sansFete.addEventListener('change', () => location.reload()); // fenêtre agrandie sur ordinateur
 </script>
